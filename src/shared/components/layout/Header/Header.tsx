@@ -6,6 +6,7 @@ import { Button } from '@/shared/components/ui/Button'
 import { headerMenu } from '@/shared/config/navigation'
 import { linkHref, pageHref, routes } from '@/shared/config/routes'
 import { cx } from '@/shared/lib/cx'
+import { externalLinkProps } from '@/shared/lib/externalLink'
 import styles from './Header.module.css'
 
 export function Header() {
@@ -41,7 +42,7 @@ export function Header() {
         <nav className={cx(styles.nav, open && styles.open)}>
           {headerMenu.map(({ label, href, children }) => (
             <div className={styles.item} key={label}>
-              <a href={linkHref(href)}>
+              <a href={linkHref(href)} {...externalLinkProps(href)}>
                 {label}
                 {children && (
                   <ChevronDown size={13} strokeWidth={2.5} className={styles.navCaret} aria-hidden="true" />
@@ -50,7 +51,7 @@ export function Header() {
               {children && (
                 <div className={styles.drop}>
                   {children.map(child => (
-                    <a key={child.label} href={linkHref(child.href)}>
+                    <a key={child.label} href={linkHref(child.href)} {...externalLinkProps(child.href)}>
                       {child.label}
                     </a>
                   ))}

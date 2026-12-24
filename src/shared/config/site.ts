@@ -8,7 +8,7 @@ export const site = {
   socials: [
     { label: 'Facebook', href: 'https://www.facebook.com/rishviltd/', icon: 'facebook' },
     { label: 'Instagram', href: 'https://www.instagram.com/rishviltd/?hl=en', icon: 'instagram' },
-    { label: 'Linkedin-in', href: 'https://www.linkedin.com/company/rishvi-ltd/', icon: 'linkedin' },
-    { label: 'Twitter', href: 'https://x.com/rishviltd', icon: 'twitter' },
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/company/rishvi-ltd/', icon: 'linkedin' },
+    { label: 'X', href: 'https://x.com/rishviltd', icon: 'x' },
   ],
 } as const

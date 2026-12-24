@@ -1,0 +1,414 @@
+.productsSection {
+  position: relative;
+  padding: 96px 0 88px;
+  overflow-x: clip;
+  isolation: isolate;
+  background: linear-gradient(110deg, #eef4fe 0%, #f0ebfc 36%, #f6ecf9 68%, #fceefa 100%);
+}
+
+.productsGrain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.03;
+  background-image: radial-gradient(rgba(32, 33, 61, 0.55) 0.6px, transparent 0.6px);
+  background-size: 4px 4px;
+}
+
+.productsOrb {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+  filter: blur(76px);
+  will-change: transform;
+}
+
+.productsOrb1 {
+  width: 460px;
+  height: 460px;
+  top: -110px;
+  left: -80px;
+  background: radial-gradient(
+    circle,
+    rgba(157, 189, 245, 0.22) 0%,
+    rgba(179, 164, 239, 0.1) 55%,
+    transparent 76%
+  );
+}
+
+.productsOrb2 {
+  width: 520px;
+  height: 520px;
+  right: -100px;
+  bottom: -140px;
+  background: radial-gradient(
+    circle,
+    rgba(243, 174, 187, 0.22) 0%,
+    rgba(212, 154, 217, 0.1) 55%,
+    transparent 76%
+  );
+}
+
+.productsHeader {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  max-width: 780px;
+  margin: 0 auto 44px;
+}
+
+.productsEyebrow {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 15px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(107, 63, 214, 0.16);
+  color: #5b35c9;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+  backdrop-filter: blur(6px);
+}
+
+.productsHeading {
+  color: #20213d;
+  font-family: Sora, sans-serif;
+  font-size: clamp(2rem, 3.6vw, 3rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.028em;
+  margin-bottom: 14px;
+}
+
+.productsSub {
+  color: rgba(32, 33, 61, 0.8);
+  font-size: 1.04rem;
+  line-height: 1.62;
+  max-width: 58ch;
+  margin-inline: auto;
+}
+
+.productsStage {
+  position: relative;
+  z-index: 2;
+  width: min(1360px, 100% - 24px);
+  height: 480px;
+  margin-inline: auto;
+  overflow: hidden;
+  perspective: 1300px;
+  touch-action: pan-y;
+  cursor: grab;
+  outline: none;
+}
+
+.productsStage:active {
+  cursor: grabbing;
+}
+
+.productsCorner {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border-color: rgba(32, 33, 61, 0.26);
+  border-style: solid;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.productsCornerTl {
+  top: 8px;
+  left: 10px;
+  border-width: 1.5px 0 0 1.5px;
+}
+
+.productsCornerTr {
+  top: 8px;
+  right: 10px;
+  border-width: 1.5px 1.5px 0 0;
+}
+
+.productsCornerBl {
+  bottom: 8px;
+  left: 10px;
+  border-width: 0 0 1.5px 1.5px;
+}
+
+.productsCornerBr {
+  bottom: 8px;
+  right: 10px;
+  border-width: 0 1.5px 1.5px 0;
+}
+
+.productsTrack {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-style: preserve-3d;
+}
+
+.productCard {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 330px;
+  height: 426px;
+  margin: -213px 0 0 -165px;
+  padding: 22px 22px 24px;
+  border-radius: 26px;
+  background: var(--card-grad);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  box-shadow:
+    0 26px 54px -18px rgba(32, 34, 61, 0.28),
+    0 10px 22px -8px rgba(32, 34, 61, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.36),
+    inset 0 -1px 0 rgba(16, 18, 48, 0.16);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  user-select: none;
+  -webkit-user-drag: none;
+  transition:
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
+  will-change: transform, opacity;
+}
+
+.productCard::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.22) 0%,
+    rgba(255, 255, 255, 0.04) 42%,
+    transparent 65%
+  );
+}
+
+.productCard.isCenter {
+  border-color: rgba(255, 255, 255, 0.68);
+  box-shadow:
+    0 34px 68px -16px var(--card-glow, rgba(69, 102, 191, 0.36)),
+    0 16px 34px -10px rgba(32, 34, 61, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.46);
+}
+
+.productCard:hover {
+  border-color: rgba(255, 255, 255, 0.76);
+  box-shadow:
+    0 36px 72px -14px var(--card-glow, rgba(69, 102, 191, 0.42)),
+    0 18px 36px -10px rgba(32, 34, 61, 0.24);
+}
+
+.productCardTop {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  transform: translateZ(14px);
+}
+
+.productTag {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: rgba(255, 255, 255, 0.95);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.productVisual {
+  position: relative;
+  z-index: 2;
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 0 10px;
+  min-height: 0;
+  transform-style: preserve-3d;
+}
+
+.productVisualFloat {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translateZ(22px);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.productCard:hover .productVisualFloat,
+.productCard.isCenter .productVisualFloat {
+  transform: translateZ(28px) translateY(-3px) scale(1.02);
+}
+
+.productMockSvg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 176px;
+  filter: drop-shadow(0 14px 24px rgba(12, 16, 46, 0.28));
+}
+
+.productBody {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  transform: translateZ(16px);
+}
+
+.productTitle {
+  color: #fff;
+  font-family: Sora, sans-serif;
+  font-size: 1.18rem;
+  font-weight: 700;
+  line-height: 1.25;
+  margin: 0;
+}
+
+.productDesc {
+  color: rgba(241, 244, 255, 0.9);
+  font-size: 0.86rem;
+  line-height: 1.52;
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.productLink {
+  position: relative;
+  z-index: 4;
+  margin-top: 6px;
+  padding: 4px 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #fff;
+  font-size: 0.88rem;
+  font-weight: 600;
+  align-self: flex-start;
+  cursor: pointer;
+}
+
+.productArrow {
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.productCard:hover .productArrow,
+.productLink:hover .productArrow,
+.productLink:focus-visible .productArrow {
+  transform: translateX(5px);
+}
+
+.productLink:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+@media (max-width: 960px) {
+  .productsSection {
+    padding: 76px 0 68px;
+  }
+  .productsHeader {
+    margin-bottom: 30px;
+  }
+  .productsStage {
+    height: 440px;
+    width: 100%;
+  }
+  .productCard {
+    width: 288px;
+    height: 392px;
+    margin: -196px 0 0 -144px;
+    padding: 20px;
+  }
+}
+
+@media (max-width: 600px) {
+  .productsSection {
+    padding: 60px 0 54px;
+  }
+  .productsHeader {
+    margin-bottom: 22px;
+  }
+  .productsHeading {
+    font-size: clamp(1.65rem, 7.2vw, 2.1rem);
+  }
+  .productsSub {
+    font-size: 0.94rem;
+    padding-inline: 8px;
+  }
+  .productsStage {
+    height: 386px;
+    width: 100%;
+    perspective: 1050px;
+  }
+  .productsCorner {
+    display: none;
+  }
+  .productCard {
+    width: 228px;
+    height: 348px;
+    margin: -174px 0 0 -114px;
+    padding: 16px;
+    border-radius: 22px;
+  }
+  .productMockSvg {
+    max-height: 132px;
+  }
+  .productTitle {
+    font-size: 1.02rem;
+  }
+  .productDesc {
+    font-size: 0.79rem;
+    line-height: 1.45;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .productsOrb,
+  .productCard,
+  .productVisualFloat,
+  .productArrow {
+    transition: none !important;
+  }
+}
+
+@media (min-width: 1600px) {
+  .productsStage {
+    width: min(1600px, 100% - 64px);
+  }
+}
+
+@media (min-width: 2200px) {
+  .productsStage {
+    width: min(1880px, 100% - 96px);
+  }
+}

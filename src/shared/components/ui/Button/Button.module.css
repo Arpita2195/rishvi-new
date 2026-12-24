@@ -1,0 +1,21 @@
+.button {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 12px 24px;
+  color: #fff;
+  font-weight: 600;
+  transition: translate 0.25s;
+}
+
+.button,
+.button:hover {
+  background: var(--grad);
+}
+
+.button {
+  border-radius: 8px;
+}
+
+.button:hover {
+  translate: 0 -2px;
+}

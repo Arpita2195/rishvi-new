@@ -1,0 +1,264 @@
+.section {
+  position: relative;
+  z-index: 15;
+  height: calc(100svh - 134px);
+  min-height: 540px;
+  padding: 0;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.curtain {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(128deg, #96bef5 0%, #b5a0f0 34%, #e2a2d6 68%, #f5b69a 100%);
+  will-change: clip-path, opacity;
+}
+
+.bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.ambient {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(78px);
+  will-change: transform, opacity;
+}
+
+.ambientBlue {
+  width: 54vw;
+  max-width: 720px;
+  aspect-ratio: 1;
+  top: -18%;
+  left: -10%;
+  background: radial-gradient(
+    circle,
+    rgba(168, 208, 255, 0.65) 0%,
+    rgba(182, 198, 255, 0.28) 52%,
+    transparent 74%
+  );
+}
+
+.ambientViolet {
+  width: 56vw;
+  max-width: 740px;
+  aspect-ratio: 1;
+  right: -12%;
+  bottom: -20%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 196, 164, 0.62) 0%,
+    rgba(244, 174, 214, 0.28) 52%,
+    transparent 74%
+  );
+}
+
+.halo {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(64vw, 620px);
+  height: min(40vw, 340px);
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(144, 122, 224, 0.22) 0%,
+    rgba(222, 162, 214, 0.14) 48%,
+    transparent 76%
+  );
+  filter: blur(44px);
+  will-change: transform, opacity;
+}
+
+.bigtypeLayer {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.bigtypeTrack {
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.bigtypeRow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.02em;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.bigtypeMask {
+  display: inline-block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+}
+
+.bigtypeLetter {
+  display: inline-block;
+  font-family: Sora, sans-serif;
+  font-weight: 700;
+  font-size: clamp(7.2rem, 25vw, 25rem);
+  line-height: 0.86;
+  letter-spacing: -0.04em;
+  color: rgba(255, 255, 255, 0.24);
+  transform-origin: bottom center;
+  will-change: transform, opacity;
+}
+
+.center {
+  position: relative;
+  z-index: 2;
+  width: min(480px, 80vw);
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logoLockup {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 2000/621;
+  filter: drop-shadow(0 12px 30px rgba(72, 52, 128, 0.22));
+  will-change: transform, opacity;
+}
+
+.iconWrap {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+
+.logoImg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+  will-change: transform, opacity, clip-path;
+}
+
+.iconQ1 {
+  clip-path: inset(0% 84.5% 50% 0%);
+  transform-origin: 15.5% 50%;
+}
+
+.iconQ2 {
+  clip-path: inset(0% 67.3% 50% 15.5%);
+  transform-origin: 15.5% 50%;
+}
+
+.iconQ3 {
+  clip-path: inset(50% 84.5% 0% 0%);
+  transform-origin: 15.5% 50%;
+}
+
+.iconQ4 {
+  clip-path: inset(50% 67.3% 0% 15.5%);
+  transform-origin: 15.5% 50%;
+}
+
+.wordLetter1 {
+  clip-path: inset(0% 53.5% 35.3% 32.7%);
+}
+
+.wordLetter2 {
+  clip-path: inset(0% 47.97% 35.3% 46.5%);
+}
+
+.wordLetter3 {
+  clip-path: inset(0% 35.2% 35.3% 52.03%);
+}
+
+.wordLetter4 {
+  clip-path: inset(0% 21.17% 35.3% 64.8%);
+}
+
+.wordLetter5 {
+  clip-path: inset(0% 5.45% 35.3% 78.83%);
+}
+
+.wordLetter6 {
+  clip-path: inset(0% 0% 35.3% 94.55%);
+}
+
+.sliceTagline {
+  clip-path: inset(64.7% 0% 0% 32.7%);
+}
+
+@media (max-width: 768px) {
+  .section {
+    height: calc(100svh - 162px);
+    min-height: 440px;
+  }
+  .ambientBlue {
+    width: 76vw;
+    top: -12%;
+    left: -22%;
+  }
+  .ambientViolet {
+    width: 78vw;
+    right: -24%;
+    bottom: -14%;
+  }
+  .center {
+    width: min(330px, 84vw);
+  }
+  .bigtypeLetter {
+    font-size: clamp(4.8rem, 26vw, 9.5rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .section {
+    display: none !important;
+  }
+}
+
+/* Next.js sends finished HTML before the JavaScript runs. Hide the intro pieces
+   until GSAP animates them in, so the finished logo does not flash first.
+   layout.tsx sets the js class, so the logo still shows without JavaScript. */
+@media (prefers-reduced-motion: no-preference) {
+  :global(html.js) .wordLetter,
+  :global(html.js) .iconQ,
+  :global(html.js) .sliceTagline,
+  :global(html.js) .halo,
+  :global(html.js) .bigtypeTrack {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+/* Next.js sends finished HTML before the JavaScript runs. Hide the intro pieces
+   until GSAP animates them in, so the finished logo does not flash first.
+   layout.tsx sets the js class, so the logo still shows without JavaScript. */
+@media (prefers-reduced-motion: no-preference) {
+  :global(html.js) .wordLetter,
+  :global(html.js) .iconQ,
+  :global(html.js) .sliceTagline,
+  :global(html.js) .halo,
+  :global(html.js) .bigtypeTrack {
+    opacity: 0;
+    visibility: hidden;
+  }
+}

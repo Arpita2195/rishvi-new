@@ -1,0 +1,241 @@
+.footer {
+  position: relative;
+  z-index: 1;
+  padding: 164px 0 0;
+  background: linear-gradient(105deg, #3a72c8 0%, #4a79d1 24%, #6e5ec7 56%, #8c56c2 80%, #9d52bd 100%);
+  color: #fff;
+}
+
+.main {
+  display: grid;
+  grid-template-columns: 1.15fr 0.9fr 1.05fr 1fr 0.9fr;
+  gap: 36px;
+  align-items: start;
+  padding-bottom: 44px;
+}
+
+.logo {
+  display: block;
+  width: 168px;
+  height: auto;
+  margin-bottom: 18px;
+}
+
+.tagline {
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 0.94rem;
+  line-height: 1.65;
+  max-width: 24ch;
+  margin-bottom: 22px;
+}
+
+.socials {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.socialBtn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #fff;
+  color: #5b35c9;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 6px 16px -4px rgba(16, 18, 42, 0.22);
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.socialBtn:hover,
+.socialBtn:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px -4px rgba(16, 18, 42, 0.3);
+}
+
+.col h4 {
+  font-family: Sora, sans-serif;
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 18px;
+}
+
+.list,
+.contactList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.list a {
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 0.95rem;
+  transition:
+    color 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.list a:hover,
+.list a:focus-visible {
+  color: #fff;
+  opacity: 1;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.contactList a {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: rgba(255, 255, 255, 0.94);
+  font-size: 0.95rem;
+  overflow-wrap: anywhere;
+  transition: opacity 0.2s ease;
+}
+
+.contactList a:hover,
+.contactList a:focus-visible {
+  opacity: 0.82;
+}
+
+.contactList svg {
+  flex-shrink: 0;
+}
+
+.badges {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+.badgeShield {
+  display: block;
+  width: 96px;
+  height: auto;
+  object-fit: contain;
+}
+
+.badgeOdooCard {
+  background: #fff;
+  padding: 12px 20px;
+  border-radius: 4px;
+  box-shadow: 0 10px 24px -8px rgba(16, 18, 42, 0.24);
+}
+
+.badgeOdoo {
+  display: block;
+  width: 128px;
+  height: auto;
+  object-fit: contain;
+}
+
+.bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.26);
+  padding: 20px 0 24px;
+}
+
+.legalBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px 24px;
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.legalLinks {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 0;
+}
+
+.legalLinks a {
+  color: rgba(255, 255, 255, 0.92);
+  padding: 0 12px;
+  border-right: 1px solid rgba(255, 255, 255, 0.48);
+  line-height: 1.25;
+}
+
+.legalLinks a:first-child {
+  padding-left: 0;
+}
+
+.legalLinks a:last-child {
+  padding-right: 0;
+  border-right: 0;
+}
+
+.legalLinks a:hover,
+.legalLinks a:focus-visible {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.footer a:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+@media (max-width: 1080px) {
+  .footer {
+    padding: 144px 0 0;
+  }
+  .main {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 36px 28px;
+  }
+  .badges {
+    grid-column: span 2;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: center;
+  }
+}
+
+@media (max-width: 720px) {
+  .footer {
+    padding: 118px 0 0;
+  }
+  .main {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px 24px;
+  }
+  .brand,
+  .badges {
+    grid-column: 1 / -1;
+  }
+  .badges {
+    justify-content: flex-start;
+  }
+  .legalBar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 480px) {
+  .main {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .badges {
+    flex-wrap: wrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .socialBtn {
+    transition: none !important;
+  }
+  .socialBtn:hover {
+    transform: none;
+  }
+}

@@ -1,0 +1,27 @@
+# Rishvi homepage (Next.js)
+
+The Vite homepage in Next.js (App Router) and TypeScript, with the same design and animations. Needs Node.js 20.9 or newer.
+
+    npm install
+    npm run dev      # http://localhost:3000 (add "-- -p 3001" for another port)
+    npm run build
+    npm run start    # runs the production build
+
+## Structure
+
+- `src/app/` holds the routes, the root layout and the global styles.
+- `src/features/home/` holds the homepage: `HomePage.tsx`, one folder per section in `components/`, and the text and lists in `data/`.
+- `src/shared/` holds what every page can use: header, footer, button, site settings, routes, animation helpers and design tokens.
+
+Imports go one way: `app` uses `features`, and `features` uses `shared`. Other code imports a feature only through its `index.ts`.
+
+## Conventions
+
+- Components are Server Components unless they need the browser. An animated section keeps its content in `Section.tsx` and its GSAP code in `SectionMotion.tsx`.
+- Import GSAP from `@/shared/animation/gsap`. Animations find their elements by `data-motion`, not by class name.
+- Each component has its own CSS Module. Colours and sizes come from `src/shared/styles/tokens.css`.
+- Links come from `src/shared/config/routes.ts`. Pages that are not built yet open on the live site. When you build one, add it to `builtRoutes`.
+
+## Before WordPress is switched off
+
+Three client logos in `src/features/home/data/clients.ts` still load from rishvi.co.uk: `OrangeLogo_y.svg`, `amrita-logo.svg` and `logo-1.svg`. Copy them to `public/uploads` and update the paths.

@@ -1,0 +1,147 @@
+.bar {
+  font-size: 0.85rem;
+}
+
+.bar img {
+  height: 28px;
+  display: block;
+}
+
+.bar a:last-child {
+  margin-left: auto;
+}
+
+@media (max-width: 600px) {
+  .bar a:last-child {
+    margin-left: 0;
+  }
+}
+
+.bar {
+  position: relative;
+  z-index: 25;
+  background: #fff;
+  color: var(--navy);
+  border-bottom: 1px solid #dcdfeb;
+  padding: 10px 0;
+}
+
+.bar :global(.wrap) {
+  width: min(1360px, 100% - 32px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.label {
+  font-family: Sora, sans-serif;
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--navy);
+}
+
+.logos {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-left: auto;
+  flex-wrap: wrap;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  transition: transform 0.2s ease;
+}
+
+.pill:hover {
+  transform: translateY(-1px);
+}
+
+.pill img {
+  height: 42px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+}
+
+.linn {
+  margin-left: 6px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #5b35c9;
+}
+
+.linn:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 768px) {
+  .bar {
+    padding: 9px 0 8px;
+    border-bottom: 1px solid #e9ecf5;
+    background: #fff;
+  }
+  .bar :global(.wrap) {
+    width: 100%;
+    padding-inline: 18px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    text-align: center;
+  }
+  .label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #5d677a;
+  }
+  .logos {
+    width: 100%;
+    margin-left: 0;
+    justify-content: center;
+    align-items: center;
+    gap: 6px 10px;
+    flex-wrap: wrap;
+  }
+  .pill {
+    flex-shrink: 0;
+  }
+  .pill img {
+    height: 30px;
+    width: auto;
+  }
+  .pill:first-child img {
+    height: 30px;
+  }
+  .linn {
+    width: 100%;
+    margin: 2px 0 0;
+    text-align: center;
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: #5b35c9;
+  }
+}
+
+@media (min-width: 1600px) {
+  .bar :global(.wrap) {
+    width: min(1600px, 100% - 80px);
+  }
+}
+
+@media (min-width: 2200px) {
+  .bar :global(.wrap) {
+    width: min(1840px, 100% - 120px);
+  }
+}

@@ -1,0 +1,77 @@
+import { site } from './site'
+
+/** Every internal page. Paths match the live WordPress URLs, with a trailing slash. */
+export const routes = {
+  home: '/',
+  aboutUs: '/about-us/',
+  career: '/career/',
+  linnworksDeveloperServices: '/linnworks-developer-services/',
+  hireDeveloper: '/hire-developer/',
+  linnworks: '/linnworks/',
+  macros: '/linnworks/macros/',
+  customScripts: '/linnworks/custom-scripts/',
+  shippingIntegrations: '/linnworks/shipping-integrations/',
+  onScreenAutomation: '/linnworks/on-screen-automation/',
+  channelIntegrations: '/linnworks/channel-integrations/',
+  customizationApps: '/linnworks/customization-apps/',
+  hyperstockInventoryManagement: '/linnworks/hyperstock-inventory-management/',
+  revolutionizingInventoryManagement: '/linnworks/revolutionizing-inventory-management/',
+  hyperlookForLinnworks: '/linnworks/hyperlook-for-linnworks/',
+  amazonCustomInformationToNotes: '/linnworks/amazon-custom-information-to-notes/',
+  convertChannelNotesToExternalNotes: '/linnworks/convert-channel-notes-to-external-notes/',
+  activeAntsFulfilment: '/linnworks/active-ants-fulfilment/',
+  hyperPosForLinnworks: '/linnworks/hyper-pos-for-linnworks/',
+  linnworksEfficiencyAudit: '/linnworks-efficiency-audit/',
+  linnworksOptimisationServices: '/linnworks-optimisation-services/',
+  linnworksAutomationRulesEngine: '/linnworks-automation-rules-engine/',
+  linnworksApiIntegration: '/linnworks-api-integration/',
+  hyperstockAiHai: '/linnworks/hyperstock-ai-hai/',
+  linnworksAiAgent: '/linnworks/linnworks-ai-agent/',
+  linnworksMcpServer: '/linnworks/linnworks-mcp-server/',
+  websiteDevelopment: '/website-development/',
+  shopifyDevelopment: '/shopify-development/',
+  magentoServices: '/magento-services/',
+  woocommerceDevelopment: '/woocommerce-development/',
+  bigcommerce: '/bigcommerce/',
+  wordpressDevelopment: '/wordpress-development/',
+  services: '/services/',
+  powerAutomate: '/power-automate/',
+  softwareDevelopment: '/software-development/',
+  digitalMarketing: '/digital-marketing/',
+  virtualServices: '/virtual-services/',
+  multichannelSolutions: '/multichannel-solutions/',
+  odooPartner: '/odoo-partner/',
+  contactUs: '/contact-us/',
+  uaeEInvoicing: '/uae-e-invoicing/',
+  linnworksTechnicalSupport: '/linnworks-technical-support/',
+  linnacademy2025: '/linnacademy-2025/',
+  portfolio: '/portfolio/',
+  blog: '/blog/',
+  docs: '/docs/',
+  privacyPolicy: '/privacy-policy/',
+  termsConditions: '/terms-conditions/',
+  cookiePolicy: '/cookie-policy/',
+  dataProcessingAgreement: '/data-processing-agreement/',
+  businessConsultation: '/business-consultation/',
+  hypershipAiUserManualForLinnworks: '/docs/hypership-ai-user-manual-for-linnworks/',
+  linnworksHealthCheckAPracticalChecklist: '/linnworks/linnworks-health-check-a-practical-checklist/',
+  marketplaceExpansionWhatToReviewBeforeAddingAnotherChannel:
+    '/linnworks/marketplace-expansion-what-to-review-before-adding-another-channel/',
+  buildingManagementReportingAroundLinnworksData:
+    '/linnworks/building-management-reporting-around-linnworks-data/',
+} as const
+
+export type RoutePath = (typeof routes)[keyof typeof routes]
+
+/** Pages that already exist in this app. Add a route here when its page is built. */
+const builtRoutes: readonly RoutePath[] = [routes.home]
+
+/** Link to a page: inside this app once it is built, on the live site until then. */
+export function pageHref(path: RoutePath): string {
+  return builtRoutes.includes(path) ? path : site.url + path
+}
+
+/** Same as pageHref, but passes full external URLs through unchanged. */
+export function linkHref(href: RoutePath | `https://${string}`): string {
+  return href.startsWith('https://') ? href : pageHref(href as RoutePath)
+}

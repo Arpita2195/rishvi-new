@@ -1,0 +1,297 @@
+.testimonialsSection {
+  position: relative;
+  padding: 64px 0 58px;
+  background: radial-gradient(circle at 50% 42%, rgba(233, 223, 255, 0.26), transparent 62%), #fff;
+  overflow: hidden;
+}
+
+.testimonialsHeader {
+  text-align: center;
+  max-width: 740px;
+  margin: 0 auto 24px;
+}
+
+.testimonialsKicker {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 13px;
+  border-radius: 999px;
+  background: rgba(107, 63, 214, 0.08);
+  border: 1px solid rgba(107, 63, 214, 0.16);
+  color: #6b3fd6;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.testimonialsHeading {
+  color: var(--navy);
+  font-size: clamp(1.95rem, 3.3vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.16;
+  letter-spacing: -0.025em;
+  margin-bottom: 10px;
+  text-wrap: balance;
+}
+
+.testimonialsSub {
+  color: var(--muted);
+  font-size: 1.02rem;
+  line-height: 1.6;
+  max-width: 56ch;
+  margin-inline: auto;
+  text-wrap: balance;
+}
+
+.testimonialsStage {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  padding: 12px 0 18px;
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 64px), transparent);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 64px), transparent);
+  touch-action: pan-y;
+  cursor: grab;
+  outline: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.testimonialsStage.isDragging,
+.testimonialsStage:active {
+  cursor: grabbing;
+}
+
+.testimonialsStage:focus-visible .testimonialSlot.isActive .testimonialCard {
+  outline: 3px solid var(--blue);
+  outline-offset: 4px;
+}
+
+.testimonialsDeck {
+  position: relative;
+  width: 100%;
+  height: 405px;
+  perspective: 1400px;
+  transform-style: preserve-3d;
+}
+
+.testimonialSlot {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  margin-left: -195px;
+  width: 390px;
+  transform-origin: center center;
+  will-change: transform, opacity;
+}
+
+.testimonialCard {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 335px;
+  padding: 26px 26px 22px;
+  border-radius: 24px;
+  background: var(--card-gradient);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow:
+    0 22px 48px -18px rgba(91, 53, 201, 0.16),
+    0 8px 20px -10px rgba(32, 34, 61, 0.08);
+  cursor: pointer;
+  user-select: none;
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s ease;
+}
+
+.testimonialSlot.isActive .testimonialCard {
+  cursor: grab;
+  box-shadow:
+    0 30px 64px -18px rgba(91, 53, 201, 0.26),
+    0 14px 30px -10px rgba(32, 34, 61, 0.12);
+}
+
+.testimonialsStage.isDragging .testimonialSlot.isActive .testimonialCard {
+  cursor: grabbing;
+}
+
+.testimonialsStage:not(.isDragging) .testimonialSlot:hover .testimonialCard {
+  transform: translateY(-6px);
+  box-shadow:
+    0 32px 68px -18px rgba(91, 53, 201, 0.28),
+    0 14px 32px -10px rgba(32, 34, 61, 0.13);
+}
+
+.testimonialCardTop {
+  display: flex;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.testimonialQuoteIcon {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.82);
+  color: #6b3fd6;
+  box-shadow: 0 6px 14px -6px rgba(107, 63, 214, 0.22);
+}
+
+.testimonialText {
+  color: var(--navy);
+  font-size: 0.96rem;
+  line-height: 1.64;
+  white-space: pre-line;
+  margin-bottom: 18px;
+}
+
+.testimonialAuthor {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid rgba(107, 63, 214, 0.14);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.testimonialAvatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--grad);
+  color: #fff;
+  font-family: Sora, sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.testimonialName {
+  font-family: Sora, sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.testimonialsControls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  margin-top: 0;
+}
+
+.testimonialsNavBtn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid #e2dff2;
+  background: #fff;
+  color: var(--navy);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: 0 8px 20px -8px rgba(32, 34, 61, 0.14);
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.testimonialsNavBtn:hover {
+  transform: translateY(-2px);
+  border-color: #b88ae8;
+  color: #6b3fd6;
+  box-shadow: 0 12px 24px -8px rgba(107, 63, 214, 0.24);
+}
+
+.testimonialsTicks {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  height: 28px;
+}
+
+.testimonialsTick {
+  appearance: none;
+  background: #d5d0ea;
+  border: 0;
+  padding: 0;
+  width: 3px;
+  height: 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition:
+    height 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    width 0.3s ease,
+    background-color 0.3s ease;
+}
+
+.testimonialsTick.isActive {
+  width: 4px;
+  height: 26px;
+  background: #5b35c9;
+}
+
+@media (max-width: 960px) {
+  .testimonialsSection {
+    padding: 52px 0 48px;
+  }
+  .testimonialsHeader {
+    margin-bottom: 20px;
+  }
+  .testimonialsDeck {
+    height: 395px;
+  }
+  .testimonialSlot {
+    width: 340px;
+    margin-left: -170px;
+  }
+  .testimonialCard {
+    min-height: 325px;
+    padding: 24px 22px 20px;
+  }
+}
+
+@media (max-width: 640px) {
+  .testimonialsSection {
+    padding: 44px 0;
+  }
+  .testimonialsDeck {
+    height: 390px;
+  }
+  .testimonialSlot {
+    width: min(320px, calc(100vw - 48px));
+    margin-left: calc(min(320px, calc(100vw - 48px)) / -2);
+  }
+  .testimonialCard {
+    min-height: 315px;
+    padding: 22px 18px 18px;
+    border-radius: 20px;
+  }
+  .testimonialText {
+    font-size: 0.93rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .testimonialSlot {
+    will-change: auto;
+  }
+  .testimonialCard,
+  .testimonialsNavBtn,
+  .testimonialsTick {
+    transition: none !important;
+  }
+  .testimonialSlot:hover .testimonialCard,
+  .testimonialsNavBtn:hover {
+    transform: none;
+  }
+}

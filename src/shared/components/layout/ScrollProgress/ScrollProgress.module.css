@@ -1,0 +1,11 @@
+.progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #287df4, #a34df4);
+  transform-origin: left;
+  transform: scaleX(0);
+  z-index: 30;
+}

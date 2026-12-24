@@ -4,7 +4,7 @@ export const site = {
   email: 'info@rishvi.co.uk',
   phone: '02080503432',
   whatsapp: { label: '+44 20 8050 3432', href: 'https://api.whatsapp.com/send/?phone=442080503432' },
-  logoWhite: '/uploads/rishvi-logo-white.png',
+  logoWhite: '/logo-white.svg',
   socials: [
     { label: 'Facebook', href: 'https://www.facebook.com/rishviltd/', icon: 'facebook' },
     { label: 'Instagram', href: 'https://www.instagram.com/rishviltd/?hl=en', icon: 'instagram' },

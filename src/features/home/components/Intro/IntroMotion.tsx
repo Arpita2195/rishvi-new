@@ -114,12 +114,12 @@ export function IntroMotion({ children, ...props }: ComponentPropsWithoutRef<'se
         .fromTo(
           tagline,
           {
-            clipPath: 'inset(64.7% 100% 0% 32.7%)',
+            clipPath: 'inset(64.3% 100% 0% 35.4%)',
             y: 10,
             autoAlpha: 0,
           },
           {
-            clipPath: 'inset(64.7% 0% 0% 32.7%)',
+            clipPath: 'inset(64.3% 0% 0% 35.4%)',
             y: 0,
             autoAlpha: 1,
             duration: 0.75,

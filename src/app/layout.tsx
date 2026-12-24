@@ -9,7 +9,7 @@ import { site } from '@/shared/config/site'
 
 export const metadata: Metadata = {
   title: site.name,
-  icons: { icon: '/logo.png' },
+  icons: { icon: '/logo-icon.svg' },
 }
 
 export default function RootLayout({ children }: { children: ReactNode }) {

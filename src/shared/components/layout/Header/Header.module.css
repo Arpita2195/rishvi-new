@@ -116,7 +116,7 @@
 
 .header .bar > a img {
   display: block;
-  width: 194px;
+  width: 158px;
   height: auto;
   mix-blend-mode: multiply;
 }
@@ -278,7 +278,7 @@
     height: 64px;
   }
   .header .bar > a img {
-    width: 138px;
+    width: 114px;
     height: auto;
   }
   .header .toggle {

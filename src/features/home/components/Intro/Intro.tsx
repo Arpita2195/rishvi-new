@@ -3,7 +3,7 @@ import styles from './Intro.module.css'
 import { IntroMotion } from './IntroMotion'
 
 const BIG_WORD = 'RISHVI'.split('')
-const LOGO = '/uploads/rishvi-logo-white.png'
+const LOGO = '/logo-white.svg'
 
 export function Intro() {
   return (

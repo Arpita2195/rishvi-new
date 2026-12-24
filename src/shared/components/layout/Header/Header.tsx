@@ -23,7 +23,7 @@ export function Header() {
     <header className={cx(styles.header, stuck && styles.stuck)}>
       <div className={cx('wrap', styles.bar)}>
         <a href="#top">
-          <img src="/logo.png" alt="Rishvi Hyper Commerce" width="158" height="46" />
+          <img src="/logo.svg" alt="Rishvi Hyper Commerce" width="158" height="53" />
         </a>
         <button
           type="button"

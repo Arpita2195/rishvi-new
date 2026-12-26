@@ -6,27 +6,41 @@
   align-items: center;
   min-height: 280px;
   padding: 56px 0;
+  text-align: center;
   background:
-    radial-gradient(circle at 82% 20%, rgba(156, 198, 245, 0.42), transparent 44%),
-    radial-gradient(circle at 62% 110%, rgba(185, 165, 238, 0.5), transparent 52%),
-    linear-gradient(180deg, var(--light) 0%, var(--violet-soft) 100%);
+    radial-gradient(
+      ellipse 60% 150% at 0% 50%,
+      rgba(64, 142, 227, 0.44),
+      rgba(64, 142, 227, 0.14) 55%,
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 60% 150% at 100% 50%,
+      rgba(107, 63, 214, 0.4),
+      rgba(107, 63, 214, 0.13) 55%,
+      transparent 100%
+    ),
+    linear-gradient(90deg, #d9e4fa, #e4dbfa 50%, #dccffa);
 }
 
-/* Lined up with the logo in the header */
-.section .copy {
-  width: var(--bar-width);
-}
-
+/* One flower on each side, cut off by the edge of the banner */
 .flower {
   position: absolute;
   z-index: -1;
   top: 50%;
-  right: max(4%, 50% - 660px);
-  width: 380px;
+  width: 400px;
   height: auto;
-  opacity: 0.13;
-  transform: translateY(-50%);
+  opacity: 0.24;
+  translate: 0 -50%;
   pointer-events: none;
+}
+
+.left {
+  left: max(-110px, 50% - 860px);
+}
+
+.right {
+  right: max(-110px, 50% - 860px);
 }
 
 .heading {
@@ -44,7 +58,7 @@
 }
 
 .breadcrumb a {
-  color: var(--violet);
+  color: var(--violet-dark);
   text-underline-offset: 4px;
 }
 
@@ -72,11 +86,14 @@
     min-height: 210px;
     padding: 44px 0;
   }
-  .section .copy {
-    width: calc(100% - 40px);
-  }
   .flower {
-    right: -70px;
-    width: 260px;
+    width: 250px;
+    opacity: 0.18;
+  }
+  .left {
+    left: -135px;
+  }
+  .right {
+    right: -135px;
   }
 }

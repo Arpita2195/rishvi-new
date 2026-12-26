@@ -1,0 +1,210 @@
+.panel {
+  grid-area: panel;
+  display: grid;
+  align-items: center;
+  padding: 18px 26px;
+  border: 1px solid var(--line);
+  border-radius: 26px;
+  background: #fff;
+  box-shadow: 0 34px 70px -42px rgba(32, 34, 61, 0.32);
+}
+
+/* The drawings lie on top of each other */
+.drawing {
+  grid-area: 1 / 1;
+  width: min(100%, 640px);
+  margin-inline: auto;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.25s ease,
+    visibility 0.25s;
+}
+
+.shown {
+  opacity: 1;
+  visibility: visible;
+}
+
+.steps {
+  grid-area: steps;
+  margin-top: 14px;
+}
+
+.step {
+  position: relative;
+  border-bottom: 1px solid var(--line);
+}
+
+/* The line under the open step */
+.step::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--blue), var(--violet));
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 0.45s ease;
+}
+
+.open::after {
+  transform: scaleX(1);
+}
+
+.button {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 4px 0 0;
+  border: 0;
+  background: none;
+  color: var(--navy);
+  font: inherit;
+  font-size: 1.12rem;
+  text-align: left;
+  cursor: pointer;
+  transition: color 0.25s ease;
+}
+
+.open .button {
+  color: var(--violet);
+  cursor: default;
+}
+
+.button:focus-visible {
+  outline: 3px solid var(--violet);
+  outline-offset: 2px;
+  border-radius: 10px;
+}
+
+.number {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--blue), var(--violet)) no-repeat 0 0 / 0 0 var(--violet-soft);
+  color: var(--violet);
+  font-size: 0.95rem;
+  transition: color 0.25s ease;
+}
+
+.open .number {
+  background-size: 100% 100%;
+  color: #fff;
+}
+
+/* The full stop of "1." is for screen readers; the tile shows only the number */
+.dot {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.arrow {
+  flex-shrink: 0;
+  margin-left: auto;
+  color: var(--violet);
+  transition: rotate 0.3s ease;
+}
+
+.open .arrow {
+  rotate: 180deg;
+}
+
+.text {
+  display: grid;
+  grid-template-rows: 1fr;
+}
+
+.text p {
+  min-height: 0;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+/* Room for the longest text, so the section keeps its height when another step opens */
+.text span {
+  --lines: 2;
+  display: block;
+  min-height: calc(var(--lines) * 1.6em + 12px);
+  padding: 0 0 12px 46px;
+}
+
+@media (hover: hover) {
+  .button:hover {
+    color: var(--violet);
+  }
+}
+
+/* Without JavaScript every text stays open */
+@media (scripting: enabled) {
+  .text {
+    grid-template-rows: 0fr;
+    visibility: hidden;
+    transition:
+      grid-template-rows 0.35s ease,
+      visibility 0.35s;
+  }
+  .open .text {
+    grid-template-rows: 1fr;
+    visibility: visible;
+  }
+}
+
+@media (max-width: 900px) {
+  .panel {
+    height: 280px;
+    margin-top: 22px;
+    padding: 10px 16px;
+    border-radius: 20px;
+  }
+  .drawing {
+    width: min(100%, 368px);
+  }
+  .steps {
+    margin-top: 12px;
+  }
+  .button {
+    min-height: 52px;
+  }
+}
+
+@media (max-width: 600px) {
+  .panel {
+    height: 228px;
+  }
+  .drawing {
+    width: min(100%, 295px);
+  }
+  .text span {
+    padding-left: 0;
+  }
+}
+
+@media (max-width: 370px) {
+  .text span {
+    --lines: 3;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drawing,
+  .step::after,
+  .button,
+  .number,
+  .arrow,
+  .text {
+    transition: none;
+  }
+}

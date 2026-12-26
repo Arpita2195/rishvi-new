@@ -23,35 +23,14 @@ export function CertificationMotion({ children, ...props }: ComponentPropsWithou
         then: [{ target: one('sub'), y: 12, duration: 0.55, at: 0.22 }],
       })
 
-      // The first card glides in from the left, the second from the right, with a slight tilt
-      const enterX = window.innerWidth < 641 ? 140 : window.innerWidth < 960 ? 220 : 380
-      const timeline = gsap.timeline({
-        scrollTrigger: { trigger: one('grid'), start: 'top 82%', once: true },
-      })
-
-      all('slot').forEach((slot, i) => {
-        const fromLeft = i === 0
-        timeline.fromTo(
-          slot,
-          {
-            x: fromLeft ? -enterX : enterX,
-            y: 28,
-            rotation: fromLeft ? -6 : 6,
-            scale: 0.94,
-            autoAlpha: 0,
-          },
-          {
-            x: 0,
-            y: 0,
-            rotation: 0,
-            scale: 1,
-            autoAlpha: 1,
-            duration: 0.95,
-            ease: 'power3.out',
-            clearProps: CLEAR_REVEAL,
-          },
-          i * 0.14,
-        )
+      gsap.from(all('slot'), {
+        y: 16,
+        autoAlpha: 0,
+        duration: 0.45,
+        stagger: 0.05,
+        ease: 'power3.out',
+        clearProps: CLEAR_REVEAL,
+        scrollTrigger: { trigger: one('grid'), start: 'top 96%', once: true },
       })
     })
   })

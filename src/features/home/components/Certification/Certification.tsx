@@ -19,15 +19,10 @@ export function Certification() {
         </div>
 
         <div className={styles.grid} data-motion="grid">
-          {certifications.map(({ image, alt, text }) => (
+          {certifications.map(({ image, width, height, alt, text }) => (
             <div className={styles.cardSlot} key={alt} data-motion="slot">
               <article className={styles.card}>
-                <div className={styles.glow} aria-hidden="true" />
-                <div className={styles.dots} aria-hidden="true" />
-                <div className={styles.logoBox}>
-                  <img src={image} alt={alt} loading="lazy" className={styles.logo} />
-                </div>
-                <div className={styles.divider} aria-hidden="true" />
+                <img src={image} alt={alt} width={width} height={height} loading="lazy" className={styles.logo} />
                 <p className={styles.desc}>{text}</p>
               </article>
             </div>

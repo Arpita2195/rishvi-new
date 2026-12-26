@@ -9,28 +9,31 @@ export function Hero() {
   return (
     <HeroMotion className={styles.section} aria-label="Introduction">
       <div className={styles.media} data-motion="bgIntro" aria-hidden="true">
-        <div className={styles.bgParallax} data-motion="bgParallax">
-          <BackgroundVideo
-            className={styles.frame}
-            src="/hero-automation.mp4"
-            smallSrc="/hero-automation-small.mp4"
-            poster="/hero-automation.webp"
-          >
-            <picture>
-              <source srcSet="/hero-automation.webp" type="image/webp" />
-              <img
-                src="/hero-automation.jpg"
-                alt=""
-                width="1600"
-                height="900"
-                loading="eager"
-                decoding="async"
-                fetchPriority="high"
-                className={styles.poster}
-              />
-            </picture>
-          </BackgroundVideo>
-        </div>
+        <BackgroundVideo
+          className={styles.frame}
+          src="/hero-ecosystem.mp4"
+          smallSrc="/hero-ecosystem-small.mp4"
+          poster="/hero-ecosystem.webp"
+        >
+          <picture>
+            <source
+              srcSet="/hero-ecosystem-full.webp"
+              type="image/webp"
+              media="(prefers-reduced-motion: reduce)"
+            />
+            <source srcSet="/hero-ecosystem.webp" type="image/webp" />
+            <img
+              src="/hero-ecosystem.jpg"
+              alt=""
+              width="1920"
+              height="1080"
+              loading="eager"
+              decoding="async"
+              fetchPriority="high"
+              className={styles.poster}
+            />
+          </picture>
+        </BackgroundVideo>
       </div>
 
       <div className={styles.overlay} data-motion="overlay" aria-hidden="true" />

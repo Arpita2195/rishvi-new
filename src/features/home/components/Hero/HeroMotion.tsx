@@ -26,8 +26,8 @@ export function HeroMotion({ children, ...props }: ComponentPropsWithoutRef<'sec
       entrance
         .fromTo(
           one('bgIntro'),
-          { autoAlpha: 0, scale: 1.05 },
-          { autoAlpha: 1, scale: 1, duration: 1.25, ease: 'power2.out' },
+          { autoAlpha: 0 },
+          { autoAlpha: 1, duration: 1.25, ease: 'power2.out' },
           0,
         )
         .fromTo(one('kicker'), { y: 18, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.7 }, 0.15)
@@ -35,7 +35,7 @@ export function HeroMotion({ children, ...props }: ComponentPropsWithoutRef<'sec
         .fromTo(one('desc'), { y: 18, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.75 }, 0.56)
         .fromTo(one('cta'), { y: 20, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.7 }, 0.7)
 
-      // Scroll-driven parallax while the hero is pinned
+      // The copy drifts away while the hero is pinned; the video itself never scales
       const scrollTl = gsap.timeline({
         defaults: { ease: 'none' },
         scrollTrigger: {
@@ -50,7 +50,6 @@ export function HeroMotion({ children, ...props }: ComponentPropsWithoutRef<'sec
       })
 
       scrollTl
-        .fromTo(one('bgParallax'), { yPercent: -2, scale: 1.02 }, { yPercent: 5, scale: 1.15 }, 0)
         .fromTo(one('overlay'), { opacity: 0.92 }, { opacity: 1 }, 0)
         .fromTo(one('copyParallax'), { y: 0, autoAlpha: 1 }, { y: -54, autoAlpha: 0.14 }, 0)
 

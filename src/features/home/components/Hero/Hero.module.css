@@ -17,8 +17,8 @@
   display: flex;
   align-items: center;
   padding: 72px 0;
-  background: #13142b;
-  color: #fff;
+  background: #e9eef1;
+  color: var(--navy);
   overflow: hidden;
   isolation: isolate;
 }
@@ -31,31 +31,15 @@
   will-change: transform, opacity;
 }
 
-.bgParallax {
-  position: absolute;
-  top: -8%;
-  left: -4%;
-  width: 108%;
-  height: 116%;
-  will-change: transform;
-}
-
-/* The video sits right of the copy, and its edges fade into the section background */
+/* Fills everything below the sticky header, so nothing hides behind it */
 .frame {
   position: absolute;
-  top: 50%;
-  right: -17%;
-  width: 80%;
-  aspect-ratio: 16 / 9;
-  /* Moves the blue of the video towards the violet of the theme */
-  filter: hue-rotate(11deg) saturate(0.9);
-  translate: 0 -50%;
-  -webkit-mask-image:
-    linear-gradient(90deg, transparent 1%, #000 34%), linear-gradient(transparent, #000 16%, #000 84%, transparent);
-  -webkit-mask-composite: source-in;
-  mask-image:
-    linear-gradient(90deg, transparent 1%, #000 34%), linear-gradient(transparent, #000 16%, #000 84%, transparent);
-  mask-composite: intersect;
+  inset: 83px 0 0;
+}
+
+.frame picture {
+  display: block;
+  height: 100%;
 }
 
 .poster {
@@ -65,14 +49,22 @@
   object-fit: cover;
 }
 
+.frame :is(img, video) {
+  object-position: 50% 25%;
+}
+
 .overlay {
   position: absolute;
   inset: 0;
   z-index: 1;
   pointer-events: none;
-  background:
-    radial-gradient(circle at 12% 78%, rgba(107, 63, 214, 0.1), transparent 46%),
-    linear-gradient(90deg, rgba(19, 20, 43, 0.92) 0%, rgba(19, 20, 43, 0.74) 40%, transparent 62%);
+  background: linear-gradient(
+    90deg,
+    rgba(247, 246, 252, 0.98) 0%,
+    rgba(247, 246, 252, 0.95) 38%,
+    rgba(247, 246, 252, 0.62) 49%,
+    rgba(247, 246, 252, 0) 61%
+  );
 }
 
 .inner {
@@ -81,7 +73,7 @@
 }
 
 .copy {
-  max-width: 630px;
+  max-width: 540px;
   will-change: transform, opacity;
 }
 
@@ -89,7 +81,7 @@
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  color: #e6f0fc;
+  color: var(--violet);
   font-size: 0.92rem;
   font-weight: 600;
   letter-spacing: 0.06em;
@@ -102,36 +94,26 @@
   width: 28px;
   height: 2px;
   border-radius: 2px;
-  background: #b9a5f5;
+  background: var(--violet);
   flex-shrink: 0;
 }
 
 .section .title {
-  color: #fff;
-  font-size: clamp(2.25rem, 4.4vw, 4.05rem);
+  color: var(--navy);
+  font-size: clamp(2.1rem, 3.5vw, 3.3rem);
   font-weight: 700;
   line-height: 1.09;
   letter-spacing: -0.025em;
   margin-bottom: 22px;
-  text-shadow: 0 2px 24px rgba(10, 12, 30, 0.35);
 }
 
 .accent {
-  display: inline;
-  background: linear-gradient(110deg, #b9a5f5 0%, #ddd3ff 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  -webkit-text-fill-color: transparent;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
-  /* The heading's shadow would show through the see-through letters */
-  text-shadow: none;
+  color: var(--violet);
 }
 
 .section .desc {
-  color: rgba(233, 236, 252, 0.88);
-  font-size: clamp(1.02rem, 1.35vw, 1.22rem);
+  color: #4b506a;
+  font-size: clamp(1rem, 1.15vw, 1.1rem);
   line-height: 1.6;
   max-width: 48ch;
   margin-bottom: 28px;
@@ -141,18 +123,11 @@
   margin-top: 0;
   padding: 14px 30px;
   font-size: 1rem;
-  color: #fff;
-  background: var(--violet);
   box-shadow: 0 12px 32px rgba(107, 63, 214, 0.35);
   transition:
     transform 0.25s ease,
     box-shadow 0.25s ease,
     background-color 0.25s ease;
-}
-
-.cta .button:hover,
-.cta .button:focus-visible {
-  background: var(--violet-dark);
 }
 
 .cta .button:hover {
@@ -162,8 +137,17 @@
 }
 
 @media (max-width: 1200px) {
-  .frame {
-    right: -23%;
+  .copy {
+    max-width: 440px;
+  }
+  .overlay {
+    background: linear-gradient(
+      90deg,
+      rgba(247, 246, 252, 0.98) 0%,
+      rgba(247, 246, 252, 0.95) 45%,
+      rgba(247, 246, 252, 0.62) 55%,
+      rgba(247, 246, 252, 0) 67%
+    );
   }
 }
 
@@ -171,52 +155,40 @@
   .section {
     min-height: 100svh;
   }
-  /* Narrow enough to keep the headline off the bright lines in the video */
-  .copy {
-    max-width: 500px;
-  }
 }
 
-/* Stacked: copy on top, video below it */
+/* Copy on top, the whole video below it, uncropped */
 @media (max-width: 900px) {
   .section {
     align-items: flex-start;
+    min-height: 0;
     padding-top: 112px;
+    padding-bottom: calc(56.25vw + 32px);
+  }
+  .frame {
+    inset: auto 0 0;
+    aspect-ratio: 16 / 9;
+    -webkit-mask-image: linear-gradient(transparent, #000 10%);
+    mask-image: linear-gradient(transparent, #000 10%);
   }
   .copy {
     max-width: 560px;
   }
-  .frame {
-    top: auto;
-    right: -32%;
-    bottom: 7%;
-    width: 155%;
-    translate: none;
-    -webkit-mask-image: linear-gradient(transparent, #000 26%, #000 88%, transparent);
-    mask-image: linear-gradient(transparent, #000 26%, #000 88%, transparent);
-  }
   .overlay {
-    background: linear-gradient(180deg, rgba(19, 20, 43, 0.86) 0%, rgba(19, 20, 43, 0.7) 44%, transparent 58%);
+    background: none;
   }
 }
 
 @media (max-width: 768px) {
   .section {
-    min-height: 100svh;
-    padding: 104px 0 52px;
-  }
-  .bgParallax {
-    top: -4%;
-    left: -2%;
-    width: 104%;
-    height: 108%;
+    padding: 104px 0 calc(56.25vw + 32px);
   }
   .section .kicker {
     font-size: 0.82rem;
     margin-bottom: 14px;
   }
   .section .title {
-    font-size: clamp(2rem, 8vw, 2.75rem);
+    font-size: clamp(1.8rem, 7vw, 2.4rem);
     margin-bottom: 16px;
   }
   .section .desc {
@@ -227,7 +199,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   .media,
-  .bgParallax,
   .copy {
     will-change: auto;
     transform: none !important;

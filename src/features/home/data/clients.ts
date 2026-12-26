@@ -1,10 +1,6 @@
 import type { ClientLogo } from '../home.types'
 
-/**
- * aspectRatio keeps the logos visually balanced in the marquee.
- * Logos without one still load from the live WordPress site: copy them to
- * public/uploads before WordPress is switched off.
- */
+/** aspectRatio keeps the logos visually balanced in the marquee. */
 export const clients: ClientLogo[] = [
   { src: '/uploads/client-divchi-logo-trim.png', aspectRatio: 3.022 },
   { src: '/uploads/client-sole-bliss-web-logo-trim.png', aspectRatio: 5.344 },
@@ -21,13 +17,13 @@ export const clients: ClientLogo[] = [
   { src: '/uploads/client-lgg-logo-trim.png', aspectRatio: 1.168 },
   { src: '/uploads/client-ffl-logo-smaller-120x91-1-png-trim.png', aspectRatio: 1.284 },
   { src: '/uploads/client-autoart-small-jpeg-trim.png', aspectRatio: 4.075 },
-  { src: 'https://rishvi.co.uk/wp-content/uploads/OrangeLogo_y.svg' },
+  { src: '/uploads/client-orange-logo.svg' },
   { src: '/uploads/client-images-2-trim.png', aspectRatio: 2.974 },
   { src: '/uploads/client-sweetzy123-trim.png', aspectRatio: 2.006 },
   { src: '/uploads/client-logo-trim.png', aspectRatio: 5.946 },
   { src: '/uploads/client-janan-trim.png', aspectRatio: 3.512 },
-  { src: 'https://rishvi.co.uk/wp-content/uploads/amrita-logo.svg' },
-  { src: 'https://rishvi.co.uk/wp-content/uploads/logo-1.svg' },
+  { src: '/uploads/client-amrita-logo.svg' },
+  { src: '/uploads/client-logo-1.svg' },
   { src: '/uploads/client-logox2-456x173-trim.png', aspectRatio: 2.636 },
   { src: '/uploads/client-header-logo-trim.png', aspectRatio: 3 },
   { src: '/uploads/client-stomp-logo-644df359-a920-4c8b-87f7-f9a8c-trim.png', aspectRatio: 1.87 },

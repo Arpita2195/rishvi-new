@@ -11,12 +11,12 @@
   --blue-dark: #2f6fc4;
   --blue-tint: #9cc6f5;
   --muted: #5d677a;
-  /* The bright gradient of the buttons and the hero headline */
-  --grad-blue: #287df4;
-  --grad-purple: #a34df4;
+  /* The gradient of the buttons and the hero headline */
+  --grad-blue: #4275cc;
+  --grad-purple: #8f5bcf;
   --btn-radius: 10px;
-  --btn-shadow: 0 10px 26px rgba(107, 63, 214, 0.28);
-  --btn-shadow-hover: 0 16px 34px rgba(107, 63, 214, 0.42);
+  --btn-shadow: 0 10px 26px rgba(107, 63, 214, 0.22);
+  --btn-shadow-hover: 0 16px 34px rgba(107, 63, 214, 0.34);
   /* Blue to purple; twice as wide as the button, so hovering can slide it (Button.module.css) */
   --btn-grad: linear-gradient(110deg, var(--grad-blue), var(--grad-purple) 50%, var(--grad-blue));
   --line: #e4def5;

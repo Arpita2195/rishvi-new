@@ -1,0 +1,145 @@
+.svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.from {
+  stop-color: var(--blue);
+}
+
+.to {
+  stop-color: var(--violet);
+}
+
+.card {
+  fill: #fff;
+  stroke: var(--line);
+  stroke-width: 1.5;
+  filter: drop-shadow(0 8px 12px rgba(32, 34, 61, 0.09));
+}
+
+.violet {
+  color: var(--violet);
+}
+
+.navy {
+  color: var(--navy);
+}
+
+.white {
+  color: #fff;
+}
+
+.link {
+  fill: none;
+  stroke: var(--violet-tint);
+  stroke-width: 2.5;
+}
+
+.linkLive {
+  stroke: var(--violet);
+}
+
+.missing {
+  fill: none;
+  stroke: var(--violet-tint);
+  stroke-width: 2.5;
+  stroke-dasharray: 3 8;
+}
+
+.gap {
+  fill: var(--violet-soft);
+  stroke: var(--violet);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 4;
+}
+
+.fixed {
+  fill: var(--violet);
+  stroke: #fff;
+  stroke-width: 4;
+}
+
+.halo {
+  fill: rgba(107, 63, 214, 0.06);
+}
+
+.track {
+  fill: var(--violet-soft);
+}
+
+.knob {
+  fill: #fff;
+}
+
+.quiet {
+  fill: #dcd6f1;
+}
+
+.rule {
+  stroke: var(--line);
+  stroke-dasharray: 3 6;
+}
+
+.finish {
+  fill: var(--violet);
+  stroke: var(--violet);
+  stroke-width: 6;
+  stroke-linejoin: round;
+}
+
+.tick {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.slot {
+  fill: rgba(107, 63, 214, 0.04);
+  stroke: var(--violet-tint);
+  stroke-width: 1.5;
+  stroke-dasharray: 5 7;
+}
+
+.block {
+  fill: var(--violet-soft);
+  stroke: #fff;
+  stroke-width: 4;
+  stroke-linejoin: round;
+}
+
+.strong0 {
+  fill: var(--blue);
+}
+
+.strong1 {
+  fill: #5567dc;
+}
+
+.strong2 {
+  fill: var(--violet);
+}
+
+.code {
+  fill: var(--violet-tint);
+}
+
+.codeLight {
+  fill: rgba(255, 255, 255, 0.82);
+}
+
+.row {
+  fill: #fff;
+  stroke: var(--line);
+  stroke-width: 1.5;
+}
+
+.open {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 2.5;
+}

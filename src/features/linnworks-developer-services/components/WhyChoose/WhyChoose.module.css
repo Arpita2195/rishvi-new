@@ -1,0 +1,67 @@
+.section {
+  padding: var(--section-space) 0;
+  background: #fff;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.card {
+  padding: 32px 30px 34px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: linear-gradient(180deg, var(--light), #fff 60%);
+  box-shadow: 0 18px 44px -30px rgba(32, 34, 61, 0.2);
+  /* `translate`, because the entrance animation owns `transform` */
+  transition:
+    translate 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.icon {
+  display: block;
+  margin-bottom: 20px;
+  color: var(--violet);
+}
+
+.title {
+  color: var(--navy);
+  font-size: 1.24rem;
+  line-height: 1.3;
+  margin-bottom: 11px;
+}
+
+.card p {
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.68;
+  text-wrap: pretty;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .card:hover {
+    translate: 0 -4px;
+    border-color: var(--violet-tint);
+    box-shadow: 0 26px 50px -28px rgba(107, 63, 214, 0.34);
+  }
+}
+
+@media (max-width: 1080px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .card {
+    padding: 26px 24px 28px;
+  }
+}

@@ -20,4 +20,18 @@
   --btn-grad: linear-gradient(110deg, #287df4, #a34df4 50%, #287df4);
   --line: #e4def5;
   --header-h: 76px;
+  /* Width of the header bar; the hero text uses it too, so it lines up with the logo */
+  --bar-width: min(1360px, 100% - 32px);
+}
+
+@media (min-width: 1600px) {
+  :root {
+    --bar-width: min(1600px, 100% - 80px);
+  }
+}
+
+@media (min-width: 2200px) {
+  :root {
+    --bar-width: min(1840px, 100% - 120px);
+  }
 }

@@ -91,7 +91,7 @@
 }
 
 .header :global(.wrap).bar {
-  width: min(1360px, 100% - 32px);
+  width: var(--bar-width);
 }
 
 .header {
@@ -363,17 +363,5 @@
     margin-top: 10px;
     text-align: center;
     justify-content: center;
-  }
-}
-
-@media (min-width: 1600px) {
-  .header :global(.wrap).bar {
-    width: min(1600px, 100% - 80px);
-  }
-}
-
-@media (min-width: 2200px) {
-  .header :global(.wrap).bar {
-    width: min(1840px, 100% - 120px);
   }
 }

@@ -1,6 +1,8 @@
 .section {
   padding: 92px 0;
   background: #fff;
+  /* The scene draws a little outside its own box */
+  overflow-x: clip;
 }
 
 .grid {
@@ -14,21 +16,6 @@
   margin-top: 32px;
 }
 
-.photo {
-  display: block;
-  overflow: hidden;
-  border-radius: 28px;
-  box-shadow:
-    0 22px 48px -18px rgba(107, 63, 214, 0.24),
-    0 8px 20px -10px rgba(32, 34, 61, 0.12);
-}
-
-.photo img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
 @media (max-width: 960px) {
   .section {
     padding: 72px 0;
@@ -37,17 +24,10 @@
     grid-template-columns: 1fr;
     gap: 40px;
   }
-  .photo {
-    max-width: 640px;
-    margin-inline: auto;
-  }
 }
 
 @media (max-width: 600px) {
   .section {
     padding: 54px 0;
-  }
-  .photo {
-    border-radius: 22px;
   }
 }

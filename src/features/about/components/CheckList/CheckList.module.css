@@ -19,6 +19,29 @@
   border-radius: 14px;
   background: var(--violet-soft);
   color: var(--violet);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  transition: color 0.35s ease;
+}
+
+/* Lights up while a scene next to the list shows this point (data-active) */
+.tick::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--btn-grad);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.tick[data-active] {
+  color: #fff;
+}
+
+.tick[data-active]::before {
+  opacity: 1;
 }
 
 .title {

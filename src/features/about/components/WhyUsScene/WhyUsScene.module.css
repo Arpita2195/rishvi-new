@@ -1,0 +1,43 @@
+.scene { display: block; width: 100%; max-width: 700px; height: auto; margin-inline: auto; overflow: visible; }
+.glow { fill: var(--violet-tint); opacity: 0.22; filter: blur(48px); }
+
+/* Boxes and figures: each tone sets the visible faces */
+.top { fill: var(--box-top); }
+.left { fill: var(--box-left); }
+.right { fill: var(--box-right); }
+
+.pale { --box-top: #fff; --box-left: #e4dbfa; --box-right: #cfc2f3; }
+.lavender { --box-top: #e9e2fb; --box-left: #cdbff2; --box-right: #b3a0e6; }
+.sky { --box-top: #d8e8fc; --box-left: var(--blue-tint); --box-right: #75abea; }
+.blue { --box-top: #7db4f0; --box-left: #5a9fea; --box-right: var(--blue-dark); }
+.violet { --box-top: #8a63e6; --box-left: var(--violet); --box-right: var(--violet-dark); }
+.navy { --box-top: #3b3e66; --box-left: #2b2d50; --box-right: var(--navy); }
+
+.floor { fill: #fbfaff; }
+.contact { fill: var(--navy); opacity: 0.12; }
+.head { fill: #f3c9ab; }
+
+/* What is shown on the screens */
+.screen,
+.paper { fill: #fff; }
+.soft { fill: var(--violet-soft); }
+.accent,
+.violetFill { fill: var(--violet); }
+.blueFill { fill: var(--blue); }
+.lesson { fill: var(--violet-tint); }
+
+.wire,
+.tick,
+.trend,
+.track,
+.trackBed,
+.progress,
+.progressBed { fill: none; stroke-linecap: butt; stroke-linejoin: round; }
+.wire { stroke: var(--violet-tint); stroke-width: 2.5; stroke-dasharray: 1; }
+.tick { stroke: #fff; stroke-width: 3; }
+.trend { stroke: var(--navy); stroke-width: 3; stroke-dasharray: 1; }
+.trendDot { fill: #fff; stroke: var(--navy); stroke-width: 3; }
+.progressBed { stroke: var(--violet-soft); stroke-width: 5; }
+.progress { stroke: var(--blue); stroke-width: 5; stroke-dasharray: 1; }
+.trackBed { stroke: var(--violet-soft); stroke-width: 20; }
+.track { stroke: var(--violet); stroke-width: 4; stroke-dasharray: 1; }

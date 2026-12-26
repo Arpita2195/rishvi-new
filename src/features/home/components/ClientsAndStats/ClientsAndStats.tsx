@@ -1,10 +1,10 @@
 import type { CSSProperties } from 'react'
+import { StatIcon } from '@/shared/components/ui/StatIcon'
+import { stats } from '@/shared/config/stats'
 import { cx } from '@/shared/lib/cx'
 import { clients } from '../../data/clients'
-import { stats } from '../../data/stats'
 import styles from './ClientsAndStats.module.css'
 import { ClientsAndStatsMotion } from './ClientsAndStatsMotion'
-import { StatIcon } from './StatIcon'
 
 /** Gives every logo the same visual area, limited to the size of its slot. */
 function logoStyle(aspectRatio?: number): CSSProperties | undefined {

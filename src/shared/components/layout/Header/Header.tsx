@@ -1,6 +1,7 @@
 'use client'
 
 import { ChevronDown } from 'lucide-react'
+import { usePathname } from 'next/navigation'
 import { useEffect, useState } from 'react'
 import { Button } from '@/shared/components/ui/Button'
 import { headerMenu } from '@/shared/config/navigation'
@@ -12,6 +13,7 @@ import styles from './Header.module.css'
 export function Header() {
   const [open, setOpen] = useState(false)
   const [stuck, setStuck] = useState(false)
+  const isHome = usePathname() === routes.home
 
   useEffect(() => {
     const updateHeader = () => setStuck(window.scrollY > 12)
@@ -23,7 +25,7 @@ export function Header() {
   return (
     <header className={cx(styles.header, stuck && styles.stuck)}>
       <div className={cx('wrap', styles.bar)}>
-        <a href="#top">
+        <a href={isHome ? '#top' : routes.home}>
           <img src="/logo.svg" alt="Rishvi Hyper Commerce" width="158" height="53" />
         </a>
         <button

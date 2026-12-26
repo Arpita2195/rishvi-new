@@ -35,15 +35,6 @@ export interface Testimonial {
   quote: string
 }
 
-export type StatIconName = 'projects' | 'specialists' | 'clients' | 'solutions'
-
-export interface Stat {
-  value: number
-  suffix: string
-  label: string
-  icon: StatIconName
-}
-
 export interface TechnologyCategory {
   name: string
   items: { name: string; logo: string }[]

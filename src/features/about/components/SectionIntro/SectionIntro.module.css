@@ -1,0 +1,42 @@
+/* Same label and heading as the homepage sections */
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 13px;
+  border-radius: 999px;
+  background: rgba(107, 63, 214, 0.09);
+  border: 1px solid rgba(107, 63, 214, 0.18);
+  color: var(--violet);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.heading {
+  color: var(--navy);
+  font-size: clamp(1.95rem, 3.1vw, 2.65rem);
+  font-weight: 700;
+  line-height: 1.16;
+  letter-spacing: -0.025em;
+  margin-bottom: 18px;
+}
+
+.lead {
+  color: var(--muted);
+  font-size: 1.03rem;
+  line-height: 1.68;
+}
+
+.centered {
+  max-width: 720px;
+  margin: 0 auto 44px;
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  .centered {
+    margin-bottom: 30px;
+  }
+}

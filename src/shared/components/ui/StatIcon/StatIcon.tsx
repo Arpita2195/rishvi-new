@@ -1,5 +1,5 @@
 import type { SVGProps } from 'react'
-import type { StatIconName } from '../../home.types'
+import type { StatIconName } from '@/shared/config/stats'
 
 export function StatIcon({ name }: { name: StatIconName }) {
   const common: SVGProps<SVGSVGElement> = {

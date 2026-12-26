@@ -1,4 +1,11 @@
-import type { Stat } from '../home.types'
+export type StatIconName = 'projects' | 'specialists' | 'clients' | 'solutions'
+
+export interface Stat {
+  value: number
+  suffix: string
+  label: string
+  icon: StatIconName
+}
 
 export const stats: Stat[] = [
   { value: 630, suffix: '', label: 'Project Completed', icon: 'projects' },

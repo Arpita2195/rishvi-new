@@ -1,7 +1,7 @@
+import { Cta } from '@/shared/components/sections/Cta'
 import { AboutUs } from './components/AboutUs'
 import { Certification } from './components/Certification'
 import { ClientsAndStats } from './components/ClientsAndStats'
-import { Cta } from './components/Cta'
 import { Faq } from './components/Faq'
 import { FeaturedServices } from './components/FeaturedServices'
 import { Hero } from './components/Hero'

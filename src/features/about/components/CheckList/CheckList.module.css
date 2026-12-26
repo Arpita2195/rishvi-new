@@ -1,0 +1,34 @@
+.list {
+  list-style: none;
+  display: grid;
+  gap: 26px;
+}
+
+.item {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.tick {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: var(--violet-soft);
+  color: var(--violet);
+}
+
+.title {
+  color: var(--navy);
+  font-size: 1.15rem;
+  margin-bottom: 6px;
+}
+
+.text {
+  max-width: 52ch;
+  font-size: 1rem;
+  line-height: 1.65;
+}

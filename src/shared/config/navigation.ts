@@ -102,7 +102,7 @@ export const networkSites = [
   },
   {
     name: 'Linnworks Custom',
-    href: 'https://linnworkscustom.com/',
+    href: site.linnworksCustomUrl,
     logo: { src: '/uploads/linnworkscustom-circle.png', width: 165, height: 165 },
   },
   {

@@ -1,0 +1,98 @@
+.section {
+  padding: 92px 0;
+  background: #fff;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+  gap: 64px;
+  align-items: center;
+}
+
+.text p {
+  max-width: 54ch;
+  margin-bottom: 18px;
+  font-size: 1.03rem;
+  line-height: 1.7;
+}
+
+.text p + a {
+  margin-top: 10px;
+}
+
+/* Two photos on a diagonal, the second over the corner of the first */
+.photos {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+}
+
+.photos::before {
+  content: '';
+  position: absolute;
+  inset: 6% 2%;
+  background: radial-gradient(circle, rgba(185, 165, 238, 0.45), transparent 70%);
+  filter: blur(30px);
+}
+
+.back,
+.front {
+  position: relative;
+  grid-row: 1;
+  overflow: hidden;
+  border: 6px solid #fff;
+  border-radius: 24px;
+  box-shadow:
+    0 22px 48px -18px rgba(107, 63, 214, 0.24),
+    0 8px 20px -10px rgba(32, 34, 61, 0.12);
+}
+
+.back {
+  grid-column: 1 / 10;
+  align-self: start;
+}
+
+.front {
+  grid-column: 4 / 13;
+  align-self: end;
+  margin-top: 46%;
+}
+
+.photos img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 960px) {
+  .section {
+    padding: 72px 0;
+  }
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 44px;
+  }
+  .text p {
+    max-width: none;
+  }
+  .photos {
+    width: 100%;
+    max-width: 640px;
+    margin-inline: auto;
+  }
+}
+
+@media (max-width: 600px) {
+  .section {
+    padding: 54px 0;
+  }
+  .grid {
+    gap: 34px;
+  }
+  .back,
+  .front {
+    border-width: 4px;
+    border-radius: 18px;
+  }
+}

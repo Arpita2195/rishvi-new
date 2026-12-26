@@ -1,0 +1,90 @@
+.section {
+  padding: 92px 0;
+  background: #fff;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.78fr) minmax(0, 1fr);
+  gap: 76px;
+  align-items: center;
+}
+
+.portrait {
+  position: relative;
+  max-width: 480px;
+  width: 100%;
+  padding: 0 20px 20px 0;
+}
+
+/* Offset panel behind the portrait */
+.portrait::before {
+  content: '';
+  position: absolute;
+  inset: 20px 0 0 20px;
+  border-radius: 28px;
+  background: linear-gradient(135deg, var(--violet-soft), rgba(156, 198, 245, 0.45));
+}
+
+.frame {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  background: #fff;
+  box-shadow: 0 22px 48px -18px rgba(107, 63, 214, 0.2);
+}
+
+.frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.text p {
+  max-width: 62ch;
+  margin-bottom: 18px;
+  font-size: 1.03rem;
+  line-height: 1.72;
+}
+
+.text p + a {
+  margin-top: 10px;
+}
+
+@media (max-width: 960px) {
+  .section {
+    padding: 72px 0;
+  }
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .portrait {
+    max-width: 400px;
+    margin-inline: auto;
+  }
+  .text p {
+    max-width: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .section {
+    padding: 54px 0;
+  }
+  .grid {
+    gap: 32px;
+  }
+  .portrait {
+    padding: 0 14px 14px 0;
+  }
+  .portrait::before {
+    inset: 14px 0 0 14px;
+  }
+  .portrait::before,
+  .frame {
+    border-radius: 22px;
+  }
+}

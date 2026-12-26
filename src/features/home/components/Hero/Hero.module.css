@@ -143,6 +143,10 @@
 }
 
 @media (min-width: 901px) {
+  /* Darker, because the video shows faintly behind it */
+  .section .kicker {
+    color: var(--violet-dark);
+  }
   .section .desc {
     text-wrap: balance;
   }

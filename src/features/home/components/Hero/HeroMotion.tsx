@@ -7,6 +7,9 @@ import { media } from '@/shared/animation/media'
 import { splitLines } from '@/shared/animation/presets'
 import { motionTargets } from '@/shared/animation/targets'
 
+/** Pixels the hero may fall short of the bottom of the window and still be pinned */
+const PIN_SLACK = 24
+
 export function HeroMotion({ children, ...props }: ComponentPropsWithoutRef<'section'>) {
   const root = useRef<HTMLElement>(null)
 
@@ -16,6 +19,10 @@ export function HeroMotion({ children, ...props }: ComponentPropsWithoutRef<'sec
 
     const mm = gsap.matchMedia()
 
+    // Holding a hero that ends above the bottom of the window would hold white space too.
+    // Every value below is a function, so a resize checks this again.
+    const fillsWindow = () => hero.offsetHeight >= window.innerHeight - headerHeight() - PIN_SLACK
+
     mm.add(media.heroPin, () => {
       // The copy drifts away while the hero is pinned; the video itself never scales
       const scrollTl = gsap.timeline({
@@ -24,7 +31,7 @@ export function HeroMotion({ children, ...props }: ComponentPropsWithoutRef<'sec
           trigger: hero,
           // Same line the intro ends on, so the hero does not move when the pin takes over
           start: () => `top ${headerHeight()}px`,
-          end: '+=45%',
+          end: () => (fillsWindow() ? '+=45%' : '+=0'),
           scrub: 0.6,
           pin: true,
           anticipatePin: 1,
@@ -34,7 +41,7 @@ export function HeroMotion({ children, ...props }: ComponentPropsWithoutRef<'sec
 
       scrollTl
         .fromTo(one('overlay'), { opacity: 0.92 }, { opacity: 1 }, 0)
-        .fromTo(one('copyParallax'), { y: 0, autoAlpha: 1 }, { y: -54, autoAlpha: 0.14 }, 0)
+        .fromTo(one('copyParallax'), { y: 0, autoAlpha: 1 }, { y: () => (fillsWindow() ? -54 : 0), autoAlpha: () => (fillsWindow() ? 0.14 : 1) }, 0)
     })
 
     mm.add(media.motion, () => {

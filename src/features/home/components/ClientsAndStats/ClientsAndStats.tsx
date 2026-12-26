@@ -37,7 +37,7 @@ export function ClientsAndStats() {
       <section className={styles.clientsSection} aria-labelledby="clients-heading">
         <div className="wrap">
           <div className={styles.clientsHeader} data-motion="header">
-            <p className={styles.clientsKicker} data-motion="kicker">
+            <p className={cx('pill', styles.clientsKicker)} data-motion="kicker">
               We work with
             </p>
             <h2 id="clients-heading" className={styles.clientsHeading} data-motion="heading">

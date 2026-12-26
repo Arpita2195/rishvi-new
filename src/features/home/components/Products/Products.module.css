@@ -318,6 +318,13 @@
   cursor: pointer;
 }
 
+/* Easier to hit with a finger */
+.productLink::after {
+  content: '';
+  position: absolute;
+  inset: -6px -8px;
+}
+
 .productArrow {
   transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }

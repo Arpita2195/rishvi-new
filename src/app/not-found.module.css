@@ -1,0 +1,16 @@
+.section {
+  padding: 96px 0;
+  background: var(--light);
+  text-align: center;
+}
+
+.heading {
+  margin: 16px 0 12px;
+  color: var(--navy);
+  font-size: clamp(2rem, 4vw, 3rem);
+  letter-spacing: -0.025em;
+}
+
+.text {
+  margin-bottom: 28px;
+}

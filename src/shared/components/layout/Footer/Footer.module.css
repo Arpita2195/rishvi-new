@@ -55,12 +55,12 @@
   box-shadow: 0 10px 20px -4px rgba(16, 18, 42, 0.3);
 }
 
-.col h4 {
+.col h2 {
   font-family: Sora, sans-serif;
   font-size: 1.12rem;
   font-weight: 700;
   color: #fff;
-  margin-bottom: 18px;
+  margin-bottom: 14px;
 }
 
 .list,
@@ -68,10 +68,12 @@
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 13px;
+  gap: 5px;
 }
 
 .list a {
+  display: inline-block;
+  padding-block: 4px;
   color: rgba(255, 255, 255, 0.92);
   font-size: 0.95rem;
   transition:
@@ -90,6 +92,7 @@
 .contactList a {
   display: inline-flex;
   align-items: center;
+  padding-block: 4px;
   gap: 12px;
   color: rgba(255, 255, 255, 0.94);
   font-size: 0.95rem;
@@ -153,14 +156,22 @@
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 8px 0;
+  gap: 0;
 }
 
 .legalLinks a {
   color: rgba(255, 255, 255, 0.92);
-  padding: 0 12px;
-  border-right: 1px solid rgba(255, 255, 255, 0.48);
+  position: relative;
+  padding: 4px 12px;
   line-height: 1.25;
+}
+
+.legalLinks a:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  inset: 4px 0 4px auto;
+  width: 1px;
+  background: rgba(255, 255, 255, 0.48);
 }
 
 .legalLinks a:first-child {
@@ -169,7 +180,6 @@
 
 .legalLinks a:last-child {
   padding-right: 0;
-  border-right: 0;
 }
 
 .legalLinks a:hover,

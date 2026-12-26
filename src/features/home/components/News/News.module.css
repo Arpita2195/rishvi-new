@@ -11,9 +11,6 @@
 }
 
 .kicker {
-  color: #6b3fd6;
-  font-size: 0.94rem;
-  font-weight: 600;
   margin-bottom: 10px;
 }
 
@@ -94,7 +91,7 @@
 
 .card:hover .thumbBg,
 .card:focus-visible .thumbBg {
-  background-position: 88% 60%;
+  background-position: 45% 50%;
   transform: scale(1.05);
 }
 
@@ -107,6 +104,8 @@
   align-items: center;
   gap: 10px;
   padding: 16px 16px 16px 18px;
+  /* Behind the white title, so it is easy to read */
+  background: linear-gradient(90deg, rgba(80, 46, 158, 0.7) 0%, rgba(80, 46, 158, 0.68) 50%, transparent 82%);
 }
 
 .thumbLeft {

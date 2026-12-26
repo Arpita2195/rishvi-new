@@ -1,6 +1,7 @@
 import { ChevronsRight } from 'lucide-react'
 import { pageHref } from '@/shared/config/routes'
 import { site } from '@/shared/config/site'
+import { cx } from '@/shared/lib/cx'
 import { news } from '../../data/news'
 import styles from './News.module.css'
 import { NewsMotion } from './NewsMotion'
@@ -11,7 +12,7 @@ export function News() {
     <NewsMotion className={styles.section} aria-labelledby="news-heading">
       <div className="wrap">
         <div className={styles.header} data-motion="header">
-          <p className={styles.kicker} data-motion="kicker">
+          <p className={cx('pill', styles.kicker)} data-motion="kicker">
             Our Latest Update
           </p>
           <h2 id="news-heading" className={styles.heading} data-motion="heading">

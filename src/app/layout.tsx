@@ -6,12 +6,18 @@ import { Header } from '@/shared/components/layout/Header'
 import { IdleImages } from '@/shared/components/layout/IdleImages'
 import { NetworkBar } from '@/shared/components/layout/NetworkBar'
 import { ScrollProgress } from '@/shared/components/layout/ScrollProgress'
+import { SkipLink } from '@/shared/components/layout/SkipLink'
 import { SmoothScroll } from '@/shared/components/layout/SmoothScroll'
 import { site } from '@/shared/config/site'
 
 export const metadata: Metadata = {
+  metadataBase: new URL(site.url),
   title: site.name,
-  icons: { icon: '/logo-icon.svg' },
+  // './' is the address of the page itself
+  alternates: { canonical: './' },
+  // Title and description come from each page, the picture from opengraph-image.png
+  openGraph: { type: 'website', siteName: site.name, locale: 'en_GB', url: './' },
+  twitter: { card: 'summary_large_image' },
 }
 
 export default function RootLayout({ children }: { children: ReactNode }) {
@@ -27,12 +33,15 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       </head>
       <body>
         <div id="top">
+          <SkipLink />
           <NetworkBar />
           <Header />
           <SmoothScroll />
           <ScrollProgress />
           <IdleImages />
-          <main>{children}</main>
+          <main id="content" tabIndex={-1}>
+            {children}
+          </main>
           <Footer />
         </div>
       </body>

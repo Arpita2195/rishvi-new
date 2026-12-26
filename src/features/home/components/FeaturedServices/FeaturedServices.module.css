@@ -231,6 +231,7 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  min-height: 24px;
   font-weight: 600;
   font-size: 0.9rem;
   color: var(--violet);

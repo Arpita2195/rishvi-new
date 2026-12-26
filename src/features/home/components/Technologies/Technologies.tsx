@@ -90,7 +90,7 @@ export function Technologies() {
     <section className={styles.section} aria-labelledby="technologies-heading">
       <div className="wrap">
         <div className={styles.header} ref={headerRef}>
-          <p className={styles.kicker} ref={kickerRef}>
+          <p className={cx('pill', styles.kicker)} ref={kickerRef}>
             Technologies
           </p>
           <h2 id="technologies-heading" className={styles.heading} ref={headingRef}>

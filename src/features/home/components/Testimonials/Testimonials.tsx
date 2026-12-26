@@ -416,7 +416,7 @@ export function Testimonials() {
     <section className={styles.testimonialsSection} ref={sectionRef} aria-labelledby="testimonials-heading">
       <div className="wrap">
         <div className={styles.testimonialsHeader} ref={headerRef}>
-          <p className={styles.testimonialsKicker} ref={kickerRef}>
+          <p className={cx('pill', styles.testimonialsKicker)} ref={kickerRef}>
             Testimonials
           </p>
           <h2 id="testimonials-heading" className={styles.testimonialsHeading} ref={headingRef}>

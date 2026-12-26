@@ -300,6 +300,13 @@
     margin-bottom: 0;
     justify-self: start;
   }
+  /* Both rows are half as high as the picture: label and heading meet in the middle */
+  .kicker {
+    align-self: end;
+  }
+  .heading {
+    align-self: start;
+  }
   .visualStage {
     grid-column: 2;
     grid-row: 1/3;

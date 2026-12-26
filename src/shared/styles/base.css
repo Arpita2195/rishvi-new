@@ -58,6 +58,26 @@ button:focus-visible {
   margin-inline: auto;
 }
 
+/* The small label above a section heading */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 13px;
+  border-radius: 999px;
+  background: rgba(107, 63, 214, 0.08);
+  border: 1px solid rgba(107, 63, 214, 0.16);
+  color: var(--violet);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+main {
+  outline: none;
+}
+
+main,
 section {
   scroll-margin-top: 60px;
 }

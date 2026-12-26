@@ -90,7 +90,7 @@ export function Footer() {
 
         {footerMenus.map(({ title, links }) => (
           <div className={styles.col} key={title}>
-            <h4>{title}</h4>
+            <h2>{title}</h2>
             <ul className={styles.list}>
               {links.map(({ label, href }) => (
                 <li key={label}>
@@ -104,7 +104,7 @@ export function Footer() {
         ))}
 
         <div className={styles.col}>
-          <h4>Contact Us</h4>
+          <h2>Contact Us</h2>
           <ul className={styles.contactList}>
             <li>
               <a href={site.whatsapp.href} {...externalLinkProps(site.whatsapp.href)}>

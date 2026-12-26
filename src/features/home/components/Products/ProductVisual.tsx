@@ -1,8 +1,12 @@
+import { useId } from 'react'
 import type { ProductId } from '../../home.types'
 import styles from './Products.module.css'
 
 /** Small illustration on each product card. */
 export function ProductVisual({ id }: { id: ProductId }) {
+  // The ring shows every card more than once
+  const gradient = useId()
+
   switch (id) {
     case 'hypership-ai':
       return (
@@ -59,7 +63,7 @@ export function ProductVisual({ id }: { id: ProductId }) {
           />
           <rect x="36" y="122" width="84" height="6" rx="3" fill="rgba(255,255,255,0.74)" />
           <rect x="36" y="136" width="150" height="8" rx="4" fill="rgba(255,255,255,0.14)" />
-          <rect x="36" y="136" width="114" height="8" rx="4" fill="url(#shipGrad)" />
+          <rect x="36" y="136" width="114" height="8" rx="4" fill={`url(#${gradient})`} />
           <circle cx="232" cy="134" r="12" fill="rgba(147,197,253,0.22)" stroke="#bfdbfe" strokeWidth="1.4" />
           <path
             d="M227 134l3.5 3.5 6.5-7"
@@ -69,7 +73,7 @@ export function ProductVisual({ id }: { id: ProductId }) {
             strokeLinejoin="round"
           />
           <defs>
-            <linearGradient id="shipGrad" x1="36" y1="0" x2="150" y2="0" gradientUnits="userSpaceOnUse">
+            <linearGradient id={gradient} x1="36" y1="0" x2="150" y2="0" gradientUnits="userSpaceOnUse">
               <stop stopColor="#93c5fd" />
               <stop offset="1" stopColor="#c4b5fd" />
             </linearGradient>

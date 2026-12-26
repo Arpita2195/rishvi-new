@@ -1,3 +1,4 @@
+import { cx } from '@/shared/lib/cx'
 import { certifications } from '../../data/certifications'
 import styles from './Certification.module.css'
 import { CertificationMotion } from './CertificationMotion'
@@ -7,7 +8,7 @@ export function Certification() {
     <CertificationMotion className={styles.section} aria-labelledby="certification-heading">
       <div className="wrap">
         <div className={styles.header} data-motion="header">
-          <p className={styles.kicker} data-motion="kicker">
+          <p className={cx('pill', styles.kicker)} data-motion="kicker">
             Certification
           </p>
           <h2 id="certification-heading" className={styles.heading} data-motion="heading">

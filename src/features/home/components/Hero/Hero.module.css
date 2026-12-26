@@ -17,7 +17,7 @@
   display: flex;
   align-items: center;
   padding: 72px 0;
-  background: #0e1126;
+  background: #081226;
   color: #fff;
   overflow: hidden;
   isolation: isolate;
@@ -40,18 +40,27 @@
   will-change: transform;
 }
 
-.bgParallax picture {
-  display: block;
-  width: 100%;
-  height: 100%;
+/* The video sits right of the copy, and its edges fade into the section background */
+.frame {
+  position: absolute;
+  top: 50%;
+  right: -17%;
+  width: 80%;
+  aspect-ratio: 16 / 9;
+  translate: 0 -50%;
+  -webkit-mask-image:
+    linear-gradient(90deg, transparent 1%, #000 34%), linear-gradient(transparent, #000 16%, #000 84%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(90deg, transparent 1%, #000 34%), linear-gradient(transparent, #000 16%, #000 84%, transparent);
+  mask-composite: intersect;
 }
 
-.bgImg {
+.poster {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 74% 38%;
 }
 
 .overlay {
@@ -60,24 +69,8 @@
   z-index: 1;
   pointer-events: none;
   background:
-    radial-gradient(circle at 16% 75%, rgba(64, 142, 227, 0.16), transparent 48%),
-    radial-gradient(circle at 30% 24%, rgba(107, 63, 214, 0.1), transparent 46%),
-    radial-gradient(circle at 46% 34%, rgba(107, 63, 214, 0.12), transparent 46%),
-    radial-gradient(circle at 82% 76%, rgba(107, 63, 214, 0.15), transparent 50%),
-    linear-gradient(
-      180deg,
-      rgba(11, 14, 34, 0.72) 0%,
-      rgba(11, 14, 34, 0.22) 24%,
-      rgba(11, 14, 34, 0.06) 68%,
-      rgba(14, 17, 38, 0.62) 100%
-    ),
-    linear-gradient(
-      96deg,
-      rgba(13, 16, 38, 0.92) 0%,
-      rgba(16, 20, 46, 0.78) 38%,
-      rgba(22, 26, 56, 0.36) 64%,
-      rgba(22, 26, 56, 0.12) 100%
-    );
+    radial-gradient(circle at 12% 78%, rgba(64, 142, 227, 0.12), transparent 46%),
+    linear-gradient(90deg, rgba(8, 18, 38, 0.92) 0%, rgba(8, 18, 38, 0.74) 40%, transparent 62%);
 }
 
 .inner {
@@ -123,7 +116,15 @@
 
 .accent {
   display: inline;
-  color: var(--blue-tint);
+  background: linear-gradient(110deg, #5aa9f7 0%, #a5d4ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  /* The heading's shadow would show through the see-through letters */
+  text-shadow: none;
 }
 
 .section .desc {
@@ -139,77 +140,74 @@
   padding: 14px 30px;
   font-size: 1rem;
   color: #fff;
-  box-shadow: var(--btn-shadow);
+  background: var(--blue-dark);
+  box-shadow: 0 12px 32px rgba(47, 111, 196, 0.35);
   transition:
     transform 0.25s ease,
     box-shadow 0.25s ease,
     background-color 0.25s ease;
 }
 
+.cta .button:hover,
+.cta .button:focus-visible {
+  background: #285fa9;
+}
+
 .cta .button:hover {
   transform: translateY(-2px);
   translate: 0;
-  box-shadow: 0 16px 38px rgba(107, 63, 214, 0.52);
+  box-shadow: 0 16px 38px rgba(47, 111, 196, 0.5);
+}
+
+@media (max-width: 1200px) {
+  .frame {
+    right: -23%;
+  }
 }
 
 @media (max-width: 1024px) {
   .section {
     min-height: 100svh;
   }
-  .bgImg {
-    object-position: 68% 36%;
+  /* Narrow enough to keep the headline off the bright lines in the video */
+  .copy {
+    max-width: 500px;
+  }
+}
+
+/* Stacked: copy on top, video below it */
+@media (max-width: 900px) {
+  .section {
+    align-items: flex-start;
+    padding-top: 112px;
   }
   .copy {
     max-width: 560px;
   }
+  .frame {
+    top: auto;
+    right: -32%;
+    bottom: 7%;
+    width: 155%;
+    translate: none;
+    -webkit-mask-image: linear-gradient(transparent, #000 26%, #000 88%, transparent);
+    mask-image: linear-gradient(transparent, #000 26%, #000 88%, transparent);
+  }
   .overlay {
-    background:
-      radial-gradient(circle at 20% 70%, rgba(64, 142, 227, 0.16), transparent 52%),
-      radial-gradient(circle at 36% 24%, rgba(107, 63, 214, 0.1), transparent 46%),
-      radial-gradient(circle at 52% 36%, rgba(107, 63, 214, 0.12), transparent 48%),
-      radial-gradient(circle at 84% 74%, rgba(107, 63, 214, 0.14), transparent 52%),
-      linear-gradient(
-        180deg,
-        rgba(11, 14, 34, 0.74) 0%,
-        rgba(11, 14, 34, 0.28) 28%,
-        rgba(14, 17, 38, 0.66) 100%
-      ),
-      linear-gradient(
-        96deg,
-        rgba(13, 16, 38, 0.93) 0%,
-        rgba(16, 20, 46, 0.82) 48%,
-        rgba(22, 26, 56, 0.44) 80%,
-        rgba(22, 26, 56, 0.28) 100%
-      );
+    background: linear-gradient(180deg, rgba(8, 18, 38, 0.86) 0%, rgba(8, 18, 38, 0.7) 44%, transparent 58%);
   }
 }
 
 @media (max-width: 768px) {
   .section {
     min-height: 100svh;
-    padding: 52px 0;
+    padding: 104px 0 52px;
   }
   .bgParallax {
     top: -4%;
     left: -2%;
     width: 104%;
     height: 108%;
-  }
-  .bgImg {
-    object-position: 66% 24%;
-  }
-  .overlay {
-    background:
-      radial-gradient(circle at 20% 80%, rgba(64, 142, 227, 0.16), transparent 55%),
-      radial-gradient(circle at 35% 24%, rgba(107, 63, 214, 0.1), transparent 48%),
-      radial-gradient(circle at 65% 32%, rgba(107, 63, 214, 0.12), transparent 48%),
-      radial-gradient(circle at 82% 72%, rgba(107, 63, 214, 0.14), transparent 52%),
-      linear-gradient(
-        180deg,
-        rgba(12, 15, 36, 0.82) 0%,
-        rgba(14, 18, 42, 0.68) 45%,
-        rgba(14, 18, 42, 0.88) 100%
-      );
   }
   .section .kicker {
     font-size: 0.82rem;

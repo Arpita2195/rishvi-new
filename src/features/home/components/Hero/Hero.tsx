@@ -1,3 +1,4 @@
+import { BackgroundVideo } from '@/shared/components/ui/BackgroundVideo'
 import { Button } from '@/shared/components/ui/Button'
 import { pageHref, routes } from '@/shared/config/routes'
 import { cx } from '@/shared/lib/cx'
@@ -9,19 +10,26 @@ export function Hero() {
     <HeroMotion className={styles.section} aria-label="Introduction">
       <div className={styles.media} data-motion="bgIntro" aria-hidden="true">
         <div className={styles.bgParallax} data-motion="bgParallax">
-          <picture>
-            <source srcSet="/hero-team.webp" type="image/webp" />
-            <img
-              src="/hero-team.jpg"
-              alt="Rishvi team collaborating around a laptop in a modern office"
-              width="1672"
-              height="941"
-              loading="eager"
-              decoding="async"
-              fetchPriority="high"
-              className={styles.bgImg}
-            />
-          </picture>
+          <BackgroundVideo
+            className={styles.frame}
+            src="/hero-automation.mp4"
+            smallSrc="/hero-automation-small.mp4"
+            poster="/hero-automation.webp"
+          >
+            <picture>
+              <source srcSet="/hero-automation.webp" type="image/webp" />
+              <img
+                src="/hero-automation.jpg"
+                alt=""
+                width="1600"
+                height="900"
+                loading="eager"
+                decoding="async"
+                fetchPriority="high"
+                className={styles.poster}
+              />
+            </picture>
+          </BackgroundVideo>
         </div>
       </div>
 

@@ -3,7 +3,15 @@
 import { useEffect, useRef, useState, type ComponentPropsWithoutRef } from 'react'
 import { useReducedMotion } from '@/shared/animation/useReducedMotion'
 import { cx } from '@/shared/lib/cx'
-import styles from './AboutUs.module.css'
+import styles from './BackgroundVideo.module.css'
+
+interface BackgroundVideoProps extends ComponentPropsWithoutRef<'div'> {
+  src: string
+  /** Lighter file for phones. */
+  smallSrc?: string
+  poster: string
+  videoClassName?: string
+}
 
 /** True when the visitor's browser asks sites to save data. */
 function prefersLessData(): boolean {
@@ -11,8 +19,15 @@ function prefersLessData(): boolean {
   return Boolean(connection?.saveData)
 }
 
-/** Lays the background video over its poster (children). Loads near the viewport, plays only while visible. */
-export function AboutVideo({ children, ...props }: ComponentPropsWithoutRef<'div'>) {
+/** Lays a silent looping video over its poster (children). Loads near the viewport, plays only while visible. */
+export function BackgroundVideo({
+  src,
+  smallSrc,
+  poster,
+  videoClassName,
+  children,
+  ...props
+}: BackgroundVideoProps) {
   const wrapperRef = useRef<HTMLDivElement>(null)
   const videoRef = useRef<HTMLVideoElement>(null)
   const [shouldLoad, setShouldLoad] = useState(false)
@@ -61,8 +76,7 @@ export function AboutVideo({ children, ...props }: ComponentPropsWithoutRef<'div
       {showVideo && (
         <video
           ref={videoRef}
-          src="/about-team.mp4"
-          poster="/about-poster.webp"
+          poster={poster}
           autoPlay
           muted
           loop
@@ -70,13 +84,15 @@ export function AboutVideo({ children, ...props }: ComponentPropsWithoutRef<'div
           preload="metadata"
           disablePictureInPicture
           aria-hidden="true"
-          className={cx(styles.video, ready && styles.isReady)}
+          className={cx(styles.video, ready && styles.isReady, videoClassName)}
           onCanPlay={() => {
             setReady(true)
             if (inView) videoRef.current?.play().catch(() => {})
           }}
-          onError={() => setFailed(true)}
-        />
+        >
+          {smallSrc && <source src={smallSrc} type="video/mp4" media="(max-width: 768px)" />}
+          <source src={src} type="video/mp4" onError={() => setFailed(true)} />
+        </video>
       )}
     </div>
   )

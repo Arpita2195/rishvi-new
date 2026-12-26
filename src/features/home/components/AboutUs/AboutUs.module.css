@@ -173,16 +173,6 @@
   display: block;
 }
 
-.video {
-  opacity: 0;
-  transition: opacity 0.45s ease;
-  pointer-events: none;
-}
-
-.video.isReady {
-  opacity: 1;
-}
-
 .videoScrim {
   position: absolute;
   inset: 0;

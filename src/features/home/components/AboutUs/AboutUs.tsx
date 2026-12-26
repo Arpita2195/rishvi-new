@@ -1,9 +1,9 @@
 import { ArrowRight } from 'lucide-react'
+import { BackgroundVideo } from '@/shared/components/ui/BackgroundVideo'
 import { pageHref, routes } from '@/shared/config/routes'
 import { cx } from '@/shared/lib/cx'
 import styles from './AboutUs.module.css'
 import { AboutUsMotion } from './AboutUsMotion'
-import { AboutVideo } from './AboutVideo'
 
 const ORGANIC_PATH =
   'M 0.34,0.06 C 0.48,0.00 0.66,0.01 0.80,0.05 C 0.93,0.09 0.99,0.22 0.98,0.38 C 0.97,0.56 0.96,0.78 0.83,0.91 C 0.72,0.99 0.56,0.88 0.43,0.85 C 0.30,0.82 0.21,0.95 0.11,0.90 C 0.01,0.85 0.01,0.65 0.13,0.45 C 0.23,0.29 0.22,0.11 0.34,0.06 Z'
@@ -44,7 +44,13 @@ export function AboutUs() {
           <div className={styles.shapeEcho} aria-hidden="true" />
           <div className={styles.videoShadow}>
             <div className={styles.videoStage} data-motion="videoReveal">
-              <AboutVideo className={styles.videoParallax} data-motion="videoParallax">
+              <BackgroundVideo
+                className={styles.videoParallax}
+                data-motion="videoParallax"
+                src="/about-team.mp4"
+                poster="/about-poster.webp"
+                videoClassName={styles.video}
+              >
                 <picture>
                   <source srcSet="/about-poster.webp" type="image/webp" />
                   <img
@@ -56,7 +62,7 @@ export function AboutUs() {
                     className={styles.posterImg}
                   />
                 </picture>
-              </AboutVideo>
+              </BackgroundVideo>
               <div className={styles.videoScrim} aria-hidden="true" />
             </div>
           </div>

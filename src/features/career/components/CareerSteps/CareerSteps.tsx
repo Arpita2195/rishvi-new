@@ -26,7 +26,11 @@ function Flag() {
  */
 export function CareerSteps({ steps }: { steps: readonly CareerStep[] }) {
   return (
-    <CareerStepsMotion className={styles.stairs} style={{ '--steps': steps.length } as CSSProperties}>
+    <CareerStepsMotion
+      trackClassName={styles.track}
+      className={styles.stairs}
+      style={{ '--steps': steps.length } as CSSProperties}
+    >
       <ol className={styles.list}>
         {steps.map(({ icon: Icon, title, text }, i) => (
           <li key={title} className={styles.step} data-motion="step" style={{ '--i': i } as CSSProperties}>

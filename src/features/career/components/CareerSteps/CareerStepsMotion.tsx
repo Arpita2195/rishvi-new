@@ -15,13 +15,17 @@ const START = 0.62
 /** Room for the sticky header, in pixels. */
 const HEADER = 88
 /** Footsteps on each level; the small stairs in the CSS are one footstep wide. */
-const STRIDES = 7
+const STRIDES = 6
 /** The levels lean to the right: at walking depth their edge is this much further right. */
 const EDGE = 14
-/** The walk, in footsteps per second, however fast the visitor scrolls. */
-const PACE = 8
+/** Scrolling, in pixels, while the stairs are held in place. Equal to the height of .track::after in the CSS. */
+const HOLD = 2200
+/** The part of it left at the end, to stand at the top. */
+const REST = 160
 
 interface Props {
+  /** The box in which the stairs are held in place. */
+  trackClassName?: string
   className?: string
   style?: CSSProperties
   children: ReactNode
@@ -49,7 +53,7 @@ function figure(climber: HTMLElement) {
 
 /**
  * Follows the scroll position with a walk. `render` draws the scene at a beat (one beat is
- * one footstep). When scrolling stops, the person finishes the step and stands on both feet.
+ * one footstep). When scrolling stops, the person puts the raised foot down.
  */
 function walkWithScroll(
   climber: HTMLElement,
@@ -66,38 +70,55 @@ function walkWithScroll(
     direction = next
     gsap.to(facing, { scaleX: next, svgOrigin: '0 0', duration: 0.2, overwrite: true })
   }
-  const walkTo = (beat: number) => {
-    const distance = Math.abs(beat - state.beat)
-    if (distance < 0.01) return
+  /** 1 while scrolling down, -1 while scrolling up. */
+  let way = 1
+
+  const draw = () => render(state.beat)
+  // When scrolling stops, put the raised foot down: both are down halfway between two beats.
+  // Always onwards, or the person would slide back a little at every pause.
+  const settle = () => {
+    const beat = gsap.utils.clamp(
+      range.first,
+      range.last,
+      (way > 0 ? Math.ceil(state.beat - 0.5) : Math.floor(state.beat - 0.5)) + 0.5,
+    )
     gsap.to(state, {
       beat,
-      duration: Math.max(0.35, distance / PACE),
-      // Every scroll event starts this again, so only an even pace stays steady
-      ease: 'none',
+      duration: 0.35,
+      ease: 'sine.out',
       overwrite: true,
-      onUpdate: () => render(state.beat),
-      onComplete: () => turn(1),
+      onUpdate: draw,
+      onComplete: turn,
+      onCompleteParams: [1],
     })
   }
 
-  // Both feet are down halfway between two footsteps.
-  const restingBeat = (beat: number) => gsap.utils.clamp(range.first, range.last, Math.floor(beat) + 0.5)
-
-  render(state.beat)
+  draw()
   return ScrollTrigger.create({
     ...trigger,
     invalidateOnRefresh: true,
-    onRefresh: () => render(state.beat),
-    onUpdate: ({ progress }) => {
-      const beat = restingBeat(gsap.utils.interpolate(range.first, range.last, progress))
+    onRefresh: draw,
+    onUpdate: ({ progress, direction: scrolled }) => {
+      way = scrolled
+      let beat = gsap.utils.interpolate(range.first, range.last, progress)
+      // The last pause may have taken the person up to one footstep ahead: wait there for the scroll
+      if ((beat - state.beat) * way < 0 && Math.abs(beat - state.beat) < 1) beat = state.beat
       if (Math.abs(beat - state.beat) > 0.6) turn(beat > state.beat ? 1 : -1)
-      walkTo(beat)
+      // A mouse wheel scrolls in jumps; a short glide turns them into steps.
+      gsap.to(state, {
+        beat,
+        duration: 0.5,
+        ease: 'power1.out',
+        overwrite: true,
+        onUpdate: draw,
+        onComplete: settle,
+      })
     },
   })
 }
 
 /** While the visitor scrolls, the levels rise one by one and a person walks up them. */
-export function CareerStepsMotion({ className, style, children }: Props) {
+export function CareerStepsMotion({ trackClassName, className, style, children }: Props) {
   const root = useRef<HTMLDivElement>(null)
 
   useGSAP(
@@ -118,7 +139,7 @@ export function CareerStepsMotion({ className, style, children }: Props) {
         // Footsteps are numbered from the first level; level i starts at its edge.
         const firstBeat = -0.5
         const startStride = 1
-        const lastBeat = topStep * STRIDES + 2
+        const lastBeat = topStep * STRIDES + 1
         const finalBeat = lastBeat + 0.5
 
         const render = (beat: number) => {
@@ -166,19 +187,25 @@ export function CareerStepsMotion({ className, style, children }: Props) {
           draw(walkingPose(beat, body, footstep))
         }
 
-        // Finish with the floor just above the screen's edge, but never with the flag under the header.
-        const scrollLength = () => {
-          const screen = window.innerHeight
-          return screen * START - Math.max(HEADER, screen * 0.97 - container.offsetHeight)
-        }
+        // Hold the stairs with the floor just above the screen's edge, but never with the flag under the header.
+        const holdAt = () => Math.max(HEADER, window.innerHeight * 0.97 - container.offsetHeight)
+        const hold = () => container.style.setProperty('--hold-at', `${holdAt()}px`)
+        hold()
+        ScrollTrigger.addEventListener('refreshInit', hold)
         walkWithScroll(
           climber,
-          { trigger: container, start: `top ${START * 100}%`, end: () => `+=${scrollLength()}` },
+          {
+            trigger: container.parentElement,
+            start: `top ${START * 100}%`,
+            end: () => `+=${window.innerHeight * START - holdAt() + HOLD - REST}`,
+          },
           { first: firstBeat, last: finalBeat },
           render,
         )
 
         return () => {
+          ScrollTrigger.removeEventListener('refreshInit', hold)
+          container.style.removeProperty('--hold-at')
           steps.forEach((step) => {
             step.removeAttribute('data-waiting')
             step.style.transform = ''
@@ -222,8 +249,10 @@ export function CareerStepsMotion({ className, style, children }: Props) {
   )
 
   return (
-    <div ref={root} className={className} style={style}>
-      {children}
+    <div className={trackClassName}>
+      <div ref={root} className={className} style={style}>
+        {children}
+      </div>
     </div>
   )
 }

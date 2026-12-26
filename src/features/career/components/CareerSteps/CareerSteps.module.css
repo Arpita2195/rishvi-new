@@ -48,9 +48,12 @@
 
 /* Wide screens: a staircase. Every step reaches down to the floor. */
 @media (min-width: 1200px) {
-  .stairs {
+  .track {
     /* The first levels are low, so the heading can sit in the empty space above them */
     margin-top: -56px;
+  }
+
+  .stairs {
     padding-top: 96px;
     padding-right: 26px;
     /* Steps wait below the floor before they rise */
@@ -142,8 +145,8 @@
   .stairway {
     position: absolute;
     top: calc(26px - var(--rise));
-    left: calc(100% + 7px - 200% / 7);
-    width: calc(200% / 7);
+    left: calc(100% + 7px - 200% / 6);
+    width: calc(200% / 6);
     height: var(--rise);
     clip-path: inset(-20px -20px 0 0);
   }
@@ -266,5 +269,22 @@
 @media (min-width: 1200px) and (max-width: 1599.98px) {
   .stairs {
     --rise: 32px;
+  }
+}
+
+/*
+ * Wide screens with movement: the stairs are held in place while the visitor scrolls the person up.
+ * The empty block is the length of that scroll, HOLD in CareerStepsMotion, which also sets --hold-at.
+ */
+@media (min-width: 1200px) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .track::after {
+    content: '';
+    display: block;
+    height: 2200px;
+  }
+
+  .stairs {
+    position: sticky;
+    top: var(--hold-at, 88px);
   }
 }

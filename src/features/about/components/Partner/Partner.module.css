@@ -22,33 +22,106 @@
 }
 
 .tile {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   height: 320px;
   display: grid;
+  /* Lets a wide award shrink with the tile */
+  grid-template-columns: minmax(0, 1fr);
   place-items: center;
   padding: 24px;
   border-radius: 18px;
-  background: var(--violet-soft);
-}
-
-/* The badge is white, so it needs a coloured tile */
-.badgeTile {
   background: var(--text-grad);
 }
 
-.certificate {
+/* The same gradient the other way round: fading it in makes the colours drift across */
+.tile::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(110deg, #8f5bcf, #4275cc);
+  opacity: 0;
+  transition: opacity 0.9s ease;
+}
+
+.award {
+  position: relative;
+  max-width: 100%;
+  transition:
+    box-shadow 0.4s ease,
+    filter 0.4s ease;
+}
+
+.award img {
   display: block;
   width: 100%;
-  max-width: 340px;
   height: auto;
+}
+
+.certificate {
+  width: 340px;
   border-radius: 6px;
-  box-shadow: 0 18px 36px -16px rgba(32, 34, 61, 0.4);
+  box-shadow: 0 16px 32px -14px rgba(20, 16, 60, 0.6);
 }
 
 .badge {
-  display: block;
   width: 250px;
-  max-width: 100%;
-  height: auto;
+  filter: drop-shadow(0 10px 14px rgba(20, 16, 60, 0.18));
+}
+
+/* Cut to the shape of the award, so the shine never falls on the tile around it */
+.shine {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.badge .shine {
+  -webkit-mask: url('/uploads/linnworks-certified-shield.png') center / 100% 100% no-repeat;
+  mask: url('/uploads/linnworks-certified-shield.png') center / 100% 100% no-repeat;
+}
+
+.shine::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    transparent 32%,
+    rgba(143, 165, 245, 0.45) 46%,
+    rgba(255, 255, 255, 0.75) 50%,
+    rgba(178, 143, 235, 0.45) 54%,
+    transparent 68%
+  );
+  transform: translateX(-100%);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tile:hover::before {
+    opacity: 1;
+  }
+  .tile:hover .certificate {
+    box-shadow: 0 28px 46px -16px rgba(20, 16, 60, 0.75);
+  }
+  .tile:hover .badge {
+    filter: drop-shadow(0 20px 22px rgba(20, 16, 60, 0.32));
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .tile:hover .shine::after {
+    animation: shine 0.8s ease-out;
+  }
+}
+
+@keyframes shine {
+  to {
+    transform: translateX(100%);
+  }
 }
 
 @media (max-width: 768px) {

@@ -1,7 +1,7 @@
-import { cx } from '@/shared/lib/cx'
 import { partner } from '../../data/content'
 import { RevealSection } from '../RevealSection'
 import { SectionIntro } from '../SectionIntro'
+import { Award } from './Award'
 import styles from './Partner.module.css'
 
 export function Partner() {
@@ -17,28 +17,26 @@ export function Partner() {
         />
         <div className={styles.grid}>
           <div className={styles.card} data-motion="reveal">
-            <div className={styles.tile}>
+            <Award shape={styles.certificate}>
               <img
                 src="/uploads/linnworks-certificate.png"
                 alt="Certificate"
                 width="340"
                 height="240"
                 loading="lazy"
-                className={styles.certificate}
               />
-            </div>
+            </Award>
           </div>
           <div className={styles.card} data-motion="reveal" data-delay="0.1">
-            <div className={cx(styles.tile, styles.badgeTile)}>
+            <Award shape={styles.badge}>
               <img
                 src="/uploads/linnworks-certified-shield.png"
                 alt="Linnworks Certified Partner"
                 width="1536"
                 height="1536"
                 loading="lazy"
-                className={styles.badge}
               />
-            </div>
+            </Award>
           </div>
         </div>
       </div>

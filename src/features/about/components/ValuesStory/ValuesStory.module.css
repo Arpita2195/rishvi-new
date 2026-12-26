@@ -1,0 +1,25 @@
+/* The film's background is the section's own colour (--light), so it needs no frame */
+.story {
+  position: relative;
+  width: 100%;
+  max-width: 760px;
+  margin-inline: auto;
+}
+
+.still,
+.film {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.film {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  visibility: hidden;
+}
+
+.film[data-ready] {
+  visibility: visible;
+}

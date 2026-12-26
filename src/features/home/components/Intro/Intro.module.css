@@ -3,6 +3,8 @@
   z-index: 15;
   height: calc(100svh - 134px);
   min-height: 540px;
+  /* Overlaps the hero slightly, so rounding never leaves a hairline between them */
+  margin-bottom: -1px;
   padding: 0;
   overflow: hidden;
   isolation: isolate;
@@ -15,7 +17,7 @@
   overflow: hidden;
   display: grid;
   place-items: center;
-  background: linear-gradient(128deg, #96bef5 0%, #b5a0f0 34%, #e2a2d6 68%, #f5b69a 100%);
+  background: var(--grad);
   will-change: clip-path, opacity;
 }
 
@@ -41,8 +43,8 @@
   left: -10%;
   background: radial-gradient(
     circle,
-    rgba(168, 208, 255, 0.65) 0%,
-    rgba(182, 198, 255, 0.28) 52%,
+    rgba(64, 142, 227, 0.5) 0%,
+    rgba(64, 142, 227, 0.2) 52%,
     transparent 74%
   );
 }
@@ -55,8 +57,8 @@
   bottom: -20%;
   background: radial-gradient(
     circle,
-    rgba(255, 196, 164, 0.62) 0%,
-    rgba(244, 174, 214, 0.28) 52%,
+    rgba(107, 63, 214, 0.6) 0%,
+    rgba(107, 63, 214, 0.25) 52%,
     transparent 74%
   );
 }
@@ -71,8 +73,8 @@
   border-radius: 50%;
   background: radial-gradient(
     circle,
-    rgba(144, 122, 224, 0.22) 0%,
-    rgba(222, 162, 214, 0.14) 48%,
+    rgba(32, 34, 61, 0.2) 0%,
+    rgba(32, 34, 61, 0.1) 48%,
     transparent 76%
   );
   filter: blur(44px);
@@ -106,8 +108,9 @@
 
 .bigtypeMask {
   display: inline-block;
-  overflow: hidden;
-  padding-bottom: 0.06em;
+  /* Clips only above and below, where the letters rise from */
+  overflow-x: visible;
+  overflow-y: clip;
 }
 
 .bigtypeLetter {
@@ -116,8 +119,11 @@
   font-weight: 700;
   font-size: clamp(7.2rem, 25vw, 25rem);
   line-height: 0.86;
+  /* Room for the rounded S, which the mask would otherwise cut flat */
+  padding: 0.06em 0.05em;
+  margin-inline: -0.05em;
   letter-spacing: -0.04em;
-  color: rgba(255, 255, 255, 0.24);
+  color: rgba(255, 255, 255, 0.12);
   transform-origin: bottom center;
   will-change: transform, opacity;
 }
@@ -136,7 +142,7 @@
   position: relative;
   width: 100%;
   aspect-ratio: 280.559/93.327;
-  filter: drop-shadow(0 12px 30px rgba(72, 52, 128, 0.22));
+  filter: drop-shadow(0 12px 30px rgba(32, 34, 61, 0.24));
   will-change: transform, opacity;
 }
 
@@ -232,20 +238,6 @@
 @media (prefers-reduced-motion: reduce) {
   .section {
     display: none !important;
-  }
-}
-
-/* Next.js sends finished HTML before the JavaScript runs. Hide the intro pieces
-   until GSAP animates them in, so the finished logo does not flash first.
-   layout.tsx sets the js class, so the logo still shows without JavaScript. */
-@media (prefers-reduced-motion: no-preference) {
-  :global(html.js) .wordLetter,
-  :global(html.js) .iconQ,
-  :global(html.js) .sliceTagline,
-  :global(html.js) .halo,
-  :global(html.js) .bigtypeTrack {
-    opacity: 0;
-    visibility: hidden;
   }
 }
 

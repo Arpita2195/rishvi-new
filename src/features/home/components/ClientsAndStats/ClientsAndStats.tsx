@@ -34,7 +34,7 @@ export function ClientsAndStats() {
               We work with
             </p>
             <h2 id="clients-heading" className={styles.clientsHeading} data-motion="heading">
-              550+ Ecommerce Company Growing with Our Technical Solutions
+              550+ Ecommerce Companies Growing with Our Technical Solutions
             </h2>
             <p className={styles.clientsSub} data-motion="desc">
               We work with businesses to streamline processes and enhance efficiency through tailored

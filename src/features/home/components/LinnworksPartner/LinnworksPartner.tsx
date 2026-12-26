@@ -21,7 +21,7 @@ export function LinnworksPartner() {
           </p>
           <div className={styles.actions} data-motion="cta">
             <Button className={styles.button} href={pageHref(routes.linnworks)}>
-              Linnwork App
+              Linnworks App
             </Button>
           </div>
         </div>

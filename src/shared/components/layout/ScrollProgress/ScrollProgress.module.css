@@ -4,7 +4,7 @@
   left: 0;
   right: 0;
   height: 3px;
-  background: linear-gradient(90deg, #287df4, #a34df4);
+  background: var(--violet);
   transform-origin: left;
   transform: scaleX(0);
   z-index: 30;

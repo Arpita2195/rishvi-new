@@ -1,10 +1,7 @@
 .section {
   position: relative;
   padding: 88px 0 72px;
-  background:
-    radial-gradient(circle at 18% 22%, rgba(196, 167, 247, 0.16), transparent 44%),
-    radial-gradient(circle at 84% 76%, rgba(145, 165, 238, 0.16), transparent 46%),
-    linear-gradient(180deg, #fbfaff 0%, #f6f4fc 100%);
+  background: var(--light);
   overflow-x: clip;
 }
 
@@ -15,7 +12,7 @@
 }
 
 .kicker {
-  color: #6b3fd6;
+  color: var(--violet);
   font-size: 0.94rem;
   font-weight: 600;
   margin-bottom: 10px;
@@ -64,10 +61,10 @@
   height: 100%;
   padding: 40px 36px 36px;
   border-radius: 22px;
-  background: linear-gradient(145deg, #ffffff 0%, #f7f4ff 54%, #eef3ff 100%);
-  border: 1px solid rgba(255, 255, 255, 0.92);
+  background: #fff;
+  border: 1px solid var(--line);
   box-shadow:
-    0 22px 48px -18px rgba(91, 53, 201, 0.14),
+    0 22px 48px -18px rgba(107, 63, 214, 0.14),
     0 8px 20px -8px rgba(32, 34, 61, 0.07);
   transition:
     transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
@@ -77,10 +74,10 @@
 
 .card:hover {
   transform: translateY(-6px);
-  border-color: rgba(196, 167, 247, 0.65);
+  border-color: rgba(185, 165, 238, 0.65);
   box-shadow:
     0 28px 58px -16px rgba(107, 63, 214, 0.2),
-    0 12px 26px -8px rgba(40, 125, 244, 0.12);
+    0 12px 26px -8px rgba(64, 142, 227, 0.12);
 }
 
 .glow {
@@ -93,8 +90,8 @@
   border-radius: 50%;
   background: radial-gradient(
     circle,
-    rgba(184, 138, 232, 0.14) 0%,
-    rgba(145, 165, 238, 0.1) 52%,
+    rgba(185, 165, 238, 0.14) 0%,
+    rgba(156, 198, 245, 0.1) 52%,
     transparent 76%
   );
   pointer-events: none;
@@ -148,7 +145,7 @@
     90deg,
     transparent,
     rgba(107, 63, 214, 0.18),
-    rgba(40, 125, 244, 0.18),
+    rgba(64, 142, 227, 0.18),
     transparent
   );
   margin: 24px 0 22px;

@@ -22,7 +22,7 @@
   z-index: 25;
   background: #fff;
   color: var(--navy);
-  border-bottom: 1px solid #dcdfeb;
+  border-bottom: 1px solid var(--line);
   padding: 10px 0;
 }
 
@@ -76,7 +76,7 @@
   margin-left: 6px;
   font-size: 0.82rem;
   font-weight: 600;
-  color: #5b35c9;
+  color: var(--violet);
 }
 
 .linn:hover {
@@ -87,7 +87,7 @@
 @media (max-width: 768px) {
   .bar {
     padding: 9px 0 8px;
-    border-bottom: 1px solid #e9ecf5;
+    border-bottom: 1px solid var(--line);
     background: #fff;
   }
   .bar :global(.wrap) {
@@ -104,7 +104,7 @@
     font-weight: 600;
     letter-spacing: 0.04em;
     text-transform: uppercase;
-    color: #5d677a;
+    color: var(--muted);
   }
   .logos {
     width: 100%;
@@ -130,7 +130,7 @@
     text-align: center;
     font-size: 0.76rem;
     font-weight: 600;
-    color: #5b35c9;
+    color: var(--violet);
   }
 }
 

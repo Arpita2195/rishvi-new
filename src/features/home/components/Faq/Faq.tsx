@@ -20,10 +20,10 @@ export function Faq() {
       <div className={cx('wrap', styles.layout)}>
         <div className={styles.intro} data-motion="intro">
           <p className={styles.kicker} data-motion="kicker">
-            Help of the following FAQ’s
+            Need help?
           </p>
           <h2 id="faq-heading" className={styles.heading} data-motion="heading">
-            Who Love To Work Together
+            Frequently Asked Questions
           </h2>
           <div className={styles.visualStage} data-motion="imageWrap">
             <div className={styles.visualGlow} aria-hidden="true" />

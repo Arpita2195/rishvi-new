@@ -99,7 +99,7 @@
   top: 0;
   z-index: 20;
   background: #fff;
-  border-bottom: 1px solid #eceef6;
+  border-bottom: 1px solid var(--line);
   transition:
     box-shadow 0.3s ease,
     border-color 0.3s ease;
@@ -132,7 +132,7 @@
 
 .header .item > a:hover,
 .header .item > a:focus-visible {
-  color: #6b3fd6;
+  color: var(--violet);
 }
 
 .header .navCaret {
@@ -157,8 +157,8 @@
 .header .nav .headerSupportBtn {
   margin: 0;
   padding: 11px 24px;
-  border-radius: 7px;
-  background: #1f2229;
+  border-radius: var(--btn-radius);
+  background: var(--violet);
   color: #fff;
   font-weight: 600;
   transition:
@@ -168,7 +168,7 @@
 
 .header .nav .headerSupportBtn:hover,
 .header .nav .headerSupportBtn:focus-visible {
-  background: #5b35c9;
+  background: var(--violet-dark);
   transform: translateY(-1px);
   translate: 0;
 }
@@ -188,7 +188,7 @@
   }
   .header .toggle:hover,
   .header .toggle:focus-visible {
-    background: #f5f3ff;
+    background: var(--light);
   }
   .toggleLines {
     position: relative;
@@ -242,7 +242,7 @@
     gap: 2px;
     background: #fff;
     padding: 14px 20px 20px;
-    border-top: 1px solid #eceef6;
+    border-top: 1px solid var(--line);
     box-shadow: 0 18px 32px rgba(32, 34, 61, 0.12);
     opacity: 0;
     visibility: hidden;
@@ -262,7 +262,7 @@
   .header .nav .item > a {
     padding: 10px 4px;
     justify-content: space-between;
-    border-bottom: 1px solid #f2f3f9;
+    border-bottom: 1px solid var(--line);
   }
   .header .nav .headerSupportBtn {
     margin-top: 10px;
@@ -295,7 +295,7 @@
   }
   .header .toggle:hover,
   .header .toggle:focus-visible {
-    background: #f5f3ff;
+    background: var(--light);
   }
   .toggleLines {
     position: relative;
@@ -349,7 +349,7 @@
     gap: 2px;
     background: #fff;
     padding: 14px 20px 20px;
-    border-top: 1px solid #eceef6;
+    border-top: 1px solid var(--line);
     box-shadow: 0 18px 32px rgba(32, 34, 61, 0.12);
     opacity: 0;
     visibility: hidden;
@@ -369,7 +369,7 @@
   .header .nav .item > a {
     padding: 10px 4px;
     justify-content: space-between;
-    border-bottom: 1px solid #f2f3f9;
+    border-bottom: 1px solid var(--line);
   }
   .header .nav .headerSupportBtn {
     margin-top: 10px;

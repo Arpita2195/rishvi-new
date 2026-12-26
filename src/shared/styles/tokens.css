@@ -1,12 +1,20 @@
 :root {
-  --blue: #287df4;
-  --violet: #a34df4;
+  /* The four theme colours, plus white */
   --navy: #20223d;
+  --violet: #6b3fd6;
+  --blue: #408ee3;
   --light: #f7f6fc;
+  /* Shades and tints of them */
+  --violet-dark: #5a32bd;
+  --violet-tint: #b9a5ee;
+  --violet-soft: #e9e2fb;
+  --blue-dark: #2f6fc4;
+  --blue-tint: #9cc6f5;
   --muted: #5d677a;
-  --grad: linear-gradient(110deg, #287df4, #a34df4);
-  --ink: #20223d;
-  --line: #dddbea;
-  --accent: #6b3fd6;
+  /* Only for the opening screen */
+  --grad: linear-gradient(110deg, var(--blue-dark), var(--violet));
+  --btn-radius: 10px;
+  --btn-shadow: 0 12px 28px -8px rgba(107, 63, 214, 0.42);
+  --line: #e4def5;
   --header-h: 76px;
 }

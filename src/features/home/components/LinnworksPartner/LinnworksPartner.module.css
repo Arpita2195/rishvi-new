@@ -1,9 +1,7 @@
 .section {
   position: relative;
   padding: 68px 0;
-  background:
-    radial-gradient(circle at 76% 48%, rgba(184, 138, 232, 0.12), transparent 46%),
-    linear-gradient(180deg, #f8f6fe 0%, #f4f1fc 100%);
+  background: var(--light);
 }
 
 .grid {
@@ -24,7 +22,7 @@
   border-radius: 999px;
   background: rgba(107, 63, 214, 0.09);
   border: 1px solid rgba(107, 63, 214, 0.18);
-  color: #6b3fd6;
+  color: var(--violet);
   font-size: 0.8rem;
   font-weight: 600;
   letter-spacing: 0.06em;
@@ -52,8 +50,7 @@
 .actions .button {
   margin-top: 0;
   padding: 14px 28px;
-  border-radius: 10px;
-  box-shadow: 0 12px 28px -8px rgba(91, 53, 201, 0.4);
+  box-shadow: var(--btn-shadow);
 }
 
 .visual {
@@ -70,8 +67,8 @@
   border-radius: 28px;
   background: radial-gradient(
     circle at 50% 50%,
-    rgba(168, 85, 247, 0.18),
-    rgba(99, 102, 241, 0.12) 55%,
+    rgba(107, 63, 214, 0.18),
+    rgba(107, 63, 214, 0.12) 55%,
     transparent 78%
   );
   filter: blur(26px);

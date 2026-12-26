@@ -4,16 +4,19 @@
   padding: 12px 24px;
   color: #fff;
   font-weight: 600;
-  transition: translate 0.25s;
-}
-
-.button,
-.button:hover {
-  background: var(--grad);
+  transition:
+    translate 0.25s,
+    background-color 0.25s;
 }
 
 .button {
-  border-radius: 8px;
+  background: var(--violet);
+  border-radius: var(--btn-radius);
+}
+
+.button:hover,
+.button:focus-visible {
+  background: var(--violet-dark);
 }
 
 .button:hover {

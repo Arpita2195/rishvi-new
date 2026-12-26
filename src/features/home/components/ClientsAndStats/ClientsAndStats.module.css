@@ -11,7 +11,7 @@
 }
 
 .clientsKicker {
-  color: #6b3fd6;
+  color: var(--violet);
   font-size: 0.94rem;
   font-weight: 600;
   margin-bottom: 12px;
@@ -68,8 +68,8 @@
   justify-content: center;
   padding: 18px 28px;
   border-radius: 20px;
-  background: linear-gradient(180deg, #fff 0%, #fcfbff 100%);
-  border: 1px solid #eae7f7;
+  background: #fff;
+  border: 1px solid var(--line);
   box-shadow:
     0 10px 26px -16px rgba(32, 34, 61, 0.16),
     0 4px 12px -6px rgba(107, 63, 214, 0.08);
@@ -82,11 +82,11 @@
 
 .clientsLogoSlot:hover {
   transform: translateY(-9px);
-  border-color: #cbb6fb;
-  background: linear-gradient(135deg, #fff 0%, #f6f2ff 60%, #fdf2f8 100%);
+  border-color: var(--violet-tint);
+  background: #fff;
   box-shadow:
-    0 20px 38px -14px rgba(139, 92, 246, 0.24),
-    0 6px 16px -6px rgba(40, 125, 244, 0.12);
+    0 20px 38px -14px rgba(107, 63, 214, 0.24),
+    0 6px 16px -6px rgba(64, 142, 227, 0.12);
 }
 
 .clientsLogoSlot img {

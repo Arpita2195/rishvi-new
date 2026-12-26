@@ -47,6 +47,7 @@
 }
 
 .card {
+  --blue: #287df4;
   display: flex;
   flex-direction: column;
   width: 100%;

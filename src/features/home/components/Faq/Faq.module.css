@@ -1,9 +1,7 @@
 .section {
   position: relative;
   padding: 104px 0;
-  background:
-    radial-gradient(circle at 86% 24%, rgba(184, 138, 232, 0.08), transparent 42%),
-    radial-gradient(circle at 18% 82%, rgba(145, 165, 238, 0.08), transparent 46%), #fff;
+  background: #fff;
   overflow-x: clip;
   overflow-y: visible;
 }
@@ -32,7 +30,7 @@
   border-radius: 999px;
   background: rgba(107, 63, 214, 0.08);
   border: 1px solid rgba(107, 63, 214, 0.16);
-  color: #6b3fd6;
+  color: var(--violet);
   font-size: 0.8rem;
   font-weight: 600;
   letter-spacing: 0.06em;
@@ -71,9 +69,9 @@
   border-radius: 50%;
   background: radial-gradient(
     circle at 46% 48%,
-    rgba(184, 138, 232, 0.26) 0%,
-    rgba(217, 155, 203, 0.2) 42%,
-    rgba(145, 165, 238, 0.18) 68%,
+    rgba(185, 165, 238, 0.26) 0%,
+    rgba(185, 165, 238, 0.2) 42%,
+    rgba(156, 198, 245, 0.18) 68%,
     transparent 82%
   );
   filter: blur(28px);
@@ -88,9 +86,9 @@
   transform: translate(12px, 12px) scale(0.99);
   background: linear-gradient(
     135deg,
-    rgba(184, 138, 232, 0.32) 0%,
-    rgba(217, 155, 203, 0.28) 50%,
-    rgba(145, 165, 238, 0.32) 100%
+    rgba(185, 165, 238, 0.32) 0%,
+    rgba(185, 165, 238, 0.28) 50%,
+    rgba(156, 198, 245, 0.32) 100%
   );
   -webkit-clip-path: url(#faq-organic-clip);
   clip-path: url(#faq-organic-clip);
@@ -110,8 +108,8 @@
   height: 18px;
   top: 14%;
   left: 10%;
-  background: radial-gradient(circle at 32% 30%, #fff, #b88ae8);
-  box-shadow: 0 8px 18px rgba(184, 138, 232, 0.35);
+  background: radial-gradient(circle at 32% 30%, #fff, var(--violet-tint));
+  box-shadow: 0 8px 18px rgba(185, 165, 238, 0.35);
 }
 
 .floatOrb2 {
@@ -119,8 +117,8 @@
   height: 14px;
   bottom: 16%;
   right: 12%;
-  background: radial-gradient(circle at 32% 30%, #fff, #91a5ee);
-  box-shadow: 0 8px 18px rgba(145, 165, 238, 0.35);
+  background: radial-gradient(circle at 32% 30%, #fff, var(--blue-tint));
+  box-shadow: 0 8px 18px rgba(156, 198, 245, 0.35);
 }
 
 .visualFloat {
@@ -137,7 +135,7 @@
   width: 100%;
   aspect-ratio: 4/3;
   overflow: hidden;
-  background: #f7f5fc;
+  background: var(--light);
   -webkit-clip-path: url(#faq-organic-clip);
   clip-path: url(#faq-organic-clip);
 }
@@ -178,10 +176,9 @@
   padding: 34px;
   min-height: 0;
   border-radius: 24px;
-  background-color: var(--card-bg);
-  background-image: linear-gradient(155deg, rgba(255, 255, 255, 0.08) 0%, rgba(24, 18, 52, 0.14) 100%);
-  color: #fff;
-  border: 1px solid rgba(255, 255, 255, 0.26);
+  background: #fff;
+  color: var(--navy);
+  border: 1px solid var(--line);
   box-shadow:
     0 22px 48px -16px rgba(32, 24, 64, 0.24),
     0 8px 20px -8px rgba(32, 24, 64, 0.12);
@@ -207,8 +204,7 @@
   align-items: center;
   padding: 5px 12px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.2);
-  border: 1px solid rgba(255, 255, 255, 0.34);
+  background: var(--violet);
   color: #fff;
   font-size: 0.78rem;
   font-weight: 700;
@@ -219,9 +215,9 @@
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.42);
-  background: rgba(255, 255, 255, 0.16);
-  color: #fff;
+  border: 1px solid var(--line);
+  background: var(--violet-soft);
+  color: var(--violet);
   cursor: pointer;
   display: grid;
   place-items: center;
@@ -232,11 +228,11 @@
 }
 
 .toggle:hover {
-  background: rgba(255, 255, 255, 0.26);
+  background: var(--violet);
+  color: #fff;
 }
 
 .toggleIcon {
-  color: #fff;
   transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -245,7 +241,7 @@
 }
 
 .card button:focus-visible {
-  outline: 2px solid #fff;
+  outline: 2px solid var(--violet);
   outline-offset: 3px;
 }
 
@@ -270,8 +266,7 @@
   font-size: clamp(1.2rem, 1.75vw, 1.46rem);
   font-weight: 700;
   line-height: 1.32;
-  color: #fff;
-  text-shadow: 0 1px 10px rgba(24, 18, 52, 0.16);
+  color: var(--navy);
 }
 
 .answerWrap[hidden] {
@@ -279,11 +274,10 @@
 }
 
 .answer {
-  color: rgba(255, 255, 255, 0.9);
+  color: var(--muted);
   font-size: 1rem;
   line-height: 1.7;
   font-weight: 500;
-  text-shadow: 0 1px 8px rgba(24, 18, 52, 0.14);
 }
 
 @media (max-width: 960px) {

@@ -7,12 +7,6 @@ import { cx } from '@/shared/lib/cx'
 import { faqs } from '../../data/faqs'
 import styles from './Faq.module.css'
 
-const CARD_THEMES = [
-  { bg: '#B88AE8', tag: '01' },
-  { bg: '#D99BCB', tag: '02' },
-  { bg: '#91A5EE', tag: '03' },
-]
-
 /** The question cards. They stack with CSS position: sticky and open or close on click. */
 export function FaqStack() {
   const [openMap, setOpenMap] = useState(() => faqs.map(() => true))
@@ -26,7 +20,6 @@ export function FaqStack() {
   return (
     <div className={styles.stack}>
       {faqs.map(({ question, answer }, idx) => {
-        const theme = CARD_THEMES[idx % CARD_THEMES.length]
         const isOpen = openMap[idx]
         const answerId = `faq-answer-${idx}`
 
@@ -37,14 +30,10 @@ export function FaqStack() {
             style={{ '--faq-i': idx } as CSSProperties}
             data-motion="slot"
           >
-            <article
-              className={cx(styles.card, isOpen && styles.isOpen)}
-              style={{ '--card-bg': theme.bg } as CSSProperties}
-              data-motion="card"
-            >
+            <article className={cx(styles.card, isOpen && styles.isOpen)} data-motion="card">
               <div className={styles.cardTop}>
                 <span className={styles.badge} aria-hidden="true">
-                  FAQ {theme.tag}
+                  FAQ {String(idx + 1).padStart(2, '0')}
                 </span>
                 <button
                   type="button"

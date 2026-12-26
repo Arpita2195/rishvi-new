@@ -19,14 +19,7 @@ import { testimonials } from '../../data/testimonials'
 import { computeFanPose, continuousOffset, wrapIndex } from './fan'
 import styles from './Testimonials.module.css'
 
-const PASTEL_GRADIENTS = [
-  'linear-gradient(145deg, #F5EEFF 0%, #E8DCFF 50%, #FCE8F5 100%)',
-  'linear-gradient(145deg, #EEF3FF 0%, #E0E8FF 52%, #F1EAFF 100%)',
-  'linear-gradient(145deg, #FDF0F7 0%, #F4E5FF 50%, #EAEBFF 100%)',
-  'linear-gradient(145deg, #EDF4FF 0%, #E9E2FF 52%, #FAEBF6 100%)',
-  'linear-gradient(145deg, #F6EEFF 0%, #EAE2FF 48%, #E6EFFF 100%)',
-  'linear-gradient(145deg, #FCEEF6 0%, #F2E7FF 50%, #E9F0FF 100%)',
-]
+const CARD_BACKGROUNDS = ['linear-gradient(145deg, #fff, #ece6fc)', 'linear-gradient(145deg, #fff, #e6f0fc)']
 
 interface FanState {
   pos: number
@@ -458,7 +451,7 @@ export function Testimonials() {
             const rel = continuousOffset(idx, active, total)
             const isActive = rel === 0
             const isVisibleSide = Math.abs(rel) === 1 || Math.abs(rel) === 2
-            const bg = PASTEL_GRADIENTS[idx % PASTEL_GRADIENTS.length]
+            const bg = CARD_BACKGROUNDS[idx % CARD_BACKGROUNDS.length]
 
             return (
               <div

@@ -1,7 +1,7 @@
 .testimonialsSection {
   position: relative;
   padding: 64px 0 58px;
-  background: radial-gradient(circle at 50% 42%, rgba(233, 223, 255, 0.26), transparent 62%), #fff;
+  background: #fff;
   overflow: hidden;
 }
 
@@ -18,7 +18,7 @@
   border-radius: 999px;
   background: rgba(107, 63, 214, 0.08);
   border: 1px solid rgba(107, 63, 214, 0.16);
-  color: #6b3fd6;
+  color: var(--violet);
   font-size: 0.8rem;
   font-weight: 600;
   letter-spacing: 0.06em;
@@ -95,9 +95,9 @@
   padding: 26px 26px 22px;
   border-radius: 24px;
   background: var(--card-gradient);
-  border: 1px solid rgba(255, 255, 255, 0.9);
+  border: 1px solid var(--line);
   box-shadow:
-    0 22px 48px -18px rgba(91, 53, 201, 0.16),
+    0 22px 48px -18px rgba(107, 63, 214, 0.16),
     0 8px 20px -10px rgba(32, 34, 61, 0.08);
   cursor: pointer;
   user-select: none;
@@ -109,7 +109,7 @@
 .testimonialSlot.isActive .testimonialCard {
   cursor: grab;
   box-shadow:
-    0 30px 64px -18px rgba(91, 53, 201, 0.26),
+    0 30px 64px -18px rgba(107, 63, 214, 0.26),
     0 14px 30px -10px rgba(32, 34, 61, 0.12);
 }
 
@@ -120,7 +120,7 @@
 .testimonialsStage:not(.isDragging) .testimonialSlot:hover .testimonialCard {
   transform: translateY(-6px);
   box-shadow:
-    0 32px 68px -18px rgba(91, 53, 201, 0.28),
+    0 32px 68px -18px rgba(107, 63, 214, 0.28),
     0 14px 32px -10px rgba(32, 34, 61, 0.13);
 }
 
@@ -137,7 +137,7 @@
   display: grid;
   place-items: center;
   background: rgba(255, 255, 255, 0.82);
-  color: #6b3fd6;
+  color: var(--violet);
   box-shadow: 0 6px 14px -6px rgba(107, 63, 214, 0.22);
 }
 
@@ -164,7 +164,7 @@
   border-radius: 50%;
   display: grid;
   place-items: center;
-  background: var(--grad);
+  background: var(--violet);
   color: #fff;
   font-family: Sora, sans-serif;
   font-size: 0.82rem;
@@ -191,7 +191,7 @@
   width: 42px;
   height: 42px;
   border-radius: 50%;
-  border: 1px solid #e2dff2;
+  border: 1px solid var(--line);
   background: #fff;
   color: var(--navy);
   display: grid;
@@ -207,8 +207,8 @@
 
 .testimonialsNavBtn:hover {
   transform: translateY(-2px);
-  border-color: #b88ae8;
-  color: #6b3fd6;
+  border-color: var(--violet-tint);
+  color: var(--violet);
   box-shadow: 0 12px 24px -8px rgba(107, 63, 214, 0.24);
 }
 
@@ -221,7 +221,7 @@
 
 .testimonialsTick {
   appearance: none;
-  background: #d5d0ea;
+  background: var(--violet-tint);
   border: 0;
   padding: 0;
   width: 3px;
@@ -237,7 +237,7 @@
 .testimonialsTick.isActive {
   width: 4px;
   height: 26px;
-  background: #5b35c9;
+  background: var(--violet);
 }
 
 @media (max-width: 960px) {

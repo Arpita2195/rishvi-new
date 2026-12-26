@@ -4,6 +4,7 @@ import { useRef, type ComponentPropsWithoutRef } from 'react'
 import { gsap, useGSAP } from '@/shared/animation/gsap'
 import { media } from '@/shared/animation/media'
 import { motionTargets } from '@/shared/animation/targets'
+import { glideToHero } from './glideToHero'
 
 export function IntroMotion({ children, ...props }: ComponentPropsWithoutRef<'section'>) {
   const root = useRef<HTMLElement>(null)
@@ -19,6 +20,10 @@ export function IntroMotion({ children, ...props }: ComponentPropsWithoutRef<'se
     const iconWrap = one('iconWrap')
     const tagline = one('tagline')
     const bigTypeTrack = one('bigTypeTrack')
+    // The scroll effect moves these outer layers, so it never fights the opening animation
+    const lights = one('lights')
+    const bigTypeLayer = one('bigTypeLayer')
+    const logoStage = one('logoStage')
     const quadrants = all('iconQ')
     const letterSlices = all('letterSlice')
     const bigLetters = all('bigLetter')
@@ -66,7 +71,7 @@ export function IntroMotion({ children, ...props }: ComponentPropsWithoutRef<'se
         .fromTo(
           halo,
           { autoAlpha: 0, scale: 0.72 },
-          { autoAlpha: 1, scale: 1, duration: 1.1, ease: 'power2.out' },
+          { autoAlpha: 1, scale: 1, duration: 0.8, ease: 'power2.out' },
           0,
         )
         // 2. Blue-purple geometric icon unveils cleanly quadrant by quadrant
@@ -85,13 +90,13 @@ export function IntroMotion({ children, ...props }: ComponentPropsWithoutRef<'se
             rotation: 0,
             scale: 1,
             autoAlpha: 1,
-            duration: 0.95,
-            stagger: 0.085,
+            duration: 0.75,
+            stagger: 0.05,
             ease: 'expo.out',
           },
-          0.12,
+          0.05,
         )
-        .fromTo(iconWrap, { scale: 1.08 }, { scale: 1, duration: 1.0, ease: 'power3.out' }, 0.25)
+        .fromTo(iconWrap, { scale: 1.08 }, { scale: 1, duration: 0.8, ease: 'power3.out' }, 0.1)
         // 3. Original colored RISHVI wordmark letters unveil sequentially via mask + rise
         .fromTo(
           letterSlices,
@@ -104,11 +109,11 @@ export function IntroMotion({ children, ...props }: ComponentPropsWithoutRef<'se
             y: 0,
             scale: 1,
             autoAlpha: 1,
-            duration: 0.78,
-            stagger: 0.065,
+            duration: 0.6,
+            stagger: 0.045,
             ease: 'expo.out',
           },
-          0.88,
+          0.35,
         )
         // 4. Original HYPER COMMERCE tagline wipes smoothly into view as final detail
         .fromTo(
@@ -122,10 +127,10 @@ export function IntroMotion({ children, ...props }: ComponentPropsWithoutRef<'se
             clipPath: 'inset(64.3% 0% 0% 35.4%)',
             y: 0,
             autoAlpha: 1,
-            duration: 0.75,
+            duration: 0.5,
             ease: 'power3.out',
           },
-          1.42,
+          0.75,
         )
         // 5. Dynamic oversized RISHVI typography enters & sweeps horizontally
         .fromTo(
@@ -137,10 +142,10 @@ export function IntroMotion({ children, ...props }: ComponentPropsWithoutRef<'se
           {
             xPercent: desktop ? -4 : -2,
             autoAlpha: 1,
-            duration: 1.55,
+            duration: 1.3,
             ease: 'power3.out',
           },
-          1.85,
+          0.2,
         )
         .fromTo(
           bigLetters,
@@ -151,39 +156,40 @@ export function IntroMotion({ children, ...props }: ComponentPropsWithoutRef<'se
           {
             yPercent: 0,
             scaleY: 1,
-            duration: 0.95,
-            stagger: 0.055,
+            duration: 0.85,
+            stagger: 0.045,
             ease: 'expo.out',
           },
-          1.92,
+          0.22,
         )
         // Gentle visual interaction: centered logo lifts subtly as typography glides behind
         .to(
           logoGroup,
           {
             scale: 1.03,
-            duration: 0.8,
+            duration: 0.7,
             ease: 'power2.out',
           },
-          2.0,
+          0.8,
         )
 
       // ScrollTrigger: temporarily pins Intro while original Hero underneath glides into view
-      const scrollTl = gsap.timeline({
+      const scrollTl: gsap.core.Timeline = gsap.timeline({
         defaults: { ease: 'none' },
+        onUpdate: () => {
+          section.style.visibility = scrollTl.progress() === 1 ? 'hidden' : 'visible'
+        },
         scrollTrigger: {
           trigger: section,
           start: () => (window.innerWidth <= 768 ? 'top 64px' : 'top 82px'),
-          end: () => `+=${Math.round(section.offsetHeight * 0.98)}`,
+          end: () => `+=${section.offsetHeight}`,
           pin: true,
           pinSpacing: false,
           scrub: 0.5,
           anticipatePin: 1,
           invalidateOnRefresh: true,
           onUpdate: self => {
-            const done = self.progress >= 0.97
             curtain.style.pointerEvents = self.progress > 0.55 ? 'none' : 'auto'
-            section.style.visibility = done ? 'hidden' : 'visible'
           },
         },
       })
@@ -191,9 +197,9 @@ export function IntroMotion({ children, ...props }: ComponentPropsWithoutRef<'se
       scrollTl
         // Oversized RISHVI typography sweeps horizontally off-stage left
         .to(
-          bigTypeTrack,
+          bigTypeLayer,
           {
-            xPercent: desktop ? -68 : -48,
+            xPercent: desktop ? -64 : -46,
             autoAlpha: 0,
             duration: 0.45,
           },
@@ -201,10 +207,10 @@ export function IntroMotion({ children, ...props }: ComponentPropsWithoutRef<'se
         )
         // Centered colored logo lifts softly & fades cleanly
         .to(
-          logoGroup,
+          logoStage,
           {
             y: -32,
-            scale: 1.04,
+            scale: 1.01,
             autoAlpha: 0,
             duration: 0.36,
           },
@@ -212,7 +218,7 @@ export function IntroMotion({ children, ...props }: ComponentPropsWithoutRef<'se
         )
         // Ambient lighting & midnight navy curtain lift cleanly to unveil exact original Hero below
         .to(
-          [ambientBlue, ambientViolet, halo],
+          lights,
           {
             autoAlpha: 0,
             scale: 1.12,
@@ -223,9 +229,13 @@ export function IntroMotion({ children, ...props }: ComponentPropsWithoutRef<'se
         .fromTo(
           curtain,
           { clipPath: 'inset(0% 0% 0% 0%)' },
-          { clipPath: 'inset(0% 0% 100% 0%)', duration: 0.68 },
+          // Ends together with the scroll, so no gap opens between the curtain and the hero
+          { clipPath: 'inset(0% 0% 100% 0%)', duration: 0.72 },
           0.28,
         )
+
+      // Once the logo is complete, the page moves on to the hero by itself
+      return glideToHero(introTl, () => scrollTl.scrollTrigger!.end)
     })
   })
 

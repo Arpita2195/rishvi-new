@@ -1,18 +1,19 @@
 import { StatIcon } from '@/shared/components/ui/StatIcon'
 import { stats } from '@/shared/config/stats'
 import { cx } from '@/shared/lib/cx'
-import { RevealSection } from '../RevealSection'
 import styles from './Stats.module.css'
+import { StatsMotion } from './StatsMotion'
 
+/** The band with the company numbers, on the homepage and the About Us page. */
 export function Stats() {
   return (
-    <RevealSection className={styles.section} aria-label="Company statistics">
+    <StatsMotion className={styles.section} aria-label="Company statistics">
       <div className={cx('wrap', styles.grid)}>
-        {stats.map(({ value, suffix, label, icon }, i) => (
-          <div className={styles.card} key={label} data-motion="reveal" data-delay={i * 0.08}>
-            <span className={styles.icon}>
+        {stats.map(({ value, suffix, label, icon }) => (
+          <div className={styles.item} key={label} data-motion="item">
+            <div className={styles.icon} data-motion="icon">
               <StatIcon name={icon} />
-            </span>
+            </div>
             <strong className={styles.value}>
               <span data-to={value} data-motion="count">
                 {value}
@@ -23,6 +24,6 @@ export function Stats() {
           </div>
         ))}
       </div>
-    </RevealSection>
+    </StatsMotion>
   )
 }

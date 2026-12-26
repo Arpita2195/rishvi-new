@@ -1,0 +1,79 @@
+.section {
+  padding: 64px 0;
+  background: linear-gradient(100deg, #9855e8 0%, #a65bd9 26%, #9870e9 52%, #7185ef 76%, #568fef 100%);
+  color: #fff;
+  text-align: center;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 32px;
+  align-items: start;
+}
+
+.item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+}
+
+.icon {
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  margin-bottom: 14px;
+}
+
+.value {
+  display: block;
+  font-family: Sora, sans-serif;
+  font-size: clamp(2.15rem, 3.6vw, 3rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: #fff;
+  margin-bottom: 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+.label {
+  font-size: 1rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.88);
+  line-height: 1.4;
+}
+
+@media (max-width: 960px) {
+  .section {
+    padding: 54px 0;
+  }
+  .grid {
+    gap: 24px;
+  }
+}
+
+@media (max-width: 768px) {
+  .section {
+    padding: 48px 0;
+  }
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px 20px;
+  }
+  .icon {
+    width: 46px;
+    height: 46px;
+    margin-bottom: 10px;
+  }
+  .icon svg {
+    width: 46px;
+    height: 46px;
+  }
+  .label {
+    font-size: 0.94rem;
+  }
+}

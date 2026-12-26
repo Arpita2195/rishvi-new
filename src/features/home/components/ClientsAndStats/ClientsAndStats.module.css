@@ -103,55 +103,6 @@
   transform: scale(1.07);
 }
 
-.statsSection {
-  padding: 64px 0;
-  background: linear-gradient(100deg, #9855e8 0%, #a65bd9 26%, #9870e9 52%, #7185ef 76%, #568fef 100%);
-  color: #fff;
-  text-align: center;
-}
-
-.statsGrid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 32px;
-  align-items: start;
-}
-
-.statItem {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  min-width: 0;
-}
-
-.statIcon {
-  width: 52px;
-  height: 52px;
-  display: grid;
-  place-items: center;
-  color: #fff;
-  margin-bottom: 14px;
-}
-
-.statValue {
-  display: block;
-  font-family: Sora, sans-serif;
-  font-size: clamp(2.15rem, 3.6vw, 3rem);
-  font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: -0.02em;
-  color: #fff;
-  margin-bottom: 8px;
-  font-variant-numeric: tabular-nums;
-}
-
-.statLabel {
-  font-size: 1rem;
-  font-weight: 600;
-  color: rgba(255, 255, 255, 0.88);
-  line-height: 1.4;
-}
-
 @media (max-width: 960px) {
   .clientsSection {
     padding: 68px 0 56px;
@@ -165,12 +116,6 @@
     height: 96px;
     padding: 15px 22px;
     border-radius: 16px;
-  }
-  .statsSection {
-    padding: 54px 0;
-  }
-  .statsGrid {
-    gap: 24px;
   }
 }
 
@@ -198,25 +143,6 @@
   .clientsLogoSlot:nth-child(odd),
   .clientsLogoSlot:nth-child(even) {
     transform: none;
-  }
-  .statsSection {
-    padding: 48px 0;
-  }
-  .statsGrid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 32px 20px;
-  }
-  .statIcon {
-    width: 46px;
-    height: 46px;
-    margin-bottom: 10px;
-  }
-  .statIcon svg {
-    width: 46px;
-    height: 46px;
-  }
-  .statLabel {
-    font-size: 0.94rem;
   }
 }
 

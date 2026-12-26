@@ -9,7 +9,7 @@ import { motionTargets } from '@/shared/animation/targets'
 /**
  * A page section with the site's entrance animations:
  * data-motion="heading" slides up line by line, data-motion="reveal" fades up
- * (data-delay in seconds), data-motion="count" counts up to data-to.
+ * (data-delay in seconds).
  */
 export function RevealSection({ children, ...props }: ComponentPropsWithoutRef<'section'>) {
   const root = useRef<HTMLElement>(null)
@@ -42,20 +42,6 @@ export function RevealSection({ children, ...props }: ComponentPropsWithoutRef<'
           clearProps: CLEAR_REVEAL,
           scrollTrigger: { trigger: el, start: 'top 88%', once: true },
         })
-      })
-
-      all('count').forEach(count => {
-        gsap.fromTo(
-          count,
-          { textContent: 0 },
-          {
-            textContent: Number(count.dataset.to),
-            duration: 1.7,
-            snap: { textContent: 1 },
-            ease: 'power2.out',
-            scrollTrigger: { trigger: count, start: 'top 88%', once: true },
-          },
-        )
       })
 
       return () => splits.forEach(split => split.revert())

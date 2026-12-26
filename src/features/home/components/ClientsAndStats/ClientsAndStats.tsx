@@ -1,6 +1,5 @@
 import type { CSSProperties } from 'react'
-import { StatIcon } from '@/shared/components/ui/StatIcon'
-import { stats } from '@/shared/config/stats'
+import { Stats } from '@/shared/components/sections/Stats'
 import { cx } from '@/shared/lib/cx'
 import { clients } from '../../data/clients'
 import styles from './ClientsAndStats.module.css'
@@ -55,24 +54,7 @@ export function ClientsAndStats() {
         </div>
       </section>
 
-      <section className={styles.statsSection} data-motion="stats" aria-label="Company statistics">
-        <div className={cx('wrap', styles.statsGrid)}>
-          {stats.map(({ value, suffix, label, icon }) => (
-            <div className={styles.statItem} key={label} data-motion="statItem">
-              <div className={styles.statIcon} data-motion="statIcon">
-                <StatIcon name={icon} />
-              </div>
-              <strong className={styles.statValue}>
-                <span data-to={value} data-motion="statCount">
-                  {value}
-                </span>
-                {suffix}
-              </strong>
-              <span className={styles.statLabel}>{label}</span>
-            </div>
-          ))}
-        </div>
-      </section>
+      <Stats />
     </ClientsAndStatsMotion>
   )
 }

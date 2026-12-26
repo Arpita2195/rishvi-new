@@ -6,7 +6,7 @@
 /* The padding leaves room for the shadows, which the scrolling row would cut off */
 .track {
   --gap: 22px;
-  --per-view: 3;
+  --per-view: 2;
   list-style: none;
   position: relative;
   display: flex;
@@ -17,7 +17,6 @@
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;
-  scroll-behavior: smooth;
   scrollbar-width: none;
 }
 
@@ -64,8 +63,8 @@
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 64px;
-  height: 64px;
+  width: 76px;
+  height: 76px;
   display: grid;
   place-items: center;
   padding-left: 4px;
@@ -95,6 +94,9 @@
   align-items: center;
   justify-content: center;
   gap: 22px;
+  position: relative;
+  width: fit-content;
+  margin-inline: auto;
 }
 
 .arrow {
@@ -115,15 +117,19 @@
     opacity 0.25s ease;
 }
 
-.arrow[aria-disabled='true'] {
-  opacity: 0.4;
-  cursor: default;
-}
-
-.arrow:not([aria-disabled='true']):hover {
+.arrow:hover {
   translate: 0 -2px;
   border-color: var(--violet-tint);
   color: var(--violet);
+}
+
+/* Beside the arrows without pushing them off centre */
+.toggle {
+  position: absolute;
+  top: calc(50% - 16px);
+  left: calc(100% + 14px);
+  width: 32px;
+  height: 32px;
 }
 
 .ticks {
@@ -202,22 +208,13 @@
   color: var(--violet);
 }
 
-@media (max-width: 960px) {
-  .track {
-    --per-view: 2;
-  }
-}
-
-@media (max-width: 600px) {
+@media (max-width: 640px) {
   .section {
     padding: 54px 0;
   }
-  /* One video with a peek of the next */
   .track {
     --gap: 14px;
-  }
-  .slide {
-    flex-basis: 86%;
+    --per-view: 1;
   }
   .play {
     width: 56px;
@@ -226,9 +223,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .track {
-    scroll-behavior: auto;
-  }
   .video:is(:hover, :focus-visible) {
     translate: 0 0;
   }

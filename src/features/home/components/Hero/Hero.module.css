@@ -13,12 +13,12 @@
 
 .section {
   position: relative;
-  /* The screen below the 83px sticky header */
-  min-height: max(580px, calc(100svh - 83px));
+  /* The screen below the 83px sticky header, but never taller than the 16:9 video */
+  min-height: min(calc(100svh - 83px), 56.25vw);
   display: flex;
   align-items: center;
   padding: 72px 0;
-  background: #e9eef1;
+  background: #eef1f5;
   color: var(--navy);
   overflow: hidden;
   isolation: isolate;
@@ -32,9 +32,15 @@
   will-change: transform, opacity;
 }
 
+/* The whole video, uncropped, against the right edge */
 .frame {
   position: absolute;
-  inset: 0;
+  inset: 0 0 0 auto;
+  height: 100%;
+  max-width: 100%;
+  aspect-ratio: 16 / 9;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%);
+  mask-image: linear-gradient(90deg, transparent, #000 14%);
 }
 
 .frame picture {
@@ -61,9 +67,9 @@
   background: linear-gradient(
     90deg,
     rgba(247, 246, 252, 0.98) 0%,
-    rgba(247, 246, 252, 0.95) 38%,
-    rgba(247, 246, 252, 0.62) 49%,
-    rgba(247, 246, 252, 0) 61%
+    rgba(247, 246, 252, 0.94) 38%,
+    rgba(247, 246, 252, 0.6) 47%,
+    rgba(247, 246, 252, 0) 57%
   );
 }
 
@@ -162,12 +168,13 @@
   .section {
     align-items: flex-start;
     min-height: 0;
+    background: #e9eef1;
     padding-top: 112px;
     padding-bottom: calc(56.25vw + 32px);
   }
   .frame {
     inset: auto 0 0;
-    aspect-ratio: 16 / 9;
+    height: auto;
     -webkit-mask-image: linear-gradient(transparent, #000 10%);
     mask-image: linear-gradient(transparent, #000 10%);
   }

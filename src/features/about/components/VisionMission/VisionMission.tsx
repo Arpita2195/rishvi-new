@@ -1,14 +1,13 @@
-import { cx } from '@/shared/lib/cx'
+import { Eye, Target } from 'lucide-react'
 import { visionMission } from '../../data/content'
 import { RevealSection } from '../RevealSection'
 import { SectionIntro } from '../SectionIntro'
-import { MissionScene, VisionScene } from './Scenes'
 import styles from './VisionMission.module.css'
 import { VisionMissionMotion } from './VisionMissionMotion'
 
-const cards = [
-  { ...visionMission.vision, Scene: VisionScene, tone: styles.vision },
-  { ...visionMission.mission, Scene: MissionScene, tone: styles.mission },
+const columns = [
+  { ...visionMission.vision, Icon: Eye },
+  { ...visionMission.mission, Icon: Target },
 ]
 
 export function VisionMission() {
@@ -21,17 +20,15 @@ export function VisionMission() {
           lead={visionMission.lead}
           centered
         />
-        <VisionMissionMotion className={styles.grid}>
-          {cards.map(({ title, text, Scene, tone }, i) => (
-            <div key={title} className={styles.cell} data-motion="reveal" data-delay={i * 0.1}>
-              <article className={cx(styles.card, tone)}>
-                <Scene />
-                <div className={styles.body}>
-                  <h3 className={styles.title}>{title}</h3>
-                  <p>{text}</p>
-                </div>
-              </article>
-            </div>
+        <VisionMissionMotion className={styles.panel}>
+          <span className={styles.accent} data-motion="accent" aria-hidden="true" />
+          <span className={styles.divider} data-motion="divider" aria-hidden="true" />
+          {columns.map(({ title, text, Icon }) => (
+            <article key={title} className={styles.column} data-motion="column">
+              <Icon className={styles.icon} size={32} strokeWidth={1.5} aria-hidden="true" />
+              <h3 className={styles.title}>{title}</h3>
+              <p>{text}</p>
+            </article>
           ))}
         </VisionMissionMotion>
       </div>

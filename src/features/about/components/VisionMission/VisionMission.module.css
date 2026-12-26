@@ -1,5 +1,5 @@
 .section {
-  padding: 88px 0;
+  padding: var(--section-space) 0;
   background: var(--light);
 }
 
@@ -203,9 +203,6 @@
 }
 
 @media (max-width: 768px) {
-  .section {
-    padding: 54px 0;
-  }
   .panel {
     border-radius: 20px;
   }

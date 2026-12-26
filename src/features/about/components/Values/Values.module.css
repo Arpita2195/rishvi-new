@@ -1,5 +1,5 @@
 .section {
-  padding: 92px 0;
+  padding: var(--section-space) 0;
   background: var(--light);
 }
 
@@ -11,9 +11,6 @@
 }
 
 @media (max-width: 960px) {
-  .section {
-    padding: 72px 0;
-  }
   .grid {
     grid-template-columns: 1fr;
     gap: 40px;
@@ -21,11 +18,5 @@
   /* On small screens the text comes first */
   .visual {
     order: 1;
-  }
-}
-
-@media (max-width: 600px) {
-  .section {
-    padding: 54px 0;
   }
 }

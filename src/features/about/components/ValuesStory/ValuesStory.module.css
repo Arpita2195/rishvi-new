@@ -3,7 +3,8 @@
   position: relative;
   width: 100%;
   max-width: 760px;
-  margin-inline: auto;
+  /* Takes back the empty room at the top and bottom of the film */
+  margin: calc(min(100%, 760px) * -0.04) auto calc(min(100%, 760px) * -0.03);
 }
 
 .still,

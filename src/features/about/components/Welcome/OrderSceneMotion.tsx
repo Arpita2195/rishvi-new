@@ -13,7 +13,7 @@ const SCATTER = [
 ]
 
 /** Pixels of scrolling from scattered to finished. */
-const STORY_LENGTH = 420
+const STORY_LENGTH = 360
 
 export function OrderSceneMotion({ children, ...props }: ComponentPropsWithoutRef<'div'>) {
   const root = useRef<HTMLDivElement>(null)

@@ -1,5 +1,5 @@
 .section {
-  padding: 88px 0;
+  padding: var(--section-space) 0;
   background: #fff;
 }
 
@@ -209,9 +209,6 @@
 }
 
 @media (max-width: 640px) {
-  .section {
-    padding: 54px 0;
-  }
   .track {
     --gap: 14px;
     --per-view: 1;

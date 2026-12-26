@@ -1,4 +1,4 @@
-.scene { display: block; width: 100%; max-width: 700px; height: auto; margin-inline: auto; overflow: visible; }
+.scene { display: block; width: 100%; max-width: 700px; height: auto; margin: calc(min(100%, 700px) * -0.036) auto; overflow: visible; }
 .glow { fill: var(--violet-tint); opacity: 0.22; filter: blur(48px); }
 
 /* Boxes and figures: each tone sets the visible faces */

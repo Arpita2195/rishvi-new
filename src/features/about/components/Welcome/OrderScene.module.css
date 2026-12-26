@@ -3,7 +3,8 @@
   position: relative;
   width: 100%;
   max-width: 660px;
-  margin-inline: auto;
+  /* The panel stops short of the top and bottom; this takes that empty room back */
+  margin: calc(min(100%, 660px) * -0.045) auto;
   aspect-ratio: 640 / 600;
   container-type: inline-size;
 }

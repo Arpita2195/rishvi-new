@@ -119,7 +119,7 @@
   /* Forced colours remove the gradient, so the text must keep its own colour there */
   @media (forced-colors: none) {
     .accent {
-      background: linear-gradient(110deg, var(--grad-blue), var(--grad-purple));
+      background: var(--text-grad);
       /* Each line of text gets the whole gradient */
       -webkit-box-decoration-break: clone;
       box-decoration-break: clone;

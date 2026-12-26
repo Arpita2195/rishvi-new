@@ -11,14 +11,13 @@
   --blue-dark: #2f6fc4;
   --blue-tint: #9cc6f5;
   --muted: #5d677a;
-  /* The gradient of the buttons and the hero headline */
-  --grad-blue: #4275cc;
-  --grad-purple: #8f5bcf;
+  /* Headline text: a softer version of the button gradient */
+  --text-grad: linear-gradient(110deg, #4275cc, #8f5bcf);
   --btn-radius: 10px;
-  --btn-shadow: 0 10px 26px rgba(107, 63, 214, 0.22);
-  --btn-shadow-hover: 0 16px 34px rgba(107, 63, 214, 0.34);
+  --btn-shadow: 0 10px 26px rgba(107, 63, 214, 0.28);
+  --btn-shadow-hover: 0 16px 34px rgba(107, 63, 214, 0.42);
   /* Blue to purple; twice as wide as the button, so hovering can slide it (Button.module.css) */
-  --btn-grad: linear-gradient(110deg, var(--grad-blue), var(--grad-purple) 50%, var(--grad-blue));
+  --btn-grad: linear-gradient(110deg, #287df4, #a34df4 50%, #287df4);
   --line: #e4def5;
   --header-h: 76px;
   /* Width of the header bar; the hero text uses it too, so it lines up with the logo */

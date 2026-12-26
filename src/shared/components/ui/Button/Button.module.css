@@ -48,7 +48,7 @@
 
 .button:active {
   translate: 0 0;
-  box-shadow: 0 6px 16px rgba(107, 63, 214, 0.22);
+  box-shadow: 0 6px 16px rgba(107, 63, 214, 0.28);
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -14,11 +14,10 @@
 }
 
 .card {
-  padding: 40px 38px;
+  overflow: hidden;
   border: 1px solid var(--line);
   border-radius: 24px;
   background: #fff;
-  text-align: center;
   box-shadow:
     0 22px 48px -18px rgba(107, 63, 214, 0.16),
     0 8px 20px -10px rgba(32, 34, 61, 0.08);
@@ -28,35 +27,43 @@
     box-shadow 0.35s ease;
 }
 
-.card:hover {
-  transform: translateY(-6px);
-  border-color: var(--violet-tint);
-  box-shadow:
-    0 32px 68px -18px rgba(107, 63, 214, 0.28),
-    0 14px 32px -10px rgba(32, 34, 61, 0.13);
+@media (hover: hover) and (pointer: fine) {
+  .card:hover {
+    transform: translateY(-4px);
+    border-color: var(--violet-tint);
+    box-shadow:
+      0 28px 58px -18px rgba(107, 63, 214, 0.24),
+      0 12px 28px -10px rgba(32, 34, 61, 0.11);
+  }
 }
 
-.icon {
-  width: 60px;
-  height: 60px;
-  display: grid;
-  place-items: center;
-  margin: 0 auto 20px;
-  border-radius: 18px;
-  background: var(--violet-soft);
-  color: var(--violet);
+.scene {
+  display: block;
+  width: 100%;
+  height: 200px;
+}
+
+.vision .scene {
+  background: linear-gradient(110deg, #e3edfc, #c9dcfa 55%, #d5cbf8);
+}
+
+.mission .scene {
+  background: linear-gradient(110deg, #ece6fc, #d6c9f8 55%, #c8d5fa);
+}
+
+.body {
+  padding: 32px 36px 36px;
 }
 
 .title {
   color: var(--navy);
-  font-size: 1.35rem;
+  font-size: 1.45rem;
   margin-bottom: 12px;
 }
 
 .card p {
-  max-width: 52ch;
-  margin-inline: auto;
-  font-size: 1rem;
+  max-width: 60ch;
+  font-size: 1.02rem;
   line-height: 1.7;
 }
 
@@ -69,8 +76,13 @@
     gap: 18px;
   }
   .card {
-    padding: 30px 22px;
     border-radius: 20px;
+  }
+  .scene {
+    height: 160px;
+  }
+  .body {
+    padding: 24px 22px 28px;
   }
 }
 

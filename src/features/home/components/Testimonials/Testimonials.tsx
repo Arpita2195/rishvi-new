@@ -12,7 +12,7 @@ import {
 } from 'react'
 import { gsap, useGSAP } from '@/shared/animation/gsap'
 import { media } from '@/shared/animation/media'
-import { CLEAR_REVEAL, headingReveal } from '@/shared/animation/presets'
+import { ENTER, FADE_UP, headingReveal } from '@/shared/animation/presets'
 import { useReducedMotion } from '@/shared/animation/useReducedMotion'
 import { cx } from '@/shared/lib/cx'
 import { testimonials } from '../../data/testimonials'
@@ -240,18 +240,14 @@ export function Testimonials() {
     gsap.matchMedia().add(media.motion, () => {
       headingReveal({
         trigger: headerRef.current!,
-        kicker: { target: kickerRef.current, y: 14, duration: 0.5 },
-        heading: { target: headingRef.current!, at: 0.08 },
-        then: [{ target: subRef.current, y: 14, duration: 0.55, at: 0.22 }],
+        kicker: kickerRef.current,
+        heading: headingRef.current!,
+        then: [subRef.current],
       })
 
       gsap.from(stageRef.current, {
-        y: 28,
-        autoAlpha: 0,
-        duration: 0.85,
-        ease: 'power3.out',
-        clearProps: CLEAR_REVEAL,
-        scrollTrigger: { trigger: stageRef.current, start: 'top 86%', once: true },
+        ...FADE_UP,
+        scrollTrigger: { trigger: stageRef.current, start: ENTER, once: true },
       })
     })
 

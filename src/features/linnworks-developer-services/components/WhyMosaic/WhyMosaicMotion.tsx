@@ -18,7 +18,7 @@ export function WhyMosaicMotion({ className, children }: { className?: string; c
           .forEach(tile => {
             const timeline = gsap.timeline({
               defaults: { ease: 'none' },
-              scrollTrigger: { trigger: tile, start: 'top 82%', end: 'top 30%', scrub: 0.5 },
+              scrollTrigger: { trigger: tile, start: 'top 82%', end: 'top 30%', scrub: 0.3 },
             })
             addParts(timeline, tile)
           })

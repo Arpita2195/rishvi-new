@@ -6,7 +6,7 @@ export function CheckList({ items }: { items: TextItem[] }) {
   return (
     <ul className={styles.list}>
       {items.map(({ title, text }, i) => (
-        <li className={styles.item} key={title} data-motion="reveal" data-delay={i * 0.08}>
+        <li className={styles.item} key={title} data-motion="reveal" data-delay={Math.min(i * 0.05, 0.1)}>
           <span className={styles.tick} data-motion="step" aria-hidden="true">
             <Check size={20} strokeWidth={2.6} />
           </span>

@@ -14,7 +14,7 @@ export function ScrollProgress() {
       gsap.fromTo(
         bar.current,
         { scaleX: 0 },
-        { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: 0.3 } },
+        { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: true } },
       )
     })
 

@@ -3,7 +3,7 @@
 import { useRef, type ComponentPropsWithoutRef } from 'react'
 import { gsap, useGSAP } from '@/shared/animation/gsap'
 import { media } from '@/shared/animation/media'
-import { CLEAR_REVEAL, headingReveal } from '@/shared/animation/presets'
+import { ENTER, FADE_UP, headingReveal } from '@/shared/animation/presets'
 import { motionTargets } from '@/shared/animation/targets'
 
 export function CertificationMotion({ children, ...props }: ComponentPropsWithoutRef<'section'>) {
@@ -18,19 +18,15 @@ export function CertificationMotion({ children, ...props }: ComponentPropsWithou
 
       headingReveal({
         trigger: one('header'),
-        kicker: { target: one('kicker'), y: 12, duration: 0.5 },
-        heading: { target: one('heading'), at: 0.08 },
-        then: [{ target: one('sub'), y: 12, duration: 0.55, at: 0.22 }],
+        kicker: one('kicker'),
+        heading: one('heading'),
+        then: [one('sub')],
       })
 
       gsap.from(all('slot'), {
-        y: 16,
-        autoAlpha: 0,
-        duration: 0.45,
+        ...FADE_UP,
         stagger: 0.05,
-        ease: 'power3.out',
-        clearProps: CLEAR_REVEAL,
-        scrollTrigger: { trigger: one('grid'), start: 'top 96%', once: true },
+        scrollTrigger: { trigger: one('grid'), start: ENTER, once: true },
       })
     })
   })

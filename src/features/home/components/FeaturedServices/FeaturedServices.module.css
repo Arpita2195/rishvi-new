@@ -22,24 +22,43 @@
   position: absolute;
   z-index: -1;
   border-radius: 50%;
-  filter: blur(70px);
   pointer-events: none;
 }
 
 .glowA {
-  width: 420px;
-  height: 420px;
-  left: -80px;
-  top: 30%;
-  background: rgba(185, 165, 238, 0.28);
+  width: 700px;
+  height: 700px;
+  left: -220px;
+  top: calc(30% - 140px);
+  background: radial-gradient(
+    closest-side,
+    rgba(185, 165, 238, 0.278) 0%,
+    rgba(185, 165, 238, 0.262) 25%,
+    rgba(185, 165, 238, 0.23) 38%,
+    rgba(185, 165, 238, 0.175) 50%,
+    rgba(185, 165, 238, 0.108) 62%,
+    rgba(185, 165, 238, 0.051) 75%,
+    rgba(185, 165, 238, 0.018) 88%,
+    rgba(185, 165, 238, 0) 100%
+  );
 }
 
 .glowB {
-  width: 360px;
-  height: 360px;
-  right: -60px;
-  bottom: -40px;
-  background: rgba(156, 198, 245, 0.28);
+  width: 640px;
+  height: 640px;
+  right: -200px;
+  bottom: -180px;
+  background: radial-gradient(
+    closest-side,
+    rgba(156, 198, 245, 0.271) 0%,
+    rgba(156, 198, 245, 0.244) 25%,
+    rgba(156, 198, 245, 0.204) 38%,
+    rgba(156, 198, 245, 0.147) 50%,
+    rgba(156, 198, 245, 0.088) 62%,
+    rgba(156, 198, 245, 0.041) 75%,
+    rgba(156, 198, 245, 0.015) 88%,
+    rgba(156, 198, 245, 0) 100%
+  );
 }
 
 .head {
@@ -149,14 +168,21 @@
 .cardIn::before {
   content: '';
   position: absolute;
-  top: -40px;
-  right: -40px;
-  width: 130px;
-  height: 130px;
-  border-radius: 50%;
-  filter: blur(24px);
-  opacity: 0.85;
-  background: var(--violet-soft);
+  top: -88px;
+  right: -88px;
+  width: 226px;
+  height: 226px;
+  background: radial-gradient(
+    closest-side,
+    rgba(233, 226, 251, 0.832) 0%,
+    rgba(233, 226, 251, 0.763) 25%,
+    rgba(233, 226, 251, 0.652) 38%,
+    rgba(233, 226, 251, 0.484) 50%,
+    rgba(233, 226, 251, 0.296) 62%,
+    rgba(233, 226, 251, 0.144) 75%,
+    rgba(233, 226, 251, 0.053) 88%,
+    rgba(233, 226, 251, 0) 100%
+  );
   pointer-events: none;
 }
 

@@ -22,7 +22,7 @@ export function SectionIntro({ id, heading, kicker, lead, centered }: SectionInt
         {heading}
       </h2>
       {lead && (
-        <p className={styles.lead} data-motion="reveal" data-delay="0.2">
+        <p className={styles.lead} data-motion="reveal" data-delay="0.1">
           {lead}
         </p>
       )}

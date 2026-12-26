@@ -3,7 +3,7 @@
 import { useRef, type ComponentPropsWithoutRef } from 'react'
 import { gsap, useGSAP } from '@/shared/animation/gsap'
 import { media } from '@/shared/animation/media'
-import { splitLines } from '@/shared/animation/presets'
+import { ENTER, FADE_UP, headingReveal } from '@/shared/animation/presets'
 import { motionTargets } from '@/shared/animation/targets'
 
 export function FeaturedServicesMotion({ children, ...props }: ComponentPropsWithoutRef<'section'>) {
@@ -18,23 +18,17 @@ export function FeaturedServicesMotion({ children, ...props }: ComponentPropsWit
       const cards = all('card')
       const inners = all('cardInner')
 
-      // Heading block: masked line reveal
-      const split = splitLines(one('heading'))
-      gsap
-        .timeline({
-          defaults: { ease: 'power3.out' },
-          scrollTrigger: { trigger: one('head'), start: 'top 88%', once: true },
-          onComplete: () => split.revert(),
-        })
-        .from(one('kicker'), { y: 16, autoAlpha: 0, duration: 0.55, clearProps: 'all' }, 0)
-        .from(split.lines, { yPercent: 105, duration: 0.85, stagger: 0.1 }, 0.08)
-        .from(one('lead'), { y: 18, autoAlpha: 0, duration: 0.6, clearProps: 'all' }, 0.3)
-        .from(one('button'), { y: 18, autoAlpha: 0, duration: 0.6, clearProps: 'all' }, 0.42)
+      headingReveal({
+        trigger: one('head'),
+        kicker: one('kicker'),
+        heading: one('heading'),
+        then: [one('lead'), one('button')],
+      })
 
       // Soft background glows drift at different speeds
       all('glow').forEach((glow, i) => {
         gsap.to(glow, {
-          yPercent: i % 2 ? -25 : 25,
+          yPercent: i % 2 ? -14 : 14,
           ease: 'none',
           scrollTrigger: { trigger: root.current, start: 'top bottom', end: 'bottom top', scrub: true },
         })
@@ -47,16 +41,15 @@ export function FeaturedServicesMotion({ children, ...props }: ComponentPropsWit
         gsap
           .timeline({
             defaults: { ease: 'none' },
-            scrollTrigger: { trigger: stage, start: 'top 85%', end: 'top 25%', scrub: 0.8 },
+            scrollTrigger: { trigger: stage, start: 'top 96%', end: 'top 60%', scrub: 0.3 },
           })
           .to(arcLine, { strokeDashoffset: 0, duration: 1 }, 0)
           .from(
             cards,
             {
-              y: 160,
+              y: 60,
               autoAlpha: 0,
-              scale: 0.88,
-              rotate: (i: number) => (i < 3 ? -4 : 4),
+              scale: 0.96,
               duration: 0.6,
               stagger: { each: 0.12, from: 'center' },
               ease: 'power3.out',
@@ -83,12 +76,8 @@ export function FeaturedServicesMotion({ children, ...props }: ComponentPropsWit
       mm.add('(max-width: 1100px)', () => {
         cards.forEach(card => {
           gsap.from(card, {
-            y: 50,
-            autoAlpha: 0,
-            duration: 0.7,
-            ease: 'power3.out',
-            clearProps: 'all',
-            scrollTrigger: { trigger: card, start: 'top 90%', once: true },
+            ...FADE_UP,
+            scrollTrigger: { trigger: card, start: ENTER, once: true },
           })
         })
       })

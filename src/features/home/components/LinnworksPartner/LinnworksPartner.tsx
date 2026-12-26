@@ -35,6 +35,8 @@ export function LinnworksPartner() {
                   <img
                     src="/uploads/linnworks-certificate.png"
                     alt="Certificate"
+                    width="340"
+                    height="240"
                     loading="lazy"
                     className={styles.certImg}
                   />

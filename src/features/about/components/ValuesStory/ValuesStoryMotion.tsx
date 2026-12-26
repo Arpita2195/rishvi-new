@@ -71,7 +71,7 @@ export function ValuesStoryMotion({ className, children }: Props) {
         gsap.to(position, {
           value: 1,
           ease: 'none',
-          scrollTrigger: { trigger: story, start: 'top 82%', end: 'center 48%', scrub: 0.6 },
+          scrollTrigger: { trigger: story, start: 'top 82%', end: 'center 48%', scrub: 0.3 },
           onUpdate: () => {
             showFrame()
             steps.forEach((step, i) => step.toggleAttribute('data-active', position.value > (STEP_AT[i] ?? 1)))

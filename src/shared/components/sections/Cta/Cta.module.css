@@ -21,7 +21,6 @@
   box-shadow:
     0 28px 64px -18px rgba(32, 24, 68, 0.24),
     0 10px 26px -10px rgba(91, 53, 201, 0.14);
-  will-change: transform, opacity;
 }
 
 .shimmer {
@@ -34,27 +33,26 @@
     radial-gradient(circle at 72% 62%, rgba(242, 198, 220, 0.26), transparent 46%),
     radial-gradient(circle at 52% 24%, rgba(145, 165, 238, 0.16), transparent 44%);
   background-size: 140% 140%;
-  animation: ctaFlow 12s ease-in-out infinite;
 }
 
 .spotlight {
   position: absolute;
   top: 0;
   left: 0;
-  width: 360px;
-  height: 360px;
-  border-radius: 50%;
+  width: 424px;
+  height: 424px;
   pointer-events: none;
   z-index: 0;
   opacity: 0;
   background: radial-gradient(
-    circle,
-    rgba(184, 138, 232, 0.22) 0%,
-    rgba(145, 165, 238, 0.12) 45%,
-    transparent 72%
+    closest-side,
+    rgba(180, 141, 233, 0.203) 0%,
+    rgba(171, 147, 234, 0.172) 25%,
+    rgba(151, 161, 237, 0.122) 50%,
+    rgba(145, 165, 238, 0.042) 75%,
+    rgba(145, 165, 238, 0.009) 88%,
+    rgba(145, 165, 238, 0) 100%
   );
-  filter: blur(16px);
-  will-change: transform, opacity;
 }
 
 .orb {
@@ -62,35 +60,40 @@
   border-radius: 50%;
   pointer-events: none;
   z-index: 0;
-  will-change: transform;
 }
 
 .orb1 {
-  width: 340px;
-  height: 340px;
-  top: -140px;
-  left: -70px;
+  width: 428px;
+  height: 428px;
+  top: -184px;
+  left: -114px;
   background: radial-gradient(
-    circle,
-    rgba(196, 167, 247, 0.42) 0%,
-    rgba(145, 165, 238, 0.2) 55%,
-    transparent 76%
+    closest-side,
+    rgba(190, 167, 246, 0.374) 0%,
+    rgba(182, 166, 245, 0.324) 25%,
+    rgba(162, 166, 241, 0.235) 50%,
+    rgba(152, 165, 239, 0.172) 62%,
+    rgba(147, 165, 238, 0.082) 75%,
+    rgba(145, 165, 238, 0.02) 88%,
+    rgba(145, 165, 238, 0) 100%
   );
-  filter: blur(22px);
 }
 
 .orb2 {
-  width: 380px;
-  height: 380px;
-  right: -80px;
-  bottom: -150px;
+  width: 468px;
+  height: 468px;
+  right: -124px;
+  bottom: -194px;
   background: radial-gradient(
-    circle,
-    rgba(242, 198, 220, 0.56) 0%,
-    rgba(232, 169, 208, 0.26) 56%,
-    transparent 76%
+    closest-side,
+    rgba(241, 195, 219, 0.505) 0%,
+    rgba(239, 191, 217, 0.434) 25%,
+    rgba(236, 180, 212, 0.321) 50%,
+    rgba(233, 173, 210, 0.241) 62%,
+    rgba(232, 170, 208, 0.13) 75%,
+    rgba(232, 169, 208, 0.03) 88%,
+    rgba(232, 169, 208, 0) 100%
   );
-  filter: blur(22px);
 }
 
 .ring {
@@ -98,7 +101,6 @@
   border-radius: 50%;
   pointer-events: none;
   z-index: 0;
-  will-change: transform;
 }
 
 .ring1 {
@@ -185,41 +187,27 @@
     left: -16px;
   }
   .orb1 {
-    width: 220px;
-    height: 220px;
-    top: -110px;
-    left: -70px;
+    width: 308px;
+    height: 308px;
+    top: -154px;
+    left: -114px;
   }
   .orb2 {
-    width: 240px;
-    height: 240px;
-    right: -80px;
-    bottom: -120px;
+    width: 328px;
+    height: 328px;
+    right: -124px;
+    bottom: -164px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .shimmer {
-    animation: none !important;
-  }
   .banner,
   .orb,
   .ring,
   .spotlight {
-    will-change: auto;
     transform: none !important;
   }
   .spotlight {
     display: none;
-  }
-}
-
-@keyframes ctaFlow {
-  0%,
-  100% {
-    transform: translate3d(-3%, -2%, 0) scale(1);
-  }
-  50% {
-    transform: translate3d(4%, 3%, 0) scale(1.06);
   }
 }

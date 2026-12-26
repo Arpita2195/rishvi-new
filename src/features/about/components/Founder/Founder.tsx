@@ -22,7 +22,7 @@ export function Founder() {
         </div>
         <div>
           <SectionIntro id="founder-heading" kicker={founder.kicker} heading={founder.heading} />
-          <div className={styles.text} data-motion="reveal" data-delay="0.2">
+          <div className={styles.text} data-motion="reveal" data-delay="0.1">
             {founder.paragraphs.map(text => (
               <p key={text}>{text}</p>
             ))}

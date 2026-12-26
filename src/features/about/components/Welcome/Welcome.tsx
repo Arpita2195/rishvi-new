@@ -15,7 +15,7 @@ export function Welcome() {
       <div className={cx('wrap', styles.grid)}>
         <div>
           <SectionIntro id="welcome-heading" kicker={welcome.kicker} heading={welcome.heading} />
-          <div className={styles.text} data-motion="reveal" data-delay="0.2">
+          <div className={styles.text} data-motion="reveal" data-delay="0.1">
             {welcome.paragraphs.map(text => (
               <p key={text}>{text}</p>
             ))}

@@ -71,7 +71,7 @@ export function Footer() {
     <footer className={styles.footer}>
       <div className={cx('wrap', styles.main)}>
         <div className={styles.brand}>
-          <img src={site.logoWhite} alt="Rishvi Ltd" className={styles.logo} loading="lazy" />
+          <img src={site.logoWhite} alt="Rishvi Ltd" width="281" height="93" className={styles.logo} loading="lazy" />
           <p className={styles.tagline}>Thank you for visiting our website and we hope it interests you.</p>
           <div className={styles.socials}>
             {site.socials.map(({ label, href, icon }) => (
@@ -129,15 +129,19 @@ export function Footer() {
 
         <div className={styles.badges}>
           <img
-            src="/uploads/linnworks-certified-shield.png"
+            src="/uploads/linnworks-certified-shield-small.webp"
             alt="Certified partner"
+            width="192"
+            height="192"
             className={styles.badgeShield}
             loading="lazy"
           />
           <div className={styles.badgeOdooCard}>
             <img
-              src="/uploads/odoo-learning-partner.png"
+              src="/uploads/odoo-learning-partner-small.webp"
               alt="Odoo Learning Partner"
+              width="256"
+              height="128"
               className={styles.badgeOdoo}
               loading="lazy"
             />

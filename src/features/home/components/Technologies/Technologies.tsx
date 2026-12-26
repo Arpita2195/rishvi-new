@@ -3,7 +3,7 @@
 import { useRef, useState } from 'react'
 import { gsap, useGSAP } from '@/shared/animation/gsap'
 import { media } from '@/shared/animation/media'
-import { headingReveal } from '@/shared/animation/presets'
+import { headingReveal, whileVisible } from '@/shared/animation/presets'
 import { cx } from '@/shared/lib/cx'
 import { technologies } from '../../data/technologies'
 import styles from './Technologies.module.css'
@@ -33,12 +33,9 @@ export function Technologies() {
     gsap.matchMedia().add(media.motion, () => {
       headingReveal({
         trigger: headerRef.current!,
-        kicker: { target: kickerRef.current, y: 12, duration: 0.5 },
-        heading: { target: headingRef.current!, at: 0.08 },
-        then: [
-          { target: subRef.current, y: 12, duration: 0.55, at: 0.2 },
-          { target: tabsRef.current, y: 12, duration: 0.5, at: 0.3 },
-        ],
+        kicker: kickerRef.current,
+        heading: headingRef.current!,
+        then: [subRef.current, tabsRef.current],
       })
     })
   })
@@ -70,6 +67,7 @@ export function Technologies() {
             duration,
             ease: 'none',
             repeat: -1,
+            scrollTrigger: whileVisible(marqueeRef.current),
           },
         )
       })
@@ -136,7 +134,7 @@ export function Technologies() {
                 key={`a-${tab}-${cycle}-${name}`}
                 aria-hidden={cycle > 0 ? 'true' : undefined}
               >
-                <img src={logo} alt={cycle === 0 ? name : ''} loading="eager" decoding="async" />
+                <img src={logo} alt={cycle === 0 ? name : ''} width={126} height={104} loading="eager" decoding="async" />
               </div>
             ))}
           </div>
@@ -144,7 +142,7 @@ export function Technologies() {
           <div className={cx(styles.group, styles.groupDup)} aria-hidden="true">
             {halfItems.map(({ name, logo, cycle }) => (
               <div className={styles.card} key={`b-${tab}-${cycle}-${name}`}>
-                <img src={logo} alt="" loading="eager" decoding="async" />
+                <img src={logo} alt="" width={126} height={104} loading="eager" decoding="async" />
               </div>
             ))}
           </div>

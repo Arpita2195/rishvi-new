@@ -20,7 +20,7 @@ export function Application() {
             heading={application.heading}
             lead={application.text}
           />
-          <div data-motion="reveal" data-delay="0.3">
+          <div data-motion="reveal" data-delay="0.1">
             <Button href={applicationFormUrl} target="_blank" rel="noopener" className={styles.button}>
               {application.button}
               <ArrowRight size={18} strokeWidth={2.2} aria-hidden="true" />

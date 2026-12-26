@@ -65,16 +65,15 @@
 
 .visualGlow {
   position: absolute;
-  inset: 4% 2%;
-  border-radius: 50%;
+  inset: calc(4% - 50px) calc(2% - 50px);
   background: radial-gradient(
-    circle at 46% 48%,
-    rgba(185, 165, 238, 0.26) 0%,
-    rgba(185, 165, 238, 0.2) 42%,
-    rgba(156, 198, 245, 0.18) 68%,
-    transparent 82%
+    closest-side,
+    rgba(185, 165, 238, 0.24) 0%,
+    rgba(185, 165, 238, 0.2) 45%,
+    rgba(180, 170, 239, 0.13) 68%,
+    rgba(170, 182, 241, 0.05) 85%,
+    transparent 100%
   );
-  filter: blur(28px);
   pointer-events: none;
   z-index: 0;
 }
@@ -100,7 +99,6 @@
   border-radius: 50%;
   pointer-events: none;
   z-index: 3;
-  will-change: transform;
 }
 
 .floatOrb1 {
@@ -124,14 +122,14 @@
 .visualFloat {
   position: relative;
   z-index: 1;
-  will-change: transform;
 }
 
-.visualShadow {
-  filter: drop-shadow(0 20px 36px rgba(107, 63, 214, 0.14)) drop-shadow(0 8px 18px rgba(32, 34, 61, 0.08));
+.visualFrame {
+  position: relative;
 }
 
 .visualMask {
+  position: relative;
   width: 100%;
   aspect-ratio: 4/3;
   overflow: hidden;
@@ -372,7 +370,6 @@
   .card,
   .visualFloat,
   .floatOrb {
-    will-change: auto;
     transform: none !important;
   }
   .toggle,

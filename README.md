@@ -22,6 +22,7 @@ Imports go one way: `app` uses `features`, and `features` uses `shared`. Other c
 ## Conventions
 
 - Components are Server Components unless they need the browser. An animated section keeps its content in `Section.tsx` and its GSAP code in `SectionMotion.tsx`.
+- `SmoothScroll` (Lenis) lets the page glide after the mouse wheel. Give an element that scrolls by itself `data-lenis-prevent`.
 - Import GSAP from `@/shared/animation/gsap`. Animations find their elements by `data-motion`, not by class name.
 - Each component has its own CSS Module. Colours and sizes come from `src/shared/styles/tokens.css`.
 - Links come from `src/shared/config/routes.ts`. Pages that are not built yet open on the live site. When you build one, add it to `builtRoutes`.

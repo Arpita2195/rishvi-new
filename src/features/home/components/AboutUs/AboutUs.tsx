@@ -3,6 +3,7 @@ import { BackgroundVideo } from '@/shared/components/ui/BackgroundVideo'
 import { Button } from '@/shared/components/ui/Button'
 import { pageHref, routes } from '@/shared/config/routes'
 import { cx } from '@/shared/lib/cx'
+import { ShapeShadow } from '../ShapeShadow'
 import styles from './AboutUs.module.css'
 import { AboutUsMotion } from './AboutUsMotion'
 
@@ -43,8 +44,9 @@ export function AboutUs() {
         <div className={styles.visual}>
           <div className={styles.glow} aria-hidden="true" />
           <div className={styles.shapeEcho} aria-hidden="true" />
-          <div className={styles.videoShadow}>
-            <div className={styles.videoStage} data-motion="videoReveal">
+          <div className={styles.videoFrame} data-motion="videoReveal">
+            <ShapeShadow id="about-shadow" path={ORGANIC_PATH} />
+            <div className={styles.videoStage}>
               <BackgroundVideo
                 className={styles.videoParallax}
                 data-motion="videoParallax"

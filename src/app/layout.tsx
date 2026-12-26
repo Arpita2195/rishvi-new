@@ -3,8 +3,10 @@ import type { ReactNode } from 'react'
 import './globals.css'
 import { Footer } from '@/shared/components/layout/Footer'
 import { Header } from '@/shared/components/layout/Header'
+import { IdleImages } from '@/shared/components/layout/IdleImages'
 import { NetworkBar } from '@/shared/components/layout/NetworkBar'
 import { ScrollProgress } from '@/shared/components/layout/ScrollProgress'
+import { SmoothScroll } from '@/shared/components/layout/SmoothScroll'
 import { site } from '@/shared/config/site'
 
 export const metadata: Metadata = {
@@ -27,7 +29,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <div id="top">
           <NetworkBar />
           <Header />
+          <SmoothScroll />
           <ScrollProgress />
+          <IdleImages />
           <main>{children}</main>
           <Footer />
         </div>

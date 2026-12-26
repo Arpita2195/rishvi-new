@@ -1,4 +1,5 @@
 import { cx } from '@/shared/lib/cx'
+import { ShapeShadow } from '../ShapeShadow'
 import styles from './Faq.module.css'
 import { FaqMotion } from './FaqMotion'
 import { FaqStack } from './FaqStack'
@@ -31,7 +32,8 @@ export function Faq() {
             <span className={cx(styles.floatOrb, styles.floatOrb1)} data-motion="orbOne" aria-hidden="true" />
             <span className={cx(styles.floatOrb, styles.floatOrb2)} data-motion="orbTwo" aria-hidden="true" />
             <div className={styles.visualFloat} data-motion="imageFloat">
-              <div className={styles.visualShadow}>
+              <div className={styles.visualFrame}>
+                <ShapeShadow id="faq-shadow" path={BLOB_PATH} />
                 <div className={styles.visualMask}>
                   <picture>
                     <source srcSet="/faq-3d-visual.webp" type="image/webp" />

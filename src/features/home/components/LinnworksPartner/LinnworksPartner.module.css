@@ -57,15 +57,15 @@
 
 .glow {
   position: absolute;
-  inset: 4% 6%;
-  border-radius: 28px;
+  inset: calc(4% - 46px) calc(6% - 46px);
   background: radial-gradient(
-    circle at 50% 50%,
-    rgba(107, 63, 214, 0.18),
-    rgba(107, 63, 214, 0.12) 55%,
-    transparent 78%
+    closest-side,
+    rgba(107, 63, 214, 0.17) 0%,
+    rgba(107, 63, 214, 0.135) 45%,
+    rgba(107, 63, 214, 0.075) 68%,
+    rgba(107, 63, 214, 0.025) 85%,
+    transparent 100%
   );
-  filter: blur(26px);
   pointer-events: none;
   z-index: 0;
 }
@@ -75,7 +75,6 @@
   z-index: 1;
   width: 100%;
   max-width: 380px;
-  will-change: transform;
 }
 
 .certTilt {
@@ -159,7 +158,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   .certFloat {
-    will-change: auto;
     transform: none !important;
   }
 }

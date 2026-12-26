@@ -3,7 +3,7 @@
 import { useRef, type ComponentPropsWithoutRef } from 'react'
 import { gsap, useGSAP } from '@/shared/animation/gsap'
 import { media } from '@/shared/animation/media'
-import { CLEAR_REVEAL, headingReveal } from '@/shared/animation/presets'
+import { CLEAR_REVEAL, ENTER, headingReveal } from '@/shared/animation/presets'
 import { motionTargets } from '@/shared/animation/targets'
 
 export function AboutUsMotion({ children, ...props }: ComponentPropsWithoutRef<'section'>) {
@@ -18,28 +18,19 @@ export function AboutUsMotion({ children, ...props }: ComponentPropsWithoutRef<'
 
       headingReveal({
         trigger: one('copy'),
-        start: 'top 82%',
-        kicker: { target: one('kicker'), y: 16, duration: 0.55 },
-        heading: { target: one('heading'), at: 0.1 },
-        then: [
-          { target: one('desc'), y: 16, duration: 0.6, at: 0.24 },
-          { target: one('cta'), y: 14, duration: 0.55, at: 0.36 },
-        ],
+        kicker: one('kicker'),
+        heading: one('heading'),
+        then: [one('desc'), one('cta')],
       })
 
-      // Video stage fades in and settles from 1.04 to 1
-      gsap.fromTo(
-        one('videoReveal'),
-        { autoAlpha: 0, scale: 1.04 },
-        {
-          autoAlpha: 1,
-          scale: 1,
-          duration: 1.05,
-          ease: 'power2.out',
-          clearProps: CLEAR_REVEAL,
-          scrollTrigger: { trigger: one('videoReveal'), start: 'top 84%', once: true },
-        },
-      )
+      gsap.from(one('videoReveal'), {
+        autoAlpha: 0,
+        scale: 1.02,
+        duration: 0.5,
+        ease: 'power2.out',
+        clearProps: CLEAR_REVEAL,
+        scrollTrigger: { trigger: one('videoReveal'), start: ENTER, once: true },
+      })
 
       // Very subtle scroll parallax on the media inside the shape
       gsap.fromTo(
@@ -49,7 +40,7 @@ export function AboutUsMotion({ children, ...props }: ComponentPropsWithoutRef<'
           yPercent: 3,
           scale: 1.08,
           ease: 'none',
-          scrollTrigger: { trigger: root.current, start: 'top bottom', end: 'bottom top', scrub: 0.8 },
+          scrollTrigger: { trigger: root.current, start: 'top bottom', end: 'bottom top', scrub: 0.3 },
         },
       )
     })

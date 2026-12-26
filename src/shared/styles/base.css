@@ -4,8 +4,17 @@
   padding: 0;
 }
 
-html {
-  scroll-behavior: smooth;
+/* With the mouse, SmoothScroll does this */
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.lenis) {
+    scroll-behavior: smooth;
+  }
+}
+
+/* The page behind an open dialog stays where it is */
+html:has(dialog[open]) {
+  overflow: hidden;
+  scrollbar-gutter: stable;
 }
 
 body {

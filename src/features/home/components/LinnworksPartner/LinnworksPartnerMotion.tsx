@@ -3,7 +3,7 @@
 import { useRef, type ComponentPropsWithoutRef } from 'react'
 import { gsap, useGSAP } from '@/shared/animation/gsap'
 import { media } from '@/shared/animation/media'
-import { CLEAR_REVEAL, float, headingReveal } from '@/shared/animation/presets'
+import { ENTER, FADE_UP, float, headingReveal } from '@/shared/animation/presets'
 import { motionTargets } from '@/shared/animation/targets'
 import styles from './LinnworksPartner.module.css'
 
@@ -17,25 +17,18 @@ export function LinnworksPartnerMotion({ children, ...props }: ComponentPropsWit
     mm.add(media.motion, () => {
       headingReveal({
         trigger: one('copy'),
-        kicker: { target: one('kicker'), y: 14, duration: 0.55 },
-        heading: { target: one('heading'), at: 0.1 },
-        then: [
-          { target: one('desc'), y: 16, duration: 0.6, at: 0.24 },
-          { target: one('cta'), y: 14, duration: 0.55, at: 0.34 },
-        ],
+        kicker: one('kicker'),
+        heading: one('heading'),
+        then: [one('desc'), one('cta')],
       })
 
       gsap.from(one('frameReveal'), {
-        y: 24,
-        autoAlpha: 0,
-        duration: 0.8,
-        ease: 'power3.out',
-        clearProps: CLEAR_REVEAL,
-        scrollTrigger: { trigger: one('frameReveal'), start: 'top 85%', once: true },
+        ...FADE_UP,
+        scrollTrigger: { trigger: one('frameReveal'), start: ENTER, once: true },
       })
 
       gsap.set(one('frameFloat'), { y: 4 })
-      float(one('frameFloat'), { y: -6, duration: 3.8 })
+      float(one('frameFloat'), one('frameReveal'), { y: -6, duration: 3.8 })
     })
 
     // 3D tilt and moving sheen, for a mouse or trackpad only

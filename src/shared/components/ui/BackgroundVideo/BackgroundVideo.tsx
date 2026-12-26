@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type ComponentPropsWithoutRef } from 'react'
 import { useReducedMotion } from '@/shared/animation/useReducedMotion'
 import { cx } from '@/shared/lib/cx'
+import { prefersLessData } from '@/shared/lib/prefersLessData'
 import styles from './BackgroundVideo.module.css'
 
 interface BackgroundVideoProps extends ComponentPropsWithoutRef<'div'> {
@@ -11,12 +12,6 @@ interface BackgroundVideoProps extends ComponentPropsWithoutRef<'div'> {
   smallSrc?: string
   poster: string
   videoClassName?: string
-}
-
-/** True when the visitor's browser asks sites to save data. */
-function prefersLessData(): boolean {
-  const { connection } = navigator as Navigator & { connection?: { saveData?: boolean } }
-  return Boolean(connection?.saveData)
 }
 
 /** Lays a silent looping video over its poster (children). Loads near the viewport, plays only while visible. */

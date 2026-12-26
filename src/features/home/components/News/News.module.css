@@ -147,7 +147,6 @@
   width: 142px;
   height: 142px;
   flex-shrink: 0;
-  will-change: transform;
 }
 
 .thumbArt svg {
@@ -272,7 +271,6 @@
     transform: none;
   }
   .thumbArt {
-    will-change: auto;
     transform: none !important;
   }
 }

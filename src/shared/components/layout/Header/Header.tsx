@@ -41,7 +41,7 @@ export function Header() {
             <i />
           </span>
         </button>
-        <nav className={cx(styles.nav, open && styles.open)}>
+        <nav className={cx(styles.nav, open && styles.open)} data-lenis-prevent={open || undefined}>
           {headerMenu.map(({ label, href, children }) => (
             <div className={styles.item} key={label}>
               <a href={linkHref(href)} {...externalLinkProps(href)}>
@@ -51,7 +51,7 @@ export function Header() {
                 )}
               </a>
               {children && (
-                <div className={styles.drop}>
+                <div className={styles.drop} data-lenis-prevent>
                   {children.map(child => (
                     <a key={child.label} href={linkHref(child.href)} {...externalLinkProps(child.href)}>
                       {child.label}

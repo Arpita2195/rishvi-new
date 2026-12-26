@@ -62,7 +62,7 @@ export function JourneyMotion({ className, children }: { className?: string; chi
           trigger: root.current,
           start: 'top 92%',
           end: across ? 'center 55%' : 'bottom 82%',
-          scrub: 0.6,
+          scrub: 0.3,
           onRefresh: place,
         },
       })

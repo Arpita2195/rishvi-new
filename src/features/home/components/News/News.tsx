@@ -31,7 +31,7 @@ export function News() {
                     <div className={styles.thumbBg} />
                     <div className={styles.thumbContent}>
                       <div className={styles.thumbLeft}>
-                        <img src={site.logoWhite} alt="" className={styles.thumbLogo} loading="lazy" />
+                        <img src={site.logoWhite} alt="" width="281" height="93" className={styles.thumbLogo} loading="lazy" />
                         <div className={styles.thumbTitle}>
                           {bannerLines.map((line, i) => (
                             <span

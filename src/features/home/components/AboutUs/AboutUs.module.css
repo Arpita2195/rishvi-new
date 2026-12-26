@@ -75,14 +75,15 @@
 
 .glow {
   position: absolute;
-  inset: -6% -4%;
+  inset: calc(-6% - 56px) calc(-4% - 56px);
   background: radial-gradient(
-    circle at 48% 46%,
-    rgba(185, 165, 238, 0.5) 0%,
-    rgba(185, 165, 238, 0.3) 46%,
-    transparent 74%
+    closest-side,
+    rgba(185, 165, 238, 0.42) 0%,
+    rgba(185, 165, 238, 0.36) 45%,
+    rgba(185, 165, 238, 0.25) 65%,
+    rgba(185, 165, 238, 0.1) 82%,
+    transparent 100%
   );
-  filter: blur(32px);
   pointer-events: none;
   z-index: 0;
 }
@@ -98,10 +99,9 @@
   pointer-events: none;
 }
 
-.videoShadow {
+.videoFrame {
   position: relative;
   z-index: 1;
-  filter: drop-shadow(0 22px 40px rgba(107, 63, 214, 0.14)) drop-shadow(0 8px 18px rgba(32, 34, 61, 0.08));
 }
 
 .videoStage {
@@ -113,13 +113,11 @@
   background: var(--light);
   -webkit-clip-path: url(#about-organic-clip);
   clip-path: url(#about-organic-clip);
-  will-change: transform, opacity;
 }
 
 .videoParallax {
   position: absolute;
   inset: -5% -2%;
-  will-change: transform;
 }
 
 .videoParallax picture {
@@ -210,7 +208,6 @@
   }
   .videoStage,
   .videoParallax {
-    will-change: auto;
     transform: none !important;
   }
 }

@@ -3,7 +3,7 @@
 import { useRef, type ComponentPropsWithoutRef } from 'react'
 import { gsap, useGSAP } from '@/shared/animation/gsap'
 import { media } from '@/shared/animation/media'
-import { headingReveal } from '@/shared/animation/presets'
+import { headingReveal, whileVisible } from '@/shared/animation/presets'
 import { motionTargets } from '@/shared/animation/targets'
 
 export function ClientsAndStatsMotion({ children, ...props }: ComponentPropsWithoutRef<'div'>) {
@@ -15,9 +15,9 @@ export function ClientsAndStatsMotion({ children, ...props }: ComponentPropsWith
     gsap.matchMedia().add(media.motion, () => {
       headingReveal({
         trigger: one('header'),
-        kicker: { target: one('kicker'), y: 14, duration: 0.5 },
-        heading: { target: one('heading'), at: 0.08 },
-        then: [{ target: one('desc'), y: 14, duration: 0.55, at: 0.22 }],
+        kicker: one('kicker'),
+        heading: one('heading'),
+        then: [one('desc')],
       })
 
       // Seamless logo marquee: the track holds the logos twice. It slows down on hover.
@@ -25,7 +25,7 @@ export function ClientsAndStatsMotion({ children, ...props }: ComponentPropsWith
       const loop = gsap.fromTo(
         one('track'),
         { xPercent: 0 },
-        { xPercent: -50, duration: 54, ease: 'none', repeat: -1 },
+        { xPercent: -50, duration: 54, ease: 'none', repeat: -1, scrollTrigger: whileVisible(marquee) },
       )
       const setSpeed = (timeScale: number) =>
         contextSafe!(() => {

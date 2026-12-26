@@ -49,7 +49,7 @@ export function WhyUsMotion({ className, children }: Props) {
 
         const build = gsap.timeline({
           defaults: { ease: 'power2.out' },
-          scrollTrigger: { trigger: scene, start: 'top 78%', end: 'center 54%', scrub: 0.7 },
+          scrollTrigger: { trigger: scene, start: 'top 78%', end: 'center 54%', scrub: 0.3 },
           onUpdate: () => {
             const time = build.time()
             steps.forEach((step, i) => step.toggleAttribute('data-active', time > i + 0.35))

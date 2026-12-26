@@ -32,6 +32,7 @@ export function VideoDialog({ youtubeId, label, onClose }: VideoDialogProps) {
       ref={dialogRef}
       className={styles.dialog}
       aria-label={label}
+      data-lenis-prevent
       onCancel={onClose}
       // Only a click on the backdrop has the dialog itself as its target
       onClick={e => e.target === e.currentTarget && onClose()}

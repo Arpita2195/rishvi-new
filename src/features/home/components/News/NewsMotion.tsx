@@ -3,7 +3,7 @@
 import { useRef, type ComponentPropsWithoutRef } from 'react'
 import { gsap, useGSAP } from '@/shared/animation/gsap'
 import { media } from '@/shared/animation/media'
-import { CLEAR_REVEAL, headingReveal } from '@/shared/animation/presets'
+import { ENTER, FADE_UP, headingReveal } from '@/shared/animation/presets'
 import { motionTargets } from '@/shared/animation/targets'
 
 export function NewsMotion({ children, ...props }: ComponentPropsWithoutRef<'section'>) {
@@ -19,19 +19,15 @@ export function NewsMotion({ children, ...props }: ComponentPropsWithoutRef<'sec
 
       headingReveal({
         trigger: one('header'),
-        kicker: { target: one('kicker'), y: 14, duration: 0.5 },
-        heading: { target: one('heading'), at: 0.08 },
-        then: [{ target: one('sub'), y: 14, duration: 0.55, at: 0.22 }],
+        kicker: one('kicker'),
+        heading: one('heading'),
+        then: [one('sub')],
       })
 
       gsap.from(Array.from(grid.children), {
-        y: 30,
-        autoAlpha: 0,
-        duration: 0.7,
-        stagger: 0.12,
-        ease: 'power3.out',
-        clearProps: CLEAR_REVEAL,
-        scrollTrigger: { trigger: grid, start: 'top 84%', once: true },
+        ...FADE_UP,
+        stagger: 0.05,
+        scrollTrigger: { trigger: grid, start: ENTER, once: true },
       })
 
       // Subtle scroll parallax on the illustration in each thumbnail
@@ -42,7 +38,7 @@ export function NewsMotion({ children, ...props }: ComponentPropsWithoutRef<'sec
           {
             y: 7,
             ease: 'none',
-            scrollTrigger: { trigger: grid, start: 'top bottom', end: 'bottom top', scrub: 0.8 },
+            scrollTrigger: { trigger: grid, start: 'top bottom', end: 'bottom top', scrub: 0.3 },
           },
         )
       })

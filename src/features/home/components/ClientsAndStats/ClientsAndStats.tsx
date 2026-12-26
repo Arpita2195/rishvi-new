@@ -18,7 +18,15 @@ function logoStyle(aspectRatio?: number): CSSProperties | undefined {
 function LogoList({ alt }: { alt: string }) {
   return clients.map(({ src, aspectRatio }) => (
     <div className={styles.clientsLogoSlot} key={src}>
-      <img src={src} style={logoStyle(aspectRatio)} alt={alt} loading="eager" decoding="async" />
+      <img
+        src={src}
+        width={aspectRatio && Math.round(100 * aspectRatio)}
+        height={aspectRatio && 100}
+        style={logoStyle(aspectRatio)}
+        alt={alt}
+        loading="eager"
+        decoding="async"
+      />
     </div>
   ))
 }

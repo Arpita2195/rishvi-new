@@ -4,7 +4,7 @@ import { ArrowRight } from 'lucide-react'
 import { useRef, type CSSProperties, type KeyboardEvent, type PointerEvent, type WheelEvent } from 'react'
 import { gsap, ScrollTrigger, useGSAP } from '@/shared/animation/gsap'
 import { media } from '@/shared/animation/media'
-import { CLEAR_REVEAL, headingReveal } from '@/shared/animation/presets'
+import { ENTER, FADE_UP, headingReveal } from '@/shared/animation/presets'
 import { useReducedMotion } from '@/shared/animation/useReducedMotion'
 import { pageHref } from '@/shared/config/routes'
 import { cx } from '@/shared/lib/cx'
@@ -43,7 +43,6 @@ interface RingState {
   velocity: number
   lockedAxis: 'x' | null
   resumeTimer: ReturnType<typeof setTimeout> | null
-  inView: boolean
   manualTween: gsap.core.Tween | null
   tiltX: number
   tiltY: number
@@ -77,7 +76,6 @@ export function Products() {
     velocity: 0,
     lockedAxis: null,
     resumeTimer: null,
-    inView: false,
     manualTween: null,
     tiltX: 0,
     tiltY: 0,
@@ -151,7 +149,7 @@ export function Products() {
 
       const tick = (_time: number, deltaMs: number) => {
         const dt = Math.min(deltaMs || 16.67, 50) / 1000
-        const shouldPlay = s.inView && !s.isHovered && !s.isDragging && !reducedMotion && !s.manualTween
+        const shouldPlay = !s.isHovered && !s.isDragging && !reducedMotion && !s.manualTween
 
         const targetMul = shouldPlay ? 1 : 0
         s.speedMul += (targetMul - s.speedMul) * Math.min(1, dt * 6)
@@ -162,68 +160,48 @@ export function Products() {
         renderRing()
       }
 
-      gsap.ticker.add(tick)
-
       ScrollTrigger.create({
         trigger: sectionEl,
         start: 'top bottom',
         end: 'bottom top',
-        onEnter: () => {
-          s.inView = true
-        },
-        onEnterBack: () => {
-          s.inView = true
-        },
-        onLeave: () => {
-          s.inView = false
-        },
-        onLeaveBack: () => {
-          s.inView = false
+        // The ring only turns, and is only drawn, while it is on the screen
+        onToggle: ({ isActive }) => {
+          if (isActive) gsap.ticker.add(tick)
+          else gsap.ticker.remove(tick)
         },
       })
 
       gsap.matchMedia().add(media.motion, () => {
         headingReveal({
           trigger: headerRef.current!,
-          kicker: { target: kickerRef.current, y: 16, duration: 0.55 },
-          heading: { target: headingRef.current!, at: 0.08, duration: 0.78 },
-          then: [{ target: descRef.current, y: 16, duration: 0.6, at: 0.26 }],
+          kicker: kickerRef.current,
+          heading: headingRef.current!,
+          then: [descRef.current],
         })
 
-        gsap.from(stageEl, {
-          y: 34,
-          autoAlpha: 0,
-          duration: 0.85,
-          ease: 'power3.out',
-          clearProps: CLEAR_REVEAL,
-          scrollTrigger: {
-            trigger: stageEl,
-            start: 'top 86%',
-            once: true,
-          },
-        })
+        gsap.from(stageEl, { ...FADE_UP, scrollTrigger: { trigger: stageEl, start: ENTER, once: true } })
 
         gsap.to(orbOneRef.current, {
-          yPercent: 16,
-          xPercent: 8,
+          yPercent: 10,
+          xPercent: 5,
           ease: 'none',
           scrollTrigger: {
             trigger: sectionEl,
             start: 'top bottom',
             end: 'bottom top',
-            scrub: 0.8,
+            scrub: 0.3,
           },
         })
 
         gsap.to(orbTwoRef.current, {
-          yPercent: -16,
-          xPercent: -8,
+          yPercent: -10,
+          xPercent: -5,
           ease: 'none',
           scrollTrigger: {
             trigger: sectionEl,
             start: 'top bottom',
             end: 'bottom top',
-            scrub: 0.8,
+            scrub: 0.3,
           },
         })
       })

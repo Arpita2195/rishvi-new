@@ -21,33 +21,37 @@
   border-radius: 50%;
   pointer-events: none;
   z-index: 0;
-  filter: blur(76px);
-  will-change: transform;
 }
 
 .productsOrb1 {
-  width: 460px;
-  height: 460px;
-  top: -110px;
-  left: -80px;
+  width: 764px;
+  height: 764px;
+  top: -262px;
+  left: -232px;
   background: radial-gradient(
-    circle,
-    rgba(157, 189, 245, 0.22) 0%,
-    rgba(179, 164, 239, 0.1) 55%,
-    transparent 76%
+    closest-side,
+    rgba(164, 181, 243, 0.156) 0%,
+    rgba(167, 178, 242, 0.128) 25%,
+    rgba(172, 172, 241, 0.064) 50%,
+    rgba(174, 170, 240, 0.034) 62%,
+    rgba(176, 168, 240, 0.014) 75%,
+    rgba(179, 164, 239, 0) 100%
   );
 }
 
 .productsOrb2 {
-  width: 520px;
-  height: 520px;
-  right: -100px;
-  bottom: -140px;
+  width: 824px;
+  height: 824px;
+  right: -252px;
+  bottom: -292px;
   background: radial-gradient(
-    circle,
-    rgba(243, 174, 187, 0.22) 0%,
-    rgba(212, 154, 217, 0.1) 55%,
-    transparent 76%
+    closest-side,
+    rgba(234, 168, 195, 0.164) 0%,
+    rgba(230, 166, 199, 0.137) 25%,
+    rgba(222, 160, 208, 0.071) 50%,
+    rgba(218, 158, 211, 0.039) 62%,
+    rgba(216, 156, 213, 0.016) 75%,
+    rgba(212, 154, 217, 0) 100%
   );
 }
 
@@ -64,7 +68,7 @@
   align-items: center;
   padding: 6px 15px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.78);
+  background: rgba(255, 255, 255, 0.82);
   border: 1px solid rgba(107, 63, 214, 0.16);
   color: #5b35c9;
   font-size: 0.78rem;
@@ -72,7 +76,6 @@
   letter-spacing: 0.1em;
   text-transform: uppercase;
   margin-bottom: 14px;
-  backdrop-filter: blur(6px);
 }
 
 .productsHeading {
@@ -181,7 +184,6 @@
   transition:
     box-shadow 0.35s ease,
     border-color 0.35s ease;
-  will-change: transform, opacity;
 }
 
 .productCard::after {

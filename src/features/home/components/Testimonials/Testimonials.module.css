@@ -84,7 +84,6 @@
   margin-left: -195px;
   width: 390px;
   transform-origin: center center;
-  will-change: transform, opacity;
 }
 
 .testimonialCard {
@@ -283,7 +282,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   .testimonialSlot {
-    will-change: auto;
   }
   .testimonialCard,
   .testimonialsNavBtn,

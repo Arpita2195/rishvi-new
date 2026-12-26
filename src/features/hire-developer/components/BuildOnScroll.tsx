@@ -15,7 +15,7 @@ export function BuildOnScroll({ className, children }: { className?: string; chi
       const timeline = gsap.timeline({
         defaults: { ease: 'none' },
         // clamp: a drawing that is in view when the page opens starts unbuilt
-        scrollTrigger: { trigger: root.current, start: 'clamp(top 85%)', end: 'center 52%', scrub: 0.5 },
+        scrollTrigger: { trigger: root.current, start: 'clamp(top 85%)', end: 'center 52%', scrub: 0.3 },
       })
       addParts(timeline, root.current)
     })

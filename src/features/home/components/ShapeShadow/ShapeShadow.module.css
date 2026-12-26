@@ -1,0 +1,10 @@
+.shadow {
+  position: absolute;
+  top: 4%;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  fill: rgba(86, 54, 172, 0.2);
+}

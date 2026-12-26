@@ -45,7 +45,7 @@ export function ServicesMotion({ children, ...props }: ComponentPropsWithoutRef<
       const timeline = gsap.timeline({
         defaults: { ease: 'none' },
         onUpdate: () => turn(timeline.time()),
-        scrollTrigger: { trigger: scene, start: 'top 80%', end: 'center 54%', scrub: 0.4 },
+        scrollTrigger: { trigger: scene, start: 'top 80%', end: 'center 54%', scrub: 0.3 },
       })
       blocks.forEach((block, i) => {
         timeline

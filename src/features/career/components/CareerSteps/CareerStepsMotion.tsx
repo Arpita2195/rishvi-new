@@ -104,10 +104,10 @@ function walkWithScroll(
       // The last pause may have taken the person up to one footstep ahead: wait there for the scroll
       if ((beat - state.beat) * way < 0 && Math.abs(beat - state.beat) < 1) beat = state.beat
       if (Math.abs(beat - state.beat) > 0.6) turn(beat > state.beat ? 1 : -1)
-      // A mouse wheel scrolls in jumps; a short glide turns them into steps.
+      // Fingers and keys can scroll in jumps; a short glide turns them into steps.
       gsap.to(state, {
         beat,
-        duration: 0.5,
+        duration: 0.2,
         ease: 'power1.out',
         overwrite: true,
         onUpdate: draw,

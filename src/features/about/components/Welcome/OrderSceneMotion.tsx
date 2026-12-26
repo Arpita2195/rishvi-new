@@ -37,7 +37,7 @@ export function OrderSceneMotion({ children, ...props }: ComponentPropsWithoutRe
         scrollTrigger: {
           start: storyStart,
           end: () => storyStart() + STORY_LENGTH,
-          scrub: 0.8,
+          scrub: 0.3,
         },
       })
 

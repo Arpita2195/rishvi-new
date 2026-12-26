@@ -13,7 +13,8 @@
 
 .section {
   position: relative;
-  min-height: max(580px, 100svh);
+  /* The screen below the 83px sticky header */
+  min-height: max(580px, calc(100svh - 83px));
   display: flex;
   align-items: center;
   padding: 72px 0;
@@ -31,10 +32,9 @@
   will-change: transform, opacity;
 }
 
-/* Fills everything below the sticky header, so nothing hides behind it */
 .frame {
   position: absolute;
-  inset: 83px 0 0;
+  inset: 0;
 }
 
 .frame picture {
@@ -136,6 +136,12 @@
   box-shadow: 0 16px 38px rgba(107, 63, 214, 0.5);
 }
 
+@media (min-width: 901px) {
+  .section .desc {
+    text-wrap: balance;
+  }
+}
+
 @media (max-width: 1200px) {
   .copy {
     max-width: 440px;
@@ -148,12 +154,6 @@
       rgba(247, 246, 252, 0.62) 55%,
       rgba(247, 246, 252, 0) 67%
     );
-  }
-}
-
-@media (max-width: 1024px) {
-  .section {
-    min-height: 100svh;
   }
 }
 

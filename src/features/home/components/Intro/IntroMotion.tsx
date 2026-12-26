@@ -2,6 +2,7 @@
 
 import { useRef, type ComponentPropsWithoutRef } from 'react'
 import { gsap, useGSAP } from '@/shared/animation/gsap'
+import { headerHeight } from '@/shared/animation/headerHeight'
 import { media } from '@/shared/animation/media'
 import { motionTargets } from '@/shared/animation/targets'
 import { glideToHero } from './glideToHero'
@@ -181,7 +182,7 @@ export function IntroMotion({ children, ...props }: ComponentPropsWithoutRef<'se
         },
         scrollTrigger: {
           trigger: section,
-          start: () => (window.innerWidth <= 768 ? 'top 64px' : 'top 82px'),
+          start: () => `top ${headerHeight()}px`,
           end: () => `+=${section.offsetHeight}`,
           pin: true,
           pinSpacing: false,

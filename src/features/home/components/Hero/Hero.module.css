@@ -16,44 +16,46 @@
   min-height: max(580px, 100svh);
   display: flex;
   align-items: center;
-  padding: 72px 0;
-  background: #081226;
-  color: #fff;
+  /* More space on top, because the sticky header covers the first 83px */
+  padding: 124px 0 64px;
+  background:
+    radial-gradient(circle at 8% 88%, rgba(185, 165, 238, 0.18), transparent 42%),
+    linear-gradient(115deg, var(--light) 0%, var(--violet-soft) 125%);
+  color: var(--navy);
   overflow: hidden;
   isolation: isolate;
 }
 
+/* Rounded panel with the video, running off the right edge of the page */
 .media {
   position: absolute;
-  inset: 0;
-  z-index: 0;
+  top: 128px;
+  right: 0;
+  bottom: 72px;
+  left: 56%;
+  overflow: hidden;
+  border-radius: 32px 0 0 32px;
+  background: var(--navy);
+  box-shadow: 0 30px 70px -20px rgba(107, 63, 214, 0.45);
   pointer-events: none;
   will-change: transform, opacity;
 }
 
+/* Larger than the panel, so its edges stay hidden while it moves on scroll */
 .bgParallax {
   position: absolute;
-  top: -8%;
-  left: -4%;
-  width: 108%;
-  height: 116%;
+  inset: -6%;
   will-change: transform;
 }
 
-/* The video sits right of the copy, and its edges fade into the section background */
 .frame {
   position: absolute;
-  top: 50%;
-  right: -17%;
-  width: 80%;
-  aspect-ratio: 16 / 9;
-  translate: 0 -50%;
-  -webkit-mask-image:
-    linear-gradient(90deg, transparent 1%, #000 34%), linear-gradient(transparent, #000 16%, #000 84%, transparent);
-  -webkit-mask-composite: source-in;
-  mask-image:
-    linear-gradient(90deg, transparent 1%, #000 34%), linear-gradient(transparent, #000 16%, #000 84%, transparent);
-  mask-composite: intersect;
+  inset: 0;
+}
+
+.frame video,
+.poster {
+  object-position: 45% center;
 }
 
 .poster {
@@ -63,14 +65,13 @@
   object-fit: cover;
 }
 
+/* Turns the blue of the video towards the violet of the theme */
 .overlay {
   position: absolute;
   inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  background:
-    radial-gradient(circle at 12% 78%, rgba(64, 142, 227, 0.12), transparent 46%),
-    linear-gradient(90deg, rgba(8, 18, 38, 0.92) 0%, rgba(8, 18, 38, 0.74) 40%, transparent 62%);
+  background: var(--violet);
+  mix-blend-mode: color;
+  opacity: 0.25;
 }
 
 .inner {
@@ -79,7 +80,7 @@
 }
 
 .copy {
-  max-width: 630px;
+  max-width: 660px;
   will-change: transform, opacity;
 }
 
@@ -87,7 +88,7 @@
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  color: #e6f0fc;
+  color: var(--violet);
   font-size: 0.92rem;
   font-weight: 600;
   letter-spacing: 0.06em;
@@ -100,114 +101,84 @@
   width: 28px;
   height: 2px;
   border-radius: 2px;
-  background: var(--blue);
+  background: var(--violet);
   flex-shrink: 0;
 }
 
 .section .title {
-  color: #fff;
-  font-size: clamp(2.25rem, 4.4vw, 4.05rem);
+  color: var(--navy);
+  font-size: clamp(2.25rem, 4.2vw, 4.05rem);
   font-weight: 700;
   line-height: 1.09;
   letter-spacing: -0.025em;
   margin-bottom: 22px;
-  text-shadow: 0 2px 24px rgba(10, 12, 30, 0.35);
 }
 
 .accent {
-  display: inline;
-  background: linear-gradient(110deg, #5aa9f7 0%, #a5d4ff 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  -webkit-text-fill-color: transparent;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
-  /* The heading's shadow would show through the see-through letters */
-  text-shadow: none;
+  color: var(--violet);
 }
 
 .section .desc {
-  color: rgba(233, 236, 252, 0.88);
+  color: var(--muted);
   font-size: clamp(1.02rem, 1.35vw, 1.22rem);
   line-height: 1.6;
   max-width: 48ch;
   margin-bottom: 28px;
+  text-wrap: balance;
 }
 
 .cta .button {
   margin-top: 0;
   padding: 14px 30px;
   font-size: 1rem;
-  color: #fff;
-  background: var(--blue-dark);
-  box-shadow: 0 12px 32px rgba(47, 111, 196, 0.35);
+  box-shadow: var(--btn-shadow);
   transition:
     transform 0.25s ease,
     box-shadow 0.25s ease,
     background-color 0.25s ease;
 }
 
-.cta .button:hover,
-.cta .button:focus-visible {
-  background: #285fa9;
-}
-
 .cta .button:hover {
   transform: translateY(-2px);
   translate: 0;
-  box-shadow: 0 16px 38px rgba(47, 111, 196, 0.5);
+  box-shadow: 0 16px 38px rgba(107, 63, 214, 0.52);
 }
 
 @media (max-width: 1200px) {
-  .frame {
-    right: -23%;
-  }
-}
-
-@media (max-width: 1024px) {
-  .section {
-    min-height: 100svh;
-  }
-  /* Narrow enough to keep the headline off the bright lines in the video */
   .copy {
-    max-width: 500px;
+    max-width: 48vw;
   }
 }
 
 /* Stacked: copy on top, video below it */
 @media (max-width: 900px) {
   .section {
-    align-items: flex-start;
-    padding-top: 112px;
+    flex-direction: column;
+    justify-content: center;
+    gap: 36px;
+    padding: 108px 20px 40px;
+  }
+  .section .inner {
+    width: 100%;
+    padding-inline: 0;
   }
   .copy {
     max-width: 560px;
   }
-  .frame {
-    top: auto;
-    right: -32%;
-    bottom: 7%;
-    width: 155%;
-    translate: none;
-    -webkit-mask-image: linear-gradient(transparent, #000 26%, #000 88%, transparent);
-    mask-image: linear-gradient(transparent, #000 26%, #000 88%, transparent);
-  }
-  .overlay {
-    background: linear-gradient(180deg, rgba(8, 18, 38, 0.86) 0%, rgba(8, 18, 38, 0.7) 44%, transparent 58%);
+  .media {
+    position: relative;
+    inset: auto;
+    order: 1;
+    width: 100%;
+    aspect-ratio: 16 / 11;
+    border-radius: 24px;
   }
 }
 
 @media (max-width: 768px) {
   .section {
-    min-height: 100svh;
-    padding: 104px 0 52px;
-  }
-  .bgParallax {
-    top: -4%;
-    left: -2%;
-    width: 104%;
-    height: 108%;
+    gap: 28px;
+    padding-top: 96px;
   }
   .section .kicker {
     font-size: 0.82rem;

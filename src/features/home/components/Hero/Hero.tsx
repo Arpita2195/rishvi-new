@@ -31,9 +31,8 @@ export function Hero() {
             </picture>
           </BackgroundVideo>
         </div>
+        <div className={styles.overlay} data-motion="overlay" />
       </div>
-
-      <div className={styles.overlay} data-motion="overlay" aria-hidden="true" />
 
       <div className={cx('wrap', styles.inner)}>
         <div className={styles.copy} data-motion="copyParallax">

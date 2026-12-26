@@ -1,4 +1,5 @@
 import { ArrowRight } from 'lucide-react'
+import { Button } from '@/shared/components/ui/Button'
 import { pageHref, routes } from '@/shared/config/routes'
 import { cx } from '@/shared/lib/cx'
 import styles from './Cta.module.css'
@@ -21,10 +22,10 @@ export function Cta() {
               Our experts can guide you on what&apos;s best for Your Business&apos; Growth!
             </h2>
             <div className={styles.btnWrap} data-motion="btnWrap">
-              <a className={styles.btn} href={pageHref(routes.contactUs)}>
+              <Button href={pageHref(routes.contactUs)}>
                 Get in Touch
-                <ArrowRight className={styles.btnArrow} size={17} strokeWidth={2.2} aria-hidden="true" />
-              </a>
+                <ArrowRight size={17} strokeWidth={2.2} aria-hidden="true" />
+              </Button>
             </div>
           </div>
         </div>

@@ -60,40 +60,6 @@
   align-items: center;
 }
 
-.btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 14px 28px;
-  border-radius: var(--btn-radius);
-  background: var(--violet);
-  color: #fff;
-  font-size: 0.98rem;
-  font-weight: 600;
-  box-shadow: var(--btn-shadow);
-  transition:
-    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.3s ease,
-    background-color 0.3s ease;
-}
-
-.btnArrow {
-  flex-shrink: 0;
-  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.btn:hover,
-.btn:focus-visible {
-  transform: translateY(-2px);
-  box-shadow: 0 18px 34px -8px rgba(107, 63, 214, 0.52);
-  background: var(--violet-dark);
-}
-
-.btn:hover .btnArrow,
-.btn:focus-visible .btnArrow {
-  transform: translateX(5px);
-}
-
 .clipDefs {
   position: absolute;
   width: 0;
@@ -239,16 +205,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .btn,
-  .btnArrow,
   .video {
     transition: none !important;
-  }
-  .btn:hover,
-  .btn:focus-visible,
-  .btn:hover .btnArrow,
-  .btn:focus-visible .btnArrow {
-    transform: none;
   }
   .videoStage,
   .videoParallax {

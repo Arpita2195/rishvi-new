@@ -20,7 +20,7 @@ export function LinnworksPartner() {
             and commitment to excellence in providing tailored solutions for Linnworks users.
           </p>
           <div className={styles.actions} data-motion="cta">
-            <Button className={styles.button} href={pageHref(routes.linnworks)}>
+            <Button href={pageHref(routes.linnworks)}>
               Linnworks App
             </Button>
           </div>

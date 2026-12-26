@@ -9,6 +9,7 @@ import {
   Workflow,
   type LucideIcon,
 } from 'lucide-react'
+import { Button } from '@/shared/components/ui/Button'
 import { pageHref, routes } from '@/shared/config/routes'
 import { cx } from '@/shared/lib/cx'
 import { services } from '../../data/services'
@@ -42,10 +43,10 @@ export function FeaturedServices() {
           <p className={styles.lead} data-motion="lead">
             Offering tailored solutions to meet your unique needs with our featured services.
           </p>
-          <a className={styles.btn} data-motion="button" href={pageHref(routes.services)}>
-            <span>View All Services</span>
+          <Button data-motion="button" href={pageHref(routes.services)}>
+            View All Services
             <ArrowUpRight size={18} strokeWidth={2} aria-hidden="true" />
-          </a>
+          </Button>
         </div>
 
         <div className={styles.stage} data-motion="stage">

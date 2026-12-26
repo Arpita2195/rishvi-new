@@ -126,20 +126,8 @@
 }
 
 .cta .button {
-  margin-top: 0;
   padding: 14px 30px;
   font-size: 1rem;
-  box-shadow: 0 12px 32px rgba(107, 63, 214, 0.35);
-  transition:
-    transform 0.25s ease,
-    box-shadow 0.25s ease,
-    background-color 0.25s ease;
-}
-
-.cta .button:hover {
-  transform: translateY(-2px);
-  translate: 0;
-  box-shadow: 0 16px 38px rgba(107, 63, 214, 0.5);
 }
 
 @media (min-width: 901px) {

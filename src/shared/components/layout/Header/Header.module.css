@@ -157,20 +157,8 @@
 .header .nav .headerSupportBtn {
   margin: 0;
   padding: 11px 24px;
-  border-radius: var(--btn-radius);
-  background: var(--violet);
   color: #fff;
   font-weight: 600;
-  transition:
-    background-color 0.25s ease,
-    transform 0.25s ease;
-}
-
-.header .nav .headerSupportBtn:hover,
-.header .nav .headerSupportBtn:focus-visible {
-  background: var(--violet-dark);
-  transform: translateY(-1px);
-  translate: 0;
 }
 
 @media (min-width: 769px) and (max-width: 1100px) {

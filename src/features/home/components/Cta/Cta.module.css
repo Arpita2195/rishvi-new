@@ -143,45 +143,6 @@
   justify-content: center;
 }
 
-.btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 15px 30px;
-  border-radius: 12px;
-  background: var(--navy);
-  color: #fff;
-  font-weight: 700;
-  font-size: 1rem;
-  box-shadow: 0 12px 28px -8px rgba(32, 34, 61, 0.3);
-  transition:
-    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.3s ease,
-    background-color 0.25s ease;
-}
-
-.btnArrow {
-  flex-shrink: 0;
-  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.btn:hover,
-.btn:focus-visible {
-  transform: translateY(-3px) scale(1.02);
-  box-shadow: 0 18px 34px -8px rgba(91, 53, 201, 0.38);
-  background: #5b35c9;
-}
-
-.btn:hover .btnArrow,
-.btn:focus-visible .btnArrow {
-  transform: translateX(5px);
-}
-
-.btn:focus-visible {
-  outline: 3px solid #287df4;
-  outline-offset: 3px;
-}
-
 @media (max-width: 960px) {
   .section {
     padding: 40px 0 0;
@@ -235,10 +196,6 @@
     right: -80px;
     bottom: -120px;
   }
-  .btn {
-    padding: 13px 26px;
-    font-size: 0.96rem;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -254,16 +211,6 @@
   }
   .spotlight {
     display: none;
-  }
-  .btn,
-  .btnArrow {
-    transition: none !important;
-  }
-  .btn:hover,
-  .btn:focus-visible,
-  .btn:hover .btnArrow,
-  .btn:focus-visible .btnArrow {
-    transform: none;
   }
 }
 

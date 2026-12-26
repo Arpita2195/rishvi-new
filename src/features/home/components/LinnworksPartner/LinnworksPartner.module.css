@@ -47,12 +47,6 @@
   margin-bottom: 22px;
 }
 
-.actions .button {
-  margin-top: 0;
-  padding: 14px 28px;
-  box-shadow: var(--btn-shadow);
-}
-
 .visual {
   position: relative;
   perspective: 1000px;

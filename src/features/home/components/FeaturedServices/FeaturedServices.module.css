@@ -80,35 +80,6 @@
   margin-bottom: 28px;
 }
 
-.btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 14px 28px;
-  border-radius: var(--btn-radius);
-  background: var(--violet);
-  color: #fff;
-  font-weight: 600;
-  box-shadow: var(--btn-shadow);
-  transition:
-    background-color 0.3s ease,
-    transform 0.3s ease,
-    box-shadow 0.3s ease;
-}
-
-.btn:hover {
-  transform: translateY(-2px);
-  background: var(--violet-dark);
-}
-
-.btn svg {
-  transition: transform 0.3s ease;
-}
-
-.btn:hover svg {
-  transform: translate(3px, -3px);
-}
-
 .stage {
   position: relative;
   max-width: 1280px;
@@ -334,8 +305,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   .icon,
-  .btn,
-  .btn svg,
   .cta svg {
     transition: none !important;
   }

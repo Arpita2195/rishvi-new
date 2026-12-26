@@ -1,5 +1,6 @@
 import { ArrowRight } from 'lucide-react'
 import { BackgroundVideo } from '@/shared/components/ui/BackgroundVideo'
+import { Button } from '@/shared/components/ui/Button'
 import { pageHref, routes } from '@/shared/config/routes'
 import { cx } from '@/shared/lib/cx'
 import styles from './AboutUs.module.css'
@@ -32,10 +33,10 @@ export function AboutUs() {
             productivity and efficiency in resources utilization hence a steady growth.
           </p>
           <div className={styles.actions} data-motion="cta">
-            <a className={styles.btn} href={pageHref(routes.aboutUs)}>
+            <Button href={pageHref(routes.aboutUs)}>
               About Us
-              <ArrowRight className={styles.btnArrow} size={17} strokeWidth={2.2} aria-hidden="true" />
-            </a>
+              <ArrowRight size={17} strokeWidth={2.2} aria-hidden="true" />
+            </Button>
           </div>
         </div>
 

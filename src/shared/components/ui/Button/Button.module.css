@@ -1,24 +1,66 @@
 .button {
-  display: inline-block;
-  margin-top: 12px;
-  padding: 12px 24px;
-  color: #fff;
-  font-weight: 600;
-  transition:
-    translate 0.25s,
-    background-color 0.25s;
-}
-
-.button {
-  background: var(--violet);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 28px;
   border-radius: var(--btn-radius);
+  background: var(--btn-grad) 0 50% / 200% 100%;
+  color: #fff;
+  font-size: 0.98rem;
+  font-weight: 600;
+  box-shadow: var(--btn-shadow);
+  /* `translate`, because the entrance animations own `transform` */
+  transition:
+    background-position 0.35s ease,
+    translate 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
-.button:hover,
+.button svg {
+  flex-shrink: 0;
+  transition: translate 0.3s ease;
+}
+
 .button:focus-visible {
-  background: var(--violet-dark);
+  background-position: 100% 50%;
+  translate: 0 -2px;
+  box-shadow: var(--btn-shadow-hover);
+  outline: 3px solid var(--violet);
+  outline-offset: 3px;
 }
 
-.button:hover {
-  translate: 0 -2px;
+.button:focus-visible svg {
+  translate: 4px 0;
+}
+
+/* The colours slide across while the button lifts */
+@media (hover: hover) {
+  .button:hover {
+    background-position: 100% 50%;
+    translate: 0 -2px;
+    box-shadow: var(--btn-shadow-hover);
+  }
+  .button:hover svg {
+    translate: 4px 0;
+  }
+}
+
+.button:active {
+  translate: 0 0;
+  box-shadow: 0 6px 16px rgba(107, 63, 214, 0.28);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button,
+  .button svg {
+    transition: none;
+  }
+  .button:is(:hover, :focus-visible) {
+    background-position: 0 50%;
+    translate: 0 0;
+  }
+  .button:is(:hover, :focus-visible) svg {
+    translate: 0 0;
+  }
 }

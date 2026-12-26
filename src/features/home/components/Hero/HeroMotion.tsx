@@ -51,7 +51,7 @@ export function HeroMotion({ children, ...props }: ComponentPropsWithoutRef<'sec
 
       scrollTl
         .fromTo(one('bgParallax'), { yPercent: -2, scale: 1.02 }, { yPercent: 5, scale: 1.15 }, 0)
-        .fromTo(one('overlay'), { opacity: 0.25 }, { opacity: 0.4 }, 0)
+        .fromTo(one('overlay'), { opacity: 0.92 }, { opacity: 1 }, 0)
         .fromTo(one('copyParallax'), { y: 0, autoAlpha: 1 }, { y: -54, autoAlpha: 0.14 }, 0)
 
       // Created after the pin, so its start position includes the pin spacer

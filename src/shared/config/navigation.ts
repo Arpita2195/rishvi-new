@@ -90,17 +90,25 @@ export const headerMenu: NavItem[] = [
 ]
 
 export const networkSites = [
-  { name: 'Rishvi Hyper Commerce', href: site.url, logo: '/uploads/rishvi-3d-tile.png' },
-  { name: 'Hyperstock', href: 'https://hyperstock.app/', logo: '/uploads/hyperstock-circle.png' },
+  {
+    name: 'Rishvi Hyper Commerce',
+    href: site.url,
+    logo: { src: '/uploads/rishvi-3d-tile.png', width: 704, height: 151 },
+  },
+  {
+    name: 'Hyperstock',
+    href: 'https://hyperstock.app/',
+    logo: { src: '/uploads/hyperstock-circle.png', width: 165, height: 165 },
+  },
   {
     name: 'Linnworks Custom',
     href: 'https://linnworkscustom.com/',
-    logo: '/uploads/linnworkscustom-circle.png',
+    logo: { src: '/uploads/linnworkscustom-circle.png', width: 165, height: 165 },
   },
   {
     name: 'Effective Accountancy',
     href: 'https://effectiveaccountancy.com/',
-    logo: '/uploads/effective-accountancy.png',
+    logo: { src: '/uploads/effective-accountancy.png', width: 165, height: 165 },
   },
 ]
 

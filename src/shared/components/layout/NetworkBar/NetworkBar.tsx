@@ -11,7 +11,7 @@ export function NetworkBar() {
         <div className={styles.logos}>
           {networkSites.map(({ name, href, logo }) => (
             <a key={name} href={href} className={styles.pill} {...externalLinkProps(href)}>
-              <img src={logo} alt={name} loading="lazy" />
+              <img {...logo} alt={name} />
             </a>
           ))}
           <a className={styles.linn} href={pageHref(routes.linnacademy2025)}>

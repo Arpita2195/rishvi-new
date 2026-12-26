@@ -11,8 +11,6 @@
   --blue-dark: #2f6fc4;
   --blue-tint: #9cc6f5;
   --muted: #5d677a;
-  /* Only for the opening screen */
-  --grad: linear-gradient(110deg, var(--blue-dark), var(--violet));
   --btn-radius: 10px;
   --btn-shadow: 0 10px 26px rgba(107, 63, 214, 0.28);
   --btn-shadow-hover: 0 16px 34px rgba(107, 63, 214, 0.42);

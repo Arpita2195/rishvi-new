@@ -14,14 +14,9 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en-GB" data-scroll-behavior="smooth" suppressHydrationWarning>
+    <html lang="en-GB" data-scroll-behavior="smooth">
       <head>
-        {/* Marks that JavaScript is available before the first paint (see Intro.module.css) */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html: "document.documentElement.classList.add('js')",
-          }}
-        />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         {/* Same font request as the original site, so weights and line breaks match */}
         <link
           rel="stylesheet"

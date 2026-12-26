@@ -8,7 +8,7 @@ import { HeroMotion } from './HeroMotion'
 export function Hero() {
   return (
     <HeroMotion className={styles.section} aria-label="Introduction">
-      <div className={styles.media} data-motion="bgIntro" aria-hidden="true">
+      <div className={styles.media} aria-hidden="true">
         <BackgroundVideo
           className={styles.frame}
           src="/hero-ecosystem.mp4"
@@ -40,17 +40,17 @@ export function Hero() {
 
       <div className={cx('wrap', styles.inner)}>
         <div className={styles.copy} data-motion="copyParallax">
-          <p className={styles.kicker} data-motion="kicker">
+          <p className={styles.kicker}>
             Linnworks Certified Partners
           </p>
-          <h1 className={styles.title} data-motion="heading">
+          <h1 className={styles.title}>
             Unlocking Potential with Advanced{' '}
             <span className={styles.accent}>Linnworks &amp; IT Expertise</span>
           </h1>
-          <p className={styles.desc} data-motion="desc">
+          <p className={styles.desc}>
             Your Trusted Partner for Linnworks Custom Script Service Provider
           </p>
-          <div className={styles.cta} data-motion="cta">
+          <div className={styles.cta}>
             <Button className={styles.button} href={pageHref(routes.contactUs)}>
               Request For Demo
             </Button>

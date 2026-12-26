@@ -5,7 +5,6 @@ import { Cta } from './components/Cta'
 import { Faq } from './components/Faq'
 import { FeaturedServices } from './components/FeaturedServices'
 import { Hero } from './components/Hero'
-import { Intro } from './components/Intro'
 import { LinnworksPartner } from './components/LinnworksPartner'
 import { News } from './components/News'
 import { Products } from './components/Products'
@@ -16,7 +15,6 @@ import { Testimonials } from './components/Testimonials'
 export function HomePage() {
   return (
     <>
-      <Intro />
       <Hero />
       <FeaturedServices />
       <AboutUs />

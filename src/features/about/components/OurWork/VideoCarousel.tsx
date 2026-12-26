@@ -36,7 +36,7 @@ export function VideoCarousel({ videos }: { videos: Video[] }) {
                   onMouseDown={isCopy ? e => e.preventDefault() : undefined}
                   onClick={() => setPlaying(i)}
                 >
-                  <Photo src={thumbnail} alt="" width={640} height={360} />
+                  <Photo src={thumbnail} alt="" width={1280} height={720} />
                   <span className={styles.play} aria-hidden="true">
                     <Play size={24} fill="currentColor" strokeWidth={0} />
                   </span>

@@ -4,9 +4,9 @@ import { site } from '@/shared/config/site'
 import { cx } from '@/shared/lib/cx'
 import { externalLinkProps } from '@/shared/lib/externalLink'
 import { welcome } from '../../data/content'
-import { Photo } from '../Photo'
 import { RevealSection } from '../RevealSection'
 import { SectionIntro } from '../SectionIntro'
+import { OrderScene } from './OrderScene'
 import styles from './Welcome.module.css'
 
 export function Welcome() {
@@ -25,22 +25,7 @@ export function Welcome() {
             </Button>
           </div>
         </div>
-        <div className={styles.photos} data-motion="reveal">
-          <Photo
-            className={styles.back}
-            src="/about-us/team-meeting"
-            alt="Team meeting around a table with laptops"
-            width={1080}
-            height={795}
-          />
-          <Photo
-            className={styles.front}
-            src="/about-us/office"
-            alt="Colleagues working at desks in a modern office"
-            width={1080}
-            height={701}
-          />
-        </div>
+        <OrderScene />
       </div>
     </RevealSection>
   )

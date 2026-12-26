@@ -1,0 +1,227 @@
+/* Every size is a share of the scene's width (cqw), so it scales as one picture */
+.scene {
+  position: relative;
+  width: 100%;
+  max-width: 660px;
+  margin-inline: auto;
+  aspect-ratio: 640 / 600;
+  container-type: inline-size;
+}
+
+.panel {
+  position: absolute;
+  inset: 5% 12%;
+  border-radius: 7cqw;
+  background:
+    radial-gradient(circle, rgba(107, 63, 214, 0.13) 1.2px, transparent 1.6px) 0 0 / 22px 22px,
+    radial-gradient(circle at 78% 18%, rgba(156, 198, 245, 0.5), transparent 52%),
+    linear-gradient(150deg, var(--light), var(--violet-soft));
+}
+
+.lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.rail {
+  stroke: rgba(107, 63, 214, 0.16);
+  stroke-width: 3;
+  stroke-dasharray: 3 9;
+  stroke-linecap: round;
+}
+
+.line {
+  stroke-width: 4.5;
+}
+
+/* Small lights that keep running along the finished lines */
+.flow {
+  stroke: #fff;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-dasharray: 0.1 26;
+}
+
+.parcel {
+  visibility: hidden;
+  color: #fff;
+}
+
+.parcel rect {
+  fill: var(--violet);
+  stroke: #fff;
+  stroke-width: 3;
+}
+
+.channel,
+.card,
+.hub {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  background: #fff;
+  box-shadow:
+    0 18px 36px -14px rgba(107, 63, 214, 0.32),
+    0 6px 14px -8px rgba(32, 34, 61, 0.16);
+}
+
+.row1 {
+  top: 18.67%;
+}
+
+.row2 {
+  top: 50%;
+}
+
+.row3 {
+  top: 81.33%;
+}
+
+/* Centred on the ends of the lines; margins, because the animation owns the transform */
+.channel {
+  left: 14.4%;
+  width: 17cqw;
+  height: 17cqw;
+  margin: -8.5cqw 0 0 -8.5cqw;
+  border-radius: 4.6cqw;
+  color: var(--violet);
+}
+
+.channel svg {
+  width: 8cqw;
+  height: 8cqw;
+}
+
+.channel.row2 {
+  color: var(--blue-dark);
+}
+
+.hub {
+  top: 50%;
+  left: 50%;
+  width: 27cqw;
+  height: 27cqw;
+  margin: -13.5cqw 0 0 -13.5cqw;
+  border-radius: 50%;
+}
+
+.hub img {
+  display: block;
+  width: 17.5cqw;
+  height: auto;
+}
+
+.ring {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 50%;
+  border: 0.6cqw solid var(--violet-tint);
+  opacity: 0;
+}
+
+.card {
+  left: 83%;
+  width: 28cqw;
+  height: 23cqw;
+  margin: -11.5cqw 0 0 -14cqw;
+  padding: 4cqw;
+  border-radius: 4.6cqw;
+}
+
+.bars {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.4cqw;
+  width: 100%;
+  height: 100%;
+}
+
+.bars i {
+  flex: 1;
+  border-radius: 1.1cqw;
+  background: linear-gradient(180deg, #8f5bcf, #408ee3);
+  transform-origin: 50% 100%;
+}
+
+.stock {
+  display: grid;
+  gap: 1.9cqw;
+  width: 100%;
+}
+
+.stock div {
+  display: grid;
+  grid-template-columns: 3.9cqw 1fr;
+  align-items: center;
+  gap: 2cqw;
+}
+
+.stock b {
+  display: grid;
+  place-items: center;
+  width: 3.9cqw;
+  height: 3.9cqw;
+  border-radius: 1.2cqw;
+  background: var(--violet);
+  color: #fff;
+}
+
+.stock svg {
+  width: 2.6cqw;
+  height: 2.6cqw;
+}
+
+.stock i {
+  height: 1.7cqw;
+  border-radius: 1cqw;
+  background: var(--violet-soft);
+}
+
+.delivery {
+  display: grid;
+  gap: 1.8cqw;
+  width: 100%;
+}
+
+.delivery span {
+  justify-self: end;
+  line-height: 0;
+  color: var(--violet);
+}
+
+.delivery svg {
+  width: 8.4cqw;
+  height: 8.4cqw;
+}
+
+.delivery i {
+  height: 1.5cqw;
+  overflow: hidden;
+  border-radius: 1cqw;
+  background: var(--violet-soft);
+}
+
+.delivery b {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--text-grad);
+  transform-origin: 0 50%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .flow {
+    animation: flow 1.6s linear infinite;
+  }
+}
+
+@keyframes flow {
+  to {
+    stroke-dashoffset: -26.1;
+  }
+}

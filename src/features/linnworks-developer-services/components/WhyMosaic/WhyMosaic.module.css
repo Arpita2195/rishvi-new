@@ -1,0 +1,115 @@
+.mosaic {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tile {
+  display: flex;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  background: linear-gradient(180deg, var(--light), #fff);
+  transition: translate 0.35s ease, box-shadow 0.35s ease;
+}
+
+.wide {
+  grid-column: span 7;
+  align-items: center;
+  gap: 24px;
+  padding: 36px 32px 36px 44px;
+}
+
+.wide .copy { flex: 1 1 44%; }
+.wide .scene { flex: 1 1 56%; min-width: 0; }
+
+.narrow {
+  grid-column: span 5;
+  flex-direction: column-reverse;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 32px 40px 36px;
+}
+
+.narrow .scene { width: min(100%, 440px); margin-inline: auto; }
+
+.dark {
+  border-color: transparent;
+  background: radial-gradient(90% 120% at 85% 20%, #3f3796, transparent 70%), var(--navy);
+}
+
+.bright {
+  border-color: transparent;
+  background: linear-gradient(120deg, var(--blue-dark), var(--violet) 75%);
+}
+
+.soft { background: linear-gradient(120deg, var(--light), var(--violet-soft)); }
+
+.title {
+  margin: 0 0 12px;
+  color: var(--navy);
+  font-size: clamp(22px, 1.6vw, 28px);
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.text {
+  margin: 0;
+  color: var(--muted);
+  font-size: clamp(16px, 1.05vw, 18px);
+  line-height: 1.65;
+}
+
+.dark .title,
+.bright .title { color: #fff; }
+.dark .text,
+.bright .text { color: rgb(255 255 255 / 0.94); }
+
+@media (hover: hover) {
+  .tile:hover {
+    translate: 0 -4px;
+    box-shadow: 0 18px 36px rgb(32 34 61 / 0.12);
+  }
+}
+
+@media (max-width: 1100px) {
+  .wide,
+  .narrow { grid-column: span 12; }
+
+  .narrow {
+    flex-direction: row;
+    align-items: center;
+    padding: 32px 32px 32px 44px;
+  }
+
+  .narrow .copy { flex: 1 1 44%; }
+  .narrow .scene { flex: 1 1 56%; min-width: 0; }
+}
+
+@media (max-width: 700px) {
+  .mosaic { gap: 16px; }
+
+  .wide,
+  .narrow {
+    flex-direction: column-reverse;
+    align-items: stretch;
+    gap: 20px;
+    padding: 24px 24px 28px;
+    border-radius: 22px;
+  }
+
+  .wide .copy,
+  .narrow .copy,
+  .wide .scene,
+  .narrow .scene { flex: none; }
+
+  .wide .scene { width: min(100%, 360px); margin-inline: auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tile { transition: none; }
+  .tile:hover { translate: none; }
+}

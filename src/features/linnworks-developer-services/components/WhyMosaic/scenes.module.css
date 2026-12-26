@@ -1,0 +1,105 @@
+.svg { display: block; width: 100%; height: auto; overflow: visible; }
+
+/* Shared */
+.tickDisc { fill: var(--violet); }
+.tick { fill: none; stroke: #fff; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.face { fill: #f0bf9c; }
+.neck { fill: #dba27d; }
+
+/* Integrations (on navy) */
+.orbit { fill: none; stroke: #fff; stroke-opacity: 0.09; stroke-dasharray: 2 7; stroke-linecap: round; }
+.port { fill: #fff; fill-opacity: 0.09; stroke: #fff; stroke-opacity: 0.22; }
+.portIcon { fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.cableBed { fill: none; stroke: #fff; stroke-opacity: 0.12; stroke-width: 3; }
+.cable { fill: none; stroke: var(--blue-tint); stroke-width: 3; stroke-dasharray: 1 2; }
+.plug { fill: var(--blue-tint); }
+.hubGlow { fill: #fff; fill-opacity: 0.1; }
+.socket { fill: #fff; stroke: var(--violet); stroke-width: 3; }
+
+/* Automation */
+.belt { fill: #d9d2f0; }
+.roller { fill: #fff; }
+.beltLeg { stroke: #d9d2f0; stroke-width: 6; stroke-linecap: round; }
+.looseDoc { fill: #eceaf4; stroke: #cfcbe0; stroke-width: 1.5; }
+.looseLine { fill: none; stroke: #bdb8d2; stroke-width: 3; stroke-linecap: round; }
+.doc { fill: #fff; stroke: var(--violet-tint); stroke-width: 1.5; }
+.docLine { stroke: var(--blue-tint); stroke-width: 3.4; stroke-linecap: round; }
+.slot { fill: var(--navy); fill-opacity: 0.32; }
+.machineFace { fill: #fff; }
+.machineRing { fill: none; stroke: var(--navy); stroke-width: 4; stroke-dasharray: 1 2; }
+.bolt { fill: var(--violet); }
+.machineLine { stroke: #fff; stroke-opacity: 0.5; stroke-width: 5; stroke-linecap: round; }
+.antenna { stroke: var(--violet-tint); stroke-width: 4; }
+.lamp { fill: var(--violet); }
+
+/* Reporting */
+.window { fill: #fff; stroke: var(--line); stroke-width: 1.5; filter: drop-shadow(0 12px 20px rgb(32 34 61 / 0.09)); }
+.hairline,
+.gridLine { stroke: var(--line); stroke-width: 1.5; }
+.gridLine { stroke-dasharray: 3 6; }
+.dotA { fill: var(--violet-tint); }
+.dotB { fill: var(--blue-tint); }
+.dotC { fill: var(--line); }
+.trend { fill: none; stroke: var(--navy); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 1 2; }
+.trendEnd { fill: #fff; stroke: var(--navy); stroke-width: 3; }
+.ringBed,
+.ring { fill: none; stroke-width: 13; }
+.ringBed { stroke: var(--violet-soft); }
+.ring { stroke: var(--violet); stroke-dasharray: 1 2; }
+.ringCore { fill: var(--light); }
+.meterBed { fill: var(--violet-soft); }
+.meterA { fill: var(--blue); }
+.meterB { fill: var(--violet); }
+
+/* Channels (on the gradient) */
+.roadBed,
+.road { fill: none; stroke: #fff; stroke-width: 3; }
+.roadBed { stroke-opacity: 0.25; }
+.road { stroke-dasharray: 1 2; }
+.stock { fill: #fff; fill-opacity: 0.16; stroke: #fff; stroke-opacity: 0.4; }
+.shelf { stroke: #fff; stroke-width: 4; stroke-linecap: round; }
+.boxTop { fill: #ffe0b8; }
+.boxLeft { fill: #f2b066; }
+.boxRight { fill: #dc9244; }
+.boxTape { fill: none; stroke: #fff; stroke-width: 3; stroke-opacity: 0.8; }
+.shop { fill: #fff; }
+.awning { fill: var(--navy); }
+.awningA { fill: var(--navy); }
+.awningB { fill: var(--blue-tint); }
+.shopDoor { fill: var(--violet-soft); stroke: var(--violet-tint); }
+.shopIcon { fill: none; stroke: var(--violet); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Track record */
+.yearsBed,
+.years { fill: none; stroke-width: 4; stroke-linecap: round; }
+.yearsBed { stroke: #d5cbf3; }
+.years { stroke: var(--violet); stroke-dasharray: 1 2; }
+.year { fill: #fff; stroke: var(--violet); stroke-width: 4; }
+.card { fill: #fff; filter: drop-shadow(0 10px 16px rgb(32 34 61 / 0.1)); }
+.portrait { fill: var(--violet-soft); }
+.lineStrong,
+.lineSoft { stroke-linecap: round; }
+.lineStrong { stroke: var(--navy); stroke-width: 7; }
+.lineSoft { stroke: #d9d2f0; stroke-width: 6; }
+.ribbon { fill: var(--violet-dark); }
+.seal { stroke: #fff; stroke-width: 4; }
+.sealRing { fill: none; stroke: #fff; stroke-opacity: 0.45; stroke-width: 1.5; }
+.sealTick { fill: none; stroke: #fff; stroke-width: 4.6; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Support */
+.halo { fill: var(--violet-soft); }
+.haloRing { fill: none; stroke: var(--violet-tint); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 1 2; }
+.jacket { fill: var(--blue-dark); }
+.shirt { fill: #fff; }
+.hair { fill: #3a2a2e; }
+.brow { fill: none; stroke: #3a2a2e; stroke-width: 1.6; stroke-linecap: round; }
+.eye { fill: #2b2024; }
+.smile { fill: none; stroke: #a65f45; stroke-width: 2; stroke-linecap: round; }
+.headband { fill: none; stroke: var(--navy); stroke-width: 5; }
+.earpiece { fill: var(--navy); }
+.mic { fill: none; stroke: var(--navy); stroke-width: 2.6; }
+.bubble { fill: #fff; stroke: var(--line); stroke-width: 1.5; filter: drop-shadow(0 8px 14px rgb(32 34 61 / 0.1)); }
+.bubbleLine { stroke: #cfc6ee; stroke-width: 6; stroke-linecap: round; }
+.reply { fill: var(--violet); }
+.replyLine { stroke: #fff; stroke-opacity: 0.75; stroke-width: 6; stroke-linecap: round; }
+.shield { fill: var(--blue); stroke: #fff; stroke-width: 4; }

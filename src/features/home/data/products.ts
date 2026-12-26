@@ -8,7 +8,7 @@ export const products: Product[] = [
     tag: 'Logistics AI',
     description:
       'AI-powered shipping and packaging optimisation to improve shipping efficiency and reduce operational costs.',
-    href: routes.hypershipAiUserManualForLinnworks,
+    href: routes.hypershipAi,
     gradient: 'linear-gradient(128deg, #3a72c8 0%, #4a79d1 48%, #6e5ec7 100%)',
     glow: 'rgba(58, 114, 200, 0.36)',
   },

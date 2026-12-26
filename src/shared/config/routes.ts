@@ -53,7 +53,7 @@ export const routes = {
   cookiePolicy: '/cookie-policy/',
   dataProcessingAgreement: '/data-processing-agreement/',
   businessConsultation: '/business-consultation/',
-  hypershipAiUserManualForLinnworks: '/docs/hypership-ai-user-manual-for-linnworks/',
+  hypershipAi: '/linnworks/hypership-ai/',
   linnworksHealthCheckAPracticalChecklist: '/linnworks/linnworks-health-check-a-practical-checklist/',
   marketplaceExpansionWhatToReviewBeforeAddingAnotherChannel:
     '/linnworks/marketplace-expansion-what-to-review-before-adding-another-channel/',

@@ -2,7 +2,6 @@
 .glow { fill: var(--violet-tint); opacity: 0.22; filter: blur(48px); }
 
 /* Boxes and figures: each tone sets the visible faces */
-.top { fill: var(--box-top); }
 .left { fill: var(--box-left); }
 .right { fill: var(--box-right); }
 

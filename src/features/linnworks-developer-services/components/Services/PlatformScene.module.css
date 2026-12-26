@@ -1,0 +1,158 @@
+.scene {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.ground {
+  fill: var(--violet);
+  opacity: 0.16;
+  filter: blur(14px);
+}
+
+.platform {
+  --box-top: #fbfaff;
+  --box-left: #dcd2f6;
+  --box-right: #c6b8ee;
+}
+
+.grid {
+  fill: none;
+  stroke: var(--line);
+}
+
+.contact {
+  fill: var(--navy);
+  opacity: 0.1;
+}
+
+/* From blue at the back to violet at the front */
+.tone0 {
+  --box-top: #6cadf2;
+  --box-left: #458fe3;
+  --box-right: #2f6fc4;
+}
+
+.tone1 {
+  --box-top: #7a9ff0;
+  --box-left: #557fe0;
+  --box-right: #3d60c2;
+}
+
+.tone2 {
+  --box-top: #7f94ee;
+  --box-left: #5c74de;
+  --box-right: #4456bd;
+}
+
+.tone3 {
+  --box-top: #8885ec;
+  --box-left: #6662dc;
+  --box-right: #4c47b8;
+}
+
+.tone4 {
+  --box-top: #9079ea;
+  --box-left: #6d52da;
+  --box-right: #523bb8;
+}
+
+.tone5 {
+  --box-top: #996fe8;
+  --box-left: #7645d6;
+  --box-right: #5a32bd;
+}
+
+.edge,
+.corner {
+  fill: none;
+  stroke: #fff;
+  stroke-linejoin: round;
+}
+
+.edge {
+  stroke-opacity: 0.45;
+  stroke-width: 1.4;
+}
+
+.corner {
+  stroke-opacity: 0.16;
+}
+
+.icon {
+  color: #fff;
+}
+
+.lift {
+  pointer-events: none;
+  transition:
+    translate 0.3s ease,
+    filter 0.3s ease;
+}
+
+.touch {
+  fill: transparent;
+}
+
+.leaders {
+  pointer-events: none;
+}
+
+.leader {
+  fill: none;
+  stroke: var(--violet-tint);
+  stroke-width: 1.5;
+  stroke-dasharray: 1 2;
+  stroke-linejoin: round;
+}
+
+.dot {
+  fill: #fff;
+  stroke: var(--violet);
+  stroke-width: 2;
+}
+
+/* Not on the blocks themselves: their opacity belongs to the scroll animation */
+.leaders > g {
+  transition: opacity 0.3s ease;
+}
+
+/* The other blocks turn paler, but stay solid */
+[data-hovering] :not([data-on]) > .lift {
+  filter: saturate(0.6) brightness(1.16);
+}
+
+[data-hovering] .leaders > g:not([data-on]) {
+  opacity: 0.5;
+}
+
+[data-on] .lift {
+  translate: 0 -10px;
+}
+
+[data-on] > .leader {
+  stroke: var(--violet);
+  stroke-width: 2;
+}
+
+[data-on] > .dot {
+  fill: var(--violet);
+}
+
+@media (max-width: 1099px) {
+  .leaders {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lift,
+  .leaders > g {
+    transition: none;
+  }
+
+  [data-on] .lift {
+    translate: none;
+  }
+}

@@ -20,7 +20,7 @@ interface StepsProps {
 const unbuilt: Record<string, gsap.TweenVars> = {
   fade: { autoAlpha: 0 },
   pop: { autoAlpha: 0, scale: 0.7, transformOrigin: '50% 50%' },
-  draw: { strokeDasharray: '1 2', strokeDashoffset: 1 },
+  draw: { strokeDashoffset: 1.01 },
   growX: { scaleX: 0, transformOrigin: '0% 50%' },
 }
 

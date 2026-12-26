@@ -2,34 +2,38 @@ import { DatabaseBackup, LayoutDashboard, PackageCheck, Plug, Puzzle, Workflow }
 import { RevealSection } from '@/shared/components/ui/RevealSection'
 import { SectionIntro } from '@/shared/components/ui/SectionIntro'
 import { services } from '../../data/content'
+import { PlatformScene } from './PlatformScene'
 import styles from './Services.module.css'
+import { ServicesMotion } from './ServicesMotion'
 
-/** In the order of the services. */
+/** In the order of the services, on their icons and on their blocks. */
 const icons = [Plug, Puzzle, Workflow, DatabaseBackup, LayoutDashboard, PackageCheck]
 
+/** The six services around one platform that is made of six blocks. */
 export function Services() {
   return (
     <RevealSection className={styles.section} aria-labelledby="services-heading">
       <div className="wrap">
         <SectionIntro id="services-heading" kicker={services.kicker} heading={services.heading} centered />
-        <ul className={styles.list}>
-          {services.items.map(({ title, text }, i) => {
-            const Icon = icons[i]
-            return (
-              <li key={title} className={styles.item}>
-                <div className={styles.row} data-motion="reveal" data-delay={(i % 2) * 0.1}>
-                  <span className={styles.tile} aria-hidden="true">
-                    <Icon size={26} strokeWidth={1.7} />
+        <ServicesMotion className={styles.board}>
+          <div className={styles.scene}>
+            <PlatformScene icons={icons} />
+          </div>
+          <ul className={styles.list}>
+            {services.items.map(({ title, text }, i) => {
+              const Icon = icons[i]
+              return (
+                <li key={title} className={styles.item} data-motion="service" data-service={i}>
+                  <span className={styles.icon} data-motion="icon" aria-hidden="true">
+                    <Icon size={23} strokeWidth={1.8} />
                   </span>
-                  <div>
-                    <h3 className={styles.title}>{title}</h3>
-                    <p>{text}</p>
-                  </div>
-                </div>
-              </li>
-            )
-          })}
-        </ul>
+                  <h3 className={styles.title}>{title}</h3>
+                  <p className={styles.text}>{text}</p>
+                </li>
+              )
+            })}
+          </ul>
+        </ServicesMotion>
       </div>
     </RevealSection>
   )

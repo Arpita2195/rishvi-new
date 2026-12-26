@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
-import { Box, Disc, Face, moveTo, Panel, Person, toPixels, toPoints, type Point } from './isometric'
+import { Box, Face, moveTo, toPixels, toPoints, type Point } from '@/shared/components/ui/Isometric'
+import { Disc, Panel, Person } from './isometric'
 import styles from './WhyUsScene.module.css'
 
 /** Platforms are square and sit in a zigzag, joined by straight tracks. */

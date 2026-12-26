@@ -1,0 +1,80 @@
+import type { Job } from '../career.types'
+
+/** The open jobs, exactly as on rishvi.co.uk/career/. An id is also the link to a job: /career/#business-analyst */
+export const jobs: Job[] = [
+  {
+    id: 'dotnet-developer',
+    title: '.NET Developer - Full Stack',
+    responsibilities: [
+      'Design and develop robust, scalable web applications using .NET Core, C#, and modern frontend technologies.',
+      'Collaborate with the team to plan, build, and deploy features and updates to existing applications.',
+      'Contribute to architectural decisions and technology strategies for ongoing and new projects.',
+      'Write clean, maintainable, and testable code while adhering to coding standards and best practices.',
+      'Create and consume RESTful APIs to ensure seamless communication between systems.',
+      'Optimize application performance and scalability for large-scale deployments.',
+      'Troubleshoot, debug, and resolve application issues in a timely manner.',
+      'Participate in code reviews to ensure code quality and knowledge sharing.',
+      'Work closely with designers, product managers, and other developers to deliver high-quality solutions.',
+    ],
+  },
+  {
+    id: 'ecommerce-executive',
+    title: 'Ecommerce Executive',
+    responsibilities: [
+      'Manage and maintain product listings, pricing, and inventory across various e-commerce platforms (e.g., Amazon, eBay, Shopify, etc.).',
+      'Optimize product content, including titles, descriptions, and images, to improve visibility and conversions.',
+      'Monitor daily operations of e-commerce platforms, ensuring accurate order processing and timely fulfillment.',
+      'Analyze sales performance and customer behavior to identify trends and opportunities for growth.',
+      'Coordinate with internal teams, such as marketing and logistics, to ensure seamless operations.',
+      'Conduct regular competitor analysis to identify pricing strategies and market trends.',
+      'Handle customer inquiries, feedback, and issues to ensure a positive shopping experience.',
+      'Implement promotional campaigns, discounts, and offers to drive sales and revenue.',
+      'Stay updated on e-commerce trends and platform updates to maintain a competitive edge.',
+    ],
+  },
+  {
+    id: 'business-development-manager',
+    title: 'Business Development Manager (BDM)',
+    responsibilities: [
+      'Identify and develop new business opportunities through networking, cold calling, and strategic partnerships.',
+      'Build and maintain strong relationships with potential and existing clients to drive long-term business growth.',
+      'Develop and execute sales strategies to achieve revenue targets and expand the customer base.',
+      'Conduct market research to identify new trends, opportunities, and competitor activities.',
+      'Prepare and deliver effective presentations and proposals tailored to client needs.',
+      'Negotiate contracts, pricing, and agreements to secure profitable deals.',
+      'Track sales performance, generate reports, and provide regular updates to management.',
+      'Represent the company at industry events, trade shows, and conferences to build brand awareness.',
+      'Stay up-to-date with industry trends, innovations, and best practices to maintain a competitive edge.',
+    ],
+  },
+  {
+    id: 'business-analyst',
+    title: 'Business Analyst',
+    responsibilities: [
+      'Collaborate with stakeholders to gather, document, and analyze business requirements and processes.',
+      'Translate business needs into detailed functional and technical specifications.',
+      'Conduct gap analysis to identify areas for improvement in existing processes or systems.',
+      'Work closely with development teams to ensure solutions align with business objectives and requirements.',
+      'Create process models, diagrams, and workflows to effectively communicate proposed solutions.',
+      'Conduct user acceptance testing (UAT) and validate that delivered solutions meet requirements.',
+      'Monitor project progress, track milestones, and provide regular status updates to stakeholders.',
+      'Identify risks and propose mitigation strategies to ensure successful project delivery.',
+      'Perform market research and competitor analysis to inform business strategies.',
+    ],
+  },
+  {
+    id: 'frontend-developer',
+    title: 'Frontend Developer - Angular',
+    responsibilities: [
+      'Develop and maintain dynamic, user-friendly web applications using Angular frameworks.',
+      'Create and optimize responsive UI components to ensure seamless user experiences across devices.',
+      'Collaborate with backend developers to integrate APIs and ensure data flow between the frontend and backend.',
+      'Write clean, maintainable, and scalable code following best practices.',
+      'Debug and troubleshoot application issues to ensure smooth functionality.',
+      'Participate in code reviews to ensure high-quality code standards are met.',
+      'Stay updated on emerging technologies and frameworks to continuously improve the product.',
+      'Work closely with UI/UX designers to transform wireframes and prototypes into high-quality user interfaces.',
+      'Optimize application performance to meet fast-loading requirements.',
+    ],
+  },
+]

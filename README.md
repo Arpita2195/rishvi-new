@@ -12,6 +12,7 @@ The Vite homepage in Next.js (App Router) and TypeScript, with the same design a
 - `src/app/` holds the routes, the root layout and the global styles.
 - `src/features/home/` holds the homepage: `HomePage.tsx`, one folder per section in `components/`, and the text and lists in `data/`.
 - `src/features/about/` holds the About Us page in the same way. Its pictures are in `public/about-us/`.
+- `src/features/career/` holds the Career page. Edit the job openings in `data/jobs.ts`.
 - `src/shared/` holds what every page can use: header, footer, button, site settings, routes, animation helpers and design tokens.
 
 Imports go one way: `app` uses `features`, and `features` uses `shared`. Other code imports a feature only through its `index.ts`.
@@ -24,5 +25,7 @@ Imports go one way: `app` uses `features`, and `features` uses `shared`. Other c
 - Links come from `src/shared/config/routes.ts`. Pages that are not built yet open on the live site. When you build one, add it to `builtRoutes`.
 
 ## Before WordPress is switched off
+
+The Career page's Send Message button opens the application form on rishvi.co.uk (`applicationFormUrl` in `src/shared/config/routes.ts`). Give applications a new way in first, or that link will point back to its own page.
 
 Three client logos in `src/features/home/data/clients.ts` still load from rishvi.co.uk: `OrangeLogo_y.svg`, `amrita-logo.svg` and `logo-1.svg`. Copy them to `public/uploads` and update the paths.

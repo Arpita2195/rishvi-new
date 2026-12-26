@@ -1,0 +1,268 @@
+.section {
+  padding: var(--section-space) 0;
+  background: #fff;
+}
+
+.list {
+  display: none;
+}
+
+.panels {
+  display: grid;
+  gap: 14px;
+}
+
+.job {
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 18px 44px -30px rgba(32, 34, 61, 0.22);
+  scroll-margin-top: calc(var(--header-h) + 24px);
+}
+
+.title {
+  color: var(--navy);
+  font-size: 1.2rem;
+  line-height: 1.3;
+}
+
+.toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  padding: 20px 22px;
+  border: 0;
+  border-radius: 20px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.toggle:focus-visible,
+.tab:focus-visible,
+.job:focus-visible {
+  outline: 3px solid var(--violet);
+  outline-offset: 3px;
+}
+
+.chevron {
+  flex-shrink: 0;
+  color: var(--violet);
+  transition: rotate 0.3s ease;
+}
+
+.isOpen .chevron {
+  rotate: 180deg;
+}
+
+.text {
+  padding: 0 22px 24px;
+}
+
+.listTitle {
+  color: var(--violet);
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+.items {
+  display: grid;
+  gap: 13px;
+  list-style: none;
+}
+
+.items li {
+  display: grid;
+  grid-template-columns: 17px minmax(0, 1fr);
+  gap: 13px;
+  max-width: 68ch;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.tick {
+  margin-top: 0.24em;
+  color: var(--violet);
+}
+
+/* Without JavaScript nothing can open, so everything is open and the arrows are gone */
+@media (scripting: none) {
+  .toggle {
+    cursor: default;
+  }
+  .chevron {
+    display: none;
+  }
+}
+
+/* Small screens: an accordion */
+@media (max-width: 960px) and (scripting: enabled) {
+  .fold {
+    display: grid;
+    grid-template-rows: 0fr;
+    visibility: hidden;
+    transition:
+      grid-template-rows 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+      visibility 0.32s;
+  }
+  .text {
+    overflow: hidden;
+    padding-block: 0;
+  }
+  .items {
+    padding-bottom: 24px;
+  }
+  .isOpen .fold {
+    grid-template-rows: 1fr;
+    visibility: visible;
+  }
+}
+
+/* Desktop: the list of jobs beside one panel */
+@media (min-width: 961px) and (scripting: enabled) {
+  .jobs {
+    display: grid;
+    grid-template-columns: minmax(280px, 0.42fr) minmax(0, 1fr);
+    gap: clamp(36px, 4vw, 64px);
+    align-items: start;
+  }
+
+  .list {
+    position: sticky;
+    top: calc(var(--header-h) + 32px);
+    display: grid;
+    grid-auto-rows: 1fr;
+    border-left: 2px solid var(--line);
+  }
+
+  .tab {
+    display: flex;
+    align-items: center;
+    min-height: 78px;
+    padding: 14px 12px 14px 28px;
+    border: 0;
+    background: none;
+    color: var(--navy);
+    font: inherit;
+    font-size: 1.12rem;
+    font-weight: 600;
+    line-height: 1.35;
+    text-align: left;
+    cursor: pointer;
+    transition: color 0.25s ease;
+  }
+
+  .tab + .tab {
+    box-shadow: 0 -1px var(--line);
+  }
+
+  .tab:hover,
+  .tab[aria-selected='true'] {
+    color: var(--violet);
+  }
+
+  .bar {
+    position: absolute;
+    top: 0;
+    left: -2px;
+    width: 4px;
+    height: calc(100% / var(--count));
+    border-radius: 4px;
+    background: var(--text-grad);
+    transform: translateY(calc(var(--active) * 100%));
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* All jobs lie on top of each other, so the panel is always as tall as the longest one */
+  .panels {
+    position: relative;
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    background: #fff;
+    box-shadow: 0 30px 70px -30px rgba(32, 34, 61, 0.18);
+  }
+
+  .job {
+    grid-area: 1 / 1;
+    padding: clamp(34px, 3.2vw, 48px);
+    border: 0;
+    border-radius: 24px;
+    background: none;
+    box-shadow: none;
+    visibility: hidden;
+  }
+
+  .job.isActive {
+    visibility: visible;
+  }
+
+  .title {
+    margin-bottom: 8px;
+    font-size: 1.7rem;
+  }
+
+  .toggle {
+    padding: 0;
+    pointer-events: none;
+  }
+
+  .chevron {
+    display: none;
+  }
+
+  .text {
+    padding: 0;
+  }
+
+  .listTitle {
+    margin-bottom: 24px;
+  }
+}
+
+/* Wide enough for two columns, read from top to bottom. The list is then as tall as the panel */
+@media (min-width: 1240px) and (scripting: enabled) {
+  .list {
+    align-self: stretch;
+  }
+  .items {
+    grid-template-rows: repeat(5, auto);
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: 18px 44px;
+  }
+}
+
+@media (min-width: 961px) and (prefers-reduced-motion: no-preference) {
+  .touched .isActive .title,
+  .touched .isActive .listTitle,
+  .touched .isActive .items li {
+    animation: arrive 0.3s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+  .touched .isActive .items li {
+    animation-delay: calc(var(--n) * 14ms);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar,
+  .fold,
+  .chevron,
+  .tab {
+    transition: none;
+  }
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateX(12px);
+  }
+}

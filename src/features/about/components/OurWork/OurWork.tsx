@@ -1,7 +1,7 @@
+import { RevealSection } from '@/shared/components/ui/RevealSection'
+import { SectionIntro } from '@/shared/components/ui/SectionIntro'
 import { ourWork } from '../../data/content'
 import { videos } from '../../data/videos'
-import { RevealSection } from '../RevealSection'
-import { SectionIntro } from '../SectionIntro'
 import styles from './OurWork.module.css'
 import { VideoCarousel } from './VideoCarousel'
 

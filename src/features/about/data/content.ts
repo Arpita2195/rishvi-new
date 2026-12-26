@@ -1,4 +1,4 @@
-import type { TextItem } from '../about.types'
+import type { TextItem } from '@/shared/types/content'
 
 /** The page's words, exactly as on rishvi.co.uk/about-us/ */
 export const welcome = {

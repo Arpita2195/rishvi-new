@@ -1,5 +1,5 @@
 import { Check } from 'lucide-react'
-import type { TextItem } from '../../about.types'
+import type { TextItem } from '@/shared/types/content'
 import styles from './CheckList.module.css'
 
 export function CheckList({ items }: { items: TextItem[] }) {

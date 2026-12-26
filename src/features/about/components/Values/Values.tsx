@@ -1,7 +1,7 @@
+import { CheckList } from '@/shared/components/ui/CheckList'
+import { RevealSection } from '@/shared/components/ui/RevealSection'
 import { cx } from '@/shared/lib/cx'
 import { values } from '../../data/content'
-import { CheckList } from '../CheckList'
-import { RevealSection } from '../RevealSection'
 import { ValuesStory, ValuesStoryMotion } from '../ValuesStory'
 import styles from './Values.module.css'
 

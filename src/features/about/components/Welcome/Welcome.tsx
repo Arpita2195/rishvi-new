@@ -1,11 +1,11 @@
 import { ArrowRight } from 'lucide-react'
 import { Button } from '@/shared/components/ui/Button'
+import { RevealSection } from '@/shared/components/ui/RevealSection'
+import { SectionIntro } from '@/shared/components/ui/SectionIntro'
 import { site } from '@/shared/config/site'
 import { cx } from '@/shared/lib/cx'
 import { externalLinkProps } from '@/shared/lib/externalLink'
 import { welcome } from '../../data/content'
-import { RevealSection } from '../RevealSection'
-import { SectionIntro } from '../SectionIntro'
 import { OrderScene } from './OrderScene'
 import styles from './Welcome.module.css'
 

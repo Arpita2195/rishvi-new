@@ -1,7 +1,7 @@
+import { RevealSection } from '@/shared/components/ui/RevealSection'
+import { SectionIntro } from '@/shared/components/ui/SectionIntro'
 import { cx } from '@/shared/lib/cx'
 import { partner } from '../../data/content'
-import { RevealSection } from '../RevealSection'
-import { SectionIntro } from '../SectionIntro'
 import styles from './Partner.module.css'
 
 export function Partner() {

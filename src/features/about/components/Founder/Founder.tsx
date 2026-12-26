@@ -1,10 +1,10 @@
 import { Button } from '@/shared/components/ui/Button'
+import { RevealSection } from '@/shared/components/ui/RevealSection'
+import { SectionIntro } from '@/shared/components/ui/SectionIntro'
 import { pageHref, routes } from '@/shared/config/routes'
 import { cx } from '@/shared/lib/cx'
 import { founder } from '../../data/content'
 import { Photo } from '../Photo'
-import { RevealSection } from '../RevealSection'
-import { SectionIntro } from '../SectionIntro'
 import styles from './Founder.module.css'
 
 export function Founder() {

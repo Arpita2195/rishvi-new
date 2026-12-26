@@ -1,8 +1,8 @@
+import { CheckList } from '@/shared/components/ui/CheckList'
+import { RevealSection } from '@/shared/components/ui/RevealSection'
+import { SectionIntro } from '@/shared/components/ui/SectionIntro'
 import { cx } from '@/shared/lib/cx'
 import { whyUs } from '../../data/content'
-import { CheckList } from '../CheckList'
-import { RevealSection } from '../RevealSection'
-import { SectionIntro } from '../SectionIntro'
 import { WhyUsMotion, WhyUsScene } from '../WhyUsScene'
 import styles from './WhyUs.module.css'
 

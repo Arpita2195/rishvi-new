@@ -1,0 +1,29 @@
+.contact { fill: var(--navy); opacity: 0.18; }
+
+.skin { fill: #eebb96; }
+.skinFar,
+.skinShade { fill: #d99f79; }
+.hair { fill: #33262b; }
+.eye { fill: #2b2024; }
+.brow,
+.smile { fill: none; stroke-linecap: round; }
+.brow { stroke: #33262b; stroke-width: 0.9; }
+.smile { stroke: #a65f45; stroke-width: 0.9; }
+
+.shirt { fill: #f4f8ff; }
+.shirtShade { fill: #cfdef3; }
+.strap { fill: none; stroke: #e08a3c; stroke-width: 2.6; stroke-linecap: round; }
+.bag { fill: #f2a154; }
+.bagShade { fill: #e08a3c; }
+
+.sleeve,
+.sleeveFar,
+.leg,
+.legFar { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.sleeve { stroke: #e3edfb; stroke-width: 6.6; }
+.sleeveFar { stroke: #b9cbe6; stroke-width: 6.2; }
+.leg { stroke: #2b3f73; stroke-width: 9; }
+.legFar { stroke: #1f2e58; stroke-width: 8.6; }
+
+.shoe { fill: #fff; }
+.sole { fill: var(--blue); }

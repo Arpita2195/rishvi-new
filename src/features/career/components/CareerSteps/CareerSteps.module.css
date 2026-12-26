@@ -32,19 +32,6 @@
   color: var(--muted);
 }
 
-.contact {
-  fill: var(--navy);
-  opacity: 0.16;
-}
-.body {
-  fill: #5a9fea;
-}
-.bodyShade {
-  fill: var(--blue-dark);
-}
-.head {
-  fill: #f3c9ab;
-}
 .pole {
   fill: var(--navy);
 }
@@ -53,6 +40,7 @@
 }
 
 .climber {
+  overflow: visible;
   position: absolute;
   z-index: 10;
   pointer-events: none;
@@ -61,7 +49,7 @@
 /* Wide screens: a staircase. Every step reaches down to the floor. */
 @media (min-width: 1200px) {
   .stairs {
-    /* The room for the climber is only needed on the right, so it may lie beside the heading */
+    /* The first levels are low, so the heading can sit in the empty space above them */
     margin-top: -56px;
     padding-top: 96px;
     padding-right: 26px;
@@ -150,10 +138,50 @@
     color: var(--violet-tint);
   }
 
+  /* Two small stairs up to the next level. They rise together with it. */
+  .stairway {
+    position: absolute;
+    top: calc(26px - var(--rise));
+    left: calc(100% + 7px - 200% / 7);
+    width: calc(200% / 7);
+    height: var(--rise);
+    clip-path: inset(-20px -20px 0 0);
+  }
+
+  .stairwayInner {
+    position: absolute;
+    inset: 0;
+  }
+
+  .block {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: calc(var(--rise) / 3);
+    background: color-mix(in srgb, var(--step-colour) 50%, #fff);
+  }
+
+  .block:last-child {
+    width: 50%;
+    height: calc(var(--rise) * 2 / 3);
+  }
+
+  .block::before {
+    content: '';
+    position: absolute;
+    inset: auto 0 100%;
+    height: 20px;
+    background: color-mix(in srgb, var(--step-colour) 82%, var(--violet-dark));
+    transform: skewX(-36deg);
+    transform-origin: 0 100%;
+  }
+
+  /* 80 x 120 units; the ground under the person is 112 units from the top */
   .climber {
-    width: 44px;
-    top: calc(96px - 74px + var(--depth) / 2 + 7px);
-    left: calc((100% - 26px) * (1 - 0.5 / var(--steps)) - 14px);
+    width: 80px;
+    top: calc(96px + 16px - 112px);
+    left: calc((100% - 26px) * (1 - 0.5 / var(--steps)) - 40px);
   }
 
   .flag {
@@ -162,6 +190,7 @@
     right: -4px;
     bottom: calc(100% - 14px);
     width: 58px;
+    transform-origin: 50% 100%;
   }
 
   .path {
@@ -203,6 +232,7 @@
   }
 
   .tread,
+  .stairway,
   .mark,
   .flag {
     display: none;
@@ -227,9 +257,9 @@
   }
 
   .climber {
-    left: 0;
+    left: -9px;
     bottom: 12px;
-    width: 40px;
+    width: 58px;
   }
 }
 

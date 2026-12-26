@@ -1,5 +1,6 @@
 import type { CSSProperties } from 'react'
 import type { LucideIcon } from 'lucide-react'
+import { Climber } from './Climber'
 import { CareerStepsMotion } from './CareerStepsMotion'
 import styles from './CareerSteps.module.css'
 
@@ -7,18 +8,6 @@ export interface CareerStep {
   icon: LucideIcon
   title: string
   text: string
-}
-
-/** The person who climbs the stairs (on narrow screens: follows the path). */
-function Climber() {
-  return (
-    <svg className={styles.climber} data-motion="climber" viewBox="0 0 44 74" aria-hidden="true" focusable="false">
-      <ellipse cx="22" cy="67" rx="17" ry="6" className={styles.contact} />
-      <path className={styles.body} d="M9 66 C9 41 10 25 22 25 C34 25 35 41 35 66 C30 72 14 72 9 66Z" />
-      <path className={styles.bodyShade} d="M25 25 C34 27 35 41 35 66 C32 70 28 71 24 71 C29 56 29 38 25 25Z" />
-      <circle cx="22" cy="13" r="11" className={styles.head} />
-    </svg>
-  )
 }
 
 function Flag() {
@@ -42,6 +31,14 @@ export function CareerSteps({ steps }: { steps: readonly CareerStep[] }) {
         {steps.map(({ icon: Icon, title, text }, i) => (
           <li key={title} className={styles.step} data-motion="step" style={{ '--i': i } as CSSProperties}>
             <span className={styles.tread} aria-hidden="true" />
+            {i < steps.length - 1 && (
+              <span className={styles.stairway} aria-hidden="true">
+                <span className={styles.stairwayInner} data-motion="stairway">
+                  <span className={styles.block} />
+                  <span className={styles.block} />
+                </span>
+              </span>
+            )}
             {i === steps.length - 1 && <Flag />}
             <div className={styles.front}>
               <Icon className={styles.mark} strokeWidth={1} aria-hidden="true" />
@@ -55,7 +52,7 @@ export function CareerSteps({ steps }: { steps: readonly CareerStep[] }) {
       <span className={styles.path} aria-hidden="true">
         <span className={styles.pathDone} data-motion="path" />
       </span>
-      <Climber />
+      <Climber className={styles.climber} />
     </CareerStepsMotion>
   )
 }

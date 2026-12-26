@@ -1,0 +1,169 @@
+.scene {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.from {
+  stop-color: var(--blue);
+}
+
+.to {
+  stop-color: var(--violet);
+}
+
+.disc {
+  fill: var(--violet-soft);
+}
+
+.floor {
+  fill: var(--navy);
+  opacity: 0.08;
+}
+
+.screen {
+  fill: #fff;
+  stroke: var(--line);
+  stroke-width: 1.5;
+  filter: drop-shadow(0 16px 22px rgba(32, 34, 61, 0.2));
+}
+
+.bar {
+  fill: var(--navy);
+}
+
+.dot {
+  fill: #7d81ab;
+}
+
+.violet {
+  fill: var(--violet-tint);
+}
+
+.pale {
+  fill: #dad4ee;
+}
+
+.blue {
+  fill: var(--blue-tint);
+}
+
+.page {
+  fill: #fff;
+  stroke: var(--violet-tint);
+  stroke-width: 1.5;
+}
+
+.pageTop {
+  fill: var(--violet-soft);
+}
+
+.pageLine {
+  stroke: #cfc6ee;
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+
+.stem {
+  fill: none;
+  stroke: #4f8f7b;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.leaf {
+  fill: #6fb59d;
+}
+
+.leafDark {
+  fill: #559c85;
+}
+
+.pot {
+  fill: #fff;
+  stroke: var(--line);
+  stroke-width: 1.5;
+}
+
+.sleeve {
+  fill: none;
+  stroke: #408ee3;
+  stroke-width: 24;
+  stroke-linejoin: round;
+}
+
+.cuff {
+  stroke: #fff;
+  stroke-width: 7;
+}
+
+.hand {
+  fill: #c78c65;
+}
+
+.finger {
+  stroke: #c78c65;
+  stroke-width: 7.5;
+  stroke-linecap: round;
+}
+
+.knuckle {
+  fill: none;
+  stroke: #ad744f;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+.desk {
+  fill: #8f78dd;
+}
+
+.leg {
+  stroke: #a996e6;
+  stroke-width: 9;
+  stroke-linecap: round;
+}
+
+.laptop {
+  fill: #dfd8f6;
+  stroke: #cabdf0;
+  stroke-width: 1.5;
+}
+
+.laptopFoot {
+  fill: #b7a6ea;
+}
+
+.logo {
+  fill: #fff;
+}
+
+.mug {
+  fill: var(--blue-tint);
+}
+
+.handle {
+  fill: none;
+  stroke: var(--blue-tint);
+  stroke-width: 4;
+}
+
+.tile {
+  fill: #fff;
+  stroke: var(--line);
+  filter: drop-shadow(0 10px 14px rgba(32, 34, 61, 0.12));
+}
+
+.tileTick {
+  fill: url(#team-tick);
+  stroke: none;
+}
+
+.icon {
+  color: var(--violet);
+}
+
+.iconLight {
+  color: #fff;
+}

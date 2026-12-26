@@ -1,0 +1,46 @@
+.shirt {
+  fill: #fff;
+}
+
+.fold {
+  fill: none;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+
+.eye {
+  fill: #2b2024;
+}
+
+.brow,
+.nose,
+.smile,
+.smileLight,
+.glasses {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.brow {
+  stroke-width: 1.8;
+}
+
+.nose {
+  stroke-width: 1.5;
+}
+
+.smile {
+  stroke: #9c5742;
+  stroke-width: 1.9;
+}
+
+.smileLight {
+  stroke: #f3d9ca;
+  stroke-width: 1.9;
+}
+
+.glasses {
+  stroke: #20223d;
+  stroke-width: 1.7;
+}

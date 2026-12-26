@@ -69,6 +69,7 @@ const builtRoutes: readonly RoutePath[] = [
   routes.aboutUs,
   routes.career,
   routes.linnworksDeveloperServices,
+  routes.hireDeveloper,
 ]
 
 /** Link to a page: inside this app once it is built, on the live site until then. */

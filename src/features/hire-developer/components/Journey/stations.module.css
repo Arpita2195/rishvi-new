@@ -1,0 +1,157 @@
+.station {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.disc {
+  fill: var(--violet-soft);
+  opacity: 0.6;
+}
+
+.card {
+  fill: #fff;
+  stroke: var(--line);
+  stroke-width: 1.5;
+  filter: drop-shadow(0 10px 14px rgba(32, 34, 61, 0.1));
+}
+
+.clip {
+  fill: var(--violet);
+}
+
+.title {
+  fill: var(--navy);
+}
+
+.bar {
+  fill: #cfc6ee;
+}
+
+.box {
+  fill: #fff;
+  stroke: var(--violet-tint);
+  stroke-width: 1.8;
+}
+
+.boxOn,
+.badge {
+  fill: var(--violet);
+}
+
+.tick,
+.badgeTick {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.badge {
+  stroke: #fff;
+  stroke-width: 3;
+}
+
+.badgeTick {
+  stroke-width: 3;
+}
+
+.frame {
+  fill: #fff;
+  filter: drop-shadow(0 8px 12px rgba(32, 34, 61, 0.12));
+}
+
+.ring,
+.way,
+.donut {
+  fill: none;
+  stroke: var(--violet);
+  stroke-dasharray: 1 2;
+}
+
+.ring {
+  stroke-width: 4;
+}
+
+.shadeFold {
+  fill: var(--light);
+}
+
+.fold {
+  stroke: var(--line);
+  stroke-width: 1.5;
+}
+
+.wayBase,
+.way {
+  fill: none;
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+
+.wayBase {
+  stroke: var(--violet-soft);
+}
+
+/* A round end would show as a dot before the line is drawn */
+.way {
+  stroke-linecap: butt;
+}
+
+.stop {
+  fill: #fff;
+  stroke: var(--violet);
+  stroke-width: 4;
+}
+
+.pole {
+  stroke: var(--navy);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+}
+
+.flag {
+  fill: var(--blue);
+}
+
+.head {
+  fill: var(--navy);
+}
+
+.dot {
+  fill: #7d81ab;
+}
+
+.donutBase {
+  fill: none;
+  stroke: var(--violet-soft);
+  stroke-width: 11;
+}
+
+.donut {
+  stroke-width: 11;
+  stroke-dasharray: 0.72 2;
+}
+
+.column {
+  fill: var(--blue-tint);
+}
+
+.columnStrong {
+  fill: var(--blue);
+}
+
+.split {
+  stroke: var(--line);
+  stroke-width: 1.5;
+}
+
+.track {
+  fill: var(--violet-soft);
+}
+
+.progress {
+  fill: var(--violet);
+}

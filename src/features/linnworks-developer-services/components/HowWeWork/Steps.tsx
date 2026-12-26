@@ -1,10 +1,10 @@
 'use client'
 
-import { ChevronDown } from 'lucide-react'
 import { useRef, useState, type ReactNode } from 'react'
 import { gsap, useGSAP } from '@/shared/animation/gsap'
 import { media } from '@/shared/animation/media'
 import { motionTargets } from '@/shared/animation/targets'
+import { Accordion } from '@/shared/components/ui/Accordion'
 import { cx } from '@/shared/lib/cx'
 import type { TextItem } from '@/shared/types/content'
 import styles from './Steps.module.css'
@@ -76,40 +76,14 @@ export function Steps({ steps, drawings }: StepsProps) {
         ))}
       </div>
 
-      <div className={styles.steps}>
-        {steps.map(({ title, text }, i) => {
-          const [number, name] = title.split('. ')
-          const isOpen = i === open
-          return (
-            <div key={title} className={cx(styles.step, isOpen && styles.open)}>
-              <h3>
-                <button
-                  type="button"
-                  id={`work-step-${number}`}
-                  className={styles.button}
-                  aria-expanded={isOpen}
-                  aria-controls={`work-text-${number}`}
-                  // One step is always open, so the open one cannot be closed
-                  aria-disabled={isOpen || undefined}
-                  onClick={() => show(i)}
-                >
-                  <span className={styles.number}>
-                    {number}
-                    <span className={styles.dot}>.</span>
-                  </span>{' '}
-                  {name}
-                  <ChevronDown className={styles.arrow} size={20} strokeWidth={2} aria-hidden="true" />
-                </button>
-              </h3>
-              <div id={`work-text-${number}`} className={styles.text}>
-                <p>
-                  <span>{text}</span>
-                </p>
-              </div>
-            </div>
-          )
-        })}
-      </div>
+      <Accordion
+        id="work-step"
+        className={styles.steps}
+        contentClassName={styles.text}
+        items={steps.map(({ title, text }) => ({ title, content: <p>{text}</p> }))}
+        open={open}
+        onOpen={show}
+      />
     </>
   )
 }

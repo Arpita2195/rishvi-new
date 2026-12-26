@@ -1,0 +1,37 @@
+import type { gsap } from './gsap'
+
+/** How each kind of part starts; it always ends as drawn. */
+const kinds = {
+  /** A line that draws itself; needs pathLength={1} and stroke-dasharray: 1 2. */
+  draw: { strokeDashoffset: 1.01 },
+  /** Appears out of its own centre. */
+  pop: { scale: 0, transformOrigin: '50% 50%' },
+  /** Grows upwards from its foot. */
+  grow: { scaleY: 0, transformOrigin: '50% 100%' },
+  /** Fills from left to right. */
+  fill: { scaleX: 0, transformOrigin: '0% 50%' },
+  /** Moves in from data-x, data-y. */
+  move: {},
+} as const satisfies Record<string, gsap.TweenVars>
+
+const isKind = (name: string | undefined): name is keyof typeof kinds => name !== undefined && name in kinds
+
+/**
+ * Adds the parts of a drawing to a timeline. In the drawing, data-build is how a part comes in,
+ * data-at when and data-span for how long, counted from `start`.
+ */
+export function addParts(timeline: gsap.core.Timeline, drawing: Element, start = 0) {
+  drawing.querySelectorAll<SVGElement>('[data-build]').forEach(part => {
+    const { build, at = '0', span = '0.2', x = '0', y = '0' } = part.dataset
+    if (!isKind(build)) return
+    const duration = Number(span)
+    const time = start + Number(at)
+    if (build === 'move') {
+      timeline.from(part, { x: Number(x), duration }, time)
+      // Up and down softly, so parts follow the curved lines they travel along
+      if (Number(y)) timeline.from(part, { y: Number(y), duration, ease: 'power1.inOut' }, time)
+    } else {
+      timeline.from(part, { ...kinds[build], duration }, time)
+    }
+  })
+}

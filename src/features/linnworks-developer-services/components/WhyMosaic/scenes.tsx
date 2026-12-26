@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 import styles from './scenes.module.css'
 
 /*
- * The six drawings of the mosaic, drawn finished. WhyMosaicMotion builds them on scroll:
+ * The six drawings of the mosaic, drawn finished. WhyMosaicMotion builds them on scroll (see addParts):
  * data-build is how a part comes in, data-at when (0 to 1) and data-span for how long.
  */
 

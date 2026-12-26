@@ -1,0 +1,49 @@
+.folder {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 8px 10px rgba(32, 34, 61, 0.2));
+}
+
+.back {
+  fill: var(--violet-dark);
+}
+
+.front {
+  fill: var(--violet);
+}
+
+.paper {
+  fill: #fff;
+  stroke: var(--line);
+}
+
+.line {
+  stroke: var(--violet-tint);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.pole {
+  stroke: var(--navy);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+
+.flag {
+  fill: var(--blue);
+}
+
+.frame,
+.badge {
+  fill: #fff;
+}
+
+.tick {
+  fill: none;
+  stroke: var(--violet);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}

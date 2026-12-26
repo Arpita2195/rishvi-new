@@ -1,0 +1,31 @@
+.section {
+  padding: var(--section-space) 0;
+  background: var(--light);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1fr);
+  gap: clamp(36px, 5vw, 84px);
+  align-items: center;
+}
+
+.text p {
+  color: var(--muted);
+  font-size: 1.05rem;
+  line-height: 1.75;
+  margin-bottom: 26px;
+  text-wrap: pretty;
+}
+
+.scene {
+  width: min(100%, 600px);
+  margin-inline: auto;
+}
+
+@media (max-width: 960px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+}

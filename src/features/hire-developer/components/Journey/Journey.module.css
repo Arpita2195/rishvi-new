@@ -1,0 +1,186 @@
+.section {
+  padding: var(--section-space) 0;
+  background: #fff;
+}
+
+/* Lets the heading stay on one line */
+.intro > div {
+  max-width: 960px;
+  margin-bottom: 26px;
+}
+
+.intro h2 {
+  margin-bottom: 10px;
+}
+
+.journey {
+  --station-w: min(20.5cqw, 212px);
+  /* The stations are drawn 4:3 */
+  --road-top: calc(var(--station-w) * 0.75 + 18px);
+  --road-h: 52px;
+  --folder-w: 66px;
+  position: relative;
+  container-type: inline-size;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  list-style: none;
+}
+
+/* The station stands on the road, the words are below it */
+.step {
+  text-align: center;
+}
+
+.station {
+  width: var(--station-w);
+  margin: 0 auto calc(var(--road-h) + 30px);
+}
+
+.copy {
+  max-width: 290px;
+  margin: 0 auto;
+  padding: 0 6px;
+}
+
+.title {
+  margin-bottom: 6px;
+  color: var(--navy);
+  font-size: 1.05rem;
+  line-height: 1.35;
+  transition: color 0.3s ease;
+}
+
+.step[data-current] .title {
+  color: var(--violet);
+}
+
+.text {
+  color: var(--muted);
+  font-size: 0.98rem;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.road {
+  position: absolute;
+  top: var(--road-top);
+  right: 0;
+  left: 0;
+  height: var(--road-h);
+}
+
+.road svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.road path {
+  fill: none;
+  stroke-width: 12;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.done {
+  position: absolute;
+  inset: 0;
+}
+
+.road .defs {
+  width: 0;
+  height: 0;
+}
+
+/* Where the journey ends: at the last station. JourneyMotion brings it there */
+.folder {
+  position: absolute;
+  top: calc(var(--road-top) - 15px);
+  left: calc(87.5% - var(--folder-w) / 2);
+  width: var(--folder-w);
+}
+
+/* The road runs down the left side */
+@media (max-width: 960px) {
+  .journey {
+    --folder-w: 52px;
+    --station-w: 176px;
+  }
+
+  .steps {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 26px;
+  }
+
+  .step {
+    display: grid;
+    grid-template-columns: var(--station-w) minmax(0, 1fr);
+    gap: 28px;
+    align-items: center;
+    padding-left: 76px;
+    text-align: left;
+  }
+
+  .station {
+    margin: 0;
+  }
+
+  .copy {
+    max-width: 420px;
+    margin: 0;
+    padding: 0;
+  }
+
+  .road {
+    top: 0;
+    bottom: 0;
+    left: 21px;
+    width: 10px;
+    height: auto;
+    border-radius: 5px;
+    background: var(--violet-soft);
+  }
+
+  .road svg {
+    display: none;
+  }
+
+  .done {
+    border-radius: 5px;
+    background: linear-gradient(var(--blue), var(--violet));
+  }
+
+  .folder {
+    top: auto;
+    bottom: 42px;
+    left: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .journey {
+    --folder-w: 40px;
+    --station-w: 92px;
+  }
+
+  .step {
+    gap: 14px;
+    padding-left: 52px;
+  }
+
+  .road {
+    left: 16px;
+    width: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .title {
+    transition: none;
+  }
+}

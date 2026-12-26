@@ -14,6 +14,7 @@ The Vite homepage in Next.js (App Router) and TypeScript, with the same design a
 - `src/features/about/` holds the About Us page in the same way. Its pictures are in `public/about-us/`.
 - `src/features/career/` holds the Career page. Edit the job openings in `data/jobs.ts`.
 - `src/features/linnworks-developer-services/` holds the Linnworks Developer Services page. Its drawings are SVG components next to their section.
+- `src/features/hire-developer/` holds the Hire Developer page. The people in its drawings come from `components/People`.
 - `src/shared/` holds what every page can use: header, footer, button, site settings, routes, animation helpers and design tokens.
 
 Imports go one way: `app` uses `features`, and `features` uses `shared`. Other code imports a feature only through its `index.ts`.

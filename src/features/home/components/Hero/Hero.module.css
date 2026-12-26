@@ -115,6 +115,23 @@
   color: var(--violet);
 }
 
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+  /* Forced colours remove the gradient, so the text must keep its own colour there */
+  @media (forced-colors: none) {
+    .accent {
+      background: linear-gradient(110deg, var(--grad-blue), var(--grad-purple));
+      /* Each line of text gets the whole gradient */
+      -webkit-box-decoration-break: clone;
+      box-decoration-break: clone;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      /* Room for the tail of the p, which the clipping would cut */
+      padding-bottom: 0.12em;
+    }
+  }
+}
+
 .section .desc {
   color: #4b506a;
   font-size: clamp(1rem, 1.15vw, 1.1rem);

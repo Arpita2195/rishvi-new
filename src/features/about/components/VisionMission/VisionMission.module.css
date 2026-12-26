@@ -22,6 +22,43 @@
   height: 3px;
   background: var(--text-grad);
   transform-origin: left;
+  transition: opacity 0.35s ease;
+}
+
+.highlight {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  display: none;
+  width: 50%;
+  height: 5px;
+  background: var(--text-grad);
+  opacity: 0;
+  transition:
+    opacity 0.35s ease,
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Follows the mouse, see VisionMissionMotion */
+.glow {
+  position: absolute;
+  z-index: -1;
+  top: -260px;
+  left: -260px;
+  display: none;
+  width: 520px;
+  height: 520px;
+  background: radial-gradient(
+    circle,
+    rgba(107, 63, 214, 0.13),
+    rgba(64, 142, 227, 0.08) 45%,
+    transparent 70%
+  );
+  opacity: 0;
+  transform: translate(150px, 120px);
+  transition: opacity 0.35s ease;
+  pointer-events: none;
 }
 
 .divider {
@@ -58,6 +95,90 @@
   line-height: 1.75;
 }
 
+/* Under the mouse a side lights up, its title fills with the gradient and its icon moves once */
+@media (hover: hover) and (pointer: fine) {
+  .column {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+  }
+  .glow,
+  .highlight {
+    display: block;
+  }
+  .column:hover .glow {
+    opacity: 1;
+  }
+  /* The top line gets stronger over the side under the mouse and softer over the other */
+  .panel:has(.column:hover) .accent {
+    opacity: 0.45;
+  }
+  .panel:has(.column:hover) .highlight {
+    opacity: 1;
+  }
+  .panel:has(.column:last-child:hover) .highlight {
+    transform: translateX(100%);
+  }
+  .title {
+    width: fit-content;
+    background:
+      var(--text-grad) 0 0 / 0% 100% no-repeat,
+      linear-gradient(var(--navy), var(--navy));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    transition: background-size 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .column:hover .title {
+    background-size:
+      100% 100%,
+      auto;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .icon,
+  .icon circle {
+    transform-box: view-box;
+    transform-origin: center;
+  }
+  .column:hover .eye {
+    animation: blink 0.5s ease-in-out;
+  }
+  .column:hover .target circle {
+    animation: pulse 0.6s ease-in-out;
+  }
+  /* From the centre of the target outwards */
+  .column:hover .target circle:nth-child(2) {
+    animation-delay: 0.08s;
+  }
+  .column:hover .target circle:nth-child(1) {
+    animation-delay: 0.16s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glow,
+  .accent,
+  .highlight,
+  .title {
+    transition: none;
+  }
+}
+
+@keyframes blink {
+  45%,
+  55% {
+    transform: scaleY(0.1);
+  }
+}
+
+@keyframes pulse {
+  45% {
+    transform: scale(0.78);
+  }
+}
+
 @media (max-width: 819px) {
   .panel {
     grid-template-columns: 1fr;
@@ -68,7 +189,8 @@
   .column + .column {
     position: relative;
   }
-  .divider {
+  .divider,
+  .panel .highlight {
     display: none;
   }
   .column + .column::before {

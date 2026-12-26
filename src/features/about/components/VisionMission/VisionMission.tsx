@@ -1,4 +1,5 @@
 import { Eye, Target } from 'lucide-react'
+import { cx } from '@/shared/lib/cx'
 import { visionMission } from '../../data/content'
 import { RevealSection } from '../RevealSection'
 import { SectionIntro } from '../SectionIntro'
@@ -6,8 +7,8 @@ import styles from './VisionMission.module.css'
 import { VisionMissionMotion } from './VisionMissionMotion'
 
 const columns = [
-  { ...visionMission.vision, Icon: Eye },
-  { ...visionMission.mission, Icon: Target },
+  { ...visionMission.vision, Icon: Eye, motion: styles.eye },
+  { ...visionMission.mission, Icon: Target, motion: styles.target },
 ]
 
 export function VisionMission() {
@@ -22,10 +23,12 @@ export function VisionMission() {
         />
         <VisionMissionMotion className={styles.panel}>
           <span className={styles.accent} data-motion="accent" aria-hidden="true" />
+          <span className={styles.highlight} aria-hidden="true" />
           <span className={styles.divider} data-motion="divider" aria-hidden="true" />
-          {columns.map(({ title, text, Icon }) => (
+          {columns.map(({ title, text, Icon, motion }) => (
             <article key={title} className={styles.column} data-motion="column">
-              <Icon className={styles.icon} size={32} strokeWidth={1.5} aria-hidden="true" />
+              <span className={styles.glow} data-motion="glow" aria-hidden="true" />
+              <Icon className={cx(styles.icon, motion)} size={32} strokeWidth={1.5} aria-hidden="true" />
               <h3 className={styles.title}>{title}</h3>
               <p>{text}</p>
             </article>

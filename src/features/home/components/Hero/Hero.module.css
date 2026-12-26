@@ -29,7 +29,6 @@
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  will-change: transform, opacity;
 }
 
 /* The whole video, uncropped, against the right edge */
@@ -80,7 +79,6 @@
 
 .copy {
   max-width: 540px;
-  will-change: transform, opacity;
 }
 
 .section .kicker {
@@ -220,14 +218,5 @@
   from {
     opacity: 0;
     transform: translateY(18px);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .media,
-  .copy {
-    will-change: auto;
-    transform: none !important;
-    opacity: 1 !important;
   }
 }

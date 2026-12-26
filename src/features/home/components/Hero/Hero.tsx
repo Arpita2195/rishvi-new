@@ -3,11 +3,10 @@ import { Button } from '@/shared/components/ui/Button'
 import { pageHref, routes } from '@/shared/config/routes'
 import { cx } from '@/shared/lib/cx'
 import styles from './Hero.module.css'
-import { HeroMotion } from './HeroMotion'
 
 export function Hero() {
   return (
-    <HeroMotion className={styles.section} aria-label="Introduction">
+    <section className={styles.section} aria-label="Introduction">
       <div className={styles.media} aria-hidden="true">
         <BackgroundVideo
           className={styles.frame}
@@ -36,10 +35,10 @@ export function Hero() {
         </BackgroundVideo>
       </div>
 
-      <div className={styles.overlay} data-motion="overlay" aria-hidden="true" />
+      <div className={styles.overlay} aria-hidden="true" />
 
       <div className={cx('wrap', styles.inner)}>
-        <div className={styles.copy} data-motion="copyParallax">
+        <div className={styles.copy}>
           <p className={styles.kicker}>
             Linnworks Certified Partners
           </p>
@@ -57,6 +56,6 @@ export function Hero() {
           </div>
         </div>
       </div>
-    </HeroMotion>
+    </section>
   )
 }

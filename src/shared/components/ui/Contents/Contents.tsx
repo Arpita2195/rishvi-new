@@ -8,7 +8,7 @@ import styles from './Contents.module.css'
 /** A section counts as the current one once its heading is this far from the top of the window. */
 const READING_LINE = 150
 
-/** Links to the headings of the article. The one being read is marked. */
+/** Links to the headings of the text. The one being read is marked. */
 export function Contents({ headings }: { headings: readonly Heading[] }) {
   const list = useRef<HTMLOListElement>(null)
   const [current, setCurrent] = useState<string>()

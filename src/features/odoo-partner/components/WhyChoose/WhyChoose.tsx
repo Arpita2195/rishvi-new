@@ -1,19 +1,19 @@
 import { Check } from 'lucide-react'
-import { BuildOnScroll } from '@/shared/components/ui/BuildOnScroll'
 import { RevealSection } from '@/shared/components/ui/RevealSection'
 import { SectionIntro } from '@/shared/components/ui/SectionIntro'
 import { cx } from '@/shared/lib/cx'
 import { whyChoose } from '../../data/content'
-import { PlanScene } from './PlanScene'
+import { MeetingScene } from './MeetingScene'
 import styles from './WhyChoose.module.css'
+import { WhyChooseMotion } from './WhyChooseMotion'
 
 export function WhyChoose() {
   return (
     <RevealSection className={styles.section} aria-labelledby="why-choose-heading">
-      <div className={cx('wrap', styles.grid)}>
-        <BuildOnScroll className={styles.scene}>
-          <PlanScene />
-        </BuildOnScroll>
+      <WhyChooseMotion className={cx('wrap', styles.grid)}>
+        <div className={styles.scene} data-motion="scene" aria-hidden="true">
+          <MeetingScene />
+        </div>
         <div>
           <SectionIntro id="why-choose-heading" kicker={whyChoose.kicker} heading={whyChoose.heading} />
           <div data-motion="reveal" data-delay="0.1">
@@ -23,8 +23,8 @@ export function WhyChoose() {
               </p>
             ))}
             <ul className={styles.points}>
-              {whyChoose.points.map(point => (
-                <li key={point} className={styles.point}>
+              {whyChoose.points.map((point, i) => (
+                <li key={point} className={styles.point} data-motion="point" data-point={i}>
                   <span className={styles.tick} aria-hidden="true">
                     <Check size={16} strokeWidth={3} />
                   </span>
@@ -34,7 +34,7 @@ export function WhyChoose() {
             </ul>
           </div>
         </div>
-      </div>
+      </WhyChooseMotion>
     </RevealSection>
   )
 }

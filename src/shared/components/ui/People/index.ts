@@ -1,2 +1,2 @@
-export { Person, people } from './Person'
+export { Head, Person, people } from './Person'
 export { Portrait } from './Portrait'

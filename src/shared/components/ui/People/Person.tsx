@@ -35,20 +35,30 @@ const frontHair: Record<Hair, string> = {
   bun: 'M-23 -1C-27 -24 -16 -37 0 -37C16 -37 27 -24 23 -1C21 -11 16 -18 5 -22C-2 -16 -16 -14 -23 -1Z',
 }
 
-/** A person from the front down to the desk. The middle of the face is at 0,0 and the shoulders end at y 114. */
-export function Person({ look }: { look: Look }) {
-  const { hair, hairColour, face, shade, coat, fold, beard, glasses, lightSmile = beard } = look
+interface HeadProps {
+  look: Look
+  /** From -1 (looks to the left) to 1 (looks to the right). */
+  turn?: number
+}
+
+/** Hair behind the shoulders. Goes under the coat, the Head goes over it. */
+function HairBehind({ hair, hairColour }: Look) {
   return (
-    <g>
+    <>
       {backHair[hair] && <path d={backHair[hair]} fill={hairColour} />}
       {hair === 'bun' && <circle cx="0" cy="-42" r="12" fill={hairColour} />}
-      <path d="M-68 114C-69 68 -45 54 -15 46H15C45 54 69 68 68 114Z" fill={coat} />
-      <path d="M-45 114C-45 100 -43 90 -39 82M45 114C45 100 43 90 39 82" className={styles.fold} stroke={fold} />
-      <path d="M-17 45L0 74L17 45L11 40H-11Z" className={styles.shirt} />
-      <path d="M-17 45L-23 54L-7 78L0 74ZM17 45L23 54L7 78L0 74Z" fill={fold} />
+    </>
+  )
+}
+
+/** Neck and head. The middle of the face is at 0,0. */
+export function Head({ look, turn = 0 }: HeadProps) {
+  const { hair, hairColour, face, shade, beard, glasses, lightSmile = beard } = look
+  return (
+    <>
       <path d="M-11 20H11V46C8 55 -8 55 -11 46Z" fill={shade} />
-      <circle cx="-22.5" cy="3" r="4.6" fill={shade} />
-      <circle cx="22.5" cy="3" r="4.6" fill={shade} />
+      {turn > -0.5 && <circle cx="-22.5" cy="3" r="4.6" fill={shade} />}
+      {turn < 0.5 && <circle cx="22.5" cy="3" r="4.6" fill={shade} />}
       <path d="M-22 -8C-22 -32 22 -32 22 -8V4C22 22 10 32 0 32C-10 32 -22 22 -22 4Z" fill={face} />
       {beard && (
         <path
@@ -57,17 +67,34 @@ export function Person({ look }: { look: Look }) {
         />
       )}
       <path d={frontHair[hair]} fill={hairColour} />
-      <path d="M-14 -5.5C-12 -7.5 -7 -7.5 -5 -5.5M5 -5.5C7 -7.5 12 -7.5 14 -5.5" stroke={hairColour} className={styles.brow} />
-      <circle cx="-9" cy="1" r="2" className={styles.eye} />
-      <circle cx="9" cy="1" r="2" className={styles.eye} />
-      <path d="M0 2C0 6 -2 7.5 1.5 8" stroke={shade} className={styles.nose} />
-      <path d="M-7 16C-3.5 20 3.5 20 7 16" className={lightSmile ? styles.smileLight : styles.smile} />
-      {glasses && (
-        <path
-          d="M-16 -3.5H-3.5V2C-3.5 8 -16 8 -16 2ZM3.5 -3.5H16V2C16 8 3.5 8 3.5 2ZM-3.5 -1H3.5M-16 -2L-22 -3.5M16 -2L22 -3.5"
-          className={styles.glasses}
-        />
-      )}
+      <g transform={turn ? `translate(${turn * 5} 0)` : undefined}>
+        <path d="M-14 -5.5C-12 -7.5 -7 -7.5 -5 -5.5M5 -5.5C7 -7.5 12 -7.5 14 -5.5" stroke={hairColour} className={styles.brow} />
+        <circle cx="-9" cy="1" r="2" className={styles.eye} />
+        <circle cx="9" cy="1" r="2" className={styles.eye} />
+        <path d={turn > 0 ? 'M0 2C0 6 3 7.5 -1 8' : 'M0 2C0 6 -2 7.5 1.5 8'} stroke={shade} className={styles.nose} />
+        <path d="M-7 16C-3.5 20 3.5 20 7 16" className={lightSmile ? styles.smileLight : styles.smile} />
+        {glasses && (
+          <path
+            d={`M-16 -3.5H-3.5V2C-3.5 8 -16 8 -16 2ZM3.5 -3.5H16V2C16 8 3.5 8 3.5 2ZM-3.5 -1H3.5M-16 -2L${-22 - turn * 5} -3.5M16 -2L${22 - turn * 5} -3.5`}
+            className={styles.glasses}
+          />
+        )}
+      </g>
+    </>
+  )
+}
+
+/** A person from the front down to the desk. The middle of the face is at 0,0 and the shoulders end at y 114. */
+export function Person({ look }: { look: Look }) {
+  const { coat, fold } = look
+  return (
+    <g>
+      <HairBehind {...look} />
+      <path d="M-68 114C-69 68 -45 54 -15 46H15C45 54 69 68 68 114Z" fill={coat} />
+      <path d="M-45 114C-45 100 -43 90 -39 82M45 114C45 100 43 90 39 82" className={styles.fold} stroke={fold} />
+      <path d="M-17 45L0 74L17 45L11 40H-11Z" className={styles.shirt} />
+      <path d="M-17 45L-23 54L-7 78L0 74ZM17 45L23 54L7 78L0 74Z" fill={fold} />
+      <Head look={look} />
     </g>
   )
 }

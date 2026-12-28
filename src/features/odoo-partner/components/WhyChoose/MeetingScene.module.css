@@ -1,0 +1,320 @@
+.scene {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.backdrop {
+  fill: #f1edfc;
+}
+
+.floor {
+  fill: var(--navy);
+  opacity: 0.08;
+}
+
+/* Screen */
+
+.frame {
+  fill: #2c2f52;
+  filter: drop-shadow(0 14px 18px rgba(32, 34, 61, 0.18));
+}
+
+.display {
+  fill: #e9e4f9;
+}
+
+.card {
+  fill: #fff;
+  stroke: transparent;
+  stroke-width: 3;
+  transition: stroke 0.25s ease;
+}
+
+.panel[data-on] .card {
+  stroke: var(--violet);
+}
+
+.sheet {
+  fill: var(--light);
+  stroke: var(--violet-tint);
+  stroke-width: 2.5;
+}
+
+.strong,
+.soft,
+.light {
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+
+.strong {
+  stroke: var(--violet-tint);
+}
+
+.soft {
+  stroke: #ddd6f3;
+}
+
+.light {
+  stroke: #fff;
+}
+
+.violet {
+  fill: var(--violet);
+}
+
+.violetTint {
+  fill: var(--violet-tint);
+}
+
+.blue {
+  fill: var(--blue);
+}
+
+.blueDark,
+.ribbon {
+  fill: var(--blue-dark);
+}
+
+.blueTint {
+  fill: var(--blue-tint);
+}
+
+.white {
+  fill: #fff;
+}
+
+.ring {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.45);
+  stroke-width: 1.5;
+}
+
+.tick {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.bubble,
+.pin {
+  fill: var(--violet);
+  stroke: #fff;
+  stroke-width: 3;
+}
+
+.globe {
+  fill: #dcebfc;
+  stroke: var(--blue);
+  stroke-width: 3;
+}
+
+.meridian {
+  fill: none;
+  stroke: var(--blue);
+  stroke-width: 2;
+  opacity: 0.6;
+}
+
+.axis {
+  stroke: #ddd6f3;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.trend,
+.arrow,
+.link {
+  fill: none;
+  stroke: var(--navy);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.trend,
+.link {
+  stroke-dasharray: 1 2;
+}
+
+.link {
+  stroke: var(--violet-tint);
+}
+
+/* People */
+
+.trousers {
+  fill: #2c2f52;
+}
+
+.trouserFold {
+  stroke: #20223d;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+
+.shoe {
+  fill: #20223d;
+}
+
+.shirt {
+  fill: #fff;
+}
+
+.fold,
+.finger,
+.brow,
+.smile {
+  fill: none;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+
+.finger {
+  stroke-width: 1.4;
+}
+
+.brow {
+  stroke-width: 1.8;
+}
+
+.smile {
+  stroke: #5e3522;
+  stroke-width: 1.9;
+}
+
+.eye {
+  fill: #2b2024;
+}
+
+.sleeve {
+  fill: none;
+  stroke-width: 22;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.cuff {
+  stroke: #fff;
+  stroke-width: 5;
+}
+
+.tablet {
+  fill: #dfd8f6;
+  stroke: #a996e6;
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+
+.hairLine {
+  fill: none;
+  stroke: #574148;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+/* Furniture */
+
+.chair {
+  fill: #cfc4f2;
+}
+
+.chairSeat {
+  fill: #b3a3e8;
+}
+
+.pen {
+  stroke: var(--navy);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+}
+
+.chairLine,
+.chairLeg {
+  fill: none;
+  stroke: #b3a3e8;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.chairLeg {
+  stroke: #8f78dd;
+  stroke-width: 6;
+}
+
+.deskTop {
+  fill: #a996e6;
+}
+
+.deskEdge {
+  fill: #8f78dd;
+}
+
+.deskLeg {
+  stroke: #8f78dd;
+  stroke-width: 9;
+  stroke-linecap: round;
+}
+
+.paper {
+  fill: #fff;
+}
+
+.paperLine {
+  stroke: var(--violet-tint);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.laptop {
+  fill: #2c2f52;
+}
+
+.laptopFoot {
+  fill: #dfd8f6;
+}
+
+.laptopScreen {
+  fill: #fff;
+}
+
+.laptopChart {
+  fill: none;
+  stroke: var(--blue);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.mug {
+  fill: var(--blue-tint);
+}
+
+.mugHandle {
+  fill: none;
+  stroke: var(--blue-tint);
+  stroke-width: 3.5;
+}
+
+.stem {
+  fill: none;
+  stroke: #8f78dd;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.leaf {
+  fill: var(--violet-tint);
+}
+
+.leafDark {
+  fill: #8f78dd;
+}
+
+.pot {
+  fill: #dfd8f6;
+}

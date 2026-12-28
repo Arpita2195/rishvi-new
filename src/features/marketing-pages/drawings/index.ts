@@ -30,7 +30,6 @@ import { ShopifyScene } from './ShopifyScene'
 import { BuildingStage, DiscoveryStage, MockupStage, OpenStage, PlanningStage } from './stages'
 import { StoreSetupScene } from './StoreSetupScene'
 import {
-  AdvisersScene,
   AdvisoryScene,
   ErpScene,
   MappingScene,
@@ -38,8 +37,8 @@ import {
   ReadinessScene,
   StuckScene,
   TestingScene,
-  UaeInvoiceScene,
 } from './uae-invoicing'
+import { UaeHubScene, UaeNetworkScene } from './uae-systems'
 import {
   ConsultationScene,
   ExchangeScene,
@@ -128,7 +127,7 @@ export const drawings = {
   ledger: LedgerScene,
   ongoing: OngoingScene,
   jammed: JammedScene,
-  uaeInvoice: UaeInvoiceScene,
+  uaeHub: UaeHubScene,
   stuck: StuckScene,
   readiness: ReadinessScene,
   erp: ErpScene,
@@ -136,7 +135,7 @@ export const drawings = {
   mapping: MappingScene,
   testing: TestingScene,
   advisory: AdvisoryScene,
-  advisers: AdvisersScene,
+  uaeNetwork: UaeNetworkScene,
   ukInvoice: UkInvoiceScene,
   invoicingHub: InvoicingHubScene,
   transition: TransitionScene,

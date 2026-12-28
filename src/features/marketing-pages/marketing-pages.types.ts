@@ -43,6 +43,10 @@ export interface SplitBlock extends Intro {
   /** Points with a title and a text, in place of short ones. */
   items?: readonly TextItem[]
   drawing: DrawingName
+  /** For screen readers, when the drawing shows words or logos. */
+  drawingText?: string
+  /** More room for a drawing with words in it. */
+  wideDrawing?: boolean
   /** The drawing on the left. */
   flip?: boolean
   /** Id of the section, for a button that scrolls to it. */

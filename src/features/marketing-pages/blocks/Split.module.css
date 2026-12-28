@@ -91,6 +91,23 @@
   margin-inline: auto;
 }
 
+.wideDrawing {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.16fr);
+  gap: 44px;
+}
+
+.wideDrawing .drawing {
+  width: min(100%, 700px);
+}
+
+.drawingText {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
 /* Under the banner the drawing begins level with the heading and stays beside a long text */
 .first {
   align-items: start;
@@ -105,7 +122,8 @@
 
 @media (max-width: 960px) {
   .grid,
-  .flip {
+  .flip,
+  .wideDrawing {
     grid-template-columns: minmax(0, 1fr);
     gap: 32px;
   }
@@ -116,6 +134,10 @@
 
   .drawing {
     width: min(100%, 460px);
+  }
+
+  .wideDrawing .drawing {
+    width: min(100%, 620px);
   }
 
   .facts {

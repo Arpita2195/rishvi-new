@@ -2,67 +2,9 @@ import { BellRing, CalendarClock, CircleDollarSign, FileText, FileX2, Landmark, 
 import type { ReactNode } from 'react'
 import { Portrait } from '@/shared/components/ui/People'
 import styles from './drawings.module.css'
-import { Bar, Canvas, Invoice, Page, Somebody, Tick, Tile, Warning } from './flat'
+import { Bar, Canvas, Invoice, Page, Tick, Tile, Warning } from './flat'
 
-// The drawings of the UAE E-Invoicing page, in page order.
-
-/** An invoice goes from the ERP system through the network to the authority, in front of a skyline. */
-export function UaeInvoiceScene() {
-  return (
-    <Canvas w={540} h={400}>
-      <path className={styles.backdrop} d="M16 210C8 84 118 14 278 16C436 18 532 96 526 218C520 326 420 386 264 384C110 382 24 322 16 210Z" />
-      <g className={styles.skyline}>
-        <path d="M58 344V214H88V344ZM96 344V174L128 154V344ZM334 344V178H366V344ZM474 344V232H500V344Z" />
-        <path d="M232 344V250H243V196H253V142H262V88H267V40H271V88H276V142H285V196H295V250H306V344Z" />
-      </g>
-      <g className={styles.skylineBlue}>
-        <path d="M140 344V230H176V344ZM196 344V206A17 17 0 0 1 230 206V344Z" />
-        <path d="M396 344C402 256 420 176 456 138V344ZM456 118H460V344H456Z" />
-      </g>
-      <rect className={styles.desk} x="22" y="344" width="496" height="12" rx="6" />
-
-      <path className={styles.track} d="M170 250H282M282 250H396" />
-      <path className={styles.curve} d="M170 250H396" pathLength={1} data-build="draw" data-at="0" data-span="0.7" />
-
-      {/* The ERP system */}
-      <Page x={20} y={176} w={176} h={138}>
-        <Bar x={14} y={34} w={58} h={9} tone="navy" />
-        {[56, 78, 100].map((y, i) => (
-          <g key={y}>
-            <rect className={i % 2 ? styles.blueSoft : styles.violetSoft} x="12" y={y} width="152" height="17" rx="6" />
-            <Bar x={20} y={y + 5} w={[54, 70, 46][i] ?? 0} tone={i % 2 ? 'blueTint' : 'tint'} />
-            <Bar x={126} y={y + 5} w={28} tone={i % 2 ? 'blue' : 'violet'} />
-          </g>
-        ))}
-      </Page>
-      <rect className={styles.navy} x="92" y="314" width="32" height="30" />
-      <rect className={styles.navy} x="72" y="336" width="72" height="8" rx="4" />
-
-      {/* The network */}
-      <circle className={styles.halo} cx="288" cy="250" r="54" />
-      <rect className={styles.frame} x="250" y="212" width="76" height="76" rx="22" />
-      <Network className={styles.iconLight} x="270" y="232" size={36} strokeWidth={1.9} />
-      <Tick x={324} y={216} at={0.4} />
-
-      {/* The tax authority */}
-      <path className={styles.paper} d="M384 232L450 192L516 232V244H384Z" />
-      <circle className={styles.violet} cx="450" cy="224" r="9" />
-      {[396, 424, 452, 480].map(x => (
-        <rect key={x} className={styles.paper} x={x} y="248" width="20" height="78" rx="3" />
-      ))}
-      <rect className={styles.violet} x="386" y="242" width="128" height="9" rx="3" />
-      <rect className={styles.violet} x="382" y="324" width="136" height="20" rx="4" />
-      <Tick x={510} y={196} at={0.82} />
-
-      <g data-build="move" data-x="-46" data-at="0.05" data-span="0.4">
-        <Invoice x={204} y={218} scale={0.72} />
-      </g>
-      <g data-build="move" data-x="-40" data-at="0.4" data-span="0.4">
-        <Invoice x={336} y={218} scale={0.72} blue />
-      </g>
-    </Canvas>
-  )
-}
+// The drawings of the risks and services on the UAE E-Invoicing page, in page order.
 
 const stops: { icon: LucideIcon; x: number; y: number }[] = [
   { icon: FileX2, x: 90, y: 74 },
@@ -243,34 +185,5 @@ export function AdvisoryScene() {
       </g>
       <Tick x={356} y={108} at={0.7} />
     </Service>
-  )
-}
-
-/** Two of the team at a table, with the systems that they join behind them. */
-export function AdvisersScene() {
-  return (
-    <Canvas w={540} h={400}>
-      <path className={styles.backdrop} d="M20 204C12 84 122 18 276 20C432 22 528 96 522 214C516 322 418 382 266 380C114 378 28 318 20 204Z" />
-      <Page x={120} y={28} w={300} h={178}>
-        <path className={styles.track} d="M64 100H236" />
-        <path className={styles.curve} d="M64 100H236" pathLength={1} data-build="draw" data-at="0" data-span="0.6" />
-        <Tile icon={Server} x={54} y={100} at={0} size={54} blue />
-        <Tile icon={Network} x={150} y={100} at={0.15} size={64} />
-        <Tile icon={Landmark} x={246} y={100} at={0.3} size={54} blue />
-        <Bar x={24} y={40} w={96} h={9} tone="navy" />
-        <Tick x={176} y={70} at={0.5} />
-        <Tick x={270} y={74} at={0.65} />
-      </Page>
-      <Somebody who="noah" x={134} y={240} scale={1.14} />
-      <Somebody who="maya" x={404} y={240} scale={1.14} />
-      <g transform="rotate(-5 270 300)">
-        <Invoice x={226} y={246} scale={1.24} />
-      </g>
-      <rect className={styles.desk} x="14" y="366" width="512" height="14" rx="7" />
-      <path className={styles.sleeve} d="M190 352C212 352 222 338 234 326" stroke="#7b61d9" />
-      <circle cx="238" cy="320" r="11" fill="#8f5b3e" />
-      <path className={styles.sleeve} d="M350 352C330 352 318 338 308 328" stroke="#6b3fd6" />
-      <circle cx="303" cy="323" r="11" fill="#e3ab84" />
-    </Canvas>
   )
 }

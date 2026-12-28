@@ -17,9 +17,10 @@ export const uaeEInvoicing: MarketingPage = {
         'We help companies implement compliant e-Invoicing workflows, integrate ERP systems with Peppol networks, and work with accredited providers to ensure a smooth transition before the 2027 deadline.',
       ],
       button: { label: 'Get UAE e-Invoicing Consultation', href: routes.contactUs },
-      // The words in the picture of the live page
-      facts: ['VAT Validation', 'Invoice Processing', 'Document Archiving', 'Data Synchronization'],
-      drawing: 'uaeInvoice',
+      drawing: 'uaeHub',
+      drawingText:
+        'Rishvi joins Tally, Xero, Shopify, Odoo, IRIS, QuickBooks, Sage and other software, for VAT Validation, Invoice Processing, Document Archiving and Data Synchronization.',
+      wideDrawing: true,
     },
     {
       type: 'road',
@@ -139,7 +140,8 @@ export const uaeEInvoicing: MarketingPage = {
       ],
       note: 'We focus on practical solutions that fit your existing systems and workflows.',
       button: { label: 'Learn More About Us', href: routes.aboutUs },
-      drawing: 'advisers',
+      drawing: 'uaeNetwork',
+      drawingText: 'One system joins accounting, invoices, ERP and people.',
       flip: true,
     },
     { type: 'certification' },

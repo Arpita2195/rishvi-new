@@ -12,10 +12,10 @@ import { Section } from './Section'
 import styles from './Split.module.css'
 import { Ticks } from './Ticks'
 
-export function Split({ kicker, heading, paragraphs = [], points, button, facts, note, items, drawing, flip, anchor, ...place }: SplitBlock & Placement) {
+export function Split({ kicker, heading, paragraphs = [], points, button, facts, note, items, drawing, drawingText, wideDrawing, flip, anchor, ...place }: SplitBlock & Placement) {
   return (
     <Section anchor={anchor} {...place}>
-      <div className={cx(styles.grid, flip && styles.flip, place.first && styles.first)}>
+      <div className={cx(styles.grid, flip && styles.flip, wideDrawing && styles.wideDrawing, place.first && styles.first)}>
         <div>
           <SectionIntro id={place.id} kicker={kicker} heading={heading} />
           <div className={styles.text}>
@@ -39,6 +39,7 @@ export function Split({ kicker, heading, paragraphs = [], points, button, facts,
           )}
         </div>
         <Drawing name={drawing} className={styles.drawing} atOnce={place.first} />
+        {drawingText && <p className={styles.drawingText}>{drawingText}</p>}
       </div>
       {facts && (
         <ul className={styles.facts}>

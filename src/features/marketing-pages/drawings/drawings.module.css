@@ -341,3 +341,53 @@
   stroke: var(--violet);
   stroke-dasharray: 0.72 2;
 }
+
+/* The systems of the UAE E-Invoicing page */
+.ring {
+  fill: #fff;
+  stroke: var(--violet);
+  stroke-width: 5;
+  filter: drop-shadow(0 8px 14px rgba(32, 34, 61, 0.14));
+}
+
+.ringLine {
+  fill: none;
+  stroke: var(--blue);
+  stroke-width: 1.8;
+}
+
+.dashes {
+  fill: none;
+  stroke: #9279da;
+  stroke-width: 2.4;
+  stroke-dasharray: 7 7;
+}
+
+.circuit {
+  fill: none;
+  stroke: var(--violet-tint);
+  stroke-width: 3;
+}
+
+.words {
+  fill: var(--navy);
+  font: 700 16.5px Manrope, sans-serif;
+}
+
+.money {
+  fill: var(--violet);
+  font: 700 21px Sora, sans-serif;
+}
+
+.chip {
+  fill: #fff;
+  font: 700 17px Sora, sans-serif;
+}
+
+.tallOnly { display: none; }
+
+@media (max-width: 600px) {
+  .wideOnly { display: none; }
+  .tallOnly { display: block; }
+  .tallOnly .words { font-size: 14.4px; }
+}

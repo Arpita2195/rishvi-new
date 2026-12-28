@@ -23,11 +23,6 @@ export interface Product {
   glow: string
 }
 
-export interface Testimonial {
-  author: string
-  quote: string
-}
-
 export interface TechnologyCategory {
   name: string
   items: { name: string; logo: string }[]

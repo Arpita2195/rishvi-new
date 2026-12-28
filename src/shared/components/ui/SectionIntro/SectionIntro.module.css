@@ -5,6 +5,10 @@
   line-height: var(--lead-line);
 }
 
+.whole {
+  white-space: nowrap;
+}
+
 .centered {
   max-width: 840px;
   margin: 0 auto 36px;

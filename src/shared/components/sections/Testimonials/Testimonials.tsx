@@ -17,7 +17,7 @@ import { useReducedMotion } from '@/shared/animation/useReducedMotion'
 import { SectionIntro } from '@/shared/components/ui/SectionIntro'
 import { SliderControls } from '@/shared/components/ui/SliderControls'
 import { cx } from '@/shared/lib/cx'
-import { testimonials } from '../../data/testimonials'
+import type { Testimonial } from '@/shared/config/testimonials'
 import { computeFanPose, continuousOffset, wrapIndex } from './fan'
 import styles from './Testimonials.module.css'
 
@@ -52,13 +52,14 @@ function initialsOf(name: string) {
   return (parts[0][0] + parts[1][0]).toUpperCase()
 }
 
-export function Testimonials() {
+/** Reviews of clients as a fan of cards. */
+export function Testimonials({ items }: { items: readonly Testimonial[] }) {
   const sectionRef = useRef<HTMLElement>(null)
   const introRef = useRef<HTMLDivElement>(null)
   const stageRef = useRef<HTMLDivElement>(null)
   const slotRefs = useRef<(HTMLDivElement | null)[]>([])
 
-  const total = testimonials.length
+  const total = items.length
   const [active, setActive] = useState(0)
   const [isDragging, setIsDragging] = useState(false)
   const reducedMotion = useReducedMotion()
@@ -434,7 +435,7 @@ export function Testimonials() {
         onPointerLeave={onPointerLeave}
       >
         <div className={styles.testimonialsDeck}>
-          {testimonials.map(({ author, quote }, idx) => {
+          {items.map(({ author, quote }, idx) => {
             const rel = continuousOffset(idx, active, total)
             const isActive = rel === 0
             const isVisibleSide = Math.abs(rel) === 1 || Math.abs(rel) === 2
@@ -481,7 +482,7 @@ export function Testimonials() {
       <SliderControls
         previousLabel="Previous testimonial"
         nextLabel="Next testimonial"
-        itemLabels={testimonials.map(({ author }) => `Show testimonial from ${author}`)}
+        itemLabels={items.map(({ author }) => `Show testimonial from ${author}`)}
         active={active}
         onMove={stepBy}
         onSelect={goToIndex}

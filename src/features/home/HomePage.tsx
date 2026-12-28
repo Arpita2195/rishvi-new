@@ -1,4 +1,6 @@
 import { Cta } from '@/shared/components/sections/Cta'
+import { Testimonials } from '@/shared/components/sections/Testimonials'
+import { testimonials } from '@/shared/config/testimonials'
 import { AboutUs } from './components/AboutUs'
 import { Certification } from './components/Certification'
 import { ClientsAndStats } from './components/ClientsAndStats'
@@ -9,7 +11,6 @@ import { LinnworksPartner } from './components/LinnworksPartner'
 import { News } from './components/News'
 import { Products } from './components/Products'
 import { Technologies } from './components/Technologies'
-import { Testimonials } from './components/Testimonials'
 
 /** The homepage sections, in page order. The order also sets up the scroll animations correctly. */
 export function HomePage() {
@@ -22,7 +23,7 @@ export function HomePage() {
       <Products />
       <Faq />
       <LinnworksPartner />
-      <Testimonials />
+      <Testimonials items={testimonials} />
       <Technologies />
       <News />
       <Certification />

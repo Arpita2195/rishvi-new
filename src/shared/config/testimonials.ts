@@ -1,4 +1,8 @@
-import type { Testimonial } from '../home.types'
+/** What clients say; shown by the Testimonials section. */
+export interface Testimonial {
+  author: string
+  quote: string
+}
 
 export const testimonials: Testimonial[] = [
   {

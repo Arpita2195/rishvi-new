@@ -1,12 +1,13 @@
 'use client'
 
 import { useRef, type ComponentPropsWithoutRef } from 'react'
+import { playWhenSeen } from '@/shared/animation/build'
 import { gsap, useGSAP } from '@/shared/animation/gsap'
 import { media } from '@/shared/animation/media'
 import { motionTargets } from '@/shared/animation/targets'
 import { leaderPath } from './leader'
 
-/** Builds the platform block by block with the scroll, and lifts the block of the service under the pointer. */
+/** Builds the platform block by block once it is seen, and lifts the block of the service under the pointer. */
 export function ServicesMotion({ children, ...props }: ComponentPropsWithoutRef<'div'>) {
   const root = useRef<HTMLDivElement>(null)
 
@@ -43,9 +44,9 @@ export function ServicesMotion({ children, ...props }: ComponentPropsWithoutRef<
         services.forEach((service, i) => service.toggleAttribute('data-waiting', now < i + 0.6))
 
       const timeline = gsap.timeline({
+        paused: true,
         defaults: { ease: 'none' },
         onUpdate: () => turn(timeline.time()),
-        scrollTrigger: { trigger: scene, start: 'top 80%', end: 'center 54%', scrub: 0.3 },
       })
       blocks.forEach((block, i) => {
         timeline
@@ -55,6 +56,7 @@ export function ServicesMotion({ children, ...props }: ComponentPropsWithoutRef<
           .from(leaders[i], { strokeDashoffset: 1.01, duration: 0.6 }, i + 0.45)
           .from(dots[i], { scale: 0, transformOrigin: '50% 50%', duration: 0.25 }, i + 0.95)
       })
+      playWhenSeen(timeline, scene)
       turn(0)
       return () => services.forEach(service => service.removeAttribute('data-waiting'))
     })

@@ -1,6 +1,6 @@
 import { Image as Picture, List, Plus, Quote, Type } from 'lucide-react'
 import { people, Person } from '@/shared/components/ui/People'
-import styles from './drawings.module.css'
+import { drawingStyles as styles } from '@/shared/components/ui/FlatDrawing'
 
 /** A designer puts a page together from blocks in the editor. */
 export function WordPressScene() {

@@ -99,6 +99,8 @@ The site must look the same on every page, so use the shared parts:
 | Numbered steps or questions that open and close | `Accordion` (the homepage FAQ and the job list have their own) |
 | Illustrated people | `People` |
 | The drawings of the Odoo services | `OdooScenes` |
+| Parts for flat drawings: tiles, bars, windows, boxes | `FlatDrawing` |
+| The icon of a card on the Linnworks pages | `CardIcon` in `features/linnworks`; add the title to its `icons.ts` |
 | Links in an MDX file; a list of links that opens on small screens | `ContentLink`; `FoldBox` |
 | A video that opens over the page | `VideoDialog` with `PlayMark` |
 | A band with numbers | `Stats` (company numbers, or the page's own) |
@@ -117,6 +119,7 @@ When you change one of these, check every page that uses it.
 - Use the ready-made parts first: `RevealSection` for entrances, `BuildOnScroll` for drawings (`BuildOnLoad` at the top of a page; both start with a part already drawn, so no frame is empty), `presets.ts` for the site's timing. Always spread a preset (`{ ...FADE_UP }`), because GSAP changes the object it gets.
 - Simple hover and fade effects are plain CSS.
 - Prefer animating `transform` and `opacity`. No large CSS blur filters; they made the homepage slow. Use gradients.
+- A drawing plays by itself once a small part of it is on the screen (`BuildOnScroll`, `playWhenSeen` in `build.ts`). It does not follow the scroll: a visitor may stop anywhere and must never see it half finished.
 - Nothing may jump or move the layout while it loads or scrolls. Give pictures and frames a fixed size.
 - Do not hold the page in place while someone scrolls. The walking person on the Career page is the one approved exception.
 - `SmoothScroll` (Lenis) runs on every page. Give an element that scrolls by itself `data-lenis-prevent`.
@@ -182,5 +185,5 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
   - **Numbered step lists:** Cascading step entrance with a drawing connector/progress line (`SetupStepsMotion` / `ConfigureStepsMotion`), plus scroll-scrubbed screenshot settle (`scale: 0.96 → 1`).
   - **Tables, media & lightboxes:** Staggered row reveals with a scroll-linked top progress bar (`RowsMotion`), subtle `Drift` parallax on paired/editorial images, `Unveil` wipe reveals on feature media, and native `<dialog>` lightboxes with `data-lenis-prevent`, backdrop/Escape close, focus restore, and soft scale-in animation (`VideoDialog` / `ScreenshotButton` pattern) instead of opening screenshots in a new tab.
   - **Hub/category pages:** One animated SVG scene (`BuildOnEnter`) with subtle continuous `.flow` pulses and ambient `FlowLines` drift.
-  - **Scroll direction (`scrub` vs `once`):** Use `scrub: 0.3` (reversible on scroll up) for visual diagrams, connector/progress lines, and media parallax/wipes (`BuildOnEnter`, `SetupStepsMotion` line, `ConfigureStepsMotion`, `RowsMotion` bar, `Drift`, `Unveil`). Keep readable text, headings, cards, FAQ items, and table rows `once: true` so content never disappears when scrolling back up to re-read.
+  - **Scroll direction (`scrub` vs `once`):** Use `scrub: 0.3` (reversible on scroll up) only for what looks complete at every point: connector/progress lines and media parallax/wipes (`SetupStepsMotion` line, `ConfigureStepsMotion`, `RowsMotion` bar, `Drift`, `Unveil`). Keep drawings, readable text, headings, cards, FAQ items, and table rows `once: true` so content never disappears when scrolling back up to re-read.
   - **Always:** Gate motion behind `media.motion` / `prefers-reduced-motion`, keep content visible without JS, and do not add sections or wording that are not on the live page unless asked.

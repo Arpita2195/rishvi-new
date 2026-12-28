@@ -32,7 +32,7 @@ export function HeroVisualMotion({ className, children }: { className?: string; 
 
         const timeline = gsap.timeline({ paused: true, onComplete: () => card.toggleAttribute('data-built', true) })
         card.querySelectorAll<HTMLElement>('[data-motion]').forEach((part, i) => {
-          timeline.from(part, entrance(part.dataset.motion), i * 0.09)
+          timeline.from(part, entrance(part.dataset.motion), i * 0.05)
         })
         ScrollTrigger.create({ trigger: card, start: ENTER, once: true, onEnter: () => timeline.play() })
 

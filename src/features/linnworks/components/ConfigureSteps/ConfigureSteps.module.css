@@ -80,7 +80,7 @@
   margin-bottom: 12px;
 }
 
-.body > p:not(.label) {
+.body > div > p:not(.label) {
   margin-bottom: 12px;
 }
 
@@ -213,6 +213,85 @@
   }
 }
 
+/* Pictures of a phone: small, beside the words, two steps in a row, or three when each has one picture */
+.phones {
+  max-width: none;
+}
+
+.phones .rail {
+  visibility: hidden;
+}
+
+.phones .list {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.phones .step {
+  gap: 18px;
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: #fff;
+  box-shadow: var(--shadow-card);
+}
+
+.phones .body {
+  display: flex;
+  gap: 16px;
+}
+
+.phones .body > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.phones .shot {
+  flex: 0 0 auto;
+  align-self: start;
+  width: auto;
+  padding: 8px 8px 6px;
+}
+
+.phones .dots {
+  display: none;
+}
+
+.phones .shot img[data-tall] {
+  width: 132px;
+  max-height: none;
+  border-radius: 8px;
+}
+
+.phones .enlarge {
+  justify-content: center;
+}
+
+@media (min-width: 1101px) {
+  .three .list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  /* The number stands above the words, so they keep enough room */
+  .three .step {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .three .number {
+    position: absolute;
+    top: 22px;
+    left: 22px;
+  }
+  .three .body > div {
+    padding-top: 56px;
+  }
+}
+
+@media (max-width: 960px) {
+  .phones .list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 @media (max-width: 600px) {
   .rail {
     display: none;
@@ -220,5 +299,17 @@
   .step {
     grid-template-columns: minmax(0, 1fr);
     gap: 10px;
+  }
+  .phones .step {
+    padding: 18px;
+  }
+  .phones .body {
+    flex-wrap: wrap;
+  }
+  .phones .body > div {
+    flex-basis: 150px;
+  }
+  .phones .shot img[data-tall] {
+    width: 104px;
   }
 }

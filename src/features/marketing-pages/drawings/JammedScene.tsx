@@ -1,6 +1,5 @@
 import { Boxes, FileSpreadsheet, Hourglass, Repeat, Store, TrendingUp, Truck, type LucideIcon } from 'lucide-react'
-import styles from './drawings.module.css'
-import { Canvas, Tile, Warning } from './flat'
+import { drawingStyles as styles, Canvas, Tile, Warning } from '@/shared/components/ui/FlatDrawing'
 
 /** One stop of the workflow for each sign, in their order; the way goes from side to side. */
 const stops: { icon: LucideIcon; x: number; y: number }[] = [

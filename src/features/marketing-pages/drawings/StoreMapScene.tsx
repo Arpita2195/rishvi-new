@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { Awning, Block, Flat, Floor, Front, Side, toPath } from './iso'
-import styles from './drawings.module.css'
+import { drawingStyles as styles } from '@/shared/components/ui/FlatDrawing'
 
 /** Where the leads meet the store, from the middle of the drawing, which is 480 wide. One for each part. */
 export const storeSpots = [

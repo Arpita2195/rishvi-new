@@ -1,7 +1,6 @@
 import { BadgeCheck, Boxes, CalendarClock, ClipboardList, PackageCheck, ShoppingCart, Truck, Video } from 'lucide-react'
 import { Portrait } from '@/shared/components/ui/People'
-import styles from './drawings.module.css'
-import { Bar, Canvas, Page, Somebody, Tick, Tile, Warning } from './flat'
+import { drawingStyles as styles, Bar, Canvas, Page, Somebody, Tick, Tile, Warning } from '@/shared/components/ui/FlatDrawing'
 
 // The drawings of the Linnworks Efficiency Audit.
 

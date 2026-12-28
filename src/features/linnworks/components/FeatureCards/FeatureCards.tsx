@@ -5,7 +5,7 @@ import { cx } from '@/shared/lib/cx'
 import { externalLinkProps } from '@/shared/lib/externalLink'
 import type { Feature, Picture } from '../../linnworks.types'
 import { GlowList, glowStyles } from '../GlowList'
-import { IconPair } from '../IconPair'
+import { CardIcon } from '../CardIcon'
 import styles from './FeatureCards.module.css'
 import { FeatureCardsMotion } from './FeatureCardsMotion'
 import { Unveil } from './Unveil'
@@ -20,7 +20,7 @@ interface Props {
   /** Shows all of the picture, for artwork with words that must not be cut off. */
   wholeImage?: boolean
   tinted?: boolean
-  /** Shows the icon from the live site on every card. */
+  /** Shows the card's icon in place of its number. */
   icons?: boolean
   /** A button under the cards. */
   action?: { label: string; href: string }
@@ -50,7 +50,7 @@ export function FeatureCards({ id, kicker, heading, lead, items, image, wholeIma
                   <span className={glowStyles.glow} data-motion="glow" aria-hidden="true" />
                   <span className={styles.marker} data-motion="marker">
                     {icons ? (
-                      <IconPair name="frame" />
+                      <CardIcon title={title} />
                     ) : (
                       <span className={styles.number} aria-hidden="true">
                         {String(i + 1).padStart(2, '0')}

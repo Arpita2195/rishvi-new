@@ -46,7 +46,7 @@ export function Steps({ steps, drawings }: StepsProps) {
       gsap.matchMedia().add(media.motion, () => {
         const timeline = gsap.timeline({
           defaults: { ease: 'power2.out', duration: 0.3 },
-          scrollTrigger: waits.current ? { trigger: panel.current, start: 'top 70%', once: true } : undefined,
+          scrollTrigger: waits.current ? { trigger: panel.current, start: 'top 90%', once: true } : undefined,
         })
         parts.forEach((part, i) => {
           // data-long: grows during the whole build

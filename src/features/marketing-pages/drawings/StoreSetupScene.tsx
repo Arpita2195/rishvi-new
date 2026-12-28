@@ -1,6 +1,6 @@
 import { MousePointer2 } from 'lucide-react'
 import { people, Person } from '@/shared/components/ui/People'
-import styles from './drawings.module.css'
+import { drawingStyles as styles } from '@/shared/components/ui/FlatDrawing'
 
 /** The shop page takes on the colours and the logo of the brand, while the owner looks on. */
 export function StoreSetupScene() {

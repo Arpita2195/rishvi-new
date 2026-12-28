@@ -1,5 +1,5 @@
 import { Block, Drop, Flat, Front, Phone, TickMark, toPath } from './iso'
-import styles from './drawings.module.css'
+import { drawingStyles as styles } from '@/shared/components/ui/FlatDrawing'
 
 const W = 8
 const D = 6

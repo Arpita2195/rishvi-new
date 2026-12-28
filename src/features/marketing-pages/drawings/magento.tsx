@@ -1,6 +1,5 @@
 import { Contact, CreditCard, FileSpreadsheet, MousePointer2, Package, Plug, Puzzle, ReceiptText, Search, ShoppingCart, Star, Store, Truck, Users, Zap } from 'lucide-react'
-import styles from './drawings.module.css'
-import { Bar, Canvas, Page, Product, Somebody, Tick, Tile } from './flat'
+import { drawingStyles as styles, Bar, Canvas, Page, Product, Somebody, Tick, Tile } from '@/shared/components/ui/FlatDrawing'
 
 // The drawings of the eight Magento benefits, in their order.
 

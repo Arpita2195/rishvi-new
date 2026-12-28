@@ -1,8 +1,7 @@
 import { BellRing, CalendarClock, CircleDollarSign, FileText, FileX2, Landmark, Network, Play, Plug, Scale, ScanSearch, Server, ShieldCheck, type LucideIcon } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { Portrait } from '@/shared/components/ui/People'
-import styles from './drawings.module.css'
-import { Bar, Canvas, Invoice, Page, Tick, Tile, Warning } from './flat'
+import { drawingStyles as styles, Bar, Canvas, Invoice, Page, Tick, Tile, Warning } from '@/shared/components/ui/FlatDrawing'
 
 // The drawings of the risks and services on the UAE E-Invoicing page, in page order.
 

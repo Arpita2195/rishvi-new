@@ -10,6 +10,7 @@ import { HubScene } from './components/CategoryHero/HubScene'
 import { FeatureCards } from './components/FeatureCards'
 import { CategoryFaq } from './components/Questions'
 import { hub } from './data/hub'
+import { serviceDrawings } from './drawings'
 
 /** The main Linnworks page: the services, the partnership and the experience behind them. */
 export function LinnworksPage() {
@@ -19,7 +20,7 @@ export function LinnworksPage() {
     <>
       <Banner title="Linnworks" />
       <CategoryHero content={intro} drawing={<HubScene />} />
-      <CardGrid content={services} cards={cards} icon="frame" more="Learn More" />
+      <CardGrid content={services} cards={cards} drawings={serviceDrawings} more="Learn More" />
       <Partner directional />
       <CategoryFaq content={faq} questions={questions} />
       <RevealSection aria-labelledby="experience-heading">

@@ -1,5 +1,5 @@
 import { Awning, Block, Drop, Floor, Front, Phone, Screen, TickMark } from './iso'
-import styles from './drawings.module.css'
+import { drawingStyles as styles } from '@/shared/components/ui/FlatDrawing'
 
 /** A shop front grows out of a browser window, with the checkout on the phone in front. */
 export function ShopifyScene() {

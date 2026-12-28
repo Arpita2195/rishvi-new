@@ -1,4 +1,4 @@
-import type { gsap } from './gsap'
+import { gsap, ScrollTrigger } from './gsap'
 
 /** How each kind of part starts; it always ends as drawn. */
 const kinds = {
@@ -37,4 +37,17 @@ export function addParts(timeline: gsap.core.Timeline, drawing: Element, start =
       timeline.from(part, { ...kinds[build], duration }, time)
     }
   })
+}
+
+/**
+ * Plays a paused timeline once, as soon as a fifth of the drawing is on the screen. It takes a fixed, short
+ * time and does not follow the scroll, so a visitor who stops there never sees a half-finished drawing.
+ */
+export function playWhenSeen(timeline: gsap.core.Timeline, drawing: Element, { from = 0, duration = 0.8 } = {}) {
+  const run = gsap.fromTo(
+    timeline,
+    { progress: from },
+    { progress: 1, duration, ease: 'power1.inOut', paused: true, immediateRender: true },
+  )
+  ScrollTrigger.create({ trigger: drawing, start: 'clamp(20% bottom)', once: true, onEnter: () => run.play() })
 }

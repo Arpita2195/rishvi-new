@@ -5,8 +5,8 @@ type Target = gsap.TweenTarget
 /** Clears what a finished reveal leaves behind, so CSS hover effects keep working. */
 export const CLEAR_REVEAL = 'transform,opacity,visibility'
 
-/** Entrances start as the element enters the lower tenth of the screen, so the eye catches the motion. */
-export const ENTER = 'top 90%'
+/** Entrances start as soon as the element comes in at the bottom, so nothing is seen waiting. */
+export const ENTER = 'top 96%'
 
 /** The site's entrance: a short, small fade up. Always spread it: GSAP writes into the object it gets. */
 export const FADE_UP = {

@@ -1,8 +1,7 @@
 import { ArrowUp, Bug, FileText, PenTool, Plug, Search, ShoppingBag, SlidersHorizontal, Wrench } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { Portrait } from '@/shared/components/ui/People'
-import styles from './drawings.module.css'
-import { Canvas, Tick, Tile } from './flat'
+import { drawingStyles as styles, Canvas, Tick, Tile } from '@/shared/components/ui/FlatDrawing'
 
 // The small drawings of the WordPress services.
 

@@ -1,8 +1,7 @@
 import { Calculator, ClipboardCheck, FileCheck2, FileText, Link2, MessagesSquare, Send, ShieldCheck, ShoppingCart, Zap } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { Portrait } from '@/shared/components/ui/People'
-import styles from './drawings.module.css'
-import { Area, Bar, Canvas, Invoice, Page, Somebody, Tick, Tile } from './flat'
+import { drawingStyles as styles, Area, Bar, Canvas, Invoice, Page, Somebody, Tick, Tile } from '@/shared/components/ui/FlatDrawing'
 
 // The drawings of the UK E-Invoicing page, in page order.
 

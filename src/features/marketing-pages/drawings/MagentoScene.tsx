@@ -1,5 +1,5 @@
 import { Awning, Block, Drop, Floor, Front, Side, toPath } from './iso'
-import styles from './drawings.module.css'
+import { drawingStyles as styles } from '@/shared/components/ui/FlatDrawing'
 
 const shelves = [0.3, 1.75, 3.2, 4.65]
 const goods = ['violet', 'blue', 'violetTint', 'blueTint', 'blue', 'violet', 'blueTint', 'violetTint', 'violet', 'blueTint', 'blue', 'violet', 'violetTint', 'blue', 'violet', 'blueTint'] as const

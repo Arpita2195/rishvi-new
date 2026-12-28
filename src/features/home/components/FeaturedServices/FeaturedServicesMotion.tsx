@@ -36,7 +36,7 @@ export function FeaturedServicesMotion({ children, ...props }: ComponentPropsWit
         gsap
           .timeline({
             defaults: { ease: 'none' },
-            scrollTrigger: { trigger: stage, start: 'top 96%', end: 'top 60%', scrub: 0.3 },
+            scrollTrigger: { trigger: stage, start: 'top 96%', end: 'top 80%', scrub: 0.3 },
           })
           .to(arcLine, { strokeDashoffset: 0, duration: 1 }, 0)
           .from(

@@ -24,8 +24,8 @@ export function BuildOnEnter({ children }: { children: ReactNode }) {
         onComplete: () => drawing.toggleAttribute('data-built', true),
       })
       addParts(timeline, drawing)
-      // The parts are timed in short units; this makes the whole drawing take about two seconds
-      timeline.timeScale(0.55)
+      // The parts are timed in short units; this makes the whole drawing take about one second
+      timeline.timeScale(1.1)
       // The trigger only starts it: a timeline tied to the trigger stops half way when the page
       // is measured again while it plays
       ScrollTrigger.create({ trigger: drawing, start: ENTER, once: true, onEnter: () => timeline.play() })

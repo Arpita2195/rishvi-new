@@ -14,7 +14,7 @@ export function CustomScriptsPage() {
     <>
       <Banner title="Custom Scripts" trail={[{ label: 'Linnworks', href: routes.linnworks }]} />
       <CategoryHero content={customScripts.intro} drawing={<QueryScene />} />
-      <CardGrid content={customScripts.apps} cards={scriptCards} icon="frame" />
+      <CardGrid content={customScripts.apps} cards={scriptCards} />
       <ScriptsAbout
         about={{ ...customScripts.about, paragraphs: [customScripts.about.text] }}
         strengths={customScripts.strengths}

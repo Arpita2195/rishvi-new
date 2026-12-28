@@ -1,5 +1,5 @@
 import { Awning, Block, Drop, Flat, Floor, Front, type Tone } from './iso'
-import styles from './drawings.module.css'
+import { drawingStyles as styles } from '@/shared/components/ui/FlatDrawing'
 
 /** The blocks of the shop, from the back to the front and from the ground up. */
 const wall: readonly (readonly [x: number, z: number, w: number, tone: Tone])[] = [

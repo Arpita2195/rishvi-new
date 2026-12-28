@@ -1,5 +1,5 @@
 import { Awning, Block, Drop, Floor, Front, Side, TickMark, toPath } from './iso'
-import styles from './drawings.module.css'
+import { drawingStyles as styles } from '@/shared/components/ui/FlatDrawing'
 
 const FLOORS = 4
 const X = 2.2

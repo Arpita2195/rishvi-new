@@ -1,5 +1,5 @@
 import { Code, Store } from 'lucide-react'
-import styles from './drawings.module.css'
+import { drawingStyles as styles } from '@/shared/components/ui/FlatDrawing'
 
 /** The setup goes from step to step, and at its end the shop is open. */
 export function WizardScene() {

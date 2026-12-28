@@ -1,12 +1,12 @@
 'use client'
 
 import { useRef, type ReactNode } from 'react'
-import { addParts } from '@/shared/animation/build'
+import { addParts, playWhenSeen } from '@/shared/animation/build'
 import { gsap, useGSAP } from '@/shared/animation/gsap'
 import { media } from '@/shared/animation/media'
 import { landed } from './flight'
 
-/** With the scroll the message is written, flies over as a paper plane and gets its tick. */
+/** Once it is seen, the message is written, flies over as a paper plane and gets its tick. */
 export function MessageMotion({ className, children }: { className?: string; children: ReactNode }) {
   const root = useRef<HTMLDivElement>(null)
 
@@ -32,12 +32,10 @@ export function MessageMotion({ className, children }: { className?: string; chi
         trail.setAttribute('stroke-dashoffset', String(1.01 - flight.done))
       }
 
-      const timeline = gsap.timeline({
-        defaults: { ease: 'none' },
-        scrollTrigger: { trigger: scene, start: 'clamp(top 80%)', end: 'center 50%', scrub: 0.4 },
-      })
+      const timeline = gsap.timeline({ paused: true, defaults: { ease: 'none' } })
       addParts(timeline, scene)
       timeline.to(flight, { done: 1, duration: 0.5, ease: 'sine.inOut', onUpdate: place }, 0.32)
+      playWhenSeen(timeline, scene, { duration: 0.9 })
       place()
 
       return () => {

@@ -3,7 +3,7 @@ import { SectionIntro } from '@/shared/components/ui/SectionIntro'
 import { Button } from '@/shared/components/ui/Button'
 import { cx } from '@/shared/lib/cx'
 import { externalLinkProps } from '@/shared/lib/externalLink'
-import type { Step } from '../../linnworks.types'
+import type { Picture, Step } from '../../linnworks.types'
 import { Blocks } from '../Topics/Blocks'
 import styles from './ConfigureSteps.module.css'
 import { ConfigureStepsMotion } from './ConfigureStepsMotion'
@@ -20,13 +20,21 @@ interface Props {
   plain?: boolean
 }
 
-/** The setup, step by step, with the screenshots. */
+const isPhone = ({ height, width }: Picture) => height > width
+
+const pictures = ({ image, blocks = [] }: Step) => [...(image ? [image] : []), ...blocks.flatMap(block => ('image' in block ? [block.image] : []))]
+
+/** The setup, step by step, with the screenshots. Pictures of a phone stand beside the words, two or three steps in a row. */
 export function ConfigureSteps({ kicker, heading, lead, steps, installUrl, plain }: Props) {
+  const shown = steps.flatMap(pictures)
+  const phones = shown.length > 0 && shown.every(isPhone)
+  const single = steps.every(step => pictures(step).length < 2)
+
   return (
     <RevealSection className={cx(!plain && styles.section)} aria-labelledby="configure-heading">
       <div className="wrap">
         <SectionIntro id="configure-heading" kicker={kicker} heading={heading} lead={lead} centered />
-        <ConfigureStepsMotion className={styles.track}>
+        <ConfigureStepsMotion className={cx(styles.track, phones && styles.phones, phones && single && styles.three)}>
           <span className={styles.rail} aria-hidden="true">
             <span className={styles.fill} data-motion="fill" />
           </span>
@@ -37,9 +45,11 @@ export function ConfigureSteps({ kicker, heading, lead, steps, installUrl, plain
                   {i + 1}
                 </span>
                 <div className={styles.body} data-motion="reveal-right">
-                  <p className={styles.label}>Step {i + 1}</p>
-                  <h3>{title}</h3>
-                  {text && <p>{text}</p>}
+                  <div>
+                    <p className={styles.label}>Step {i + 1}</p>
+                    <h3>{title}</h3>
+                    {text && <p>{text}</p>}
+                  </div>
                   {/* Wide screenshots are small here, so each opens in an in-page lightbox */}
                   {image && <ScreenshotButton image={image} label={`Step ${i + 1}: ${title}`} />}
                   {blocks && <Blocks blocks={blocks} label={`Step ${i + 1}: ${title}`} />}

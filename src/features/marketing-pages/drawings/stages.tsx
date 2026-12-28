@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { moveTo } from '@/shared/components/ui/Isometric'
 import { Awning, Block, Drop, Flat, Front, Side, toPath } from './iso'
-import styles from './drawings.module.css'
+import { drawingStyles as styles } from '@/shared/components/ui/FlatDrawing'
 
 const SIDE = 4.2
 

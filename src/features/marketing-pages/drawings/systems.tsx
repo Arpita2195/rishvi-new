@@ -1,8 +1,7 @@
 import { Calculator, Cog } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { Portrait } from '@/shared/components/ui/People'
-import styles from './drawings.module.css'
-import { Bar, Invoice } from './flat'
+import { drawingStyles as styles, Bar, Invoice } from '@/shared/components/ui/FlatDrawing'
 
 // Pictures of the live E-Invoicing pages, drawn in our style with the same parts, words and lines.
 

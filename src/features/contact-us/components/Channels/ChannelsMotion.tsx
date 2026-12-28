@@ -17,8 +17,8 @@ export function ChannelsMotion({ className, children }: { className?: string; ch
       all('drawing').forEach((drawing, i) => {
         const timeline = gsap.timeline({
           defaults: { ease: 'power2.out' },
-          delay: 0.2 + i * 0.18,
-          scrollTrigger: { trigger: drawing, start: 'top 92%', once: true },
+          delay: i * 0.1,
+          scrollTrigger: { trigger: drawing, start: 'top 96%', once: true },
         })
         addParts(timeline, drawing)
 
@@ -26,7 +26,7 @@ export function ChannelsMotion({ className, children }: { className?: string; ch
         if (!phone) return
         timeline.to(phone, {
           keyframes: { rotation: [0, -7, 6, -5, 4, -2, 0] },
-          duration: 0.9,
+          duration: 0.7,
           ease: 'sine.inOut',
           transformOrigin: '50% 60%',
         })

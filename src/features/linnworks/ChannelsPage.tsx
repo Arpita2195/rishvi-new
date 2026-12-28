@@ -14,7 +14,7 @@ export function ChannelsPage() {
     <>
       <Banner title="Channel Integrations" trail={[{ label: 'Linnworks', href: routes.linnworks }]} />
       <CategoryHero content={channelHub.intro} drawing={<ChannelScene />} />
-      <CardGrid content={channelHub.apps} cards={channelCards} icon="frame" />
+      <CardGrid content={channelHub.apps} cards={channelCards} />
       <ScriptsAbout about={channelHub.about} strengths={channelHub.strengths} />
       <CategoryFaq content={channelHub.faq} questions={channelHub.questions} prefix="" />
       <Cta />

@@ -1,6 +1,5 @@
 import { Blocks, CircleCheck, CreditCard, Headset, MousePointer2, PackageCheck, Palette, Share2, Truck } from 'lucide-react'
-import styles from './drawings.module.css'
-import { Bar, Canvas, Page, Product, ShopFront, Somebody, Tick, Tile } from './flat'
+import { drawingStyles as styles, Bar, Canvas, Page, Product, ShopFront, Somebody, Tick, Tile } from '@/shared/components/ui/FlatDrawing'
 
 // The drawings of the six WooCommerce services and of the features, in page order.
 

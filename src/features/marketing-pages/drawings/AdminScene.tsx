@@ -1,7 +1,6 @@
 import { Lock, Puzzle, Star, TicketPercent, Zap } from 'lucide-react'
 import { Portrait } from '@/shared/components/ui/People'
-import styles from './drawings.module.css'
-import { Area } from './flat'
+import { drawingStyles as styles, Area } from '@/shared/components/ui/FlatDrawing'
 
 /** The admin of a shop, with one area for each of the eight points and in their order. */
 export function AdminScene() {

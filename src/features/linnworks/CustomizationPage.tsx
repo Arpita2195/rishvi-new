@@ -14,7 +14,7 @@ export function CustomizationPage() {
     <>
       <Banner title="Customization Apps" trail={[{ label: 'Linnworks', href: routes.linnworks }]} />
       <CategoryHero content={customizationHub.intro} drawing={<AppsScene />} />
-      <CardGrid content={customizationHub.apps} cards={customizationCards} icon="frame" />
+      <CardGrid content={customizationHub.apps} cards={customizationCards} />
       <ScriptsAbout about={customizationHub.about} strengths={customizationHub.strengths} />
       <CategoryFaq content={customizationHub.faq} questions={customizationHub.questions} prefix="" />
       <Cta />

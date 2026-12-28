@@ -1,8 +1,7 @@
 import { AppWindow, Bot, Calculator, FileText, Headset, Landmark, PackageCheck, Plug, Plus, Printer, Settings, ShoppingCart, Sparkles, Store, Truck, Warehouse, Zap } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { Portrait } from '@/shared/components/ui/People'
-import styles from './drawings.module.css'
-import { Bar, Canvas, Page, Tick, Tile } from './flat'
+import { drawingStyles as styles, Bar, Canvas, Page, Tick, Tile } from '@/shared/components/ui/FlatDrawing'
 
 // The small drawings of the Linnworks services, in page order.
 

@@ -14,7 +14,7 @@ export function OnScreenPage() {
     <>
       <Banner title="On Screen Automation" trail={[{ label: 'Linnworks', href: routes.linnworks }]} />
       <CategoryHero content={onScreenHub.intro} drawing={<ScreenScene />} />
-      <CardGrid content={onScreenHub.apps} cards={onScreenCards} icon="frame" />
+      <CardGrid content={onScreenHub.apps} cards={onScreenCards} />
       <ScriptsAbout about={onScreenHub.about} strengths={onScreenHub.strengths} />
       <CategoryFaq content={onScreenHub.faq} questions={onScreenHub.questions} />
       <Cta />

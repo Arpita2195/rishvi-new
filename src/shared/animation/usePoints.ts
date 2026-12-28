@@ -1,5 +1,5 @@
 import type { RefObject } from 'react'
-import { addParts } from './build'
+import { addParts, playWhenSeen } from './build'
 import { gsap, useGSAP } from './gsap'
 import { media } from './media'
 import { motionTargets } from './targets'
@@ -9,7 +9,7 @@ const LIT_AT = 0.4
 
 /**
  * Joins a drawing (data-motion="scene") to a list of points (data-motion="point", with data-point as number).
- * With the scroll the drawing builds up, one unit of time per point, and a point waits (data-waiting) until
+ * The drawing builds up once when it is seen, one unit of time per point, and a point waits (data-waiting) until
  * its part is there. With the mouse on a point, everything with the same data-point gets data-on.
  */
 export function usePoints(
@@ -30,12 +30,13 @@ export function usePoints(
         points.forEach((point, i) => point.toggleAttribute('data-waiting', now < i + LIT_AT))
 
       const timeline = gsap.timeline({
+        paused: true,
         defaults: { ease: 'none' },
         onUpdate: () => light(timeline.time()),
-        scrollTrigger: { trigger: scene, start: 'clamp(top 78%)', end: 'center 60%', scrub: 0.3 },
       })
       addParts(timeline, scene)
       addMore?.(timeline, one)
+      playWhenSeen(timeline, scene)
       light(0)
       return () => points.forEach(point => point.removeAttribute('data-waiting'))
     })

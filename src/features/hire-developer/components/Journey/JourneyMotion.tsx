@@ -1,7 +1,7 @@
 'use client'
 
 import { useRef, type ReactNode } from 'react'
-import { addParts } from '@/shared/animation/build'
+import { addParts, HEAD_START, playWhenSeen } from '@/shared/animation/build'
 import { gsap, useGSAP } from '@/shared/animation/gsap'
 import { media } from '@/shared/animation/media'
 import { motionTargets } from '@/shared/animation/targets'
@@ -10,7 +10,7 @@ import { roadY } from './road'
 /** Time from one station to the next; the way takes 1, the rest is for the station. */
 const LEG = 1.7
 
-/** The folder travels along the road with the scroll, and every station builds when it gets there. */
+/** The folder travels along the road with the scroll, and leaves something at every station. The stations themselves are built as soon as they are seen. */
 export function JourneyMotion({ className, children }: { className?: string; children: ReactNode }) {
   const root = useRef<HTMLDivElement>(null)
 
@@ -69,7 +69,9 @@ export function JourneyMotion({ className, children }: { className?: string; chi
       steps.forEach((step, i) => {
         const start = i * LEG
         timeline.to(trip, { at: i + 0.5, duration: 1, ease: 'sine.inOut' }, start)
-        addParts(timeline, step, start + 0.6)
+        const station = gsap.timeline({ paused: true, defaults: { ease: 'none' } })
+        addParts(station, step)
+        playWhenSeen(station, step.querySelector('svg') ?? step, { from: HEAD_START })
         const part = added.find(({ dataset }) => Number(dataset.order) === i)
         if (part) timeline.from(part, { scale: 0, transformOrigin: '50% 100%', duration: 0.35 }, start + 1.2)
       })

@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { Box, Face, moveTo, toPixels, type Point } from '@/shared/components/ui/Isometric'
-import styles from './drawings.module.css'
+import { drawingStyles as styles } from '@/shared/components/ui/FlatDrawing'
 
 type Spot = readonly [x: number, y: number, z: number]
 type Size = readonly [width: number, depth: number, height: number]

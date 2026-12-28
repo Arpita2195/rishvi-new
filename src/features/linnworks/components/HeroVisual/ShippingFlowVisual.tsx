@@ -1,3 +1,4 @@
+import { Package } from 'lucide-react'
 import type { AppPageData } from '../../linnworks.types'
 import base from './HeroVisual.module.css'
 import { HeroVisualMotion } from './HeroVisualMotion'
@@ -31,8 +32,15 @@ export function ShippingFlowVisual({ page }: { page: AppPageData }) {
   return (
     <HeroVisualMotion className={base.frame}>
       <div className={base.card}>
-        <div className={`${base.node} ${base.title}`} data-motion="node">
-          Linnworks Order
+        <div className={base.node} data-motion="node">
+          <span className={base.nodeIcon}>
+            <Package size={18} strokeWidth={2} />
+          </span>
+          <span className={base.nodeBody}>
+            <span className={base.nodeMeta}>Order</span>
+            <span className={base.title}>Linnworks Order</span>
+          </span>
+          <span className={base.statusDot} />
         </div>
         <Connector />
         <div className={styles.label} data-motion="node">
@@ -51,7 +59,7 @@ export function ShippingFlowVisual({ page }: { page: AppPageData }) {
           {statuses(page).map(status => (
             <li key={status} className={base.pill} data-motion="row">
               <CheckMark />
-              {status}
+              <span className={base.pillText}>{status}</span>
             </li>
           ))}
         </ul>

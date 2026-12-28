@@ -7,6 +7,23 @@
   margin-bottom: 14px;
 }
 
+.codeWrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.codeIcon {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: var(--light);
+  border: 1px solid var(--line);
+  color: var(--violet);
+}
+
 .code {
   font-size: var(--title-small);
 }
@@ -31,18 +48,36 @@
 }
 
 .chip {
-  padding: 5px 12px;
-  border: 1px solid var(--blue-tint);
-  border-radius: 999px;
-  color: var(--blue-dark);
-  font-size: 0.82rem;
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--light);
+  color: var(--violet-dark);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.78rem;
   font-weight: 600;
 }
 
-.table {
+.tableWrap {
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: var(--radius-small);
+}
+
+.tableHead {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
+  gap: 14px;
+  padding: 8px 16px;
+  background: var(--navy);
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.table {
   list-style: none;
 }
 

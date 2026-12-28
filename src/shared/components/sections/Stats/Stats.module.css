@@ -6,9 +6,19 @@
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
   gap: 32px;
   align-items: start;
+}
+
+/* On the coloured band the heading is white and its label a white pill */
+.intro [data-motion='heading'] {
+  color: #fff;
+}
+
+.intro [data-motion='reveal'] {
+  border-color: #fff;
+  background: #fff;
 }
 
 .item {
@@ -56,6 +66,10 @@
   .grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 32px 20px;
+  }
+  /* The last of an odd number stands in the middle */
+  .item:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
   }
   .icon {
     width: 46px;

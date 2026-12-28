@@ -1,0 +1,1 @@
+export { OdooPartnerPage } from './OdooPartnerPage'

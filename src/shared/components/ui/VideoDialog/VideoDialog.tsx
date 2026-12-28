@@ -2,7 +2,7 @@
 
 import { X } from 'lucide-react'
 import { useEffect, useRef } from 'react'
-import styles from './OurWork.module.css'
+import styles from './VideoDialog.module.css'
 
 interface VideoDialogProps {
   youtubeId: string

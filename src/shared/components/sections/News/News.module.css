@@ -164,6 +164,14 @@
   transition: color 0.25s ease;
 }
 
+.date {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
 .arrow {
   transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }

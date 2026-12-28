@@ -1,0 +1,37 @@
+import { Quote } from 'lucide-react'
+import { BuildOnScroll } from '@/shared/components/ui/BuildOnScroll'
+import { Button } from '@/shared/components/ui/Button'
+import { RevealSection } from '@/shared/components/ui/RevealSection'
+import { SectionIntro } from '@/shared/components/ui/SectionIntro'
+import { pageHref, routes } from '@/shared/config/routes'
+import { cx } from '@/shared/lib/cx'
+import { intro } from '../../data/content'
+import styles from './Intro.module.css'
+import { ModulesScene } from './ModulesScene'
+
+export function Intro() {
+  return (
+    <RevealSection className={styles.section} aria-labelledby="intro-heading">
+      <div className={cx('wrap', styles.grid)}>
+        <div>
+          <SectionIntro id="intro-heading" kicker={intro.kicker} heading={intro.heading} />
+          <div data-motion="reveal" data-delay="0.1">
+            {intro.paragraphs.map(text => (
+              <p key={text} className={styles.text}>
+                {text}
+              </p>
+            ))}
+            <blockquote className={styles.quote}>
+              <Quote className={styles.mark} size={22} fill="currentColor" strokeWidth={0} aria-hidden="true" />
+              {intro.quote}
+            </blockquote>
+            <Button href={pageHref(routes.contactUs)}>{intro.button}</Button>
+          </div>
+        </div>
+        <BuildOnScroll className={styles.scene}>
+          <ModulesScene />
+        </BuildOnScroll>
+      </div>
+    </RevealSection>
+  )
+}

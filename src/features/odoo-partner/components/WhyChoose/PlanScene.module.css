@@ -1,0 +1,120 @@
+.scene {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.from {
+  stop-color: var(--blue);
+}
+
+.to {
+  stop-color: var(--violet);
+}
+
+.disc {
+  fill: var(--violet-soft);
+}
+
+.floor {
+  fill: var(--navy);
+  opacity: 0.08;
+}
+
+.board {
+  fill: #fff;
+  stroke: var(--line);
+  stroke-width: 1.5;
+  filter: drop-shadow(0 14px 18px rgba(32, 34, 61, 0.14));
+}
+
+.title {
+  stroke: #dad4ee;
+  stroke-width: 7;
+  stroke-linecap: round;
+}
+
+.routeBack,
+.route {
+  fill: none;
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+
+.routeBack {
+  stroke: var(--violet-soft);
+}
+
+.route {
+  stroke: url(#plan-route);
+  stroke-dasharray: 1 2;
+}
+
+.step {
+  fill: #fff;
+  stroke: var(--violet-tint);
+  stroke-width: 3;
+}
+
+.done {
+  fill: var(--blue-dark);
+}
+
+.doneViolet {
+  fill: var(--violet);
+}
+
+.tick {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 3.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.desk {
+  fill: #8f78dd;
+}
+
+.leg {
+  stroke: #a996e6;
+  stroke-width: 9;
+  stroke-linecap: round;
+}
+
+.laptop {
+  fill: #dfd8f6;
+  stroke: #cabdf0;
+  stroke-width: 1.5;
+}
+
+.laptopFoot {
+  fill: #b7a6ea;
+}
+
+.logo {
+  fill: #fff;
+}
+
+.sheet {
+  fill: #fff;
+  stroke: #cabdf0;
+  stroke-width: 1.5;
+}
+
+.sheetLine {
+  stroke: var(--violet-tint);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.cup {
+  fill: var(--blue-tint);
+}
+
+.cupHandle {
+  fill: none;
+  stroke: var(--blue-tint);
+  stroke-width: 4;
+}

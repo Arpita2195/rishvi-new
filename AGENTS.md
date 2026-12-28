@@ -91,6 +91,10 @@ The site must look the same on every page, so use the shared parts:
 | Slider arrows and lines | `SliderControls` |
 | Numbered steps or questions that open and close | `Accordion` (the homepage FAQ and the job list have their own) |
 | Illustrated people | `People` |
+| A video that opens over the page | `VideoDialog` with `PlayMark` |
+| A band with numbers | `Stats` (company numbers, or the page's own) |
+| The questions of an inner page | `Faq` |
+| Article cards | `News` |
 | Cards | `--radius-card` or `--radius-small` with `--shadow-card`; under the mouse `--lift` with `--shadow-raised` |
 
 When you change one of these, check every page that uses it.

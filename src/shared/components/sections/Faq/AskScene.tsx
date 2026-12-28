@@ -2,13 +2,18 @@ import { cx } from '@/shared/lib/cx'
 import { people, Person } from '@/shared/components/ui/People'
 import styles from './AskScene.module.css'
 
+interface AskSceneProps {
+  who: keyof typeof people
+  answers: number
+}
+
 /** Someone with a question. Each time an answer opens, the question mark turns into a tick. */
-export function AskScene({ answers }: { answers: number }) {
+export function AskScene({ who, answers }: AskSceneProps) {
   return (
     <svg className={styles.scene} viewBox="0 0 400 300" focusable="false">
       <circle className={styles.disc} cx="180" cy="160" r="132" />
       <g transform="translate(160 142) scale(1.18)">
-        <Person look={people.noah} />
+        <Person look={people[who]} />
       </g>
       <path className={styles.desk} d="M20 277H380" />
       <path className={styles.handle} d="M322 248H327A7 7 0 0 1 327 262H322" />

@@ -23,13 +23,6 @@ export interface Product {
   glow: string
 }
 
-export interface NewsItem {
-  title: string
-  excerpt: string
-  href: RoutePath
-  bannerLines: string[]
-}
-
 export interface Testimonial {
   author: string
   quote: string

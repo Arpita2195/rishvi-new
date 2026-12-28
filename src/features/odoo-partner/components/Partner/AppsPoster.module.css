@@ -1,0 +1,29 @@
+.poster {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+}
+
+.from {
+  stop-color: #2c2f57;
+}
+
+.to {
+  stop-color: var(--violet-dark);
+}
+
+.app {
+  fill: #fff;
+  opacity: 0.12;
+}
+
+.appBlue {
+  fill: var(--blue-tint);
+  opacity: 0.24;
+}
+
+.icon {
+  color: #fff;
+  opacity: 0.75;
+}

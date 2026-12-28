@@ -1,0 +1,37 @@
+.disc {
+  fill: #e6defa;
+}
+
+.white {
+  fill: #fff;
+}
+
+.navy {
+  fill: var(--navy);
+}
+
+.violet {
+  fill: var(--violet);
+}
+
+.violetTint {
+  fill: var(--violet-tint);
+}
+
+.blue {
+  fill: var(--blue);
+}
+
+.blueLine,
+.navyLine,
+.blueRing {
+  fill: none;
+  stroke: var(--blue);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.navyLine {
+  stroke: var(--navy);
+}

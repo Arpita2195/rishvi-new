@@ -1,7 +1,12 @@
 import { routes } from '@/shared/config/routes'
-import type { NewsItem } from '../home.types'
+import type { NewsItem } from '@/shared/components/sections/News'
 
-/** bannerLines is the text on the thumbnail; its last line is bold. */
+export const newsIntro = {
+  kicker: 'Our Latest Update',
+  heading: 'Read Our Latest News',
+  lead: 'Stay updated with the latest news and insights from our industry and beyond.',
+}
+
 export const news: NewsItem[] = [
   {
     title: 'Linnworks Health Check: A Practical Checklist',

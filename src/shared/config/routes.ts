@@ -59,6 +59,18 @@ export const routes = {
     '/linnworks/marketplace-expansion-what-to-review-before-adding-another-channel/',
   buildingManagementReportingAroundLinnworksData:
     '/linnworks/building-management-reporting-around-linnworks-data/',
+  docsOdooImplementation: '/docs/odoo-implementation/',
+  docsOdooCustomization: '/docs/odoo-customization/',
+  docsOdooIntegration: '/docs/odoo-integration/',
+  docsOdooMigration: '/docs/odoo-migration/',
+  docsOdooTrainingSupport: '/docs/odoo-training-support/',
+  docsOdooConsulting: '/docs/odoo-consulting/',
+  howToManageManufacturingOperationsEfficientlyUsingOdooMrp:
+    '/odoo/how-to-manage-manufacturing-operations-efficiently-using-odoo-mrp/',
+  howToAutomateYourSalesFunnelInOdooCrmUsingEmailWorkflows:
+    '/odoo/how-to-automate-your-sales-funnel-in-odoo-crm-using-email-workflows/',
+  howToConnectOdooErpWithPowerBiForAdvancedBusinessAnalytics:
+    '/odoo/how-to-connect-odoo-erp-with-power-bi-for-advanced-business-analytics/',
 } as const
 
 export type RoutePath = (typeof routes)[keyof typeof routes]
@@ -70,6 +82,7 @@ const builtRoutes: readonly RoutePath[] = [
   routes.career,
   routes.linnworksDeveloperServices,
   routes.hireDeveloper,
+  routes.odooPartner,
   routes.contactUs,
 ]
 

@@ -103,6 +103,10 @@
   line-height: 1.6;
 }
 
+.plain .content {
+  padding-left: 0;
+}
+
 @media (hover: hover) {
   .button:hover {
     color: var(--violet);

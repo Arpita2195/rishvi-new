@@ -3,7 +3,7 @@
 import { useRef, type ComponentPropsWithoutRef } from 'react'
 import { gsap, useGSAP } from '@/shared/animation/gsap'
 import { media } from '@/shared/animation/media'
-import { ENTER, FADE_UP } from '@/shared/animation/presets'
+import { ENTER, FADE_UP, introReveal } from '@/shared/animation/presets'
 import { motionTargets } from '@/shared/animation/targets'
 
 export function StatsMotion({ children, ...props }: ComponentPropsWithoutRef<'section'>) {
@@ -11,8 +11,11 @@ export function StatsMotion({ children, ...props }: ComponentPropsWithoutRef<'se
 
   useGSAP(() => {
     const { all } = motionTargets(root)
+    const intro = all('intro')[0]
 
     gsap.matchMedia().add(media.motion, () => {
+      if (intro) introReveal(intro)
+
       // Staggered entrance and count-up
       const timeline = gsap
         .timeline({ scrollTrigger: { trigger: root.current, start: ENTER, once: true } })

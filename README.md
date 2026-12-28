@@ -15,6 +15,7 @@ The Vite homepage in Next.js (App Router) and TypeScript, with the same design a
 - `src/features/career/` holds the Career page. Edit the job openings in `data/jobs.ts`.
 - `src/features/linnworks-developer-services/` holds the Linnworks Developer Services page. Its drawings are SVG components next to their section.
 - `src/features/hire-developer/` holds the Hire Developer page.
+- `src/features/odoo-partner/` holds the Odoo Partner page.
 - `src/features/contact-us/` holds the Contact Us page.
 - `src/shared/` holds what every page can use: header, footer, button, site settings, routes, animation helpers and design tokens.
 

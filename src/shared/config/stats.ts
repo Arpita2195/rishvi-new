@@ -1,4 +1,4 @@
-export type StatIconName = 'projects' | 'specialists' | 'clients' | 'solutions'
+export type StatIconName = 'projects' | 'specialists' | 'clients' | 'solutions' | 'industries'
 
 export interface Stat {
   value: number

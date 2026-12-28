@@ -1,10 +1,7 @@
-import { RevealSection } from '@/shared/components/ui/RevealSection'
-import { SectionIntro } from '@/shared/components/ui/SectionIntro'
+import { Faq as FaqSection } from '@/shared/components/sections/Faq'
 import { pageHref, routes } from '@/shared/config/routes'
-import { cx } from '@/shared/lib/cx'
 import { faq, questions, type Question } from '../../data/content'
 import styles from './Faq.module.css'
-import { Questions } from './Questions'
 
 function Answer({ text, link, after, points }: Question) {
   return (
@@ -12,7 +9,7 @@ function Answer({ text, link, after, points }: Question) {
       {text && (
         <p>
           {text}
-          {link && <a href={pageHref(routes.contactUs)}>{link}</a>}
+          {link && <a className={styles.link} href={pageHref(routes.contactUs)}>{link}</a>}
           {after}
         </p>
       )}
@@ -29,13 +26,10 @@ function Answer({ text, link, after, points }: Question) {
 
 export function Faq() {
   return (
-    <RevealSection className={styles.section} aria-labelledby="faq-heading">
-      <div className={cx('wrap', styles.grid)}>
-        <div className={styles.intro}>
-          <SectionIntro id="faq-heading" kicker={faq.kicker} heading={faq.heading} lead={faq.lead} />
-        </div>
-        <Questions items={questions.map(item => ({ title: item.title, content: <Answer {...item} /> }))} />
-      </div>
-    </RevealSection>
+    <FaqSection
+      intro={faq}
+      who="noah"
+      items={questions.map(item => ({ title: item.title, content: <Answer {...item} /> }))}
+    />
   )
 }

@@ -1,12 +1,13 @@
 import { Button } from '@/shared/components/ui/Button'
-import { BuildOnScroll } from '@/shared/components/ui/BuildOnScroll'
 import { RevealSection } from '@/shared/components/ui/RevealSection'
 import { SectionIntro } from '@/shared/components/ui/SectionIntro'
 import { externalLinkProps } from '@/shared/lib/externalLink'
 import { locations, offices } from '../../data/content'
 import styles from './Locations.module.css'
-import { MapBox } from './MapBox'
-import { MapDrawing } from './MapDrawing'
+
+/** The Google map with the live page's settings. */
+const mapUrl = (place: string) =>
+  `https://maps.google.com/maps?q=${encodeURIComponent(place)}&t=m&z=8&output=embed&iwloc=near`
 
 export function Locations() {
   return (
@@ -14,13 +15,9 @@ export function Locations() {
       <div className="wrap">
         <SectionIntro id="locations-heading" kicker={locations.kicker} heading={locations.heading} centered />
         <div className={styles.cards}>
-          {offices.map(({ drawing, country, city, address, directions, place, search = place }) => (
-            <article key={drawing} className={styles.card}>
-              <MapBox place={place} search={search} city={city} directions={directions}>
-                <BuildOnScroll className={styles.drawing}>
-                  <MapDrawing town={drawing} />
-                </BuildOnScroll>
-              </MapBox>
+          {offices.map(({ country, city, address, directions, place }) => (
+            <article key={city} className={styles.card}>
+              <iframe className={styles.map} src={mapUrl(place)} title={place} loading="lazy" allowFullScreen />
               <div className={styles.copy}>
                 <div>
                   <p className={styles.country}>{country}</p>

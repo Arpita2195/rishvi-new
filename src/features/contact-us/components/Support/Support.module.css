@@ -1,10 +1,11 @@
 .section {
+  --text-size: 18px;
   background: #fff;
 }
 
 .top {
   display: grid;
-  grid-template-columns: minmax(0, 0.62fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 0.56fr) minmax(0, 1fr);
   gap: clamp(32px, 5vw, 76px);
   align-items: center;
   margin-bottom: 20px;
@@ -21,19 +22,23 @@
 }
 
 .section p {
-  font-size: 0.98rem;
-  line-height: 1.6;
+  color: var(--navy);
+  font-size: var(--text-size);
+  font-weight: 500;
+  line-height: 1.55;
   text-wrap: pretty;
 }
 
 .section p:global(.pill) {
+  color: var(--violet);
   font-size: 0.8rem;
+  font-weight: 600;
   line-height: 1.65;
 }
 
 .section strong {
   color: var(--navy);
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .ticket {
@@ -49,7 +54,7 @@
 
 .ticket a {
   color: var(--violet);
-  font-weight: 600;
+  font-weight: 700;
   text-decoration: underline;
   text-decoration-color: var(--violet-tint);
   text-underline-offset: 3px;
@@ -71,7 +76,7 @@
 
 .notes {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.16fr) minmax(0, 0.62fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(24px, 3vw, 44px);
 }
 
@@ -92,6 +97,9 @@
 }
 
 @media (max-width: 600px) {
+  .section {
+    --text-size: 17px;
+  }
   .ticket {
     grid-template-columns: minmax(0, 1fr);
     gap: 12px;

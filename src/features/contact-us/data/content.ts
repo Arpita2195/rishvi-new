@@ -139,19 +139,16 @@ export const locations = {
 }
 
 export interface Office {
-  drawing: 'london' | 'ahmedabad'
   country: string
   city: string
   address: string
   directions: string
-  /** Title of the Google map, and what it looks for unless there is a `search`. */
+  /** What the Google map looks for; also its title. */
   place: string
-  search?: string
 }
 
 export const offices: Office[] = [
   {
-    drawing: 'london',
     country: 'UK',
     city: 'London',
     address: 'Suite 1, 1st Floor, 730 Romford Road, London, E12 6BT, United Kingdom',
@@ -159,13 +156,10 @@ export const offices: Office[] = [
     place: 'Suite 1, 1st Floor, 730 Romford Road, London E12 6BT',
   },
   {
-    drawing: 'ahmedabad',
     country: 'India',
     city: 'Ahemdabad',
     address: 'Office No.612, Sun Gravitas, Near Shyamal Cross Road, Satellite, Ahmedabad - 380015',
     directions: 'https://maps.app.goo.gl/z3dGYpugXAQC14Tx9',
     place: 'Office No.612,Sun Gravitas,Near Shyamal Cross Road,Satellite, Ahmedabad, 380015',
-    // With the full address Google shows several places
-    search: 'Sun Gravitas, Shyamal Cross Road, Satellite, Ahmedabad 380015',
   },
 ]

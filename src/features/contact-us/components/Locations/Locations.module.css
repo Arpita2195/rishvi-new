@@ -30,9 +30,12 @@
   }
 }
 
-.drawing {
-  position: absolute;
-  inset: 0;
+.map {
+  display: block;
+  width: 100%;
+  height: 320px;
+  border: 0;
+  background: var(--violet-soft);
 }
 
 .copy {
@@ -46,8 +49,9 @@
 
 .country {
   color: var(--violet);
-  font-size: 0.92rem;
-  font-weight: 600;
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1.5;
 }
 
 .city {
@@ -74,6 +78,9 @@
 }
 
 @media (max-width: 760px) {
+  .map {
+    height: 260px;
+  }
   .cards {
     grid-template-columns: minmax(0, 1fr);
   }

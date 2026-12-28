@@ -10,23 +10,24 @@
 .table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.98rem;
-  line-height: 1.5;
+  font-size: var(--text-size);
+  font-weight: 500;
+  line-height: 1.45;
   text-align: left;
 }
 
 .table thead th {
-  padding: 12px 18px;
+  padding: 12px 14px;
   background: var(--violet-soft);
   color: var(--navy);
-  font-size: 0.9rem;
-  font-weight: 600;
+  font-size: var(--text-size);
+  font-weight: 700;
 }
 
 .table tbody :is(th, td) {
-  padding: 8px 18px;
+  padding: 10px 14px;
   border-top: 1px solid var(--line);
-  color: var(--muted);
+  color: var(--navy);
   vertical-align: middle;
 }
 
@@ -66,9 +67,9 @@
 }
 
 .table tbody .priority {
-  width: 178px;
+  width: 168px;
   color: var(--navy);
-  font-weight: 600;
+  font-weight: 700;
   white-space: nowrap;
 }
 
@@ -97,17 +98,17 @@
 }
 
 .meaning {
-  width: 36%;
+  width: 34%;
 }
 
 .table tbody .response {
-  width: 220px;
+  width: 248px;
 }
 
 .response strong {
   display: block;
   color: var(--navy);
-  font-weight: 600;
+  font-weight: 700;
   white-space: nowrap;
 }
 
@@ -173,9 +174,9 @@
   .table tbody td::before {
     content: attr(data-label);
     display: block;
-    color: var(--navy);
-    font-size: 0.85rem;
-    font-weight: 600;
+    color: var(--violet);
+    font-size: 1rem;
+    font-weight: 700;
   }
   .table tbody .response {
     padding-top: 10px;

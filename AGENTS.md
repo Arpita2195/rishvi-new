@@ -104,7 +104,8 @@ When you change one of these, check every page that uses it.
 - Use the ready-made parts first: `RevealSection` for entrances, `BuildOnScroll` for drawings, `presets.ts` for the site's timing. Always spread a preset (`{ ...FADE_UP }`), because GSAP changes the object it gets.
 - Simple hover and fade effects are plain CSS.
 - Prefer animating `transform` and `opacity`. No large CSS blur filters; they made the homepage slow. Use gradients.
-- Nothing may jump or move the layout while it loads or scrolls. Give pictures and frames a fixed size, and do not hold the page in place while someone scrolls.
+- Nothing may jump or move the layout while it loads or scrolls. Give pictures and frames a fixed size.
+- Do not hold the page in place while someone scrolls. The walking person on the Career page is the one approved exception.
 - `SmoothScroll` (Lenis) runs on every page. Give an element that scrolls by itself `data-lenis-prevent`.
 
 ## 7. Adding a page

@@ -101,20 +101,6 @@ export const onScreenPages: AppPageData[] = [
       "Select Multiple Orders.",
       "Once the Multiple Orders are selected, follow the same instructions as below, starting from step 2."
     ],
-    "images": [
-      {
-        "src": "/linnworks/on-screen-automation/change-despatch-date/photo-1.webp",
-        "width": 1078,
-        "height": 720,
-        "alt": "Monthly planner for scheduling despatch dates"
-      },
-      {
-        "src": "/linnworks/on-screen-automation/change-despatch-date/photo-2.webp",
-        "width": 1200,
-        "height": 675,
-        "alt": "Parcels loaded in a delivery van ready for despatch"
-      }
-    ],
     "sections": [
       {
         "kind": "summary",
@@ -217,20 +203,6 @@ export const onScreenPages: AppPageData[] = [
         ]
       },
       "Once the Process Order screen opens, follow the same instructions as below, starting from step 3."
-    ],
-    "images": [
-      {
-        "src": "/linnworks/on-screen-automation/package-splitter/photo-1.webp",
-        "width": 1200,
-        "height": 801,
-        "alt": "Team working together on laptops"
-      },
-      {
-        "src": "/linnworks/on-screen-automation/package-splitter/photo-2.webp",
-        "width": 1080,
-        "height": 720,
-        "alt": "Team collaborating in a modern office"
-      }
     ],
     "sections": [
       {
@@ -361,20 +333,6 @@ export const onScreenPages: AppPageData[] = [
       "This on-demand functionality helps streamline your workflow by enabling quick execution of automation scripts exactly when and where you need them.",
       "Perfect for warehouse teams or admins who want to run scripts like label cleanup, order flagging, or rule enforcement with a single click, right from the order screen."
     ],
-    "images": [
-      {
-        "src": "/linnworks/on-screen-automation/run-macro/photo-1.webp",
-        "width": 1200,
-        "height": 675,
-        "alt": "Laptop running a macro"
-      },
-      {
-        "src": "/linnworks/on-screen-automation/run-macro/photo-2.webp",
-        "width": 1200,
-        "height": 721,
-        "alt": "Laptop on a desk"
-      }
-    ],
     "sections": [
       {
         "kind": "cards",
@@ -457,20 +415,6 @@ export const onScreenPages: AppPageData[] = [
       "Rishvi Ltd introduces an intuitive on-screen automation that allows users to rename SKUs directly from the Linnworks Inventory screen, no more time-consuming CSV uploads or data reimports.",
       "This tool empowers your team to make quick adjustments to SKU names with just a few clicks, making the process faster, cleaner, and fully integrated into your day-to-day operations.",
       "Ideal for businesses regularly updating product codes or simplifying internal product identifiers without breaking their workflow."
-    ],
-    "images": [
-      {
-        "src": "/linnworks/on-screen-automation/rename-sku/photo-1.webp",
-        "width": 1200,
-        "height": 800,
-        "alt": "Glowing AI chip on a circuit board"
-      },
-      {
-        "src": "/linnworks/on-screen-automation/rename-sku/photo-2.webp",
-        "width": 1200,
-        "height": 900,
-        "alt": "Lines of code on a screen"
-      }
     ],
     "sections": [
       {

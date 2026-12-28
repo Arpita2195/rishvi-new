@@ -14,7 +14,9 @@ interface Props {
   kicker: string
   heading: string
   intro: ReactNode[]
-  images: Picture[]
+  images?: Picture[]
+  /** A drawn card in place of the pictures. */
+  visual?: ReactNode
   /** Numbered points under the words, with the line that introduces them. */
   listLead?: string
   list?: ListItem[]
@@ -26,7 +28,7 @@ interface Props {
 }
 
 /** The top of a guide page: what it is, how to start, and its pictures. */
-export function GuideIntro({ kicker, heading, intro, images, listLead, list, installUrl, action, badges }: Props) {
+export function GuideIntro({ kicker, heading, intro, images, visual, listLead, list, installUrl, action, badges }: Props) {
   const button = action ?? (installUrl ? { label: 'Install Now', href: installUrl } : undefined)
 
   return (
@@ -91,7 +93,7 @@ export function GuideIntro({ kicker, heading, intro, images, listLead, list, ins
             </ul>
           )}
         </div>
-        <Photos images={images} />
+        {visual ?? (images && <Photos images={images} />)}
       </div>
     </RevealSection>
   )

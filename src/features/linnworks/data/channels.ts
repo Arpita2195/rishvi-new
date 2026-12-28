@@ -100,20 +100,6 @@ export const channelPages: AppPageData[] = [
       "Simplify your e-commerce workflow with Rishvi Ltd’s Bandcamp Channel Integration on Linnworks. From one central platform, seamlessly manage orders, pricing, inventory, and shipping. With features like real-time inventory updates, location and payment mapping, automated order downloads and dispatches, and easy price adjustments, this integration keeps your Bandcamp store running smoothly and efficiently.",
       "Empower your business with Rishvi Ltd’s expertise as a Linnworks Certified Partner, keeping everything in sync so you can focus on growth."
     ],
-    "images": [
-      {
-        "src": "/linnworks/channel-integrations/bandcamp-channel-integration/photo-1.webp",
-        "width": 1200,
-        "height": 728,
-        "alt": "Browsing vinyl records for a music store"
-      },
-      {
-        "src": "/linnworks/channel-integrations/bandcamp-channel-integration/photo-2.webp",
-        "width": 1200,
-        "height": 675,
-        "alt": "Contactless payment with a smartphone on a card reader"
-      }
-    ],
     "sections": [
       {
         "kind": "steps",
@@ -291,20 +277,6 @@ export const channelPages: AppPageData[] = [
       "Simplify your e-commerce workflow with Rishvi Ltd’s Ecwid Channel Integration on Linnworks. From one central platform, seamlessly manage orders, pricing, inventory, and shipping. With features like real-time inventory updates, location and payment mapping, automated order downloads and dispatches, and easy price adjustments, this integration keeps your Ecwid store running smoothly and efficiently.",
       "Empower your business with Rishvi Ltd’s expertise as a Linnworks Certified Partner, keeping everything in sync so you can focus on growth."
     ],
-    "images": [
-      {
-        "src": "/linnworks/channel-integrations/ecwid-channel-integration/photo-1.webp",
-        "width": 1200,
-        "height": 766,
-        "alt": "Team walking through a busy warehouse aisle"
-      },
-      {
-        "src": "/linnworks/channel-integrations/ecwid-channel-integration/photo-2.webp",
-        "width": 1200,
-        "height": 675,
-        "alt": "Contactless payment with a smartphone on a card reader"
-      }
-    ],
     "sections": [
       {
         "kind": "steps",
@@ -480,14 +452,6 @@ export const channelPages: AppPageData[] = [
     "heading": "Shopware Channel Integration for Linnworks",
     "intro": [
       "This project enables seamless integration between a Shopware and Linnworks, allowing centralized order, inventory, and product management across multiple channels. Designed using official Linnworks channel integration guidelines, the solution bridges your Shopware storefront with Linnworks automation and stock control capabilities."
-    ],
-    "images": [
-      {
-        "src": "/linnworks/channel-integrations/shopware-channel-integration/photo-1.webp",
-        "width": 1200,
-        "height": 800,
-        "alt": "Managing an online store on a laptop"
-      }
     ],
     "sections": [
       {
@@ -700,14 +664,6 @@ export const channelPages: AppPageData[] = [
     "heading": "Webflow Channel Integration for Linnworks",
     "intro": [
       "This project enables seamless integration between a Webflow eCommerce store and Linnworks, allowing centralized order, inventory, and product management across multiple channels. Designed using official Linnworks integration guidelines, the solution bridges your Webflow storefront with Linnworks automation and stock control capabilities."
-    ],
-    "images": [
-      {
-        "src": "/linnworks/channel-integrations/webflow-integration/photo-1.webp",
-        "width": 1200,
-        "height": 800,
-        "alt": "Managing an online store on a laptop"
-      }
     ],
     "sections": [
       {

@@ -22,7 +22,8 @@ interface BasePage {
   metaDescription: string
   heading: string
   intro: string[]
-  images: Picture[]
+  /** Left out where the top of the page shows a drawn card instead. */
+  images?: Picture[]
   features: Feature[]
   /** Where the app is installed from, in the Linnworks app store. */
   installUrl?: string
@@ -62,7 +63,7 @@ export interface ScriptPageData {
   intro: string[]
   stepsHeading: string
   steps: string[]
-  images: Picture[]
+  images?: Picture[]
   values: { column: string; description: string }[]
   parameters: string[]
   summary: string
@@ -115,6 +116,6 @@ export interface AppPageData {
   /** A short list under the words, with the line that introduces it. */
   listLead?: string
   list?: ListItem[]
-  images: Picture[]
+  images?: Picture[]
   sections: GuideSection[]
 }

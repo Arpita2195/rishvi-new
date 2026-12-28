@@ -19,20 +19,6 @@ export const macroPages: MacroPageData[] = [
       "Configure the macro.",
       "Configure the rule in the Rules Engine screen."
     ],
-    "images": [
-      {
-        "src": "/linnworks/macros/missing-phone-number-and-email/photo-1.webp",
-        "width": 1248,
-        "height": 832,
-        "alt": "Order record with validated shipping phone number and email address fields"
-      },
-      {
-        "src": "/linnworks/macros/missing-phone-number-and-email/photo-2.webp",
-        "width": 1248,
-        "height": 832,
-        "alt": "Automated rule checking an incoming order and populating verified contact details"
-      }
-    ],
     "featuresLead": "Comprehensive functionality designed for efficiency and ease of use",
     "features": [
       {
@@ -147,20 +133,6 @@ export const macroPages: MacroPageData[] = [
       "Configure the macro.",
       "Configure the rule in the screen."
     ],
-    "images": [
-      {
-        "src": "/linnworks/macros/print-shipping-label-and-save-in-ftp/photo-1.webp",
-        "width": 1280,
-        "height": 720,
-        "alt": "Shipping boxes next to a label printer"
-      },
-      {
-        "src": "/linnworks/macros/print-shipping-label-and-save-in-ftp/photo-2.webp",
-        "width": 1200,
-        "height": 875,
-        "alt": "Shipping label on a parcel"
-      }
-    ],
     "featuresLead": "Comprehensive functionality designed for efficiency and ease of use",
     "features": [
       {
@@ -274,20 +246,6 @@ export const macroPages: MacroPageData[] = [
       "Configure the macro.",
       "Configure the rule in the Rules Engine screen."
     ],
-    "images": [
-      {
-        "src": "/linnworks/macros/assign-payment-method-by-source-and-sub-source/photo-1.webp",
-        "width": 1600,
-        "height": 971,
-        "alt": "Paying by card on a payment terminal"
-      },
-      {
-        "src": "/linnworks/macros/assign-payment-method-by-source-and-sub-source/photo-2.webp",
-        "width": 1600,
-        "height": 900,
-        "alt": "Contactless payment with a smartphone on a card reader"
-      }
-    ],
     "featuresLead": "Comprehensive functionality designed for efficiency and ease of use",
     "features": [
       {
@@ -390,20 +348,6 @@ export const macroPages: MacroPageData[] = [
       "Configure the macro.",
       "Configure the rule in the Rules Engine screen."
     ],
-    "images": [
-      {
-        "src": "/linnworks/macros/shipping-delivery-note/photo-1.webp",
-        "width": 1200,
-        "height": 800,
-        "alt": "Packing an order into a cardboard box"
-      },
-      {
-        "src": "/linnworks/macros/shipping-delivery-note/photo-2.webp",
-        "width": 1200,
-        "height": 796,
-        "alt": "Customer signing for a package delivery"
-      }
-    ],
     "featuresLead": "Comprehensive functionality designed for efficiency and ease of use",
     "features": [
       {
@@ -505,20 +449,6 @@ export const macroPages: MacroPageData[] = [
       "Go to Apps > Application Store > MarkOrderProcessShippingLabel > click Install and follow the on-screen instructions until the installation is complete.",
       "Configure the macro.",
       "Configure the rule in the Rules Engine screen."
-    ],
-    "images": [
-      {
-        "src": "/linnworks/macros/mark-order-process-shipping-label-printed/photo-1.webp",
-        "width": 1200,
-        "height": 857,
-        "alt": "Shipping boxes next to a label printer"
-      },
-      {
-        "src": "/linnworks/macros/mark-order-process-shipping-label-printed/photo-2.webp",
-        "width": 1600,
-        "height": 900,
-        "alt": "Boxes and packaging ready for shipping labels"
-      }
     ],
     "featuresLead": "Comprehensive functionality designed for efficiency and ease of use",
     "features": [
@@ -633,20 +563,6 @@ export const macroPages: MacroPageData[] = [
       "Configure the macro.",
       "Configure the rule in the Rules Engine screen."
     ],
-    "images": [
-      {
-        "src": "/linnworks/macros/auto-archive-inventory/photo-1.webp",
-        "width": 1200,
-        "height": 798,
-        "alt": "Filing cabinet for archived records"
-      },
-      {
-        "src": "/linnworks/macros/auto-archive-inventory/photo-2.webp",
-        "width": 1280,
-        "height": 667,
-        "alt": "File folders arranged on a shelf"
-      }
-    ],
     "featuresLead": "Comprehensive functionality designed for efficiency and ease of use",
     "features": [
       {
@@ -755,20 +671,6 @@ export const macroPages: MacroPageData[] = [
       "Configure the macro.",
       "Configure the rule in the Rules Engine screen."
     ],
-    "images": [
-      {
-        "src": "/linnworks/macros/reduce-items-discount/photo-1.webp",
-        "width": 1500,
-        "height": 998,
-        "alt": "Sale discount for items"
-      },
-      {
-        "src": "/linnworks/macros/reduce-items-discount/photo-2.webp",
-        "width": 1200,
-        "height": 800,
-        "alt": "Sale and discount offers"
-      }
-    ],
     "featuresLead": "Comprehensive functionality designed for efficiency and ease of use",
     "features": [
       {
@@ -869,20 +771,6 @@ export const macroPages: MacroPageData[] = [
       "Go to Apps > Application Store > IOSS Note > click Install and follow the on-screen instructions until the installation is complete.",
       "Configure the macro.",
       "Configure the rule in the Rules Engine screen."
-    ],
-    "images": [
-      {
-        "src": "/linnworks/macros/ioss-note/photo-1.webp",
-        "width": 800,
-        "height": 640,
-        "alt": "IOSS Note 2"
-      },
-      {
-        "src": "/linnworks/macros/ioss-note/photo-2.webp",
-        "width": 1600,
-        "height": 1067,
-        "alt": "Shipping containers stacked at a port for international orders"
-      }
     ],
     "featuresLead": "Comprehensive functionality designed for efficiency and ease of use",
     "features": [
@@ -999,20 +887,6 @@ export const macroPages: MacroPageData[] = [
       "Configure the macro.",
       "Configure the rule in the Rules Engine screen."
     ],
-    "images": [
-      {
-        "src": "/linnworks/macros/auto-file-manifest/photo-1.webp",
-        "width": 1200,
-        "height": 798,
-        "alt": "Rows of labelled filing cabinets"
-      },
-      {
-        "src": "/linnworks/macros/auto-file-manifest/photo-2.webp",
-        "width": 1280,
-        "height": 667,
-        "alt": "Binders of filed documents"
-      }
-    ],
     "featuresLead": "Comprehensive functionality designed for efficiency and ease of use",
     "features": [
       {
@@ -1118,14 +992,6 @@ export const macroPages: MacroPageData[] = [
       "Our Amazon Customisation Macro automatically fetches customisation details from Amazon XML, checks eligibility, extracts relevant data, and saves it to Linnworks order notes, ensuring your fulfilment team never misses a customer-specific instruction.",
       "With over a decade of Linnworks expertise, Rishvi Ltd enables ecommerce businesses to simplify complex order processing and deliver a precise, personalised experience."
     ],
-    "images": [
-      {
-        "src": "/linnworks/macros/amazon-customisation/photo-1.webp",
-        "width": 1000,
-        "height": 1000,
-        "alt": "Sketching a personalised product design"
-      }
-    ],
     "featuresHeading": "Key Functionalities Powered by Amazon Customisation Automation",
     "features": [
       {
@@ -1199,20 +1065,6 @@ export const macroPages: MacroPageData[] = [
       "At Rishvi Ltd, we’ve developed a smart automation macro for Linnworks that scans open orders and replaces unsupported characters in address lines with valid alternatives.",
       "This tool is essential for preventing label printing failures caused by special or non-standard characters, ensuring smooth despatch across all couriers and platforms.",
       "Customizable to your requirements, the macro allows you to define which characters to remove or replace, ensuring flexibility and control over your order data."
-    ],
-    "images": [
-      {
-        "src": "/linnworks/macros/order-address-character-replacement/photo-1.webp",
-        "width": 1200,
-        "height": 653,
-        "alt": "Address label paperwork on a table"
-      },
-      {
-        "src": "/linnworks/macros/order-address-character-replacement/photo-2.webp",
-        "width": 1200,
-        "height": 550,
-        "alt": "Printed address on paper"
-      }
     ],
     "featuresHeading": "Key Functionalities of the Address Character Replacement Macro",
     "features": [
@@ -1290,20 +1142,6 @@ export const macroPages: MacroPageData[] = [
       "HyperShip AI helps reduce shipping costs, improve fulfilment accuracy, and automate carrier selection directly within Linnworks."
     ],
     "setup": [],
-    "images": [
-      {
-        "src": "/linnworks/macros/hypership-ai/photo-1.webp",
-        "width": 1200,
-        "height": 800,
-        "alt": "Warehouse shelving with many compartments"
-      },
-      {
-        "src": "/linnworks/macros/hypership-ai/photo-2.webp",
-        "width": 1200,
-        "height": 800,
-        "alt": "Scanning a product in a warehouse"
-      }
-    ],
     "featuresLead": "Comprehensive optimisation designed for automation, cost reduction, and fulfilment accuracy.",
     "features": [
       {

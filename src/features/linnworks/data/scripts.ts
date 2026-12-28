@@ -19,20 +19,6 @@ export const scriptPages: ScriptPageData[] = [
       "Click the Generate Report button.",
       "Select the Time Zone and click the Download (CSV file) button when downloading the report."
     ],
-    "images": [
-      {
-        "src": "/linnworks/custom-scripts/order-invoice-printing-history/photo-1.webp",
-        "width": 1248,
-        "height": 832,
-        "alt": "Order invoice paired with a timestamped print history log"
-      },
-      {
-        "src": "/linnworks/custom-scripts/order-invoice-printing-history/photo-2.webp",
-        "width": 1248,
-        "height": 832,
-        "alt": "SQL report table exporting order invoice history to a CSV file"
-      }
-    ],
     "values": [
       {
         "column": "nOrderId",
@@ -73,20 +59,6 @@ export const scriptPages: ScriptPageData[] = [
       "Click the calendar icon to select Start and End dates.",
       "Click the Generate Report button.",
       "Select the Time Zone and click the Download (CSV file) button when downloading the report."
-    ],
-    "images": [
-      {
-        "src": "/linnworks/custom-scripts/sales-by-sub-source-channels/photo-1.webp",
-        "width": 1000,
-        "height": 500,
-        "alt": "Sales dashboard showing results by channel"
-      },
-      {
-        "src": "/linnworks/custom-scripts/sales-by-sub-source-channels/photo-2.webp",
-        "width": 1200,
-        "height": 792,
-        "alt": "Sales analytics charts on a laptop screen"
-      }
     ],
     "values": [
       {
@@ -136,20 +108,6 @@ export const scriptPages: ScriptPageData[] = [
       "Select your subsource,Source,Name from the dropdown.",
       "Click the Generate Report button.",
       "Select the Time Zone and click the Download (CSV file) button when downloading the report."
-    ],
-    "images": [
-      {
-        "src": "/linnworks/custom-scripts/channel-inventory-report-by-location/photo-1.webp",
-        "width": 1600,
-        "height": 1068,
-        "alt": "Warehouse aisle with stock across locations"
-      },
-      {
-        "src": "/linnworks/custom-scripts/channel-inventory-report-by-location/photo-2.webp",
-        "width": 1200,
-        "height": 900,
-        "alt": "Large warehouse with rows of stocked shelves"
-      }
     ],
     "values": [
       {
@@ -209,20 +167,6 @@ export const scriptPages: ScriptPageData[] = [
       "Click the Generate Report button.",
       "Select the Time Zone and click the Download (CSV file) button when downloading the report."
     ],
-    "images": [
-      {
-        "src": "/linnworks/custom-scripts/multi-channel-price-comparison-description/photo-1.webp",
-        "width": 1200,
-        "height": 900,
-        "alt": "Comparing prices while shopping online"
-      },
-      {
-        "src": "/linnworks/custom-scripts/multi-channel-price-comparison-description/photo-2.webp",
-        "width": 1600,
-        "height": 800,
-        "alt": "Buy button on a keyboard"
-      }
-    ],
     "values": [
       {
         "column": "LWSKU",
@@ -281,20 +225,6 @@ export const scriptPages: ScriptPageData[] = [
       "Click the Generate Report button.",
       "Select the Time Zone and click the Download (CSV file) button when downloading the report."
     ],
-    "images": [
-      {
-        "src": "/linnworks/custom-scripts/stock-item-dimensions-and-packaging/photo-1.webp",
-        "width": 900,
-        "height": 600,
-        "alt": "Sealed cardboard box ready for packaging and shipping"
-      },
-      {
-        "src": "/linnworks/custom-scripts/stock-item-dimensions-and-packaging/photo-2.webp",
-        "width": 1500,
-        "height": 1000,
-        "alt": "Holding a packed box marked fragile"
-      }
-    ],
     "values": [
       {
         "column": "SKU",
@@ -344,14 +274,6 @@ export const scriptPages: ScriptPageData[] = [
       "Click the calendar icon to select From and To dates.",
       "Click the Generate Report button.",
       "Select the Time Zone and click the Download (CSV file) button when downloading the report."
-    ],
-    "images": [
-      {
-        "src": "/linnworks/custom-scripts/ebay-orders-with-item-details/photo-1.webp",
-        "width": 1211,
-        "height": 885,
-        "alt": "Checking marketplace orders and packages on a phone and laptop"
-      }
     ],
     "values": [
       {
@@ -517,20 +439,6 @@ export const scriptPages: ScriptPageData[] = [
       "Click the Generate Report button.",
       "Select the Time Zone and click the Download (CSV file) button when downloading the report."
     ],
-    "images": [
-      {
-        "src": "/linnworks/custom-scripts/product-commodity-codes/photo-1.webp",
-        "width": 1600,
-        "height": 900,
-        "alt": "Stacked shipping containers for international trade"
-      },
-      {
-        "src": "/linnworks/custom-scripts/product-commodity-codes/photo-2.webp",
-        "width": 2560,
-        "height": 1707,
-        "alt": "Product Commodity Codes"
-      }
-    ],
     "values": [
       {
         "column": "SKU",
@@ -559,20 +467,6 @@ export const scriptPages: ScriptPageData[] = [
       "Select the Active FBA Inventory Analysis Report in the Query type drop-down menu.",
       "Click the Generate Report button.",
       "Select the Time Zone and click the Download (CSV file) button when downloading the report."
-    ],
-    "images": [
-      {
-        "src": "/linnworks/custom-scripts/active-fba-inventory-analysis/photo-1.webp",
-        "width": 1280,
-        "height": 720,
-        "alt": "Fulfilment warehouse with boxes and pallets"
-      },
-      {
-        "src": "/linnworks/custom-scripts/active-fba-inventory-analysis/photo-2.webp",
-        "width": 1240,
-        "height": 822,
-        "alt": "Cardboard boxes stored on warehouse racks"
-      }
     ],
     "values": [
       {
@@ -628,20 +522,6 @@ export const scriptPages: ScriptPageData[] = [
       "Select the Sales Analysis of Processed Orders Report in the Query type drop-down menu.",
       "Click the Generate Report button.",
       "Select the Time Zone and click the Download (CSV file) button when downloading the report."
-    ],
-    "images": [
-      {
-        "src": "/linnworks/custom-scripts/sales-analysis-of-processed-orders/photo-1.webp",
-        "width": 1600,
-        "height": 900,
-        "alt": "Analysing business charts beside a laptop"
-      },
-      {
-        "src": "/linnworks/custom-scripts/sales-analysis-of-processed-orders/photo-2.webp",
-        "width": 1200,
-        "height": 628,
-        "alt": "Stack of processed order documents"
-      }
     ],
     "values": [
       {
@@ -700,20 +580,6 @@ export const scriptPages: ScriptPageData[] = [
       "Click the Generate Report button.",
       "Select the Time Zone and click the Download (CSV file) button when downloading the report."
     ],
-    "images": [
-      {
-        "src": "/linnworks/custom-scripts/channel-inventory-aggregation-by-source-and-subsources/photo-1.webp",
-        "width": 1200,
-        "height": 630,
-        "alt": "Warehouse stock on pallets across locations"
-      },
-      {
-        "src": "/linnworks/custom-scripts/channel-inventory-aggregation-by-source-and-subsources/photo-2.webp",
-        "width": 1600,
-        "height": 1022,
-        "alt": "Team walking through a busy warehouse aisle"
-      }
-    ],
     "values": [
       {
         "column": "Linked SKU Custom Label",
@@ -767,14 +633,6 @@ export const scriptPages: ScriptPageData[] = [
       "Click the Generate Report button.",
       "Select the Time Zone and click the Download (CSV file) button when downloading the report."
     ],
-    "images": [
-      {
-        "src": "/linnworks/custom-scripts/ebay-channel-linking-report/photo-1.webp",
-        "width": 1000,
-        "height": 1000,
-        "alt": "Browsing an online marketplace on a phone"
-      }
-    ],
     "values": [
       {
         "column": "Linked SKU Custom Label",
@@ -827,20 +685,6 @@ export const scriptPages: ScriptPageData[] = [
       "Click the Generate Report button.",
       "Select the Time Zone and click the Download (CSV file) button when downloading the report."
     ],
-    "images": [
-      {
-        "src": "/linnworks/custom-scripts/channel-linking-report/photo-1.webp",
-        "width": 1000,
-        "height": 563,
-        "alt": "Channel Linking Report 2"
-      },
-      {
-        "src": "/linnworks/custom-scripts/channel-linking-report/photo-2.webp",
-        "width": 1132,
-        "height": 750,
-        "alt": "Report chart on a laptop screen"
-      }
-    ],
     "values": [
       {
         "column": "Linked SKU Custom Label",
@@ -890,14 +734,6 @@ export const scriptPages: ScriptPageData[] = [
       "Click the Generate Report button.",
       "Select the Time Zone and click the Download (CSV file) button when downloading the report."
     ],
-    "images": [
-      {
-        "src": "/linnworks/custom-scripts/sku-details-size-colour-and-quantity/photo-1.webp",
-        "width": 1200,
-        "height": 857,
-        "alt": "Boxed stock on warehouse shelving"
-      }
-    ],
     "values": [
       {
         "column": "SKU",
@@ -940,20 +776,6 @@ export const scriptPages: ScriptPageData[] = [
       "Select the FBA Shipment Task Details Report in the Query type drop-down menu.",
       "Click the Generate Report button.",
       "Select the Time Zone and click the Download (CSV file) button when downloading the report."
-    ],
-    "images": [
-      {
-        "src": "/linnworks/custom-scripts/fba-shipment-task-details/photo-1.webp",
-        "width": 1200,
-        "height": 750,
-        "alt": "Shipment metrics on a laptop"
-      },
-      {
-        "src": "/linnworks/custom-scripts/fba-shipment-task-details/photo-2.webp",
-        "width": 1200,
-        "height": 600,
-        "alt": "Carrying a stack of boxes for a shipment"
-      }
     ],
     "values": [
       {
@@ -999,20 +821,6 @@ export const scriptPages: ScriptPageData[] = [
       "Inventory Sales Analysis by Category Report in the Query type drop-down menu.",
       "Click the Generate Report button.",
       "Select the Time Zone and click the Download (CSV file) button when downloading the report."
-    ],
-    "images": [
-      {
-        "src": "/linnworks/custom-scripts/inventory-sales-analysis-by-category/photo-1.webp",
-        "width": 1600,
-        "height": 1022,
-        "alt": "Team walking through a busy warehouse aisle"
-      },
-      {
-        "src": "/linnworks/custom-scripts/inventory-sales-analysis-by-category/photo-2.webp",
-        "width": 1600,
-        "height": 900,
-        "alt": "Analysing business charts beside a laptop"
-      }
     ],
     "values": [
       {
@@ -1067,20 +875,6 @@ export const scriptPages: ScriptPageData[] = [
       "Click the Generate Report button.",
       "Select the Time Zone and click the Download (CSV file) button when downloading the report."
     ],
-    "images": [
-      {
-        "src": "/linnworks/custom-scripts/skus-with-invalid-bin-rack-in-aisle/photo-1.webp",
-        "width": 1200,
-        "height": 900,
-        "alt": "Shelves of labelled storage bins"
-      },
-      {
-        "src": "/linnworks/custom-scripts/skus-with-invalid-bin-rack-in-aisle/photo-2.webp",
-        "width": 1144,
-        "height": 763,
-        "alt": "Warehouse shelving units with boxes in labelled bins"
-      }
-    ],
     "values": [
       {
         "column": "SKU",
@@ -1109,20 +903,6 @@ export const scriptPages: ScriptPageData[] = [
       "Select the Retrieve Linked SKUs and Replace Report in the Query type drop-down menu.",
       "Click the Generate Report button.",
       "Select the Time Zone and click the Download (CSV file) button when downloading the report."
-    ],
-    "images": [
-      {
-        "src": "/linnworks/custom-scripts/retrieve-linked-skus-and-replace/photo-1.webp",
-        "width": 1280,
-        "height": 720,
-        "alt": "Pile of boxed orders ready for fulfilment"
-      },
-      {
-        "src": "/linnworks/custom-scripts/retrieve-linked-skus-and-replace/photo-2.webp",
-        "width": 1080,
-        "height": 720,
-        "alt": "Stock items in warehouse boxes"
-      }
     ],
     "values": [
       {
@@ -1168,20 +948,6 @@ export const scriptPages: ScriptPageData[] = [
       "Select the Retrieve Linked Channel SKUs Report in the Query type drop-down menu.",
       "Click the Generate Report button.",
       "Select the Time Zone and click the Download (CSV file) button when downloading the report."
-    ],
-    "images": [
-      {
-        "src": "/linnworks/custom-scripts/retrieve-linked-channel-skus/photo-1.webp",
-        "width": 1144,
-        "height": 763,
-        "alt": "Scanning a product barcode on a box"
-      },
-      {
-        "src": "/linnworks/custom-scripts/retrieve-linked-channel-skus/photo-2.webp",
-        "width": 1200,
-        "height": 672,
-        "alt": "Checking stock boxes in a warehouse"
-      }
     ],
     "values": [
       {

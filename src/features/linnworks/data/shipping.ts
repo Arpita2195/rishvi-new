@@ -111,20 +111,6 @@ export const integrationPages: AppPageData[] = [
       "Create manifest for Printed shipping labels from Linnworks",
       "Submit manifest to DHL DE"
     ],
-    "images": [
-      {
-        "src": "/linnworks/shipping-integrations/dhl-de-integration/photo-1.webp",
-        "width": 1200,
-        "height": 800,
-        "alt": "DHL DE Integration 2"
-      },
-      {
-        "src": "/linnworks/shipping-integrations/dhl-de-integration/photo-2.webp",
-        "width": 1200,
-        "height": 674,
-        "alt": "DHL DE Integration"
-      }
-    ],
     "sections": []
   },
   {

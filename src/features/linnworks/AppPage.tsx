@@ -1,3 +1,4 @@
+import type { ComponentType } from 'react'
 import { Banner } from '@/shared/components/sections/Banner'
 import { Cta } from '@/shared/components/sections/Cta'
 import { RevealSection } from '@/shared/components/ui/RevealSection'
@@ -6,6 +7,7 @@ import { routes, type RoutePath } from '@/shared/config/routes'
 import { ConfigureSteps } from './components/ConfigureSteps'
 import { FeatureCards } from './components/FeatureCards'
 import { GuideIntro } from './components/GuideIntro'
+import { ChannelSyncVisual, OnScreenActionVisual, ShippingFlowVisual } from './components/HeroVisual'
 import { Topics } from './components/Topics'
 import type { AppPageData, GuideSection } from './linnworks.types'
 
@@ -15,9 +17,18 @@ interface Props {
   category?: { label: string; href: RoutePath }
 }
 
+/** The drawn card at the top, for the categories that have one. */
+const visuals: Partial<Record<RoutePath, ComponentType<{ page: AppPageData }>>> = {
+  [routes.shippingIntegrations]: ShippingFlowVisual,
+  [routes.onScreenAutomation]: OnScreenActionVisual,
+  [routes.channelIntegrations]: ChannelSyncVisual,
+}
+
 /** One app's page: what it does, how it works and how to set it up. */
 export function AppPage({ page, category }: Props) {
   const parents = [{ label: 'Linnworks', href: routes.linnworks }, ...(category ? [category] : [])]
+
+  const Visual = category && visuals[category.href]
 
   return (
     <>
@@ -27,6 +38,7 @@ export function AppPage({ page, category }: Props) {
         heading={page.heading}
         intro={page.intro}
         images={page.images}
+        visual={Visual && <Visual page={page} />}
         listLead={page.listLead}
         list={page.list}
       />

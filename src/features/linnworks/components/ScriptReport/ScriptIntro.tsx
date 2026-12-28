@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import { FlowLines } from '@/shared/components/ui/FlowLines'
 import { RevealSection } from '@/shared/components/ui/RevealSection'
 import { SectionIntro } from '@/shared/components/ui/SectionIntro'
@@ -8,7 +9,7 @@ import { Photos } from '../GuideIntro/Photos'
 import { SetupStepsMotion } from '../GuideIntro/SetupStepsMotion'
 
 /** The top of a script's page: what it reports, how to run it, and its pictures. */
-export function ScriptIntro({ page }: { page: ScriptPageData }) {
+export function ScriptIntro({ page, visual }: { page: ScriptPageData; visual?: ReactNode }) {
   return (
     <RevealSection className={styles.section} aria-labelledby="script-heading">
       <FlowLines className={styles.lines} />
@@ -38,7 +39,7 @@ export function ScriptIntro({ page }: { page: ScriptPageData }) {
             </SetupStepsMotion>
           </div>
         </div>
-        <Photos images={page.images} />
+        {visual ?? (page.images && <Photos images={page.images} />)}
       </div>
     </RevealSection>
   )

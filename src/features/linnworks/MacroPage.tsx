@@ -4,6 +4,7 @@ import { routes } from '@/shared/config/routes'
 import { ConfigureSteps } from './components/ConfigureSteps'
 import { FeatureCards } from './components/FeatureCards'
 import { GuideIntro } from './components/GuideIntro'
+import { MacroFlowVisual } from './components/HeroVisual'
 import type { MacroPageData } from './linnworks.types'
 
 const macroParents = [
@@ -27,6 +28,8 @@ export function MacroPage({ page, parents = macroParents }: Props) {
         heading={page.heading}
         intro={page.intro}
         images={page.images}
+        // A macro with its own picture keeps it
+        visual={page.images ? undefined : <MacroFlowVisual page={page} />}
         listLead="There are three steps you need to complete to start using the macro:"
         list={page.layout === 'guide' ? page.setup : undefined}
         installUrl={page.installUrl}

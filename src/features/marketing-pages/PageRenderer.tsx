@@ -1,14 +1,21 @@
 import { Banner } from '@/shared/components/sections/Banner'
 import { Cta } from '@/shared/components/sections/Cta'
+import { Faq } from '@/shared/components/sections/Faq'
+import { Stats } from '@/shared/components/sections/Stats'
 import { Testimonials } from '@/shared/components/sections/Testimonials'
 import { pageHref } from '@/shared/config/routes'
+import { keepWhole } from '@/shared/lib/keepWhole'
 import { Bento } from './blocks/Bento'
 import { Checklist } from './blocks/Checklist'
+import { Compare } from './blocks/Compare'
 import { Mosaic } from './blocks/Mosaic'
 import { Others } from './blocks/Others'
 import { Pictures } from './blocks/Pictures'
 import { Platforms } from './blocks/Platforms'
 import { Reasons } from './blocks/Reasons'
+import { Report } from './blocks/Report'
+import { Services } from './blocks/Services'
+import { Signs } from './blocks/Signs'
 import { Split } from './blocks/Split'
 import { Spotlight } from './blocks/Spotlight'
 import { Steps } from './blocks/Steps'
@@ -49,6 +56,24 @@ function PageBlock({ block, place, page }: { block: Block; place: Placement; pag
       return <Platforms {...block} {...place} />
     case 'others':
       return <Others current={page.path} {...place} />
+    case 'signs':
+      return <Signs {...block} {...place} />
+    case 'report':
+      return <Report {...block} {...place} />
+    case 'services':
+      return <Services {...block} {...place} />
+    case 'compare':
+      return <Compare {...block} {...place} />
+    case 'stats':
+      return <Stats />
+    case 'faq':
+      return (
+        <Faq
+          intro={block.intro}
+          who={block.who}
+          items={block.items.map(({ question, answer }) => ({ title: question, content: <p>{keepWhole(answer)}</p> }))}
+        />
+      )
     case 'testimonials':
       return <Testimonials items={block.items} />
   }

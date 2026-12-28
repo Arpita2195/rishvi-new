@@ -85,6 +85,7 @@ const builtRoutes: readonly RoutePath[] = [
   routes.woocommerceDevelopment,
   routes.bigcommerce,
   routes.wordpressDevelopment,
+  routes.linnworksEfficiencyAudit,
 ]
 
 /** Link to a page: inside this app once it is built, on the live site until then. */
@@ -112,3 +113,9 @@ export const applicationFormUrl =
  */
 export const contactFormUrl =
   `${site.url}${routes.contactUs}#form-field-name:~:text=Phone%20Number` as const
+
+/**
+ * Requests for a Linnworks audit too: the part after # is the section with the form on the current WordPress site.
+ * Change this before rishvi.co.uk moves to this project: the link would then point to its own page.
+ */
+export const auditFormUrl = `${site.url}${routes.linnworksEfficiencyAudit}#contact` as const

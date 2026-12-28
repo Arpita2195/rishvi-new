@@ -1,16 +1,19 @@
+import { BadgeCheck } from 'lucide-react'
 import { SectionIntro } from '@/shared/components/ui/SectionIntro'
 import { cx } from '@/shared/lib/cx'
+import { keepWhole } from '@/shared/lib/keepWhole'
 import type { SplitBlock } from '../marketing-pages.types'
 import type { Placement } from '../PageRenderer'
+import { ActionButton } from './ActionButton'
 import { Drawing } from './Drawing'
 import { RichText } from './RichText'
 import { Section } from './Section'
 import styles from './Split.module.css'
 import { Ticks } from './Ticks'
 
-export function Split({ kicker, heading, paragraphs = [], points, drawing, flip, ...place }: SplitBlock & Placement) {
+export function Split({ kicker, heading, paragraphs = [], points, button, facts, drawing, flip, anchor, ...place }: SplitBlock & Placement) {
   return (
-    <Section {...place}>
+    <Section anchor={anchor} {...place}>
       <div className={cx(styles.grid, flip && styles.flip, place.first && styles.first)}>
         <div>
           <SectionIntro id={place.id} kicker={kicker} heading={heading} />
@@ -22,9 +25,24 @@ export function Split({ kicker, heading, paragraphs = [], points, drawing, flip,
             ))}
           </div>
           {points && <Ticks items={points} />}
+          {button && (
+            <div className={styles.action} data-motion="reveal" data-delay="0.1">
+              <ActionButton {...button} />
+            </div>
+          )}
         </div>
         <Drawing name={drawing} className={styles.drawing} atOnce={place.first} />
       </div>
+      {facts && (
+        <ul className={styles.facts}>
+          {facts.map(fact => (
+            <li key={fact}>
+              <BadgeCheck size={24} strokeWidth={2} aria-hidden="true" />
+              <span>{keepWhole(fact)}</span>
+            </li>
+          ))}
+        </ul>
+      )}
     </Section>
   )
 }

@@ -1,0 +1,91 @@
+/* Four, three and four tiles in a row */
+.grid {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.tile {
+  grid-column: span 3;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: #fff;
+  box-shadow: var(--shadow-card);
+}
+
+.scene {
+  padding: 16px 18px 14px;
+  background: linear-gradient(120deg, #e4effd, #eee7fd);
+}
+
+.scene svg {
+  width: min(100%, 300px);
+  margin-inline: auto;
+}
+
+.tile:nth-child(even) .scene {
+  background: linear-gradient(120deg, #eee7fd, #e4effd);
+}
+
+.copy {
+  padding: 18px 20px 22px;
+}
+
+.title {
+  color: var(--navy);
+  font-size: var(--title-small);
+  line-height: 1.35;
+  margin-bottom: 8px;
+}
+
+.copy p {
+  color: var(--text);
+  font-size: var(--text-card);
+  line-height: var(--text-card-line);
+}
+
+@media (min-width: 1101px) {
+  .tile:nth-child(n + 5):nth-child(-n + 7) {
+    grid-column: span 4;
+  }
+
+  .tile:nth-child(n + 5):nth-child(-n + 7) .copy {
+    padding-inline: 26px;
+  }
+}
+
+@media (max-width: 1100px) {
+  .tile {
+    grid-column: span 6;
+  }
+
+  .tile:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 600px) {
+  .grid {
+    gap: 14px;
+  }
+
+  .tile {
+    grid-column: 1 / -1;
+  }
+
+  .scene {
+    padding-block: 12px 10px;
+  }
+
+  .scene svg {
+    width: 220px;
+  }
+
+  .copy {
+    padding: 16px 18px 18px;
+  }
+}

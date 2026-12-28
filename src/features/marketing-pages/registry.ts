@@ -1,4 +1,5 @@
 import { bigcommerce } from './data/bigcommerce'
+import { linnworksEfficiencyAudit } from './data/linnworks-efficiency-audit'
 import { magentoServices } from './data/magento-services'
 import { shopifyDevelopment } from './data/shopify-development'
 import { websiteDevelopment } from './data/website-development'
@@ -13,6 +14,7 @@ const pages: readonly MarketingPage[] = [
   woocommerceDevelopment,
   bigcommerce,
   wordpressDevelopment,
+  linnworksEfficiencyAudit,
 ]
 
 /** /shopify-development/ as "shopify-development". */

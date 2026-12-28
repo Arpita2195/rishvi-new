@@ -36,6 +36,18 @@ export function Tick({ x, y, at }: { x: number; y: number; at: number }) {
   )
 }
 
+/** A round warning mark. */
+export function Warning({ x, y, at }: { x: number; y: number; at: number }) {
+  return (
+    <g transform={`translate(${x} ${y})`}>
+      <g data-build="pop" data-at={at} data-span="0.14">
+        <circle r="14" className={styles.warning} />
+        <path className={styles.warningSign} d="M0 -6.500V1M0 6.500V6.600" />
+      </g>
+    </g>
+  )
+}
+
 /** A browser window. Its content starts 24 below the top. */
 export function Page({ x, y, w, h, children }: { x: number; y: number; w: number; h: number; children?: ReactNode }) {
   return (

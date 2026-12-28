@@ -1,5 +1,19 @@
 import { AdminScene } from './AdminScene'
+import { AuditScene, CallScene, TeamScene } from './audit'
 import { BigCommerceScene } from './BigCommerceScene'
+import {
+  AppsScene,
+  ConnectedScene,
+  ForecastScene,
+  LabelScene,
+  LedgerScene,
+  MacroScene,
+  OngoingScene,
+  RulesScene,
+  ShelvesScene,
+  SqlScene,
+  WorkflowScene,
+} from './linnworks'
 import {
   CatalogScene,
   ConversionScene,
@@ -77,6 +91,20 @@ export const drawings = {
   mockup: MockupStage,
   building: BuildingStage,
   open: OpenStage,
+  audit: AuditScene,
+  team: TeamScene,
+  call: CallScene,
+  workflow: WorkflowScene,
+  sql: SqlScene,
+  macro: MacroScene,
+  label: LabelScene,
+  connected: ConnectedScene,
+  rules: RulesScene,
+  forecast: ForecastScene,
+  apps: AppsScene,
+  shelves: ShelvesScene,
+  ledger: LedgerScene,
+  ongoing: OngoingScene,
 }
 
 export type DrawingName = keyof typeof drawings

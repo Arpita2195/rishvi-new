@@ -63,6 +63,19 @@
   stroke-width: 3;
 }
 
+.warning {
+  fill: #d9526d;
+  stroke: #fff;
+  stroke-width: 3;
+}
+
+.warningSign {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 3.4;
+  stroke-linecap: round;
+}
+
 .markTick {
   fill: none;
   stroke: #fff;

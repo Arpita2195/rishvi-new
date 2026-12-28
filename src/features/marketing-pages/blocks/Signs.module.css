@@ -1,0 +1,110 @@
+.panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  align-items: center;
+  gap: 24px 44px;
+  overflow: hidden;
+  padding: 30px 36px 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: #fff;
+  box-shadow: var(--shadow-card);
+}
+
+.question {
+  color: var(--navy);
+  font-size: var(--text-body);
+  font-weight: 700;
+  line-height: 1.5;
+  margin-bottom: 8px;
+}
+
+.signs {
+  list-style: none;
+}
+
+.signs li {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 14px;
+  padding: 9px 12px;
+  border-radius: var(--radius-icon);
+  color: var(--navy);
+  font-size: var(--text-card);
+  line-height: 28px;
+  transition: background-color 0.25s ease;
+}
+
+.signs li[data-on] {
+  background: var(--violet-soft);
+}
+
+.mark {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  background: #d9526d;
+  color: #fff;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+/* Waits for its part of the drawing */
+.signs li[data-waiting] .mark {
+  background: #fbe6ea;
+  color: #d9526d;
+}
+
+.result {
+  grid-column: 1 / -1;
+  margin-inline: -36px;
+  padding: 18px 36px;
+  background: var(--navy);
+  color: #fff;
+  font-size: var(--text-body);
+  font-weight: 600;
+  line-height: 1.55;
+  text-align: center;
+}
+
+@media (max-width: 960px) {
+  .panel {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 24px 24px 0;
+  }
+
+  .scene {
+    width: min(100%, 460px);
+    margin-inline: auto;
+  }
+
+  .result {
+    margin-inline: -24px;
+    padding-inline: 24px;
+  }
+}
+
+@media (max-width: 600px) {
+  .panel {
+    padding: 20px 14px 0;
+  }
+
+  .question {
+    padding-inline: 6px;
+  }
+
+  .signs li {
+    gap: 12px;
+    padding: 8px 6px;
+    line-height: 1.5;
+  }
+
+  .result {
+    margin-inline: -14px;
+    padding-inline: 20px;
+    text-align: left;
+  }
+}

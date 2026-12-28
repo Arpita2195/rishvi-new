@@ -25,6 +25,53 @@
   line-height: var(--text-body-line);
 }
 
+.text a {
+  color: var(--violet);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.action {
+  margin-top: 26px;
+}
+
+/* An intro without text keeps its own space above the button */
+.text:empty + .action {
+  margin-top: 0;
+}
+
+.facts {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: 40px;
+  padding: 20px 8px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-small);
+  background: linear-gradient(100deg, #eef5fe, #f1ecfd);
+}
+
+.facts li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 4px 20px;
+  color: var(--navy);
+  font-size: var(--text-card);
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.facts li + li {
+  border-left: 1px solid var(--violet-tint);
+}
+
+.facts svg {
+  flex-shrink: 0;
+  color: var(--violet);
+}
+
 .text:not(:empty) + ul {
   margin-top: 18px;
 }
@@ -59,5 +106,27 @@
 
   .drawing {
     width: min(100%, 460px);
+  }
+
+  .facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 0;
+    margin-top: 32px;
+  }
+
+  .facts li:nth-child(3) {
+    border-left: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .facts {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    padding: 16px 0;
+  }
+
+  .facts li + li {
+    border-left: 0;
   }
 }

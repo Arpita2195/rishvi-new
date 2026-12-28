@@ -42,8 +42,8 @@
 }
 
 .text p {
-  font-size: var(--lead-size);
-  line-height: var(--lead-line);
+  font-size: var(--text-body);
+  line-height: var(--text-body-line);
   margin-bottom: 16px;
   text-wrap: pretty;
 }
@@ -86,7 +86,7 @@
   border-radius: var(--radius-small);
   background: #fff;
   box-shadow: var(--shadow-small);
-  color: var(--muted);
+  color: var(--text);
   font-size: 0.97rem;
   counter-increment: setup;
   transition: var(--lift-transition);

@@ -10,8 +10,8 @@
 }
 
 .text {
-  font-size: var(--lead-size);
-  line-height: var(--lead-line);
+  font-size: var(--text-body);
+  line-height: var(--text-body-line);
 }
 
 .lead {

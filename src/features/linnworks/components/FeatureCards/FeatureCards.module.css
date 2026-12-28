@@ -76,7 +76,7 @@
 
 .card p,
 .points {
-  color: var(--muted);
+  color: var(--text);
   font-size: 0.98rem;
 }
 

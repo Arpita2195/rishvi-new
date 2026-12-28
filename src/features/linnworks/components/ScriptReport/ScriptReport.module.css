@@ -55,7 +55,7 @@
 }
 
 .table td {
-  color: var(--muted);
+  color: var(--text);
 }
 
 @media (hover: hover) {
@@ -104,7 +104,7 @@
   display: grid;
   gap: 12px;
   padding-left: 20px;
-  color: var(--muted);
+  color: var(--text);
 }
 
 .parameters li::marker {

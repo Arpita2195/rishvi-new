@@ -232,6 +232,16 @@
   }
 }
 
+/* The links take two rows here: no lines between them, so both rows start at the edge */
+@media (max-width: 600px) {
+  .legalLinks a {
+    padding-inline: 0 24px;
+  }
+  .legalLinks a::after {
+    display: none;
+  }
+}
+
 @media (max-width: 480px) {
   .main {
     grid-template-columns: 1fr;

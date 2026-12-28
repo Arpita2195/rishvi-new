@@ -127,6 +127,7 @@
 @media (max-width: 900px) {
   .button {
     min-height: 52px;
+    padding-block: 9px;
   }
 }
 

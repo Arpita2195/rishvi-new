@@ -20,7 +20,6 @@
 
 .visual {
   position: relative;
-  perspective: 1000px;
   display: flex;
   justify-content: center;
   min-width: 0;
@@ -48,37 +47,28 @@
   max-width: 380px;
 }
 
-.certTilt {
-  position: relative;
-  transform-style: preserve-3d;
-  transform-origin: center;
-}
-
-.sheen {
-  position: absolute;
-  inset: 0;
-  border-radius: var(--radius-card);
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.3s ease;
-  background: radial-gradient(
-    circle at var(--sx, 50%) var(--sy, 50%),
-    rgba(255, 255, 255, 0.22),
-    transparent 50%
-  );
-  mix-blend-mode: soft-light;
-}
-
-.certTilt.isTilt .sheen {
-  opacity: 1;
-}
-
 .certFrame {
   padding: 10px;
   border-radius: var(--radius-card);
   background: #fff;
   border: 1px solid var(--line);
   box-shadow: var(--shadow-card);
+  transition:
+    transform 0.35s ease-out,
+    box-shadow 0.35s ease-out;
+}
+
+/* Under the mouse it rises a little, like the certificate on About Us */
+@media (hover: hover) and (pointer: fine) {
+  .certFrame:hover {
+    box-shadow: var(--shadow-raised);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .certFrame:hover {
+    transform: translateY(-4px) scale(1.02);
+  }
 }
 
 .certMat {

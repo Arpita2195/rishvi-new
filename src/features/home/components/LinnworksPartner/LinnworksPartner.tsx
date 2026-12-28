@@ -26,20 +26,17 @@ export function LinnworksPartner() {
         <div className={styles.visual} data-motion="frameReveal">
           <div className={styles.glow} aria-hidden="true" />
           <div className={styles.certFloat} data-motion="frameFloat">
-            <div className={styles.certTilt} data-motion="tilt">
-              <div className={styles.certFrame}>
-                <div className={styles.certMat}>
-                  <img
-                    src="/uploads/linnworks-certificate.png"
-                    alt="Certificate"
-                    width="340"
-                    height="240"
-                    loading="lazy"
-                    className={styles.certImg}
-                  />
-                </div>
+            <div className={styles.certFrame}>
+              <div className={styles.certMat}>
+                <img
+                  src="/uploads/linnworks-certificate.png"
+                  alt="Certificate"
+                  width="340"
+                  height="240"
+                  loading="lazy"
+                  className={styles.certImg}
+                />
               </div>
-              <span className={styles.sheen} aria-hidden="true" />
             </div>
           </div>
         </div>

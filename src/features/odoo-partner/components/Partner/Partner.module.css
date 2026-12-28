@@ -19,7 +19,10 @@
   text-wrap: pretty;
 }
 
+/* The play sign covers the mouse pointer in the middle of the picture */
 .video {
+  --play-size: 19%;
+  --play-y: 47%;
   position: relative;
   display: block;
   width: 100%;
@@ -33,6 +36,13 @@
   transition: var(--lift-transition);
 }
 
+.picture {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-small);
+}
+
 .video:is(:hover, :focus-visible) {
   translate: var(--lift);
   box-shadow: var(--shadow-raised);
@@ -43,5 +53,9 @@
     grid-template-columns: minmax(0, 1fr);
     gap: 22px;
     padding: 26px 22px 22px;
+  }
+
+  .video {
+    max-width: 520px;
   }
 }

@@ -36,6 +36,12 @@
   }
 }
 
+.picture {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
 .thumb {
   position: relative;
   height: 212px;

@@ -1,10 +1,10 @@
-/* In the middle of a button that opens a video */
+/* In the middle of a button that opens a video. The button can set --play-size and --play-y. */
 .play {
   position: absolute;
-  top: 50%;
+  top: var(--play-y, 50%);
   left: 50%;
-  width: 76px;
-  height: 76px;
+  width: var(--play-size, 76px);
+  aspect-ratio: 1;
   display: grid;
   place-items: center;
   padding-left: 4px;
@@ -70,7 +70,6 @@ button:is(:hover, :focus-visible) > .play {
 
 @media (max-width: 640px) {
   .play {
-    width: 56px;
-    height: 56px;
+    width: var(--play-size, 56px);
   }
 }

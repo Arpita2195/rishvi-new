@@ -13,7 +13,7 @@ import { experience, numbers } from './data/content'
 export function OdooPartnerPage() {
   return (
     <>
-      <Banner title="Odoo Partner" />
+      <Banner title="Odoo Partner" heading="Rishvi, Your Trusted Odoo Partner in The UK" />
       <Intro />
       <Services />
       <Partner />

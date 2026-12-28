@@ -4,9 +4,9 @@ import type { Stat } from '@/shared/config/stats'
 import type { TextItem } from '@/shared/types/content'
 import type { FaqItem } from '@/shared/types/common'
 
-/** The page's words, exactly as on rishvi.co.uk/odoo-partner/ */
+/** The page's words, as on rishvi.co.uk/odoo-partner/, with a few mistakes corrected */
 export const intro = {
-  kicker: 'Rishvi, Your Trusted Odoo Partner in The UK',
+  kicker: 'Odoo Partner',
   heading: 'Empowering Businesses with Smart Odoo ERP Solutions',
   paragraphs: [
     'At Rishvi, we help organizations unlock efficiency, transparency, and growth through tailored Odoo ERP implementations.',
@@ -66,10 +66,11 @@ export const partner = {
 export const video = {
   youtubeId: '7gehVWZUOIQ',
   title: 'What is Odoo? Discover Odoo in 2 minutes.',
+  picture: '/odoo-partner/video',
 }
 
 export const faq = {
-  kicker: "FAQ's",
+  kicker: 'FAQs',
   heading: 'Frequently Asked Questions',
 }
 
@@ -111,10 +112,10 @@ export const questions: FaqItem[] = [
   },
 ]
 
-/** The live heading has no number between "over" and "years" either. */
+/** The live page says "With over years", without the number. Add it here once it is known. */
 export const experience = {
   kicker: 'Our Experience',
-  heading: 'With over years of experience in Odoo',
+  heading: 'With years of experience in Odoo',
 }
 
 export const numbers: Stat[] = [
@@ -146,28 +147,30 @@ export const newsIntro = {
   lead: 'Stay updated with the latest news and insights from our industry and beyond.',
 }
 
-/** Two of the excerpts stop in the middle of a sentence on the live page too. */
+/** On the live page two excerpts stop in the middle of a sentence; here they end as in the article. */
 export const news: NewsItem[] = [
   {
     title: 'How to Manage Manufacturing Operations Efficiently Using Odoo MRP',
     excerpt:
       'In today’s competitive manufacturing environment, efficiency isn’t just a goal, it’s a necessity.',
     href: routes.howToManageManufacturingOperationsEfficientlyUsingOdooMrp,
-    bannerLines: ['How to Manage', 'Manufacturing Operations', 'Efficiently Using Odoo MRP'],
+    picture: { src: '/odoo-partner/news-manufacturing', alt: 'How to Manage Manufacturing Operations Efficiently Using Odoo MRP' },
     date: 'January 27, 2026',
   },
   {
     title: 'How to Automate Your Sales Funnel in Odoo CRM Using Email & Workflows?',
-    excerpt: 'In the fast-paced world of B2B and B2C, handling leads',
+    excerpt:
+      'In the fast-paced world of B2B and B2C, handling leads and follow-ups by hand can really hold back your growth and lead to lost sales.',
     href: routes.howToAutomateYourSalesFunnelInOdooCrmUsingEmailWorkflows,
-    bannerLines: ['How to Automate Your', 'Sales Funnel in Odoo CRM', 'Using Email & Workflows?'],
+    picture: { src: '/odoo-partner/news-sales-funnel', alt: 'How to Automate Your Sales Funnel in Odoo CRM Using Email & Workflows' },
     date: 'January 13, 2026',
   },
   {
     title: 'How to Connect Odoo ERP with Power BI for Advanced Business Analytics',
-    excerpt: 'Large amounts of data are produced by modern companies in a',
+    excerpt:
+      'Large amounts of data are produced by modern companies in a variety of areas, including sales, inventories, finance, CRM, purchasing, and human resources.',
     href: routes.howToConnectOdooErpWithPowerBiForAdvancedBusinessAnalytics,
-    bannerLines: ['How to Connect Odoo ERP', 'with Power BI for', 'Advanced Business Analytics'],
+    picture: { src: '/odoo-partner/news-power-bi', alt: 'How to Connect Odoo ERP with Power BI for Advanced Business Analytics' },
     date: 'December 30, 2025',
   },
 ]

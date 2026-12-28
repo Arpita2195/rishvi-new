@@ -4,7 +4,7 @@ import { useRef, useState } from 'react'
 import { SliderControls } from '@/shared/components/ui/SliderControls'
 import { PlayMark, VideoDialog } from '@/shared/components/ui/VideoDialog'
 import type { Video } from '../../about.types'
-import { Photo } from '../Photo'
+import { Photo } from '@/shared/components/ui/Photo'
 import styles from './OurWork.module.css'
 import { COPIES, useVideoLoop } from './useVideoLoop'
 

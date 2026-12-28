@@ -156,9 +156,9 @@
 }
 
 .body p {
-  color: var(--muted);
-  font-size: 0.96rem;
-  line-height: 1.65;
+  color: var(--text);
+  font-size: var(--text-card);
+  line-height: var(--text-card-line);
   margin-bottom: 24px;
 }
 
@@ -168,7 +168,7 @@
   align-items: center;
   gap: 4px;
   color: var(--violet);
-  font-size: 0.86rem;
+  font-size: var(--text-small);
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -179,8 +179,8 @@
   margin-top: 18px;
   padding-top: 14px;
   border-top: 1px solid var(--line);
-  color: var(--muted);
-  font-size: 0.9rem;
+  color: var(--text);
+  font-size: var(--text-small);
 }
 
 .arrow {

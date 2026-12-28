@@ -18,6 +18,7 @@ import { SectionIntro } from '@/shared/components/ui/SectionIntro'
 import { SliderControls } from '@/shared/components/ui/SliderControls'
 import { cx } from '@/shared/lib/cx'
 import type { Testimonial } from '@/shared/config/testimonials'
+import { keepWhole } from '@/shared/lib/keepWhole'
 import { computeFanPose, continuousOffset, wrapIndex } from './fan'
 import styles from './Testimonials.module.css'
 
@@ -464,7 +465,7 @@ export function Testimonials({ items }: { items: readonly Testimonial[] }) {
                     </span>
                   </div>
 
-                  <blockquote className={styles.testimonialText}>{quote}</blockquote>
+                  <blockquote className={styles.testimonialText}>{keepWhole(quote)}</blockquote>
 
                   <figcaption className={styles.testimonialAuthor}>
                     <span className={styles.testimonialAvatar} aria-hidden="true">

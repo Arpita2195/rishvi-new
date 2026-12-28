@@ -1,4 +1,5 @@
 import { SectionIntro } from '@/shared/components/ui/SectionIntro'
+import { keepWhole } from '@/shared/lib/keepWhole'
 import type { MosaicBlock } from '../marketing-pages.types'
 import type { Placement } from '../PageRenderer'
 import { Drawing } from './Drawing'
@@ -14,8 +15,8 @@ export function Mosaic({ kicker, heading, lead, items, ...place }: MosaicBlock &
           <li key={title} className={styles.tile} data-motion="reveal">
             <Drawing name={drawing} className={styles.scene} />
             <div className={styles.copy}>
-              <h3 className={styles.title}>{title}</h3>
-              <p>{text}</p>
+              <h3 className={styles.title}>{keepWhole(title)}</h3>
+              <p>{keepWhole(text)}</p>
             </div>
           </li>
         ))}

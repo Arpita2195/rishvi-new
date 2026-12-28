@@ -117,7 +117,7 @@
     font-size: 1.2rem;
   }
   .text {
-    font-size: 0.96rem;
-    line-height: 1.55;
+    font-size: var(--text-card);
+    line-height: var(--text-card-line);
   }
 }

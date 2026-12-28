@@ -1,4 +1,5 @@
 import { Faq as FaqSection } from '@/shared/components/sections/Faq'
+import { keepWhole } from '@/shared/lib/keepWhole'
 import { faq, questions } from '../../data/content'
 
 export function Faq() {
@@ -6,7 +7,7 @@ export function Faq() {
     <FaqSection
       intro={faq}
       who="maya"
-      items={questions.map(({ question, answer }) => ({ title: question, content: <p>{answer}</p> }))}
+      items={questions.map(({ question, answer }) => ({ title: question, content: <p>{keepWhole(answer)}</p> }))}
     />
   )
 }

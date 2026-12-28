@@ -11,7 +11,7 @@ import { Ticks } from './Ticks'
 export function Split({ kicker, heading, paragraphs = [], points, drawing, flip, ...place }: SplitBlock & Placement) {
   return (
     <Section {...place}>
-      <div className={cx(styles.grid, flip && styles.flip)}>
+      <div className={cx(styles.grid, flip && styles.flip, place.first && styles.first)}>
         <div>
           <SectionIntro id={place.id} kicker={kicker} heading={heading} />
           <div className={styles.text}>
@@ -23,7 +23,7 @@ export function Split({ kicker, heading, paragraphs = [], points, drawing, flip,
           </div>
           {points && <Ticks items={points} />}
         </div>
-        <Drawing name={drawing} className={styles.drawing} />
+        <Drawing name={drawing} className={styles.drawing} atOnce={place.first} />
       </div>
     </Section>
   )

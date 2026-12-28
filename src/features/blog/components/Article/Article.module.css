@@ -13,8 +13,8 @@
 
 .text {
   color: var(--navy);
-  font-size: 1.1rem;
-  line-height: 1.75;
+  font-size: var(--text-body);
+  line-height: var(--text-body-line);
 }
 
 .text p {
@@ -195,7 +195,7 @@
   }
 
   .text {
-    font-size: 1.16rem;
+    font-size: var(--text-body);
   }
 }
 

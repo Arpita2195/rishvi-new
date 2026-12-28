@@ -9,6 +9,7 @@ import { useReducedMotion } from '@/shared/animation/useReducedMotion'
 import { SectionIntro } from '@/shared/components/ui/SectionIntro'
 import { pageHref } from '@/shared/config/routes'
 import { cx } from '@/shared/lib/cx'
+import { keepWhole } from '@/shared/lib/keepWhole'
 import { products } from '../../data/products'
 import styles from './Products.module.css'
 import { ProductVisual } from './ProductVisual'
@@ -442,7 +443,7 @@ export function Products() {
 
               <div className={styles.productBody}>
                 <h3 className={styles.productTitle}>{item.title}</h3>
-                <p className={styles.productDesc}>{item.description}</p>
+                <p className={styles.productDesc}>{keepWhole(item.description)}</p>
                 <a
                   className={styles.productLink}
                   href={pageHref(item.href)}

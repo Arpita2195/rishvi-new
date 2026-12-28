@@ -1,6 +1,7 @@
 import { DatabaseBackup, LayoutDashboard, PackageCheck, Plug, Puzzle, Workflow } from 'lucide-react'
 import { RevealSection } from '@/shared/components/ui/RevealSection'
 import { SectionIntro } from '@/shared/components/ui/SectionIntro'
+import { keepWhole } from '@/shared/lib/keepWhole'
 import { services } from '../../data/content'
 import { PlatformScene } from './PlatformScene'
 import styles from './Services.module.css'
@@ -27,8 +28,8 @@ export function Services() {
                   <span className={styles.icon} data-motion="icon" aria-hidden="true">
                     <Icon size={23} strokeWidth={1.8} />
                   </span>
-                  <h3 className={styles.title}>{title}</h3>
-                  <p className={styles.text}>{text}</p>
+                  <h3 className={styles.title}>{keepWhole(title)}</h3>
+                  <p className={styles.text}>{keepWhole(text)}</p>
                 </li>
               )
             })}

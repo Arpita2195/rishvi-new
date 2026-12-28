@@ -1,6 +1,7 @@
 import { SectionIntro } from '@/shared/components/ui/SectionIntro'
 import type { TextItem } from '@/shared/types/content'
 import { cx } from '@/shared/lib/cx'
+import { keepWhole } from '@/shared/lib/keepWhole'
 import { AdminScene } from '../drawings/AdminScene'
 import type { SpotlightBlock } from '../marketing-pages.types'
 import type { Placement } from '../PageRenderer'
@@ -13,8 +14,8 @@ function Points({ items, from, className }: { items: readonly TextItem[]; from: 
     <ul className={cx(styles.points, className)}>
       {items.map(({ title, text }, i) => (
         <li key={title} data-motion="point" data-point={from + i}>
-          <h3 className={styles.title}>{title}</h3>
-          <p>{text}</p>
+          <h3 className={styles.title}>{keepWhole(title)}</h3>
+          <p>{keepWhole(text)}</p>
         </li>
       ))}
     </ul>

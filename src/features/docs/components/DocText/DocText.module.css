@@ -1,8 +1,8 @@
 .text,
 .text p {
   color: var(--navy);
-  font-size: 1.06rem;
-  line-height: 1.65;
+  font-size: var(--text-card);
+  line-height: var(--text-card-line);
 }
 
 .text a:not([class]) {
@@ -22,8 +22,8 @@
 }
 
 .text .intro p {
-  font-size: 1.14rem;
-  line-height: 1.7;
+  font-size: var(--text-body);
+  line-height: var(--text-body-line);
 }
 
 .part {
@@ -38,7 +38,7 @@
 
 .text .title {
   color: var(--navy);
-  font-size: 1.1rem;
+  font-size: var(--title-small);
   line-height: 1.35;
   margin-bottom: 4px;
 }

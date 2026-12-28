@@ -21,8 +21,8 @@
 
 .text p {
   color: var(--navy);
-  font-size: var(--read-size);
-  line-height: var(--read-line);
+  font-size: var(--text-body);
+  line-height: var(--text-body-line);
 }
 
 .text:not(:empty) + ul {
@@ -32,6 +32,18 @@
 .drawing {
   width: min(100%, 540px);
   margin-inline: auto;
+}
+
+/* Under the banner the drawing begins level with the heading and stays beside a long text */
+.first {
+  align-items: start;
+}
+
+@media (min-width: 961px) {
+  .first .drawing {
+    position: sticky;
+    top: 96px;
+  }
 }
 
 @media (max-width: 960px) {

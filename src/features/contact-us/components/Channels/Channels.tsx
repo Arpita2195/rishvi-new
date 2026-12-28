@@ -2,6 +2,7 @@ import { ArrowRight } from 'lucide-react'
 import { RevealSection } from '@/shared/components/ui/RevealSection'
 import { cx } from '@/shared/lib/cx'
 import { externalLinkProps } from '@/shared/lib/externalLink'
+import { keepWhole } from '@/shared/lib/keepWhole'
 import { channels } from '../../data/content'
 import styles from './Channels.module.css'
 import { ChannelsMotion } from './ChannelsMotion'
@@ -20,7 +21,7 @@ export function Channels() {
                 <Drawing />
               </div>
               <h2 className={styles.title}>{title}</h2>
-              <p className={styles.text}>{text}</p>
+              <p className={styles.text}>{keepWhole(text)}</p>
               <a className={styles.action} href={href} {...externalLinkProps(href)}>
                 {action}
                 <ArrowRight size={16} strokeWidth={2.2} aria-hidden="true" />

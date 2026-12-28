@@ -4,6 +4,7 @@ import { odooScenes } from '@/shared/components/ui/OdooScenes'
 import { RevealSection } from '@/shared/components/ui/RevealSection'
 import { SectionIntro } from '@/shared/components/ui/SectionIntro'
 import { pageHref } from '@/shared/config/routes'
+import { keepWhole } from '@/shared/lib/keepWhole'
 import { serviceItems, services } from '../../data/content'
 import styles from './Services.module.css'
 
@@ -37,8 +38,8 @@ export function Services() {
                   <Scene />
                 </BuildOnScroll>
                 <div className={styles.body}>
-                  <h3 className={styles.title}>{title}</h3>
-                  <p className={styles.text}>{text}</p>
+                  <h3 className={styles.title}>{keepWhole(title)}</h3>
+                  <p className={styles.text}>{keepWhole(text)}</p>
                   {/* The link covers the whole card */}
                   <a className={styles.link} href={pageHref(href)} aria-label={`${services.link}: ${title}`}>
                     {services.link}

@@ -79,6 +79,8 @@ A feature with types that several files use keeps them in `[feature].types.ts`. 
 ## 5. Styles
 
 - One CSS Module per component, with values from `tokens.css`. No new colours or sizes when a token fits; only drawings have some colours of their own.
+- **Text has three sizes**, the same on every page: `--text-body` for paragraphs and leads, `--text-card` for text in cards, lists and answers, `--text-small` for dates, notes and tight places. Each has its own `-line` height. Text is `--text` or `--navy`, never grey, and never below 15px; only labels, the menu and the bar above it are smaller. Card titles use `--title-small`, or `--title-large` for large cards.
+- Show text from `data/` with `keepWhole(text)`, so words like e-commerce stay on one line. In a flex or grid row, put it in a `<span>`.
 - The theme is navy, violet, blue and a light tint, plus white. Do not add another theme colour.
 - Never style bare elements such as `section` or `h2` in a component file. `base.css` does that for the whole site.
 - `base.css` already gives every section its space above and below. Do not add your own.
@@ -112,7 +114,7 @@ When you change one of these, check every page that uses it.
 - Run animations inside `gsap.matchMedia()` with `media.motion`, so visitors who asked for less motion see a still page.
 - The content must be visible and readable without JavaScript. Never hide it in CSS and wait for an animation to show it.
 - Find elements by `data-motion`, never by class name. Parts of a drawing use `data-build` (see `build.ts`).
-- Use the ready-made parts first: `RevealSection` for entrances, `BuildOnScroll` for drawings (`BuildOnLoad` at the top of a page), `presets.ts` for the site's timing. Always spread a preset (`{ ...FADE_UP }`), because GSAP changes the object it gets.
+- Use the ready-made parts first: `RevealSection` for entrances, `BuildOnScroll` for drawings (`BuildOnLoad` at the top of a page; both start with a part already drawn, so no frame is empty), `presets.ts` for the site's timing. Always spread a preset (`{ ...FADE_UP }`), because GSAP changes the object it gets.
 - Simple hover and fade effects are plain CSS.
 - Prefer animating `transform` and `opacity`. No large CSS blur filters; they made the homepage slow. Use gradients.
 - Nothing may jump or move the layout while it loads or scrolls. Give pictures and frames a fixed size.

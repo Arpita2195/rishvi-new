@@ -1,5 +1,6 @@
 import { SectionIntro } from '@/shared/components/ui/SectionIntro'
 import { StepPath } from '@/shared/components/ui/StepPath'
+import { keepWhole } from '@/shared/lib/keepWhole'
 import type { StepsBlock } from '../marketing-pages.types'
 import type { Placement } from '../PageRenderer'
 import { Drawing } from './Drawing'
@@ -9,7 +10,7 @@ export function Steps({ kicker, heading, items, row, ...place }: StepsBlock & Pl
   const steps = items.map(({ title, text, drawing }) => ({
     key: title,
     title,
-    content: <p>{text}</p>,
+    content: <p>{keepWhole(text)}</p>,
     scene: <Drawing name={drawing} />,
   }))
   return (

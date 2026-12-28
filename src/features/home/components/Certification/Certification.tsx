@@ -1,4 +1,5 @@
 import { SectionIntro } from '@/shared/components/ui/SectionIntro'
+import { keepWhole } from '@/shared/lib/keepWhole'
 import { certifications } from '../../data/certifications'
 import styles from './Certification.module.css'
 import { CertificationMotion } from './CertificationMotion'
@@ -20,7 +21,7 @@ export function Certification() {
             <div className={styles.cardSlot} key={alt} data-motion="slot">
               <article className={styles.card}>
                 <img src={image} alt={alt} width={width} height={height} loading="lazy" className={styles.logo} />
-                <p className={styles.desc}>{text}</p>
+                <p className={styles.desc}>{keepWhole(text)}</p>
               </article>
             </div>
           ))}

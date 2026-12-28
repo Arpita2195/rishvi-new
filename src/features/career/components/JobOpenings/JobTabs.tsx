@@ -4,6 +4,7 @@ import { Check, ChevronDown } from 'lucide-react'
 import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type KeyboardEvent } from 'react'
 import { ScrollTrigger } from '@/shared/animation/gsap'
 import { cx } from '@/shared/lib/cx'
+import { keepWhole } from '@/shared/lib/keepWhole'
 import type { Job } from '../../career.types'
 import styles from './JobOpenings.module.css'
 
@@ -153,7 +154,7 @@ export function JobTabs({ jobs, listTitle }: JobTabsProps) {
                     {responsibilities.map((item, n) => (
                       <li key={item} style={{ '--n': n } as CSSProperties}>
                         <Check className={styles.tick} size={17} strokeWidth={2.4} aria-hidden="true" />
-                        {item}
+                        <span>{keepWhole(item)}</span>
                       </li>
                     ))}
                   </ul>

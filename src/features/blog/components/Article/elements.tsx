@@ -2,6 +2,7 @@ import { Check } from 'lucide-react'
 import { Children, isValidElement, type ReactNode } from 'react'
 import { cx } from '@/shared/lib/cx'
 import { textOf } from '@/shared/lib/content'
+import { keepWhole } from '@/shared/lib/keepWhole'
 import styles from './Article.module.css'
 
 /** Up to this many letters the points of a list fit side by side. */
@@ -17,7 +18,7 @@ export function ArticleList({ children }: { children?: ReactNode }) {
           <span className={styles.tick} aria-hidden="true">
             <Check size={14} strokeWidth={3} />
           </span>
-          <span>{item.props.children}</span>
+          <span>{keepWhole(item.props.children)}</span>
         </li>
       ))}
     </ul>

@@ -1,6 +1,6 @@
 import { Children, isValidElement, type ReactNode } from 'react'
 import { Button } from '@/shared/components/ui/Button'
-import { ContentLink } from '@/shared/components/ui/ContentLink'
+import { ContentLink, ContentText } from '@/shared/components/ui/ContentLink'
 import { pageHref, routes } from '@/shared/config/routes'
 import { readSections, type Block, type ContentSection, type Doc } from '@/shared/lib/content'
 import { Steps } from '../Steps'
@@ -56,7 +56,7 @@ function Section({ section: { id, text, level, blocks } }: { section: ContentSec
 /** The text of the file. Its lists get their look from what is in them. */
 export function DocText({ doc: { Content } }: { doc: Doc }) {
   // Called, not rendered, so the headings can be read from the result
-  const { intro, sections } = readSections(Content({ components: { a: ContentLink, ul: PointList, ol: Steps } }))
+  const { intro, sections } = readSections(Content({ components: { a: ContentLink, p: ContentText, ul: PointList, ol: Steps } }))
 
   return (
     <article className={styles.text}>

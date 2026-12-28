@@ -8,7 +8,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 4px 16px;
+  gap: 4px 8px;
 }
 
 .row {
@@ -28,8 +28,7 @@
 
 .row a {
   display: inline-block;
-  min-width: 28px;
-  padding: 6px 0;
+  padding: 6px 8px;
   color: var(--violet);
   font-size: 1rem;
   font-weight: 600;
@@ -66,6 +65,10 @@
   color: var(--violet);
 }
 
+.pages a:only-child {
+  grid-column: 1 / -1;
+}
+
 .next {
   grid-column: 2;
   justify-content: flex-end;
@@ -85,7 +88,11 @@
     gap: 10px;
   }
 
-  .next {
+  .pages a:only-child {
+  grid-column: 1 / -1;
+}
+
+.next {
     grid-column: auto;
   }
 }

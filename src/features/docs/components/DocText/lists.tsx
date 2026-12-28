@@ -1,12 +1,13 @@
 import { Check } from 'lucide-react'
 import type { ReactNode } from 'react'
+import { keepWhole } from '@/shared/lib/keepWhole'
 import { readItems, type Item } from '../../readItems'
 import styles from './DocText.module.css'
 
 function Title({ item: { title, mark } }: { item: Item }) {
   return (
     <h3 className={styles.title}>
-      {title}
+      {keepWhole(title)}
       {mark && <span className={styles.mark}>{mark}</span>}
     </h3>
   )
@@ -21,7 +22,7 @@ export function PointList({ children }: { children?: ReactNode }) {
         {items.map(({ key, title, mark, text }) => (
           <li key={key}>
             {title && <strong>{title}</strong>}
-            {mark} {text}
+            {mark} {keepWhole(text)}
           </li>
         ))}
       </ul>
@@ -32,7 +33,7 @@ export function PointList({ children }: { children?: ReactNode }) {
       {items.map(item => (
         <li key={item.key}>
           <Title item={item} />
-          <p>{item.text}</p>
+          <p>{keepWhole(item.text)}</p>
         </li>
       ))}
     </ul>
@@ -50,7 +51,7 @@ export function BenefitList({ children }: { children?: ReactNode }) {
           </span>
           <div>
             {item.title && <Title item={item} />}
-            <p>{item.text}</p>
+            <p>{keepWhole(item.text)}</p>
           </div>
         </li>
       ))}

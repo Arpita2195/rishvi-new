@@ -63,7 +63,7 @@
   position: relative;
   z-index: 2;
   width: min(1360px, 100% - 24px);
-  height: 480px;
+  height: 500px;
   margin-inline: auto;
   overflow: hidden;
   perspective: 1300px;
@@ -125,8 +125,8 @@
   top: 50%;
   left: 50%;
   width: 330px;
-  height: 426px;
-  margin: -213px 0 0 -165px;
+  height: 446px;
+  margin: -223px 0 0 -165px;
   padding: 22px 22px 24px;
   border-radius: var(--radius-card);
   background: var(--card-grad);
@@ -257,13 +257,9 @@
 
 .productDesc {
   color: rgba(241, 244, 255, 0.9);
-  font-size: 0.86rem;
-  line-height: 1.52;
+  font-size: var(--text-small);
+  line-height: var(--text-small-line);
   margin: 0;
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
 }
 
 .productLink {
@@ -275,7 +271,7 @@
   align-items: center;
   gap: 7px;
   color: #fff;
-  font-size: 0.88rem;
+  font-size: var(--text-small);
   font-weight: 600;
   align-self: flex-start;
   cursor: pointer;
@@ -311,13 +307,13 @@
 }
 
   .productsStage {
-    height: 440px;
+    height: 460px;
     width: 100%;
   }
   .productCard {
     width: 288px;
-    height: 392px;
-    margin: -196px 0 0 -144px;
+    height: 416px;
+    margin: -208px 0 0 -144px;
     padding: 20px;
   }
 }
@@ -329,7 +325,7 @@
 }
 
   .productsStage {
-    height: 386px;
+    height: 424px;
     width: 100%;
     perspective: 1050px;
   }
@@ -338,8 +334,8 @@
   }
   .productCard {
     width: 228px;
-    height: 348px;
-    margin: -174px 0 0 -114px;
+    height: 386px;
+    margin: -193px 0 0 -114px;
     padding: 16px;
   }
   .productMockSvg {
@@ -349,8 +345,8 @@
     font-size: 1.02rem;
   }
   .productDesc {
-    font-size: 0.79rem;
-    line-height: 1.45;
+    font-size: var(--text-small);
+    line-height: var(--text-small-line);
   }
 }
 

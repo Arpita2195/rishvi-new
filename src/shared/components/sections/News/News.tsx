@@ -4,6 +4,7 @@ import { Photo } from '@/shared/components/ui/Photo'
 import { SectionIntro } from '@/shared/components/ui/SectionIntro'
 import { site } from '@/shared/config/site'
 import { cx } from '@/shared/lib/cx'
+import { keepWhole } from '@/shared/lib/keepWhole'
 import styles from './News.module.css'
 import { NewsMotion } from './NewsMotion'
 
@@ -64,8 +65,8 @@ export function News({ intro, items, art }: NewsProps) {
                     </div>
                   )}
                   <div className={styles.body}>
-                    <h3>{title}</h3>
-                    <p>{excerpt}</p>
+                    <h3>{keepWhole(title)}</h3>
+                    <p>{keepWhole(excerpt)}</p>
                     <span className={styles.readmore}>
                       READ MORE
                       <ChevronsRight

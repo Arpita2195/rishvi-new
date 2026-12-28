@@ -30,7 +30,7 @@ ul.points li {
   padding: 15px 0;
   border-bottom: 1px solid rgba(255, 255, 255, 0.16);
   color: #fff;
-  font-size: var(--read-size);
+  font-size: var(--text-body);
   font-weight: 600;
 }
 

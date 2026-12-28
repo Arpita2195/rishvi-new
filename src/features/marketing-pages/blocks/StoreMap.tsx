@@ -2,6 +2,7 @@ import type { CSSProperties } from 'react'
 import { SectionIntro } from '@/shared/components/ui/SectionIntro'
 import type { TextItem } from '@/shared/types/content'
 import { cx } from '@/shared/lib/cx'
+import { keepWhole } from '@/shared/lib/keepWhole'
 import { storeSpots, StoreMapScene } from '../drawings/StoreMapScene'
 import type { StoreMapBlock } from '../marketing-pages.types'
 import type { Placement } from '../PageRenderer'
@@ -14,25 +15,30 @@ function Points({ items, from, className }: { items: readonly TextItem[]; from: 
     <ul className={cx(styles.points, className)}>
       {items.map(({ title, text }, i) => (
         <li key={title} data-motion="point" data-point={from + i}>
-          <h3 className={styles.title}>{title}</h3>
-          <p>{text}</p>
+          <h3 className={styles.title}>{keepWhole(title)}</h3>
+          <p>{keepWhole(text)}</p>
         </li>
       ))}
     </ul>
   )
 }
 
-/** The line from a text to its part of the store: along the row of the text, then up or down to the part. */
+/**
+ * The line from a title to its part of the store. The middle ones go down beside the store first,
+ * so they do not cross what stands on its walls.
+ */
 function Lead({ point, spot: [x, y] }: { point: number; spot: readonly [number, number] }) {
+  const right = point > 2
   const row = point % 3
   return (
     <div
-      className={cx(styles.lead, point > 2 && styles.fromRight, row === 0 && styles.down)}
-      style={{ '--x': Math.abs(x) * (point > 2 === x > 0 ? -1 : 1), '--y': Math.abs(y) } as CSSProperties}
+      className={cx(styles.lead, styles[`row${row}`], right && styles.fromRight)}
+      style={{ '--x': right ? -x : x, '--y': y } as CSSProperties}
       data-point={point}
     >
-      <span className={styles.across} data-build="fill" data-at={point} data-span={row === 1 ? 0.4 : 0.25} />
-      {row !== 1 && <span className={styles.up} data-build="grow" data-at={point + 0.25} data-span="0.2" />}
+      {row === 1 && <span className={styles.stub} data-build="fill" data-at={point} data-span="0.1" />}
+      <span className={styles.along} data-build="fill" data-at={point + (row === 1 ? 0.25 : 0)} data-span={row === 1 ? 0.15 : 0.25} />
+      <span className={styles.up} data-build="grow" data-at={point + (row === 1 ? 0.1 : 0.25)} data-span="0.15" />
       <span className={styles.end} data-build="pop" data-at={point + 0.4} data-span="0.15" />
     </div>
   )

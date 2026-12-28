@@ -1,4 +1,5 @@
 import type { Ref } from 'react'
+import { keepWhole } from '@/shared/lib/keepWhole'
 import styles from './SectionIntro.module.css'
 
 interface SectionIntroProps {
@@ -11,21 +12,6 @@ interface SectionIntroProps {
   ref?: Ref<HTMLDivElement>
 }
 
-/**
- * Keeps words with a hyphen on one line. The entrance moves whole words, so without this the
- * heading could wrap differently before and after it.
- */
-const keepWhole = (heading: string) =>
-  heading.split(/(\S+-\S+)/).map((part, i) =>
-    i % 2 ? (
-      <span key={i} className={styles.whole}>
-        {part}
-      </span>
-    ) : (
-      part
-    ),
-  )
-
 /** Label, heading and optional lead text at the top of a section. */
 export function SectionIntro({ id, heading, kicker, lead, centered, ref }: SectionIntroProps) {
   return (
@@ -35,12 +21,13 @@ export function SectionIntro({ id, heading, kicker, lead, centered, ref }: Secti
           {kicker}
         </p>
       )}
+      {/* The entrance moves whole words: without keepWhole the heading could wrap differently before it */}
       <h2 id={id} data-motion="heading">
         {keepWhole(heading)}
       </h2>
       {lead && (
         <p className={styles.lead} data-motion="reveal" data-delay="0.1">
-          {lead}
+          {keepWhole(lead)}
         </p>
       )}
     </div>

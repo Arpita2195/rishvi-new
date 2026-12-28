@@ -3,6 +3,7 @@ import { FlowLines } from '@/shared/components/ui/FlowLines'
 import { Photo } from '@/shared/components/ui/Photo'
 import { routes } from '@/shared/config/routes'
 import { cx } from '@/shared/lib/cx'
+import { keepWhole } from '@/shared/lib/keepWhole'
 import styles from './Banner.module.css'
 
 interface BannerProps {
@@ -39,7 +40,7 @@ export function Banner({ title, heading, label, picture, children, drawing, trai
                 {href ? <a href={href}>{label}</a> : label} ||{' '}
               </Fragment>
             ))}
-            <span aria-current={picture ? undefined : 'page'}>{title}</span>
+            <span aria-current={picture ? undefined : 'page'}>{keepWhole(title)}</span>
           </nav>
         </div>
         {picture && (

@@ -24,8 +24,8 @@
 
 .tile p {
   color: var(--navy);
-  font-size: var(--read-size);
-  line-height: 1.6;
+  font-size: var(--text-card);
+  line-height: var(--text-card-line);
 }
 
 .scene {

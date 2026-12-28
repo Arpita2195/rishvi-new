@@ -246,9 +246,9 @@
 }
 
 .answer {
-  color: var(--muted);
-  font-size: 1rem;
-  line-height: 1.7;
+  color: var(--text);
+  font-size: var(--text-card);
+  line-height: var(--text-card-line);
 }
 
 @media (max-width: 960px) {

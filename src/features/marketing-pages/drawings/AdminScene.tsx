@@ -3,10 +3,14 @@ import type { ReactNode } from 'react'
 import { Portrait } from '@/shared/components/ui/People'
 import styles from './drawings.module.css'
 
-/** One part of the shop admin. It gets a frame while its point in the text is on. */
-function Area({ point, x, y, w, h, children }: { point: number; x: number; y: number; w: number; h: number; children: ReactNode }) {
+/**
+ * One part of the shop admin. It gets a frame while its point in the text is on. A solid part shows its
+ * empty box from the beginning, so the admin is never blank.
+ */
+function Area({ point, x, y, w, h, solid, children }: { point: number; x: number; y: number; w: number; h: number; solid?: boolean; children: ReactNode }) {
   return (
     <g data-point={point}>
+      {solid && <rect className={styles.violetSoft} x={x + 4} y={y + 4} width={w - 8} height={h - 8} rx="12" />}
       <g data-build="pop" data-at={point + 0.1} data-span="0.6">
         {children}
       </g>
@@ -26,7 +30,7 @@ export function AdminScene() {
         <circle key={x} className={styles.dot} cx={x} cy="63" r="4.500" />
       ))}
 
-      <Area point={0} x={44} y={100} w={184} h={82}>
+      <Area point={0} x={44} y={100} w={184} h={82} solid>
         <rect className={styles.violetSoft} x="48" y="104" width="176" height="74" rx="12" />
         <rect className={styles.violet} x="60" y="118" width="46" height="46" rx="12" />
         <TicketPercent className={styles.iconLight} x="70" y="128" size={26} strokeWidth={2} />
@@ -39,7 +43,7 @@ export function AdminScene() {
         <rect className={styles.violetTint} x="138" y="60" width="150" height="6" rx="3" />
         <circle className={styles.blue} cx="380" cy="63" r="5" />
       </Area>
-      <Area point={2} x={44} y={190} w={184} h={76}>
+      <Area point={2} x={44} y={190} w={184} h={76} solid>
         <rect className={styles.blueSoft} x="48" y="194" width="176" height="68" rx="12" />
         {(['maya', 'sam', 'lena', 'noah'] as const).map((who, i) => (
           <Portrait key={who} id={`customer-${who}`} who={who} x={76 + i * 40} y={228} r={17} />
@@ -56,7 +60,7 @@ export function AdminScene() {
         ))}
       </Area>
 
-      <Area point={4} x={236} y={100} w={202} h={166}>
+      <Area point={4} x={236} y={100} w={202} h={166} solid>
         <rect className={styles.light} x="240" y="104" width="194" height="158" rx="12" />
         {[0, 1, 2, 3].map(i => (
           <g key={i} transform={`translate(252 ${116 + i * 36})`}>

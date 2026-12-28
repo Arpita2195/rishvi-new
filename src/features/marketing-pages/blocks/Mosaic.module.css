@@ -9,35 +9,28 @@
 .tile {
   grid-column: span 3;
   display: grid;
-  grid-template-columns: minmax(0, 0.7fr) minmax(0, 1fr);
-  align-items: center;
-  gap: 18px;
-  padding: 24px 26px 24px 14px;
+  align-content: start;
+  gap: 16px;
+  padding: 22px 28px 26px;
   border: 1px solid var(--line);
   border-radius: var(--radius-card);
-  background: linear-gradient(120deg, #e9f2fe, #fff 55%);
+  background: linear-gradient(180deg, #e4effd, #fff 58%);
   box-shadow: var(--shadow-card);
 }
 
 .tile:nth-child(even) {
-  background: linear-gradient(120deg, #eee8fd, #fff 55%);
+  background: linear-gradient(180deg, #eae2fc, #fff 58%);
 }
 
-.tile:nth-child(n + 3):nth-child(-n + 5) {
-  grid-column: span 2;
-  grid-template-columns: minmax(0, 1fr);
-  align-content: start;
-  gap: 14px;
-  padding: 20px 24px 24px;
-  background: linear-gradient(180deg, #eee8fd, #fff 60%);
+/* Two, three and two in a row */
+@media (min-width: 961px) {
+  .tile:nth-child(n + 3):nth-child(-n + 5) {
+    grid-column: span 2;
+  }
 }
 
-.tile:nth-child(4) {
-  background: linear-gradient(180deg, #e4effd, #fff 60%);
-}
-
-.tile:nth-child(n + 3):nth-child(-n + 5) .scene {
-  width: min(100%, 280px);
+.scene {
+  width: min(100%, 410px);
   margin-inline: auto;
 }
 
@@ -49,17 +42,13 @@
 
 .copy p {
   color: var(--navy);
-  font-size: var(--read-size);
-  line-height: 1.6;
+  font-size: var(--text-card);
+  line-height: var(--text-card-line);
 }
 
 @media (max-width: 960px) {
-  .tile,
-  .tile:nth-child(n + 3):nth-child(-n + 5) {
+  .tile:last-child {
     grid-column: 1 / -1;
-    grid-template-columns: minmax(0, 260px) minmax(0, 1fr);
-    align-items: center;
-    padding: 20px 24px 20px 18px;
   }
 }
 
@@ -68,15 +57,9 @@
     gap: 14px;
   }
 
-  .tile,
-  .tile:nth-child(n + 3):nth-child(-n + 5) {
-    grid-template-columns: minmax(0, 1fr);
+  .tile:nth-child(n) {
+    grid-column: 1 / -1;
     gap: 12px;
     padding: 18px 20px 20px;
-  }
-
-  .scene {
-    width: min(100%, 260px);
-    margin-inline: auto;
   }
 }

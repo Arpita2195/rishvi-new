@@ -2,6 +2,7 @@ import { Check } from 'lucide-react'
 import { RevealSection } from '@/shared/components/ui/RevealSection'
 import { SectionIntro } from '@/shared/components/ui/SectionIntro'
 import { cx } from '@/shared/lib/cx'
+import { keepWhole } from '@/shared/lib/keepWhole'
 import { whyChoose } from '../../data/content'
 import { MeetingScene } from './MeetingScene'
 import styles from './WhyChoose.module.css'
@@ -19,7 +20,7 @@ export function WhyChoose() {
           <div data-motion="reveal" data-delay="0.1">
             {whyChoose.paragraphs.map(text => (
               <p key={text} className={styles.text}>
-                {text}
+                {keepWhole(text)}
               </p>
             ))}
             <ul className={styles.points}>
@@ -28,7 +29,7 @@ export function WhyChoose() {
                   <span className={styles.tick} aria-hidden="true">
                     <Check size={16} strokeWidth={3} />
                   </span>
-                  {point}
+                  <span>{keepWhole(point)}</span>
                 </li>
               ))}
             </ul>

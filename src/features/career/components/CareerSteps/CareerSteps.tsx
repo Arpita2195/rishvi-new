@@ -1,5 +1,6 @@
 import type { CSSProperties } from 'react'
 import type { LucideIcon } from 'lucide-react'
+import { keepWhole } from '@/shared/lib/keepWhole'
 import { Climber } from './Climber'
 import { CareerStepsMotion } from './CareerStepsMotion'
 import styles from './CareerSteps.module.css'
@@ -47,8 +48,8 @@ export function CareerSteps({ steps }: { steps: readonly CareerStep[] }) {
             <div className={styles.front}>
               <Icon className={styles.mark} strokeWidth={1} aria-hidden="true" />
               <Icon className={styles.icon} size={30} strokeWidth={1.5} aria-hidden="true" />
-              <h3 className={styles.title}>{title}</h3>
-              <p className={styles.text}>{text}</p>
+              <h3 className={styles.title}>{keepWhole(title)}</h3>
+              <p className={styles.text}>{keepWhole(text)}</p>
             </div>
           </li>
         ))}

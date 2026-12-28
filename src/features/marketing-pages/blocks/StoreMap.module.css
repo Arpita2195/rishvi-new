@@ -1,4 +1,6 @@
 .grid {
+  /* From the top of a text to the middle of its title */
+  --title-middle: 24px;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 440px) minmax(0, 1fr);
 }
@@ -14,7 +16,6 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  justify-content: center;
   padding: 10px 0;
 }
 
@@ -32,9 +33,9 @@
 }
 
 .points p {
-  color: var(--muted);
-  font-size: var(--read-size);
-  line-height: 1.6;
+  color: var(--text);
+  font-size: var(--text-card);
+  line-height: var(--text-card-line);
 }
 
 .scene {
@@ -57,52 +58,54 @@
     height: 100%;
   }
 
-  /* Drawn for the text at the bottom left; the others are mirrored */
+  /* From the middle of a title on the left (bottom) to the part of the store (top); the others are mirrored */
   .lead {
     --unit: calc(100cqw / 480);
+    --bend: calc(16 * var(--unit));
     position: absolute;
-    top: calc(50% + var(--y) * var(--unit));
-    bottom: calc(100% / 6);
     left: 0;
     display: block;
     width: calc(50% + var(--x) * var(--unit));
     color: var(--violet-tint);
     pointer-events: none;
+    scale: var(--mirror-x, 1) var(--mirror-y, 1);
   }
 
   .lead[data-on] {
     color: var(--violet);
   }
 
-  .lead:nth-of-type(3n + 2) {
-    bottom: auto;
-    height: 0;
-  }
-
-  .down {
-    top: calc(100% / 6);
-    bottom: calc(50% + var(--y) * var(--unit));
-    transform: scaleY(-1);
-  }
-
   .fromRight {
+    --mirror-x: -1;
     right: 0;
     left: auto;
-    transform: scaleX(-1);
   }
 
-  .fromRight.down {
-    transform: scale(-1);
+  .row0,
+  .row1 {
+    --mirror-y: -1;
+    top: var(--title-middle);
+    bottom: calc(50% - var(--y) * var(--unit));
   }
 
-  .across,
+  .row1 {
+    top: calc(100% / 3 + var(--title-middle));
+  }
+
+  .row2 {
+    top: calc(50% + var(--y) * var(--unit));
+    bottom: calc(100% / 3 - var(--title-middle));
+  }
+
+  .stub,
+  .along,
   .up,
   .end {
     position: absolute;
     background: currentcolor;
   }
 
-  .across {
+  .along {
     inset: auto 0 0;
     height: 2px;
   }
@@ -110,6 +113,22 @@
   .up {
     inset: 0 0 0 auto;
     width: 2px;
+  }
+
+  .row1 .stub {
+    bottom: 0;
+    left: 0;
+    width: var(--bend);
+    height: 2px;
+  }
+
+  .row1 .up {
+    right: auto;
+    left: var(--bend);
+  }
+
+  .row1 .along {
+    inset: 0 0 auto var(--bend);
   }
 
   .end {
@@ -122,12 +141,16 @@
     background: var(--violet);
   }
 
-  /* The mark where a lead arrives */
+  .grid {
+    min-height: 620px;
+  }
+
+  /* The mark where a lead begins */
   .points li::after {
     content: '';
     position: absolute;
     z-index: 1;
-    top: calc(50% - 8px);
+    top: calc(var(--title-middle) - 9px);
     width: 12px;
     height: 12px;
     border: 3px solid var(--violet);

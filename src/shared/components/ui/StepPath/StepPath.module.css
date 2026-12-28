@@ -63,7 +63,7 @@
 
 .title {
   color: var(--navy);
-  font-size: var(--read-title, 1.12rem);
+  font-size: var(--title-small);
   line-height: 1.4;
   margin-bottom: 2px;
 }
@@ -81,8 +81,8 @@
 
 .words p {
   color: var(--navy);
-  font-size: var(--read-size, 1.04rem);
-  line-height: var(--read-line, 1.62);
+  font-size: var(--text-card);
+  line-height: var(--text-card-line);
 }
 
 .withScene h3 {

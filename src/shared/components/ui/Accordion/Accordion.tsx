@@ -3,6 +3,7 @@
 import { ChevronDown } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { cx } from '@/shared/lib/cx'
+import { keepWhole } from '@/shared/lib/keepWhole'
 import styles from './Accordion.module.css'
 
 export interface AccordionItem {
@@ -49,7 +50,7 @@ export function Accordion({ id, items, open, onOpen, className, contentClassName
                     </span>{' '}
                   </>
                 )}
-                {text}
+                <span>{keepWhole(text)}</span>
                 <ChevronDown className={styles.arrow} size={20} strokeWidth={2} aria-hidden="true" />
               </button>
             </h3>

@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { cx } from '@/shared/lib/cx'
+import { keepWhole } from '@/shared/lib/keepWhole'
 import styles from './StepPath.module.css'
 import { StepPathMotion } from './StepPathMotion'
 
@@ -33,7 +34,7 @@ export function StepPath({ steps, layout }: StepPathProps) {
               {i + 1}
             </span>
             <div className={styles.words}>
-              {title && <h3 className={styles.title}>{title}</h3>}
+              {title && <h3 className={styles.title}>{keepWhole(title)}</h3>}
               {content}
             </div>
           </li>

@@ -43,8 +43,8 @@
 
 .text {
   margin-bottom: 12px;
-  font-size: 1rem;
-  line-height: 1.58;
+  font-size: var(--text-card);
+  line-height: var(--text-card-line);
   text-wrap: pretty;
 }
 

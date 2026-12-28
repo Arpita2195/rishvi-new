@@ -19,7 +19,7 @@ html:has(dialog[open]) {
 
 body {
   font:
-    400 17px/1.65 Manrope,
+    500 17px/1.65 Manrope,
     sans-serif;
   color: var(--navy);
   overflow-x: clip;
@@ -37,10 +37,27 @@ h3 {
   font-size: var(--title-small);
   font-weight: 700;
   margin-bottom: 8px;
+  text-wrap: balance;
 }
 
 p {
-  color: var(--muted);
+  color: var(--text);
+}
+
+/* No single word on the last line */
+p,
+li {
+  text-wrap: pretty;
+}
+
+strong {
+  color: var(--navy);
+  font-weight: 700;
+}
+
+/* A word with a hyphen that stays on one line (keepWhole) */
+.whole {
+  white-space: nowrap;
 }
 
 a {

@@ -32,7 +32,7 @@ export function usePoints(
       const timeline = gsap.timeline({
         defaults: { ease: 'none' },
         onUpdate: () => light(timeline.time()),
-        scrollTrigger: { trigger: scene, start: 'clamp(top 78%)', end: 'center 54%', scrub: 0.3 },
+        scrollTrigger: { trigger: scene, start: 'clamp(top 78%)', end: 'center 60%', scrub: 0.3 },
       })
       addParts(timeline, scene)
       addMore?.(timeline, one)

@@ -12,6 +12,7 @@ import { Button } from '@/shared/components/ui/Button'
 import { SectionIntro } from '@/shared/components/ui/SectionIntro'
 import { pageHref, routes } from '@/shared/config/routes'
 import { cx } from '@/shared/lib/cx'
+import { keepWhole } from '@/shared/lib/keepWhole'
 import { services } from '../../data/services'
 import type { ServiceIcon } from '../../home.types'
 import styles from './FeaturedServices.module.css'
@@ -66,7 +67,7 @@ export function FeaturedServices() {
                       <Icon size={30} strokeWidth={1.5} />
                     </span>
                     <h3 className={styles.name}>{title}</h3>
-                    <p className={styles.desc}>{description}</p>
+                    <p className={styles.desc}>{keepWhole(description)}</p>
                     <a className={styles.cta} href={pageHref(href)} aria-label={linkLabel}>
                       <span>Explore</span>
                       <ArrowRight size={16} strokeWidth={2} aria-hidden="true" />

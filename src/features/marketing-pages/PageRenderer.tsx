@@ -14,7 +14,6 @@ import { Spotlight } from './blocks/Spotlight'
 import { Steps } from './blocks/Steps'
 import { StoreMap } from './blocks/StoreMap'
 import type { Block, MarketingPage } from './marketing-pages.types'
-import styles from './PageRenderer.module.css'
 
 /** What every block gets besides its own text. */
 export interface Placement {
@@ -22,6 +21,8 @@ export interface Placement {
   id: string
   /** On the light tint instead of white. */
   tint: boolean
+  /** Right under the banner. */
+  first: boolean
 }
 
 function PageBlock({ block, place, page }: { block: Block; place: Placement; page: MarketingPage }) {
@@ -59,11 +60,9 @@ export function PageRenderer({ page }: { page: MarketingPage }) {
   return (
     <>
       <Banner title={title} trail={parent && [{ label: parent.label, href: pageHref(parent.path) }]} />
-      <div className={styles.blocks}>
-        {blocks.map((block, i) => (
-          <PageBlock key={i} block={block} page={page} place={{ id: `section-${i + 1}`, tint: i % 2 === 1 }} />
-        ))}
-      </div>
+      {blocks.map((block, i) => (
+        <PageBlock key={i} block={block} page={page} place={{ id: `section-${i + 1}`, tint: i % 2 === 1, first: !i }} />
+      ))}
       <Cta />
     </>
   )

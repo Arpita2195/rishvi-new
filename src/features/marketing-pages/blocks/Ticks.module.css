@@ -9,7 +9,7 @@
   grid-template-columns: 24px minmax(0, 1fr);
   gap: 13px;
   color: var(--navy);
-  font-size: var(--read-size);
+  font-size: var(--text-body);
   line-height: 1.6;
 }
 

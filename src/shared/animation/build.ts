@@ -16,6 +16,9 @@ const kinds = {
 
 const isKind = (name: string | undefined): name is keyof typeof kinds => name !== undefined && name in kinds
 
+/** A drawing never starts empty: this much of it is there from the beginning. */
+export const HEAD_START = 0.35
+
 /**
  * Adds the parts of a drawing to a timeline. In the drawing, data-build is how a part comes in,
  * data-at when and data-span for how long, counted from `start`.

@@ -9,8 +9,8 @@
   width: 100%;
   overflow: hidden;
   padding: 12px 0 18px;
-  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 64px), transparent);
-  mask-image: linear-gradient(to bottom, #000 calc(100% - 64px), transparent);
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 48px), transparent);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 48px), transparent);
   touch-action: pan-y;
   cursor: grab;
   outline: none;
@@ -31,7 +31,7 @@
 .testimonialsDeck {
   position: relative;
   width: 100%;
-  height: 405px;
+  height: 430px;
   perspective: 1400px;
   transform-style: preserve-3d;
 }
@@ -93,8 +93,8 @@
 
 .testimonialText {
   color: var(--navy);
-  font-size: 0.96rem;
-  line-height: 1.64;
+  font-size: var(--text-card);
+  line-height: var(--text-card-line);
   white-space: pre-line;
   margin-bottom: 18px;
 }
@@ -131,7 +131,7 @@
 
 @media (max-width: 960px) {
   .testimonialsDeck {
-    height: 395px;
+    height: 445px;
   }
   .testimonialSlot {
     width: 340px;
@@ -145,7 +145,7 @@
 
 @media (max-width: 640px) {
   .testimonialsDeck {
-    height: 390px;
+    height: 420px;
   }
   .testimonialSlot {
     width: min(320px, calc(100vw - 48px));
@@ -156,7 +156,8 @@
     padding: 22px 18px 18px;
   }
   .testimonialText {
-    font-size: 0.93rem;
+    font-size: var(--text-small);
+    line-height: var(--text-small-line);
   }
 }
 

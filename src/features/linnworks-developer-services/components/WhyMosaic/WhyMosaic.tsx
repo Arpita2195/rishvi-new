@@ -1,5 +1,6 @@
 import { cx } from '@/shared/lib/cx'
 import type { TextItem } from '@/shared/types/content'
+import { keepWhole } from '@/shared/lib/keepWhole'
 import { Automation, Channels, Integrations, Reporting, Support, TrackRecord } from './scenes'
 import { WhyMosaicMotion } from './WhyMosaicMotion'
 import styles from './WhyMosaic.module.css'
@@ -24,8 +25,8 @@ export function WhyMosaic({ reasons }: { reasons: readonly TextItem[] }) {
           reason && (
             <li key={reason.title} className={cx(styles.tile, look)} data-motion="tile">
               <div className={styles.copy}>
-                <h3 className={styles.title}>{reason.title}</h3>
-                <p className={styles.text}>{reason.text}</p>
+                <h3 className={styles.title}>{keepWhole(reason.title)}</h3>
+                <p className={styles.text}>{keepWhole(reason.text)}</p>
               </div>
               <div className={styles.scene} aria-hidden="true">
                 <Scene />

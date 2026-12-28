@@ -29,7 +29,7 @@ main:not(:has([id='cta-heading'])) ~ .footer {
 
 .tagline {
   color: rgba(255, 255, 255, 0.92);
-  font-size: 0.94rem;
+  font-size: var(--text-small);
   line-height: 1.65;
   max-width: 24ch;
   margin-bottom: 22px;
@@ -81,7 +81,7 @@ main:not(:has([id='cta-heading'])) ~ .footer {
   display: inline-block;
   padding-block: 4px;
   color: rgba(255, 255, 255, 0.92);
-  font-size: 0.95rem;
+  font-size: var(--text-small);
   transition:
     color 0.2s ease,
     opacity 0.2s ease;
@@ -101,7 +101,7 @@ main:not(:has([id='cta-heading'])) ~ .footer {
   padding-block: 4px;
   gap: 12px;
   color: rgba(255, 255, 255, 0.94);
-  font-size: 0.95rem;
+  font-size: var(--text-small);
   overflow-wrap: anywhere;
   transition: opacity 0.2s ease;
 }
@@ -154,7 +154,7 @@ main:not(:has([id='cta-heading'])) ~ .footer {
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 14px 24px;
-  font-size: 0.9rem;
+  font-size: var(--text-small);
   color: rgba(255, 255, 255, 0.92);
 }
 

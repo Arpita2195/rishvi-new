@@ -51,9 +51,9 @@
 }
 
 .text {
-  color: var(--muted);
-  font-size: 0.98rem;
-  line-height: 1.6;
+  color: var(--text);
+  font-size: var(--text-card);
+  line-height: var(--text-card-line);
   text-wrap: pretty;
 }
 

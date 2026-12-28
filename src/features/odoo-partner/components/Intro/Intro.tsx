@@ -1,10 +1,11 @@
 import { Quote } from 'lucide-react'
-import { BuildOnScroll } from '@/shared/components/ui/BuildOnScroll'
+import { BuildOnLoad } from '@/shared/components/ui/BuildOnScroll'
 import { Button } from '@/shared/components/ui/Button'
 import { RevealSection } from '@/shared/components/ui/RevealSection'
 import { SectionIntro } from '@/shared/components/ui/SectionIntro'
 import { pageHref, routes } from '@/shared/config/routes'
 import { cx } from '@/shared/lib/cx'
+import { keepWhole } from '@/shared/lib/keepWhole'
 import { intro } from '../../data/content'
 import styles from './Intro.module.css'
 import { ModulesScene } from './ModulesScene'
@@ -18,7 +19,7 @@ export function Intro() {
           <div data-motion="reveal" data-delay="0.1">
             {intro.paragraphs.map(text => (
               <p key={text} className={styles.text}>
-                {text}
+                {keepWhole(text)}
               </p>
             ))}
             <blockquote className={styles.quote}>
@@ -28,9 +29,9 @@ export function Intro() {
             <Button href={pageHref(routes.contactUs)}>{intro.button}</Button>
           </div>
         </div>
-        <BuildOnScroll className={styles.scene}>
+        <BuildOnLoad className={styles.scene}>
           <ModulesScene />
-        </BuildOnScroll>
+        </BuildOnLoad>
       </div>
     </RevealSection>
   )

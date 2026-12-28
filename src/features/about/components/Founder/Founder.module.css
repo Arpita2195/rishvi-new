@@ -44,8 +44,8 @@
 .text p {
   max-width: 62ch;
   margin-bottom: 18px;
-  font-size: var(--lead-size);
-  line-height: var(--lead-line);
+  font-size: var(--text-body);
+  line-height: var(--text-body-line);
 }
 
 .text p + a {

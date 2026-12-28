@@ -4,6 +4,7 @@ import { RevealSection } from '@/shared/components/ui/RevealSection'
 import { SectionIntro } from '@/shared/components/ui/SectionIntro'
 import { pageHref, routes } from '@/shared/config/routes'
 import { cx } from '@/shared/lib/cx'
+import { keepWhole } from '@/shared/lib/keepWhole'
 import { intro } from '../../data/content'
 import { EditorScene } from './EditorScene'
 import styles from './Intro.module.css'
@@ -17,7 +18,7 @@ export function Intro() {
           <SectionIntro id="intro-heading" kicker={intro.kicker} heading={intro.heading} />
           <div className={styles.text} data-motion="reveal" data-delay="0.1">
             {intro.paragraphs.map(text => (
-              <p key={text}>{text}</p>
+              <p key={text}>{keepWhole(text)}</p>
             ))}
             <Button href={pageHref(routes.hireDeveloper)}>
               {intro.button}

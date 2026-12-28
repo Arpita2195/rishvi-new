@@ -60,9 +60,9 @@
 
 .text {
   margin-bottom: 14px;
-  color: var(--muted);
-  font-size: var(--read-size);
-  line-height: 1.6;
+  color: var(--text);
+  font-size: var(--text-card);
+  line-height: var(--text-card-line);
 }
 
 .link {

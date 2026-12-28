@@ -1,0 +1,81 @@
+.section {
+  background: var(--light);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(32px, 5vw, 72px);
+  align-items: center;
+}
+
+.text {
+  font-size: var(--lead-size);
+  line-height: var(--lead-line);
+}
+
+.lead {
+  margin-bottom: 14px;
+  color: var(--navy);
+  font-weight: 600;
+}
+
+.types {
+  display: grid;
+  gap: 18px;
+  list-style: none;
+}
+
+.card {
+  display: flex;
+  gap: 16px;
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: #fff;
+  box-shadow: var(--shadow-card);
+}
+
+.icon {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-icon);
+  background: linear-gradient(135deg, var(--blue), var(--violet));
+  color: #fff;
+  transition: transform 0.3s ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .types li:nth-child(1) .icon {
+    animation: iconFloat 3.6s ease-in-out infinite;
+  }
+
+  .types li:nth-child(2) .icon {
+    animation: iconFloat 3.6s ease-in-out infinite 1.8s;
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .card:hover .icon {
+    transform: scale(1.08);
+  }
+}
+
+@keyframes iconFloat {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -3px;
+  }
+}
+
+@media (max-width: 960px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

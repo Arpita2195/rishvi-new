@@ -1,0 +1,77 @@
+.section {
+  position: relative;
+  isolation: isolate;
+  background: var(--light);
+}
+
+.lines {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke-width: 1.2;
+  opacity: 0.5;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent 45%, #000 80%);
+  mask-image: linear-gradient(90deg, transparent 45%, #000 80%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lines {
+    animation: heroDrift 14s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes heroDrift {
+  from {
+    transform: translate3d(0, -10px, 0) scaleY(0.98);
+  }
+  to {
+    transform: translate3d(0, 10px, 0) scaleY(1.03);
+  }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+  gap: clamp(36px, 5vw, 84px);
+  align-items: center;
+}
+
+.text p {
+  font-size: var(--lead-size);
+  line-height: var(--lead-line);
+  margin-bottom: 18px;
+  text-wrap: pretty;
+}
+
+.photos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 8px;
+}
+
+/* A single picture takes the whole row */
+.photos > :only-child {
+  grid-column: 1 / -1;
+}
+
+.photos img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: var(--radius-small);
+  box-shadow: var(--shadow-card);
+}
+
+@media (max-width: 960px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 34px;
+  }
+}

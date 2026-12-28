@@ -23,10 +23,7 @@
   left: 0;
   top: 100%;
   width: 290px;
-  max-height: 70vh;
-  overflow: auto;
   background: #fff;
-  padding: 10px 16px;
   box-shadow: 0 16px 40px rgba(32, 34, 61, 0.13);
   border-top: 3px solid var(--violet);
 }
@@ -34,6 +31,13 @@
 .item:hover .drop,
 .item:focus-within .drop {
   display: block;
+}
+
+/* The list scrolls, not the dropdown, so that a panel beside the dropdown is not cut off */
+.list {
+  max-height: 70vh;
+  overflow: auto;
+  padding: 10px 16px;
 }
 
 .item:last-of-type .drop {
@@ -45,6 +49,67 @@
   display: block;
   padding: 6px 0;
   font-weight: 400;
+}
+
+/* A link with pages under it, and the arrow that shows them */
+.subRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.subRow a {
+  flex: 1;
+}
+
+.subToggle {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--light);
+  color: var(--violet);
+  cursor: pointer;
+}
+
+.subToggle svg {
+  transition: rotate 0.2s ease;
+}
+
+.subToggle[aria-expanded='true'] svg {
+  rotate: 180deg;
+}
+
+.sub {
+  margin: 2px 0 6px;
+  padding-left: 12px;
+  border-left: 2px solid var(--violet-soft);
+  font-size: 0.85rem;
+}
+
+/* With room for it, the pages under a link open in a panel to the right of the dropdown */
+@media (min-width: 1101px) {
+  .sub {
+    position: absolute;
+    top: -3px;
+    left: 100%;
+    width: 320px;
+    max-height: 70vh;
+    overflow: auto;
+    margin: 0;
+    padding: 10px 16px;
+    border-left: 1px solid var(--line);
+    border-top: 3px solid var(--violet);
+    background: #fff;
+    box-shadow: 16px 16px 40px rgba(32, 34, 61, 0.13);
+  }
+  .subToggle svg,
+  .subToggle[aria-expanded='true'] svg {
+    rotate: -90deg;
+  }
 }
 
 .toggle {
@@ -84,9 +149,13 @@
     display: block;
     position: static;
     width: auto;
-    max-height: none;
     box-shadow: none;
     border: 0;
+  }
+  .list {
+    max-height: none;
+    overflow: visible;
+    padding: 4px 16px 10px;
   }
 }
 

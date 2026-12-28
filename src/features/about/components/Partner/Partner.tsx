@@ -19,7 +19,7 @@ export function Partner() {
           <div className={styles.card} data-motion="reveal">
             <div className={styles.tile}>
               <img
-                src="/uploads/linnworks-certificate.png"
+                src="/uploads/linnworks-certificate.webp"
                 alt="Certificate"
                 width="340"
                 height="240"
@@ -31,7 +31,7 @@ export function Partner() {
           <div className={styles.card} data-motion="reveal" data-delay="0.1">
             <div className={styles.tile}>
               <img
-                src="/uploads/linnworks-certified-shield.png"
+                src="/uploads/linnworks-certified-shield.webp"
                 alt="Linnworks Certified Partner"
                 width="1536"
                 height="1536"

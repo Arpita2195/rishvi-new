@@ -6,8 +6,13 @@ export interface NavLink {
   href: RoutePath | `https://${string}`
 }
 
-export interface NavItem extends NavLink {
+export interface NavSubItem extends NavLink {
+  /** Pages under this one; the header opens them with the arrow beside it. */
   children?: NavLink[]
+}
+
+export interface NavItem extends NavLink {
+  children?: NavSubItem[]
 }
 
 export const headerMenu: NavItem[] = [
@@ -24,11 +29,77 @@ export const headerMenu: NavItem[] = [
     label: 'Linnworks',
     href: routes.linnworks,
     children: [
-      { label: 'Macros', href: routes.macros },
-      { label: 'Custom Scripts', href: routes.customScripts },
-      { label: 'Shipping Integrations', href: routes.shippingIntegrations },
-      { label: 'On Screen Automation', href: routes.onScreenAutomation },
-      { label: 'Channel Integrations', href: routes.channelIntegrations },
+      {
+        label: 'Macros',
+        href: routes.macros,
+        children: [
+          { label: 'Missing Phone Number and Email', href: routes.missingPhoneNumberAndEmail },
+          { label: 'Print Shipping Label And Save In FTP', href: routes.printShippingLabelAndSaveInFtp },
+          { label: 'Assign Payment Method By Source and Sub Source', href: routes.assignPaymentMethodBySource },
+          { label: 'Shipping Delivery Note', href: routes.shippingDeliveryNote },
+          { label: 'Mark Order Process Shipping Label Printed', href: routes.markOrderShippingLabelPrinted },
+          { label: 'Auto Archive Inventory', href: routes.autoArchiveInventory },
+          { label: 'Reduce Item’s Discount', href: routes.reduceItemsDiscount },
+          { label: 'IOSS Note', href: routes.iossNote },
+          { label: 'Auto File Manifest', href: routes.autoFileManifest },
+          { label: 'Amazon Customisation', href: routes.amazonCustomisation },
+          { label: 'Order Address Character Replacement', href: routes.orderAddressCharacterReplacement },
+          { label: 'HyperShip AI', href: routes.hypershipAi },
+        ],
+      },
+      {
+        label: 'Custom Scripts',
+        href: routes.customScripts,
+        children: [
+          { label: 'Order Invoice Printing History', href: routes.orderInvoicePrintingHistory },
+          { label: 'Sales By Sub Source Channels', href: routes.salesBySubSourceChannels },
+          { label: 'Channel Inventory Report by Location', href: routes.channelInventoryReportByLocation },
+          { label: 'Multi-Channel Price Comparison Description', href: routes.multiChannelPriceComparisonDescription },
+          { label: 'Stock Item Dimensions and Packaging', href: routes.stockItemDimensionsAndPackaging },
+          { label: 'Ebay Orders with Item Details', href: routes.ebayOrdersWithItemDetails },
+          { label: 'Product Commodity Codes', href: routes.productCommodityCodes },
+          { label: 'Active FBA Inventory Analysis', href: routes.activeFbaInventoryAnalysis },
+          { label: 'Sales Analysis of Processed Orders', href: routes.salesAnalysisOfProcessedOrders },
+          { label: 'Channel Inventory Aggregation by Source and Subsources', href: routes.channelInventoryAggregationBySourceAndSubsources },
+          { label: 'Ebay Channel Linking Report', href: routes.ebayChannelLinkingReport },
+          { label: 'Channel Linking Report', href: routes.channelLinkingReport },
+          { label: 'SKU Details: Size, Colour, and Quantity', href: routes.skuDetailsSizeColourAndQuantity },
+          { label: 'FBA Shipment Task Details', href: routes.fbaShipmentTaskDetails },
+          { label: 'Inventory Sales Analysis by Category', href: routes.inventorySalesAnalysisByCategory },
+          { label: 'SKUs with Invalid Bin Rack in Aisle', href: routes.skusWithInvalidBinRackInAisle },
+          { label: 'Retrieve Linked SKUs and Replace', href: routes.retrieveLinkedSkusAndReplace },
+          { label: 'Retrieve Linked Channel SKUs', href: routes.retrieveLinkedChannelSkus },
+        ],
+      },
+      {
+        label: 'Shipping Integrations',
+        href: routes.shippingIntegrations,
+        children: [
+          { label: 'DHL DE Integration', href: routes.dhlDeIntegration },
+          { label: 'Stream Integration', href: routes.streamShippingIntegration },
+          { label: 'Stream Shipping and Planning', href: routes.streamShippingAndPlanning },
+        ],
+      },
+      {
+        label: 'On Screen Automation',
+        href: routes.onScreenAutomation,
+        children: [
+          { label: 'Change Despatch Date', href: routes.changeDespatchDate },
+          { label: 'Package Splitter', href: routes.packageSplitter },
+          { label: 'Run Macro', href: routes.runMacro },
+          { label: 'Rename SKU', href: routes.renameSku },
+        ],
+      },
+      {
+        label: 'Channel Integrations',
+        href: routes.channelIntegrations,
+        children: [
+          { label: 'Bandcamp Channel Integration', href: routes.bandcampChannelIntegration },
+          { label: 'Ecwid Channel Integration', href: routes.ecwidChannelIntegration },
+          { label: 'Shopware Channel Integration', href: routes.shopwareChannelIntegration },
+          { label: 'Webflow Integration', href: routes.webflowIntegration },
+        ],
+      },
       { label: 'Customization Apps', href: routes.customizationApps },
       { label: 'HyperStock Inventory Management', href: routes.hyperstockInventoryManagement },
       {
@@ -93,22 +164,22 @@ export const networkSites = [
   {
     name: 'Rishvi Hyper Commerce',
     href: site.url,
-    logo: { src: '/uploads/rishvi-3d-tile.png', width: 704, height: 151 },
+    logo: { src: '/uploads/rishvi-3d-tile.webp', width: 704, height: 151 },
   },
   {
     name: 'Hyperstock',
     href: 'https://hyperstock.app/',
-    logo: { src: '/uploads/hyperstock-circle.png', width: 165, height: 165 },
+    logo: { src: '/uploads/hyperstock-circle.webp', width: 165, height: 165 },
   },
   {
     name: 'Linnworks Custom',
     href: site.linnworksCustomUrl,
-    logo: { src: '/uploads/linnworkscustom-circle.png', width: 165, height: 165 },
+    logo: { src: '/uploads/linnworkscustom-circle.webp', width: 165, height: 165 },
   },
   {
     name: 'Effective Accountancy',
     href: 'https://effectiveaccountancy.com/',
-    logo: { src: '/uploads/effective-accountancy.png', width: 165, height: 165 },
+    logo: { src: '/uploads/effective-accountancy.webp', width: 165, height: 165 },
   },
 ]
 

@@ -1,0 +1,26 @@
+import { Banner } from '@/shared/components/sections/Banner'
+import { Cta } from '@/shared/components/sections/Cta'
+import { routes } from '@/shared/config/routes'
+import { ConfigureSteps } from './components/ConfigureSteps'
+import { GuideIntro } from './components/GuideIntro'
+import { HelpCards } from './components/HelpCards'
+import { WatchVideo } from './components/WatchVideo'
+import { hyperStock } from './data/apps'
+
+export function HyperStockPage() {
+  const { intro, video, install } = hyperStock
+
+  return (
+    <>
+      <Banner title={hyperStock.name} parents={[{ label: 'Linnworks', href: routes.linnworks }]} />
+      <GuideIntro kicker={intro.kicker} heading={intro.heading} intro={[]} list={intro.list} images={intro.images} />
+      {/* The video's own section is light; white keeps it apart from the top of the page */}
+      <div style={{ background: '#fff' }}>
+        <WatchVideo {...video} />
+      </div>
+      <ConfigureSteps kicker="Our App" heading={install.heading} lead={install.lead} steps={install.steps} installUrl={install.url} />
+      <HelpCards />
+      <Cta />
+    </>
+  )
+}

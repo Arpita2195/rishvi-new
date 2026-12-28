@@ -6,7 +6,7 @@ import { cx } from '@/shared/lib/cx'
 import styles from './Accordion.module.css'
 
 export interface AccordionItem {
-  /** Starts with its number, like "1. Consultation". */
+  /** May start with its number, like "1. Consultation"; without one its place in the list is used. */
   title: string
   content: ReactNode
 }
@@ -26,8 +26,7 @@ export function Accordion({ id, items, open, onOpen, className, contentClassName
   return (
     <div className={className}>
       {items.map(({ title, content }, i) => {
-        const split = title.indexOf('. ')
-        const number = title.slice(0, split)
+        const [, number = String(i + 1), text = title] = /^(\d+)\. (.*)$/.exec(title) ?? []
         const isOpen = i === open
         return (
           <div key={title} className={cx(styles.item, isOpen && styles.open)}>
@@ -45,7 +44,7 @@ export function Accordion({ id, items, open, onOpen, className, contentClassName
                   {number}
                   <span className={styles.dot}>.</span>
                 </span>{' '}
-                {title.slice(split + 2)}
+                {text}
                 <ChevronDown className={styles.arrow} size={20} strokeWidth={2} aria-hidden="true" />
               </button>
             </h3>

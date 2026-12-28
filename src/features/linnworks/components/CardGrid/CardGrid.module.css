@@ -1,0 +1,54 @@
+.grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 22px;
+  list-style: none;
+}
+
+/* Three in a row; a last row with fewer cards stays in the middle */
+.grid > li {
+  flex: 0 1 calc((100% - 44px) / 3);
+  min-width: min(100%, 320px);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 26px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: #fff;
+  box-shadow: var(--shadow-card);
+  transition: var(--lift-transition);
+}
+
+.card p {
+  font-size: 0.98rem;
+  margin-bottom: 18px;
+}
+
+.more {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: auto;
+  color: var(--violet);
+  font-weight: 600;
+}
+
+.more svg {
+  transition: translate 0.3s ease;
+}
+
+@media (hover: hover) {
+  .card:hover {
+    translate: var(--lift);
+    border-color: var(--violet-tint);
+    box-shadow: var(--shadow-raised);
+  }
+  .card:hover .more svg {
+    translate: 4px 0;
+  }
+}

@@ -28,6 +28,8 @@ A feature-based modular monolith with three layers. Imports go in one direction 
 | Change how articles look | `src/features/blog/` |
 | Add or change a documentation page | `content/docs/[slug].mdx`; see `README.md` |
 | Change how documentation pages look | `src/features/docs/` |
+| Add or change a service page made from blocks | `src/features/marketing-pages/data/`; see `README.md` |
+| Change what clients say | `src/shared/config/testimonials.ts` |
 | Add a page with its own design | `src/app/[url]/page.tsx` and its own folder in `src/features/` |
 | Add or change a section | `src/features/[feature]/components/[Section]/` |
 | Change text, lists or numbers on a page | `src/features/[feature]/data/` |
@@ -42,7 +44,6 @@ A feature-based modular monolith with three layers. Imports go in one direction 
 
 These parts are planned but do not exist yet. When one is needed, create it in this place and nowhere else:
 
-- `src/features/marketing-pages/`: service and Linnworks pages made from standard blocks, one data entry per page.
 - `src/features/lead-capture/`: all forms, one Zod schema per form, and the server-only code that sends the email.
 - `src/features/legal/`: privacy, terms, cookies and other legal pages.
 - `src/shared/config/redirects.ts`: redirects for old URLs.

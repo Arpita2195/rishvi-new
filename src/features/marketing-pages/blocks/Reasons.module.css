@@ -1,0 +1,53 @@
+.panel {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: 56px;
+  padding: 44px 52px;
+  border-radius: var(--radius-card);
+  background: radial-gradient(90% 130% at 100% 0%, #453aa3, transparent 70%), var(--navy);
+}
+
+.panel h2 {
+  color: #fff;
+}
+
+.panel p {
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.panel p[class~='pill'] {
+  border-color: rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.12);
+}
+
+ul.points {
+  gap: 0;
+}
+
+ul.points li {
+  align-items: center;
+  padding: 15px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+  color: #fff;
+  font-size: 1.08rem;
+  font-weight: 600;
+}
+
+ul.points li:last-child {
+  border-bottom: 0;
+}
+
+@media (max-width: 960px) {
+  .panel {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    padding: 32px 28px;
+  }
+}
+
+@media (max-width: 600px) {
+  .panel {
+    padding: 28px 20px 18px;
+  }
+}

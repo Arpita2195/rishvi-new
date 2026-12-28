@@ -1,0 +1,25 @@
+import { SectionIntro } from '@/shared/components/ui/SectionIntro'
+import type { MosaicBlock } from '../marketing-pages.types'
+import type { Placement } from '../PageRenderer'
+import { Drawing } from './Drawing'
+import styles from './Mosaic.module.css'
+import { Section } from './Section'
+
+export function Mosaic({ kicker, heading, lead, items, ...place }: MosaicBlock & Placement) {
+  return (
+    <Section {...place}>
+      <SectionIntro id={place.id} kicker={kicker} heading={heading} lead={lead} centered />
+      <ul className={styles.mosaic}>
+        {items.map(({ title, text, drawing }) => (
+          <li key={title} className={styles.tile} data-motion="reveal">
+            <Drawing name={drawing} className={styles.scene} />
+            <div className={styles.copy}>
+              <h3 className={styles.title}>{title}</h3>
+              <p>{text}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </Section>
+  )
+}

@@ -19,6 +19,7 @@ The Vite homepage in Next.js (App Router) and TypeScript, with the same design a
 - `src/features/contact-us/` holds the Contact Us page.
 - `src/features/blog/` holds the look of an article. The articles themselves are in `content/posts/`.
 - `src/features/docs/` holds the look of a documentation page. The pages themselves are in `content/docs/`.
+- `src/features/marketing-pages/` holds the service pages made from standard blocks: Website Development and its five platform pages.
 - `src/shared/` holds what every page can use: header, footer, button, site settings, routes, animation helpers and design tokens.
 
 Imports go one way: `app` uses `features`, and `features` uses `shared`. Other code imports a feature only through its `index.ts`.
@@ -38,6 +39,13 @@ The table of contents, the reading time, the cards on the Odoo Partner page (the
 2. Copy the header from another page there and fill it in. Pages with the same `category` are listed beside each other in their `order`; `scene` (a drawing beside the title) can be left out.
 3. Write the text in Markdown. Points written as `- **Title**, text` become a table of features, or a panel with check marks under a heading that starts with "Benefits". A numbered list becomes a path of steps. `## Get Started` becomes the closing box, where a paragraph that starts with a link to `/contact-us/` shows it as the button.
 4. If other pages link to it, add its address to `routes` and `builtRoutes` in `src/shared/config/routes.ts`. If its category has a page of its own, add that to `categoryPages` in `src/features/docs/data/content.ts`.
+
+## Adding a service page
+
+1. Add `src/features/marketing-pages/data/[page].ts`: address, title, description and the blocks in page order. The block types are in `marketing-pages.types.ts`.
+2. Add the page to the list in `src/features/marketing-pages/registry.ts`. It opens at `/[page]/`.
+3. If it needs a drawing of its own, add it to `drawings/` and to the list in `drawings/index.ts`. The helpers for scenes with depth are in `drawings/iso.tsx`.
+4. Add its address to `routes` and `builtRoutes` in `src/shared/config/routes.ts`.
 
 ## Conventions
 

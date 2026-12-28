@@ -1,0 +1,67 @@
+import { Banner } from '@/shared/components/sections/Banner'
+import { Cta } from '@/shared/components/sections/Cta'
+import { Testimonials } from '@/shared/components/sections/Testimonials'
+import { pageHref } from '@/shared/config/routes'
+import { Checklist } from './blocks/Checklist'
+import { Mosaic } from './blocks/Mosaic'
+import { Numbers } from './blocks/Numbers'
+import { Others } from './blocks/Others'
+import { Platforms } from './blocks/Platforms'
+import { Reading } from './blocks/Reading'
+import { Reasons } from './blocks/Reasons'
+import { Split } from './blocks/Split'
+import { Spotlight } from './blocks/Spotlight'
+import { Steps } from './blocks/Steps'
+import { Table } from './blocks/Table'
+import type { Block, MarketingPage } from './marketing-pages.types'
+
+/** What every block gets besides its own text. */
+export interface Placement {
+  /** Id of the heading. */
+  id: string
+  /** On the light tint instead of white. */
+  tint: boolean
+}
+
+function PageBlock({ block, place, page }: { block: Block; place: Placement; page: MarketingPage }) {
+  switch (block.type) {
+    case 'split':
+      return <Split {...block} {...place} />
+    case 'spotlight':
+      return <Spotlight {...block} {...place} />
+    case 'steps':
+      return <Steps {...block} {...place} />
+    case 'reasons':
+      return <Reasons {...block} {...place} />
+    case 'reading':
+      return <Reading {...block} {...place} />
+    case 'checklist':
+      return <Checklist {...block} {...place} />
+    case 'numbers':
+      return <Numbers {...block} {...place} />
+    case 'table':
+      return <Table {...block} {...place} />
+    case 'mosaic':
+      return <Mosaic {...block} {...place} />
+    case 'platforms':
+      return <Platforms {...block} {...place} />
+    case 'others':
+      return <Others current={page.path} {...place} />
+    case 'testimonials':
+      return <Testimonials items={block.items} />
+  }
+}
+
+/** A service page made from standard blocks. White and tinted sections take turns. */
+export function PageRenderer({ page }: { page: MarketingPage }) {
+  const { title, parent, blocks } = page
+  return (
+    <>
+      <Banner title={title} trail={parent && [{ label: parent.label, href: pageHref(parent.path) }]} />
+      {blocks.map((block, i) => (
+        <PageBlock key={i} block={block} page={page} place={{ id: `section-${i + 1}`, tint: i % 2 === 1 }} />
+      ))}
+      <Cta />
+    </>
+  )
+}

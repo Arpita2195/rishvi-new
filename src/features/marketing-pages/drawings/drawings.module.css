@@ -1,0 +1,164 @@
+.drawing {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* The colours of the three visible sides of a block */
+.toneViolet { --box-top: #8a63e6; --box-left: var(--violet); --box-right: var(--violet-dark); }
+.toneBlue { --box-top: #6fadf0; --box-left: var(--blue); --box-right: var(--blue-dark); }
+.toneWhite { --box-top: #fff; --box-left: #f4f1fd; --box-right: #dcd5f3; }
+.toneNavy { --box-top: #4a4d76; --box-left: #2c2f52; --box-right: var(--navy); }
+.toneViolet2 { --box-top: #d3c6f6; --box-left: var(--violet-tint); --box-right: #9f88df; }
+.toneBlue2 { --box-top: #c9e0fb; --box-left: var(--blue-tint); --box-right: #7fb0e8; }
+.toneFloor { --box-top: #f3effd; --box-left: #ddd3f7; --box-right: #cbbdf0; }
+
+.slope { fill: var(--box-top); }
+.hem { fill: var(--box-left); }
+.awningEnd { fill: #cbbdf0; }
+
+.shadow { fill: rgba(32, 34, 61, 0.07); }
+.white { fill: #fff; }
+.dot { fill: #9a9dc4; }
+.navy { fill: var(--navy); }
+.violet { fill: var(--violet); }
+.violetDark { fill: var(--violet-dark); }
+.violetTint { fill: var(--violet-tint); }
+.violetSoft { fill: var(--violet-soft); }
+.blue { fill: var(--blue); }
+.blueDark { fill: var(--blue-dark); }
+.blueTint { fill: var(--blue-tint); }
+.blueSoft { fill: #e4effd; }
+.glass { fill: #cfe3fb; }
+.light { fill: var(--light); }
+
+.line,
+.lineSoft,
+.lineBlue {
+  fill: none;
+  stroke: var(--violet);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1 2;
+}
+
+.lineBlue { stroke: var(--blue); }
+
+.lineSoft {
+  stroke: var(--violet-tint);
+  stroke-width: 2;
+}
+
+.outline {
+  fill: none;
+  stroke: var(--violet-tint);
+  stroke-width: 1.8;
+}
+
+.mark {
+  fill: var(--violet);
+  stroke: #fff;
+  stroke-width: 3;
+}
+
+.markTick {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 3.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Flat drawings */
+.backdrop { fill: var(--violet-soft); }
+
+.paper {
+  fill: #fff;
+  stroke: var(--line);
+  filter: drop-shadow(0 8px 12px rgba(32, 34, 61, 0.1));
+}
+
+.frame { fill: var(--navy); }
+
+.icon { color: var(--violet); }
+.iconBlue { color: var(--blue-dark); }
+.iconLight { color: #fff; }
+
+.curve {
+  fill: none;
+  stroke: var(--violet);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-dasharray: 1 2;
+}
+
+.area {
+  fill: transparent;
+  stroke: transparent;
+  stroke-width: 3;
+  transition: stroke 0.25s ease;
+}
+
+[data-point][data-on] > .area {
+  stroke: var(--violet);
+}
+
+.desk { fill: #a894e6; }
+.deskEdge { fill: #8e78dc; }
+.sleeve {
+  fill: none;
+  stroke-width: 20;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.outlineFill {
+  fill: rgba(255, 255, 255, 0.55);
+  stroke: #fff;
+  stroke-width: 1.5;
+}
+
+.tickLine,
+.curveLight {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.bagHandle {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.pointer {
+  color: #fff;
+  fill: var(--navy);
+}
+
+.track {
+  fill: none;
+  stroke: var(--violet-soft);
+  stroke-width: 3.5;
+}
+
+.shield {
+  fill: var(--violet);
+}
+
+.alert {
+  fill: none;
+  stroke: #a5aac6;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 3 7;
+}
+
+.iconMuted {
+  color: #8d93b3;
+}

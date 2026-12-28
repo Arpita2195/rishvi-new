@@ -1,0 +1,23 @@
+import { bigcommerce } from './data/bigcommerce'
+import { magentoServices } from './data/magento-services'
+import { shopifyDevelopment } from './data/shopify-development'
+import { websiteDevelopment } from './data/website-development'
+import { woocommerceDevelopment } from './data/woocommerce-development'
+import { wordpressDevelopment } from './data/wordpress-development'
+import type { MarketingPage } from './marketing-pages.types'
+
+const pages: readonly MarketingPage[] = [
+  websiteDevelopment,
+  shopifyDevelopment,
+  magentoServices,
+  woocommerceDevelopment,
+  bigcommerce,
+  wordpressDevelopment,
+]
+
+/** /shopify-development/ as "shopify-development". */
+const slugOf = ({ path }: MarketingPage) => path.replaceAll('/', '')
+
+export const marketingPageSlugs = pages.map(slugOf)
+
+export const getMarketingPage = (slug: string) => pages.find(page => slugOf(page) === slug)

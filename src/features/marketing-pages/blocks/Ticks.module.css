@@ -1,0 +1,25 @@
+.list {
+  list-style: none;
+  display: grid;
+  gap: 11px 32px;
+}
+
+.list li {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  gap: 13px;
+  color: var(--navy);
+  font-size: 1.02rem;
+  line-height: 1.55;
+}
+
+.tick {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  margin-top: 1px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, var(--blue-dark), var(--violet));
+  color: #fff;
+}

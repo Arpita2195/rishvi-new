@@ -1,0 +1,4 @@
+.tint {
+  --path-ground: var(--light);
+  background: var(--light);
+}

@@ -160,3 +160,43 @@
   }
 }
 
+
+/* Without JavaScript the cards cannot fan out: a row that scrolls sideways, without the buttons */
+@media (scripting: none) {
+  .testimonialsStage {
+    overflow-x: auto;
+    padding-bottom: 26px;
+    -webkit-mask-image: none;
+    mask-image: none;
+    touch-action: auto;
+    cursor: auto;
+    user-select: text;
+    -webkit-user-select: text;
+  }
+
+  .testimonialsStage + * {
+    display: none;
+  }
+
+  .testimonialsDeck {
+    display: flex;
+    gap: 20px;
+    width: max-content;
+    height: auto;
+    padding-inline: max(20px, calc((100vw - 1180px) / 2));
+    perspective: none;
+  }
+
+  .testimonialSlot {
+    position: static;
+    display: flex;
+    margin-left: 0;
+  }
+
+  .testimonialCard,
+  .testimonialSlot.isActive .testimonialCard {
+    box-shadow: var(--shadow-card);
+    cursor: auto;
+    user-select: text;
+  }
+}

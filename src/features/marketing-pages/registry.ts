@@ -3,6 +3,7 @@ import { linnworksEfficiencyAudit } from './data/linnworks-efficiency-audit'
 import { magentoServices } from './data/magento-services'
 import { shopifyDevelopment } from './data/shopify-development'
 import { uaeEInvoicing } from './data/uae-e-invoicing'
+import { ukEInvoicing } from './data/uk-e-invoicing'
 import { websiteDevelopment } from './data/website-development'
 import { woocommerceDevelopment } from './data/woocommerce-development'
 import { wordpressDevelopment } from './data/wordpress-development'
@@ -17,6 +18,7 @@ const pages: readonly MarketingPage[] = [
   wordpressDevelopment,
   linnworksEfficiencyAudit,
   uaeEInvoicing,
+  ukEInvoicing,
 ]
 
 /** /shopify-development/ as "shopify-development". */

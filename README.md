@@ -19,7 +19,7 @@ The Vite homepage in Next.js (App Router) and TypeScript, with the same design a
 - `src/features/contact-us/` holds the Contact Us page.
 - `src/features/blog/` holds the look of an article. The articles themselves are in `content/posts/`.
 - `src/features/docs/` holds the look of a documentation page. The pages themselves are in `content/docs/`.
-- `src/features/marketing-pages/` holds the service pages made from standard blocks: Website Development with its five platform pages, the Linnworks Efficiency Audit, and UAE E-Invoicing.
+- `src/features/marketing-pages/` holds the service pages made from standard blocks: Website Development with its five platform pages, the Linnworks Efficiency Audit, and UAE E-Invoicing and UK E-Invoicing.
 - `src/shared/` holds what every page can use: header, footer, button, site settings, routes, animation helpers and design tokens.
 
 Imports go one way: `app` uses `features`, and `features` uses `shared`. Other code imports a feature only through its `index.ts`.
@@ -58,6 +58,10 @@ The table of contents, the reading time, the cards on the homepage (the three ne
 - Cards use `--radius-card` (or `--radius-small`) with `--shadow-card`, and `--lift` with `--shadow-raised` under the mouse.
 - The people in drawings come from `src/shared/components/ui/People`. `BuildOnScroll` builds a drawing with the scroll, `BuildOnLoad` when the page opens.
 - Links come from `src/shared/config/routes.ts`. Pages that are not built yet open on the live site. When you build one, add it to `builtRoutes`.
+
+## UK E-Invoicing
+
+The text of `/uk-e-invoicing/` comes from the separate website ukeinvoice.co.uk. While both are online, `canonical` in `src/features/marketing-pages/data/uk-e-invoicing.ts` names that website as the original for search engines, and its three article cards open there. Before that website is switched off, remove `canonical` and bring the articles over.
 
 ## Before WordPress is switched off
 

@@ -1,6 +1,9 @@
 import { site } from './site'
 
-/** Every internal page; articles come from content/posts/. Paths match the live WordPress URLs, with a trailing slash. */
+/**
+ * Every internal page; articles come from content/posts/. Paths match the live WordPress URLs, with a trailing slash.
+ * Only /uk-e-invoicing/ is new: that page is a website of its own, https://ukeinvoice.co.uk/
+ */
 export const routes = {
   home: '/',
   aboutUs: '/about-us/',
@@ -43,6 +46,7 @@ export const routes = {
   odooPartner: '/odoo-partner/',
   contactUs: '/contact-us/',
   uaeEInvoicing: '/uae-e-invoicing/',
+  ukEInvoicing: '/uk-e-invoicing/',
   linnworksTechnicalSupport: '/linnworks-technical-support/',
   linnacademy2025: '/linnacademy-2025/',
   portfolio: '/portfolio/',
@@ -87,6 +91,7 @@ const builtRoutes: readonly RoutePath[] = [
   routes.wordpressDevelopment,
   routes.linnworksEfficiencyAudit,
   routes.uaeEInvoicing,
+  routes.ukEInvoicing,
 ]
 
 /** Link to a page: inside this app once it is built, on the live site until then. */

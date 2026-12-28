@@ -40,6 +40,16 @@ import {
   TestingScene,
   UaeInvoiceScene,
 } from './uae-invoicing'
+import {
+  ConsultationScene,
+  ExchangeScene,
+  GaugeScene,
+  InvoicingHubScene,
+  PlannerScene,
+  RolloutScene,
+  TransitionScene,
+  UkInvoiceScene,
+} from './uk-invoicing'
 import { WebsiteScene } from './WebsiteScene'
 import { WizardScene } from './WizardScene'
 import {
@@ -127,6 +137,14 @@ export const drawings = {
   testing: TestingScene,
   advisory: AdvisoryScene,
   advisers: AdvisersScene,
+  ukInvoice: UkInvoiceScene,
+  invoicingHub: InvoicingHubScene,
+  transition: TransitionScene,
+  planner: PlannerScene,
+  consultation: ConsultationScene,
+  rollout: RolloutScene,
+  gauge: GaugeScene,
+  exchange: ExchangeScene,
 }
 
 export type DrawingName = keyof typeof drawings

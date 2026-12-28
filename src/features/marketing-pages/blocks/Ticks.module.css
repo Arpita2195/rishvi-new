@@ -9,8 +9,8 @@
   grid-template-columns: 24px minmax(0, 1fr);
   gap: 13px;
   color: var(--navy);
-  font-size: 1.02rem;
-  line-height: 1.55;
+  font-size: var(--read-size);
+  line-height: 1.6;
 }
 
 .tick {
@@ -18,7 +18,7 @@
   place-items: center;
   width: 24px;
   height: 24px;
-  margin-top: 1px;
+  margin-top: 2px;
   border-radius: 8px;
   background: linear-gradient(135deg, var(--blue-dark), var(--violet));
   color: #fff;

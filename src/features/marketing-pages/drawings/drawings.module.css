@@ -162,3 +162,122 @@
 .iconMuted {
   color: #8d93b3;
 }
+
+.awningWhite {
+  fill: #fff;
+  stroke: var(--violet-soft);
+}
+
+.slot {
+  fill: var(--violet-soft);
+  stroke: var(--violet-tint);
+  stroke-width: 2;
+  stroke-dasharray: 5 5;
+}
+
+.ground { fill: rgba(32, 34, 61, 0.09); }
+
+.glow { fill: rgba(255, 255, 255, 0.1); }
+
+/* The store with its six parts */
+.part {
+  transition: opacity 0.25s ease;
+}
+
+/* While one part is pointed at, the others step back */
+.map:has([data-on]) .part:not([data-on]) {
+  opacity: 0.35;
+}
+
+.connection {
+  fill: none;
+  stroke: var(--navy);
+  stroke-width: 3;
+}
+
+.paperLine {
+  fill: none;
+  stroke: var(--violet);
+  stroke-width: 2.4;
+  stroke-linejoin: round;
+}
+
+.plotLine {
+  fill: none;
+  stroke: var(--violet);
+  stroke-width: 2;
+  stroke-dasharray: 6 5;
+}
+
+.pole {
+  fill: none;
+  stroke: #8e93bd;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.lens {
+  fill: rgba(207, 227, 251, 0.75);
+  stroke: var(--navy);
+  stroke-width: 5;
+}
+
+.swatch {
+  fill: none;
+  stroke: var(--violet-tint);
+  stroke-width: 2;
+}
+
+.faded { opacity: 0.5; }
+
+.route {
+  fill: none;
+  stroke: var(--violet-tint);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 2 8;
+}
+
+.shieldEdge {
+  fill: var(--violet);
+  stroke: #fff;
+  stroke-width: 5;
+  stroke-linejoin: round;
+}
+
+.markTickLarge {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1 2;
+}
+
+.markTickSmall {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.handle {
+  fill: none;
+  stroke: var(--navy);
+  stroke-width: 8;
+  stroke-linecap: round;
+}
+
+.planLine {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2.2;
+  stroke-linejoin: round;
+}
+
+.pencil {
+  fill: none;
+  stroke: var(--violet);
+  stroke-width: 9;
+}

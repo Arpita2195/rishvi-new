@@ -3,6 +3,7 @@ import { cx } from '@/shared/lib/cx'
 import type { SplitBlock } from '../marketing-pages.types'
 import type { Placement } from '../PageRenderer'
 import { Drawing } from './Drawing'
+import { RichText } from './RichText'
 import { Section } from './Section'
 import styles from './Split.module.css'
 import { Ticks } from './Ticks'
@@ -16,7 +17,7 @@ export function Split({ kicker, heading, paragraphs = [], points, drawing, flip,
           <div className={styles.text}>
             {paragraphs.map(text => (
               <p key={text} data-motion="reveal">
-                {text}
+                <RichText>{text}</RichText>
               </p>
             ))}
           </div>

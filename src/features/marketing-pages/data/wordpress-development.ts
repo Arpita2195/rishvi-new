@@ -14,8 +14,8 @@ export const wordpressDevelopment: MarketingPage = {
       kicker: 'WordPress Development',
       heading: 'We provide tailored WordPress Development Services',
       paragraphs: [
-        'We are one of the identified WordPress improvement corporations around the world and had been on this commercial enterprise for two decades. We delight ourselves in furnishing a one-forestall answer with higher than common WordPress improvement administrations at a quick turnaround time. Our professional organization of WordPress builders has the instinct of handing over out-of-the-container internet answers using modern day WordPress innovation.',
-        'WordPress is one of the simplest and maximum effective content material control structures that include several capabilities to make your revel in captivating and appealing. It continues a global network that will help you 24*7. Numerous plug-in are to be had to feature capabilities in your site. We provide WordPress improvement and answers at cost-powerful costs and high-stop answers.',
+        'We are one of the identified WordPress improvement corporations around the world and had been on this commercial enterprise for two decades. We delight ourselves in furnishing a one-forestall answer with higher than common WordPress improvement administrations at a **quick turnaround time**. Our professional organization of WordPress builders has the instinct of handing over out-of-the-container internet answers using modern day WordPress innovation.',
+        'WordPress is one of the simplest and maximum effective content material control structures that include several capabilities to make your revel in captivating and appealing. It continues **a global network that will help you** 24*7. Numerous plug-in are to be had to feature capabilities in your site. We provide WordPress improvement and answers at cost-powerful costs and high-stop answers.',
       ],
       drawing: 'wordpress',
     },

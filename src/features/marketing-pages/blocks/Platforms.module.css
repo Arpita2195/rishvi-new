@@ -54,14 +54,15 @@
 
 .title {
   color: var(--navy);
-  font-size: 1.24rem;
+  font-size: var(--title-small);
+  margin-bottom: 10px;
 }
 
 .text {
   margin-bottom: 14px;
-  color: #474c69;
-  font-size: 1rem;
-  line-height: 1.58;
+  color: var(--muted);
+  font-size: var(--read-size);
+  line-height: 1.6;
 }
 
 .link {

@@ -42,7 +42,7 @@ The table of contents, the reading time, the cards on the Odoo Partner page (the
 
 ## Adding a service page
 
-1. Add `src/features/marketing-pages/data/[page].ts`: address, title, description and the blocks in page order. The block types are in `marketing-pages.types.ts`.
+1. Add `src/features/marketing-pages/data/[page].ts`: address, title, description and the blocks in page order. The block types are in `marketing-pages.types.ts`. Words between `**` and `**` are shown in bold.
 2. Add the page to the list in `src/features/marketing-pages/registry.ts`. It opens at `/[page]/`.
 3. If it needs a drawing of its own, add it to `drawings/` and to the list in `drawings/index.ts`. The helpers for scenes with depth are in `drawings/iso.tsx`.
 4. Add its address to `routes` and `builtRoutes` in `src/shared/config/routes.ts`.

@@ -1,11 +1,31 @@
 import { AdminScene } from './AdminScene'
 import { BigCommerceScene } from './BigCommerceScene'
-import { CheckoutScene } from './CheckoutScene'
+import {
+  CatalogScene,
+  ConversionScene,
+  DevicesScene,
+  DragDropScene,
+  ImportScene,
+  ManageScene,
+  OneStepScene,
+  PluginsScene,
+} from './magento'
 import { MagentoScene } from './MagentoScene'
 import { ShopifyScene } from './ShopifyScene'
+import { BuildingStage, DiscoveryStage, MockupStage, OpenStage, PlanningStage } from './stages'
 import { StoreSetupScene } from './StoreSetupScene'
 import { WebsiteScene } from './WebsiteScene'
 import { WizardScene } from './WizardScene'
+import {
+  CareScene,
+  DesignerScene,
+  ExtensionScene,
+  FeaturesScene,
+  FullShopScene,
+  MovingScene,
+  ThemeScene,
+  TrustScene,
+} from './woocommerce'
 import { WooScene } from './WooScene'
 import {
   CustomizationScene,
@@ -28,7 +48,6 @@ export const drawings = {
   wordpress: WordPressScene,
   admin: AdminScene,
   storeSetup: StoreSetupScene,
-  checkout: CheckoutScene,
   wizard: WizardScene,
   seo: SeoScene,
   support: SupportScene,
@@ -37,6 +56,27 @@ export const drawings = {
   module: ModuleScene,
   upgrade: UpgradeScene,
   maintenance: MaintenanceScene,
+  catalog: CatalogScene,
+  oneStep: OneStepScene,
+  manage: ManageScene,
+  conversion: ConversionScene,
+  import: ImportScene,
+  plugins: PluginsScene,
+  dragDrop: DragDropScene,
+  devices: DevicesScene,
+  theme: ThemeScene,
+  fullShop: FullShopScene,
+  designer: DesignerScene,
+  extension: ExtensionScene,
+  moving: MovingScene,
+  care: CareScene,
+  features: FeaturesScene,
+  trust: TrustScene,
+  discovery: DiscoveryStage,
+  planning: PlanningStage,
+  mockup: MockupStage,
+  building: BuildingStage,
+  open: OpenStage,
 }
 
 export type DrawingName = keyof typeof drawings

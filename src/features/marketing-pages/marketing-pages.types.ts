@@ -3,6 +3,15 @@ import type { Testimonial } from '@/shared/config/testimonials'
 import type { TextItem } from '@/shared/types/content'
 import type { DrawingName } from './drawings'
 
+/** Text in which **these words** are bold, so a long paragraph can be skimmed. */
+type RichString = string
+
+/** A text without a title, with its drawing. */
+interface PictureItem {
+  text: RichString
+  drawing: DrawingName
+}
+
 interface Intro {
   /** The small label above the heading. */
   kicker?: string
@@ -12,9 +21,9 @@ interface Intro {
 /** Text beside a drawing. */
 export interface SplitBlock extends Intro {
   type: 'split'
-  paragraphs?: readonly string[]
+  paragraphs?: readonly RichString[]
   /** Points with a tick, after the paragraphs. */
-  points?: readonly string[]
+  points?: readonly RichString[]
   drawing: DrawingName
   /** The drawing on the left. */
   flip?: boolean
@@ -27,42 +36,43 @@ export interface SpotlightBlock extends Intro {
   items: readonly TextItem[]
 }
 
-/** A numbered path, down the page or side by side. */
+/** A numbered path with a drawing at each step, down the page or side by side. */
 export interface StepsBlock extends Intro {
   type: 'steps'
-  items: readonly TextItem[]
+  items: readonly (TextItem & { drawing: DrawingName })[]
   row?: boolean
 }
 
-/** Short reasons in a dark panel. */
+/** Short reasons and a drawing in a dark panel. */
 export interface ReasonsBlock extends Intro {
   type: 'reasons'
   lead: string
   points: readonly string[]
-}
-
-/** Several paragraphs in two columns with a small drawing. */
-export interface ReadingBlock extends Intro {
-  type: 'reading'
-  paragraphs: readonly string[]
   drawing: DrawingName
 }
 
-/** Many short points in one panel. */
+/** Texts in tiles of different sizes, each with its scene. Made for eight. */
+export interface BentoBlock extends Intro {
+  type: 'bento'
+  items: readonly PictureItem[]
+}
+
+/** Many short points in one panel beside a drawing. */
 export interface ChecklistBlock extends Intro {
   type: 'checklist'
   items: readonly string[]
+  drawing: DrawingName
 }
 
-/** Numbered texts without titles. */
-export interface NumbersBlock extends Intro {
-  type: 'numbers'
-  items: readonly string[]
+/** Numbered cards with a picture beside the text; the picture changes sides from row to row. */
+export interface PicturesBlock extends Intro {
+  type: 'pictures'
+  items: readonly PictureItem[]
 }
 
-/** Services as the fields of one table. */
-export interface TableBlock extends Intro {
-  type: 'table'
+/** Six services around a drawn store that has one part for each of them. */
+export interface StoreMapBlock extends Intro {
+  type: 'storeMap'
   items: readonly TextItem[]
 }
 
@@ -93,10 +103,10 @@ export type Block =
   | SpotlightBlock
   | StepsBlock
   | ReasonsBlock
-  | ReadingBlock
+  | BentoBlock
   | ChecklistBlock
-  | NumbersBlock
-  | TableBlock
+  | PicturesBlock
+  | StoreMapBlock
   | MosaicBlock
   | PlatformsBlock
   | OthersBlock

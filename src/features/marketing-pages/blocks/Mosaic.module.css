@@ -9,7 +9,7 @@
 .tile {
   grid-column: span 3;
   display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 0.7fr) minmax(0, 1fr);
   align-items: center;
   gap: 18px;
   padding: 24px 26px 24px 14px;
@@ -43,13 +43,14 @@
 
 .title {
   color: var(--navy);
-  font-size: 1.2rem;
+  font-size: var(--title-small);
+  margin-bottom: 10px;
 }
 
 .copy p {
   color: var(--navy);
-  font-size: 1rem;
-  line-height: 1.58;
+  font-size: var(--read-size);
+  line-height: 1.6;
 }
 
 @media (max-width: 960px) {

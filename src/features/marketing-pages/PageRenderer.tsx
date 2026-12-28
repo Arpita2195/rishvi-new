@@ -2,18 +2,19 @@ import { Banner } from '@/shared/components/sections/Banner'
 import { Cta } from '@/shared/components/sections/Cta'
 import { Testimonials } from '@/shared/components/sections/Testimonials'
 import { pageHref } from '@/shared/config/routes'
+import { Bento } from './blocks/Bento'
 import { Checklist } from './blocks/Checklist'
 import { Mosaic } from './blocks/Mosaic'
-import { Numbers } from './blocks/Numbers'
 import { Others } from './blocks/Others'
+import { Pictures } from './blocks/Pictures'
 import { Platforms } from './blocks/Platforms'
-import { Reading } from './blocks/Reading'
 import { Reasons } from './blocks/Reasons'
 import { Split } from './blocks/Split'
 import { Spotlight } from './blocks/Spotlight'
 import { Steps } from './blocks/Steps'
-import { Table } from './blocks/Table'
+import { StoreMap } from './blocks/StoreMap'
 import type { Block, MarketingPage } from './marketing-pages.types'
+import styles from './PageRenderer.module.css'
 
 /** What every block gets besides its own text. */
 export interface Placement {
@@ -33,14 +34,14 @@ function PageBlock({ block, place, page }: { block: Block; place: Placement; pag
       return <Steps {...block} {...place} />
     case 'reasons':
       return <Reasons {...block} {...place} />
-    case 'reading':
-      return <Reading {...block} {...place} />
+    case 'bento':
+      return <Bento {...block} {...place} />
     case 'checklist':
       return <Checklist {...block} {...place} />
-    case 'numbers':
-      return <Numbers {...block} {...place} />
-    case 'table':
-      return <Table {...block} {...place} />
+    case 'pictures':
+      return <Pictures {...block} {...place} />
+    case 'storeMap':
+      return <StoreMap {...block} {...place} />
     case 'mosaic':
       return <Mosaic {...block} {...place} />
     case 'platforms':
@@ -58,9 +59,11 @@ export function PageRenderer({ page }: { page: MarketingPage }) {
   return (
     <>
       <Banner title={title} trail={parent && [{ label: parent.label, href: pageHref(parent.path) }]} />
-      {blocks.map((block, i) => (
-        <PageBlock key={i} block={block} page={page} place={{ id: `section-${i + 1}`, tint: i % 2 === 1 }} />
-      ))}
+      <div className={styles.blocks}>
+        {blocks.map((block, i) => (
+          <PageBlock key={i} block={block} page={page} place={{ id: `section-${i + 1}`, tint: i % 2 === 1 }} />
+        ))}
+      </div>
       <Cta />
     </>
   )

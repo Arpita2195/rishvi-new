@@ -7,6 +7,8 @@ export interface PathStep {
   key: string
   title?: ReactNode
   content: ReactNode
+  /** A drawing of the step. */
+  scene?: ReactNode
 }
 
 interface StepPathProps {
@@ -24,8 +26,9 @@ export function StepPath({ steps, layout }: StepPathProps) {
         <span className={styles.line} data-motion="line" />
       </span>
       <ol className={styles.steps}>
-        {steps.map(({ key, title, content }, i) => (
-          <li key={key} data-motion="step">
+        {steps.map(({ key, title, content, scene }, i) => (
+          <li key={key} className={scene ? styles.withScene : undefined} data-motion="step">
+            {scene && <div className={styles.scene}>{scene}</div>}
             <span className={styles.number} aria-hidden="true">
               {i + 1}
             </span>

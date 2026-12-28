@@ -15,13 +15,14 @@
 
 .text {
   display: grid;
-  gap: 14px;
+  gap: 18px;
+  max-width: 37em;
 }
 
 .text p {
   color: var(--navy);
-  font-size: 1.04rem;
-  line-height: 1.68;
+  font-size: var(--read-size);
+  line-height: var(--read-line);
 }
 
 .text:not(:empty) + ul {

@@ -2,37 +2,11 @@ import { ArrowUp, Bug, FileText, PenTool, Plug, Search, ShoppingBag, SlidersHori
 import type { ReactNode } from 'react'
 import { Portrait } from '@/shared/components/ui/People'
 import styles from './drawings.module.css'
+import { Canvas, Tick, Tile } from './flat'
 
-/** The seven small drawings of the WordPress services. */
-function Small({ children }: { children: ReactNode }) {
-  return (
-    <svg className={styles.drawing} viewBox="0 0 300 150" focusable="false">
-      {children}
-    </svg>
-  )
-}
+// The small drawings of the WordPress services.
 
-function Tile({ icon: Icon, x, y, at, size = 46, blue }: { icon: typeof Search; x: number; y: number; at: number; size?: number; blue?: boolean }) {
-  return (
-    <g transform={`translate(${x} ${y})`}>
-      <g data-build="pop" data-at={at} data-span="0.18">
-        <rect className={blue ? styles.blue : styles.violet} x={-size / 2} y={-size / 2} width={size} height={size} rx={size * 0.28} />
-        <Icon className={styles.iconLight} x={-size * 0.26} y={-size * 0.26} size={size * 0.52} strokeWidth={2.1} />
-      </g>
-    </g>
-  )
-}
-
-function Tick({ x, y, at }: { x: number; y: number; at: number }) {
-  return (
-    <g transform={`translate(${x} ${y})`}>
-      <g data-build="pop" data-at={at} data-span="0.14">
-        <circle r="14" className={styles.mark} />
-        <path className={styles.markTick} d="M-5.500 0L-1.500 4.500L6 -4" />
-      </g>
-    </g>
-  )
-}
+const Small = (props: { children: ReactNode }) => <Canvas w={300} h={150} {...props} />
 
 /** The website climbs to the first place of the results. */
 export function SeoScene() {

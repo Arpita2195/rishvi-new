@@ -43,15 +43,16 @@
 }
 
 .title {
+  text-wrap: balance;
   color: var(--navy);
   line-height: 1.35;
-  margin-bottom: 3px;
+  margin-bottom: 6px;
 }
 
 .points p {
-  color: #474c69;
-  font-size: 1rem;
-  line-height: 1.5;
+  color: var(--muted);
+  font-size: var(--read-size);
+  line-height: 1.6;
 }
 
 @media (max-width: 1100px) {

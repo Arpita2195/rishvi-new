@@ -1,0 +1,4 @@
+/* The accordion already has room under the answer */
+.answer > :last-child {
+  margin-bottom: 0;
+}

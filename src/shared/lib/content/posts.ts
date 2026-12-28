@@ -1,0 +1,74 @@
+import { readdir, readFile } from 'node:fs/promises'
+import path from 'node:path'
+import type { MDXContent } from 'mdx/types'
+import { z } from 'zod'
+import type { NewsItem } from '@/shared/components/sections/News'
+
+/** What the header of every file in content/posts/ must hold. A mistake there stops the build. */
+const detailsSchema = z.strictObject({
+  title: z.string().min(1),
+  /** The title for search engines and the browser tab. */
+  seoTitle: z.string().min(1),
+  description: z.string().min(1),
+  date: z.iso.date(),
+  category: z.string().min(1),
+  /** The text on the card. */
+  excerpt: z.string().min(1),
+  /** Path in public/ without the extension: a .webp and a .jpg of 1200 by 675 pixels. */
+  image: z.string().startsWith('/posts/'),
+})
+
+export interface Post extends z.infer<typeof detailsSchema> {
+  /** The folder in content/posts/ and the first part of the address. */
+  section: string
+  slug: string
+  href: string
+  /** Like "January 27, 2026". */
+  dateLabel: string
+  minutes: number
+  Content: MDXContent
+}
+
+const folder = path.join(process.cwd(), 'content', 'posts')
+const WORDS_PER_MINUTE = 220
+
+async function loadPost(section: string, slug: string): Promise<Post> {
+  const [source, file] = await Promise.all([
+    readFile(path.join(folder, section, `${slug}.mdx`), 'utf8'),
+    import(`../../../../content/posts/${section}/${slug}.mdx`),
+  ])
+  const details = detailsSchema.parse(file.frontmatter)
+  const words = source.replace(/^---[\s\S]*?\n---/, '').match(/[\p{L}\p{N}][^\s]*/gu)?.length ?? 0
+
+  return {
+    ...details,
+    section,
+    slug,
+    href: `/${section}/${slug}/`,
+    dateLabel: new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(details.date)),
+    minutes: Math.max(1, Math.ceil(words / WORDS_PER_MINUTE)),
+    Content: file.default,
+  }
+}
+
+/** All articles, or those of one section, newest first. */
+export async function getPosts(section?: string): Promise<Post[]> {
+  const entries = await readdir(folder, { recursive: true, withFileTypes: true })
+  const posts = await Promise.all(
+    entries
+      .filter(entry => entry.isFile() && entry.name.endsWith('.mdx'))
+      .map(entry => loadPost(path.basename(entry.parentPath), entry.name.slice(0, -'.mdx'.length))),
+  )
+  return posts
+    .filter(post => !section || post.section === section)
+    .sort((a, b) => b.date.localeCompare(a.date))
+}
+
+export async function getPost(section: string, slug: string): Promise<Post | undefined> {
+  return (await getPosts(section)).find(post => post.slug === slug)
+}
+
+/** An article as a card for the News section. */
+export function postCard({ title, excerpt, href, image, dateLabel }: Post): NewsItem {
+  return { title, excerpt, href, picture: { src: image, alt: title }, date: dateLabel }
+}

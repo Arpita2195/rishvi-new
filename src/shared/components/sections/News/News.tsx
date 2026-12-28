@@ -2,15 +2,15 @@ import { ChevronsRight } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { Photo } from '@/shared/components/ui/Photo'
 import { SectionIntro } from '@/shared/components/ui/SectionIntro'
-import { pageHref, type RoutePath } from '@/shared/config/routes'
 import { site } from '@/shared/config/site'
+import { cx } from '@/shared/lib/cx'
 import styles from './News.module.css'
 import { NewsMotion } from './NewsMotion'
 
 export interface NewsItem {
   title: string
   excerpt: string
-  href: RoutePath
+  href: string
   /** The picture of the article; `src` as in Photo. */
   picture?: { src: string; alt: string }
   /** Without a picture: the text on the drawn thumbnail; its last line is bold. */
@@ -32,13 +32,13 @@ export function News({ intro, items, art }: NewsProps) {
       <div className="wrap">
         <SectionIntro id="news-heading" {...intro} centered />
 
-        <div className={styles.grid} data-motion="grid">
+        <div className={cx(styles.grid, items.length === 2 && styles.pair)} data-motion="grid">
           {items.map(({ title, excerpt, href, picture, bannerLines = [], date }, idx) => {
             return (
               <div className={styles.cardSlot} key={href}>
-                <a className={styles.card} href={pageHref(href)}>
+                <a className={styles.card} href={href}>
                   {picture ? (
-                    <Photo {...picture} width={1000} height={563} imgClassName={styles.picture} />
+                    <Photo {...picture} width={1200} height={675} imgClassName={styles.picture} />
                   ) : (
                     <div className={styles.thumb} aria-hidden="true">
                       <div className={styles.thumbBg} />

@@ -1,4 +1,3 @@
-import type { NewsItem } from '@/shared/components/sections/News'
 import { routes, type RoutePath } from '@/shared/config/routes'
 import type { Stat } from '@/shared/config/stats'
 import type { TextItem } from '@/shared/types/content'
@@ -146,31 +145,3 @@ export const newsIntro = {
   heading: 'Read Our Latest News',
   lead: 'Stay updated with the latest news and insights from our industry and beyond.',
 }
-
-/** On the live page two excerpts stop in the middle of a sentence; here they end as in the article. */
-export const news: NewsItem[] = [
-  {
-    title: 'How to Manage Manufacturing Operations Efficiently Using Odoo MRP',
-    excerpt:
-      'In today’s competitive manufacturing environment, efficiency isn’t just a goal, it’s a necessity.',
-    href: routes.howToManageManufacturingOperationsEfficientlyUsingOdooMrp,
-    picture: { src: '/odoo-partner/news-manufacturing', alt: 'How to Manage Manufacturing Operations Efficiently Using Odoo MRP' },
-    date: 'January 27, 2026',
-  },
-  {
-    title: 'How to Automate Your Sales Funnel in Odoo CRM Using Email & Workflows?',
-    excerpt:
-      'In the fast-paced world of B2B and B2C, handling leads and follow-ups by hand can really hold back your growth and lead to lost sales.',
-    href: routes.howToAutomateYourSalesFunnelInOdooCrmUsingEmailWorkflows,
-    picture: { src: '/odoo-partner/news-sales-funnel', alt: 'How to Automate Your Sales Funnel in Odoo CRM Using Email & Workflows' },
-    date: 'January 13, 2026',
-  },
-  {
-    title: 'How to Connect Odoo ERP with Power BI for Advanced Business Analytics',
-    excerpt:
-      'Large amounts of data are produced by modern companies in a variety of areas, including sales, inventories, finance, CRM, purchasing, and human resources.',
-    href: routes.howToConnectOdooErpWithPowerBiForAdvancedBusinessAnalytics,
-    picture: { src: '/odoo-partner/news-power-bi', alt: 'How to Connect Odoo ERP with Power BI for Advanced Business Analytics' },
-    date: 'December 30, 2025',
-  },
-]

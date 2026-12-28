@@ -68,6 +68,33 @@
   text-wrap: balance;
 }
 
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 460px);
+  align-items: center;
+  gap: 56px;
+  text-align: left;
+}
+
+/* The words start at the side here, so the lines stay further out */
+.waves:has(+ .split) {
+  -webkit-mask-image: linear-gradient(90deg, #000 4%, transparent 14%, transparent 86%, #000 96%);
+  mask-image: linear-gradient(90deg, #000 4%, transparent 14%, transparent 86%, #000 96%);
+}
+
+.picture {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-small);
+  box-shadow: var(--shadow-raised);
+}
+
+.label {
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--violet-dark);
+}
+
 .breadcrumb {
   color: var(--navy);
   font-size: 1rem;
@@ -95,6 +122,20 @@
   from {
     opacity: 0;
     transform: translateY(18px);
+  }
+}
+
+@media (max-width: 960px) {
+  .split {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 320px);
+    gap: 32px;
+  }
+}
+
+@media (max-width: 700px) {
+  .split {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
   }
 }
 

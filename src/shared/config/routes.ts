@@ -1,6 +1,6 @@
 import { site } from './site'
 
-/** Every internal page. Paths match the live WordPress URLs, with a trailing slash. */
+/** Every internal page; articles come from content/posts/. Paths match the live WordPress URLs, with a trailing slash. */
 export const routes = {
   home: '/',
   aboutUs: '/about-us/',
@@ -65,12 +65,6 @@ export const routes = {
   docsOdooMigration: '/docs/odoo-migration/',
   docsOdooTrainingSupport: '/docs/odoo-training-support/',
   docsOdooConsulting: '/docs/odoo-consulting/',
-  howToManageManufacturingOperationsEfficientlyUsingOdooMrp:
-    '/odoo/how-to-manage-manufacturing-operations-efficiently-using-odoo-mrp/',
-  howToAutomateYourSalesFunnelInOdooCrmUsingEmailWorkflows:
-    '/odoo/how-to-automate-your-sales-funnel-in-odoo-crm-using-email-workflows/',
-  howToConnectOdooErpWithPowerBiForAdvancedBusinessAnalytics:
-    '/odoo/how-to-connect-odoo-erp-with-power-bi-for-advanced-business-analytics/',
 } as const
 
 export type RoutePath = (typeof routes)[keyof typeof routes]

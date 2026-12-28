@@ -1,6 +1,9 @@
 import { News as NewsSection } from '@/shared/components/sections/News'
-import { news, newsIntro } from '../../data/content'
+import { getPosts, postCard } from '@/shared/lib/content'
+import { newsIntro } from '../../data/content'
 
-export function News() {
-  return <NewsSection intro={newsIntro} items={news} />
+/** The newest articles about Odoo. */
+export async function News() {
+  const posts = await getPosts('odoo')
+  return <NewsSection intro={newsIntro} items={posts.slice(0, 3).map(postCard)} />
 }

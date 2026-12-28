@@ -17,9 +17,19 @@ The Vite homepage in Next.js (App Router) and TypeScript, with the same design a
 - `src/features/hire-developer/` holds the Hire Developer page.
 - `src/features/odoo-partner/` holds the Odoo Partner page.
 - `src/features/contact-us/` holds the Contact Us page.
+- `src/features/blog/` holds the look of an article. The articles themselves are in `content/posts/`.
 - `src/shared/` holds what every page can use: header, footer, button, site settings, routes, animation helpers and design tokens.
 
 Imports go one way: `app` uses `features`, and `features` uses `shared`. Other code imports a feature only through its `index.ts`.
+
+## Adding an article
+
+1. Add `content/posts/[section]/[slug].mdx`. The folder and the file name become the address: `content/posts/odoo/my-article.mdx` opens at `/odoo/my-article/`.
+2. Copy the header (between the `---` lines) from another article and fill it in. The build stops when something is missing there.
+3. Write the text in Markdown: `##` for a section, `###` below it, `-` and `1.` for lists. Headings that start with `1.` or `Step 1:` get a number tile, `## Conclusion` a frame, and the `###` questions under `## FAQs` open and close. Links to our own pages are written as `/contact-us/`.
+4. Add the picture in `public/posts/[section]/`, 1200 by 675 pixels, as `.webp` and `.jpg`.
+
+The table of contents, the reading time, the cards on the Odoo Partner page (the three newest from `odoo`) and the two articles at the end follow by themselves.
 
 ## Conventions
 

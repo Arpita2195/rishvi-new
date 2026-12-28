@@ -24,6 +24,8 @@ A feature-based modular monolith with three layers. Imports go in one direction 
 
 | I want to | Put it in |
 | --- | --- |
+| Add or change an article | `content/posts/[section]/[slug].mdx` and its picture in `public/posts/`; see `README.md` |
+| Change how articles look | `src/features/blog/` |
 | Add a page with its own design | `src/app/[url]/page.tsx` and its own folder in `src/features/` |
 | Add or change a section | `src/features/[feature]/components/[Section]/` |
 | Change text, lists or numbers on a page | `src/features/[feature]/data/` |
@@ -39,7 +41,7 @@ A feature-based modular monolith with three layers. Imports go in one direction 
 These parts are planned but do not exist yet. When one is needed, create it in this place and nowhere else:
 
 - `src/features/marketing-pages/`: service and Linnworks pages made from standard blocks, one data entry per page.
-- `src/features/blog/` and `src/features/docs/`: how posts and documentation look. Their MDX files go in `content/posts/` and `content/docs/`.
+- `src/features/docs/`: how documentation pages look. Their MDX files go in `content/docs/`.
 - `src/features/lead-capture/`: all forms, one Zod schema per form, and the server-only code that sends the email.
 - `src/features/legal/`: privacy, terms, cookies and other legal pages.
 - `src/shared/config/redirects.ts`: redirects for old URLs.
@@ -65,7 +67,8 @@ A feature with types that several files use keeps them in `[feature].types.ts`. 
 - **Named exports.** Only files in `src/app/` use default exports.
 - **No hard-coded URLs.** Internal links come from `routes` through `pageHref()`, which opens pages that are not built yet on the live site. Use `externalLinkProps()` for other websites.
 - **Keep the WordPress URLs.** Slugs match the live site and end with a slash.
-- **SEO text** (title and description) lives only in the `metadata` of the route file.
+- **SEO text** (title and description) lives only in the `metadata` of the route file, or in the header of an article.
+- **Articles** are read through `@/shared/lib/content`. Their title, date, excerpt and picture are written only in their own file.
 - **Forms** are validated on the server with a Zod schema (planned; there are no forms here yet). Never trust only the browser.
 - **Not in this project:** Tailwind, Redux, a database, a separate backend. Ask before you add any package.
 - **Secrets** and private details never go in the code. The repository is public.
@@ -94,7 +97,7 @@ The site must look the same on every page, so use the shared parts:
 | A video that opens over the page | `VideoDialog` with `PlayMark` |
 | A band with numbers | `Stats` (company numbers, or the page's own) |
 | The questions of an inner page | `Faq` |
-| Article cards | `News` |
+| Article cards | `News`; `postCard()` makes a card from an article |
 | Cards | `--radius-card` or `--radius-small` with `--shadow-card`; under the mouse `--lift` with `--shadow-raised` |
 
 When you change one of these, check every page that uses it.

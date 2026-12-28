@@ -11,7 +11,7 @@ export function ContentText({ children }: ComponentPropsWithoutRef<'p'>) {
 
 /** The address of a link in an MDX file. Our own pages are written as /contact-us/ there, other websites with https:// */
 export function contentHref(href: string): string {
-  if (href.startsWith('#') || isPost(href)) return href
+  if (/^(#|mailto:|tel:)/.test(href) || isPost(href)) return href
   return linkHref(href as RoutePath | `https://${string}`)
 }
 

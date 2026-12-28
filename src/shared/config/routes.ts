@@ -67,6 +67,11 @@ export const routes = {
   termsConditions: '/terms-conditions/',
   cookiePolicy: '/cookie-policy/',
   dataProcessingAgreement: '/data-processing-agreement/',
+  habitflowPrivacyPolicy: '/habitflow-privacy-policy/',
+  habitflowTermsOfUse: '/habitflow-terms-of-use/',
+  expenseTrackerPrivacyPolicy: '/expense-tracker-privacy-policy/',
+  expenseTrackerTermsConditions: '/expense-tracker-terms-conditions/',
+  tracbluPrivacyPolicy: '/tracblu-privacy-policy/',
   businessConsultation: '/business-consultation/',
   hypershipAi: '/linnworks/hypership-ai/',
   missingPhoneNumberAndEmail: '/linnworks/missing-phone-number-and-email/',
@@ -192,6 +197,10 @@ const builtRoutes: readonly RoutePath[] = [
   routes.wordpressDevelopment,
   routes.linnworksEfficiencyAudit,
   routes.uaeEInvoicing,
+  routes.privacyPolicy,
+  routes.termsConditions,
+  routes.cookiePolicy,
+  routes.dataProcessingAgreement,
   routes.ukEInvoicing,
 ]
 

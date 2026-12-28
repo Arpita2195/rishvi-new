@@ -1,6 +1,6 @@
 import { Check, CodeXml, GitBranch } from 'lucide-react'
 import { cx } from '@/shared/lib/cx'
-import { people, Person } from '../People'
+import { people, Person } from '@/shared/components/ui/People'
 import styles from './TeamScene.module.css'
 
 /** The code on the big screen: where a line starts, and the widths of its words. */

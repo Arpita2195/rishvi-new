@@ -1,4 +1,4 @@
-import { Portrait } from '../People'
+import { Portrait } from '@/shared/components/ui/People'
 import styles from './Folder.module.css'
 
 /** The project folder. Each station adds something: the brief, the developer, the flag and the tick. */

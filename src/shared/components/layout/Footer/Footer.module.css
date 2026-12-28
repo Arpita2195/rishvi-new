@@ -6,6 +6,12 @@
   color: #fff;
 }
 
+/* The space above is for the Cta panel, which hangs over the footer.
+   Not #cta-heading: CSS Modules would rename it */
+main:not(:has([id='cta-heading'])) ~ .footer {
+  padding-top: var(--section-space);
+}
+
 .main {
   display: grid;
   grid-template-columns: 1.15fr 0.9fr 1.05fr 1fr 0.9fr;

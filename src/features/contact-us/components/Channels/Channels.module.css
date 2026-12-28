@@ -1,0 +1,123 @@
+.section {
+  background: #fff;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 26px 28px 24px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: linear-gradient(180deg, var(--light), #fff 58%);
+  box-shadow: var(--shadow-card);
+  transition: var(--lift-transition);
+}
+
+.card:is(:hover, :focus-within) {
+  border-color: var(--violet-tint);
+  box-shadow: var(--shadow-raised);
+}
+
+@media (hover: hover) {
+  .card:hover {
+    translate: var(--lift);
+  }
+}
+
+.drawing {
+  width: 148px;
+  margin-bottom: 16px;
+}
+
+.title {
+  margin-bottom: 8px;
+  font-size: var(--title-large);
+  letter-spacing: normal;
+  line-height: 1.2;
+}
+
+.text {
+  margin-bottom: 18px;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.action {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+  color: var(--violet);
+  font-weight: 600;
+}
+
+/* The link covers the whole card */
+.action::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-card);
+}
+
+.action:focus-visible {
+  outline: none;
+}
+
+.action:focus-visible::after {
+  outline: var(--focus-ring);
+  outline-offset: 3px;
+}
+
+.action svg {
+  transition: translate 0.3s ease;
+}
+
+.card:hover .action svg {
+  translate: 4px 0;
+}
+
+/* Rows with the drawing beside the text */
+@media (max-width: 860px) {
+  .cards {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+  .card {
+    display: grid;
+    grid-template-columns: 124px minmax(0, 1fr);
+    column-gap: 24px;
+    padding: 22px 24px;
+  }
+  .drawing {
+    grid-row: 1 / span 3;
+    align-self: center;
+    width: 100%;
+    margin: 0;
+  }
+  .text {
+    margin-bottom: 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .card {
+    grid-template-columns: 78px minmax(0, 1fr);
+    column-gap: 16px;
+    padding: 18px;
+  }
+  .title {
+    font-size: 1.2rem;
+  }
+  .text {
+    font-size: 0.96rem;
+    line-height: 1.55;
+  }
+}

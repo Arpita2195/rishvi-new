@@ -4,7 +4,7 @@ import { SectionIntro } from '@/shared/components/ui/SectionIntro'
 import { pageHref, routes } from '@/shared/config/routes'
 import { cx } from '@/shared/lib/cx'
 import { whyHire } from '../../data/content'
-import { BuildOnScroll } from '../BuildOnScroll'
+import { BuildOnScroll } from '@/shared/components/ui/BuildOnScroll'
 import { TeamScene } from './TeamScene'
 import styles from './WhyHire.module.css'
 

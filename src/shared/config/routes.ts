@@ -70,6 +70,7 @@ const builtRoutes: readonly RoutePath[] = [
   routes.career,
   routes.linnworksDeveloperServices,
   routes.hireDeveloper,
+  routes.contactUs,
 ]
 
 /** Link to a page: inside this app once it is built, on the live site until then. */
@@ -89,3 +90,11 @@ export function linkHref(href: RoutePath | `https://${string}`): string {
  */
 export const applicationFormUrl =
   `${site.url}${routes.career}#form-field-name:~:text=Please%20fill%20out%20the%20form%20below` as const
+
+/**
+ * Messages also still go through the form on the current WordPress site. The part after # brings the
+ * middle of the form into view: its heading cannot be used, it is still invisible when the browser looks for it.
+ * Change this before rishvi.co.uk moves to this project: the link would then point to its own page.
+ */
+export const contactFormUrl =
+  `${site.url}${routes.contactUs}#form-field-name:~:text=Phone%20Number` as const

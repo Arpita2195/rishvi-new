@@ -1,0 +1,100 @@
+.section {
+  background: #fff;
+}
+
+.top {
+  display: grid;
+  grid-template-columns: minmax(0, 0.62fr) minmax(0, 1fr);
+  gap: clamp(32px, 5vw, 76px);
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.top h2 {
+  margin-bottom: 0;
+  text-wrap: balance;
+}
+
+.hours {
+  display: grid;
+  gap: 6px;
+}
+
+.section p {
+  font-size: 0.98rem;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.section p:global(.pill) {
+  font-size: 0.8rem;
+  line-height: 1.65;
+}
+
+.section strong {
+  color: var(--navy);
+  font-weight: 600;
+}
+
+.ticket {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 18px;
+  align-items: center;
+  padding: 14px 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-small);
+  background: var(--light);
+}
+
+.ticket a {
+  color: var(--violet);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--violet-tint);
+  text-underline-offset: 3px;
+}
+
+.ticket a:hover {
+  text-decoration-color: currentColor;
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-icon);
+  background: var(--violet-soft);
+  color: var(--violet);
+}
+
+.notes {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.16fr) minmax(0, 0.62fr);
+  gap: clamp(24px, 3vw, 44px);
+}
+
+.notes p {
+  padding-top: 14px;
+  border-top: 2px solid var(--violet-soft);
+}
+
+@media (max-width: 960px) {
+  .top {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+  .notes {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+}
+
+@media (max-width: 600px) {
+  .ticket {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    padding: 18px;
+  }
+}

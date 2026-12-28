@@ -1,5 +1,5 @@
 import { cx } from '@/shared/lib/cx'
-import { people, Person } from '../People'
+import { people, Person } from '@/shared/components/ui/People'
 import styles from './AskScene.module.css'
 
 /** Someone with a question. Each time an answer opens, the question mark turns into a tick. */

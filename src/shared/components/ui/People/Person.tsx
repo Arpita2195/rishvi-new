@@ -13,6 +13,8 @@ interface Look {
   fold: string
   beard?: boolean
   glasses?: boolean
+  /** Beards always have it. */
+  lightSmile?: boolean
 }
 
 export const people = {
@@ -35,7 +37,7 @@ const frontHair: Record<Hair, string> = {
 
 /** A person from the front down to the desk. The middle of the face is at 0,0 and the shoulders end at y 114. */
 export function Person({ look }: { look: Look }) {
-  const { hair, hairColour, face, shade, coat, fold, beard, glasses } = look
+  const { hair, hairColour, face, shade, coat, fold, beard, glasses, lightSmile = beard } = look
   return (
     <g>
       {backHair[hair] && <path d={backHair[hair]} fill={hairColour} />}
@@ -59,7 +61,7 @@ export function Person({ look }: { look: Look }) {
       <circle cx="-9" cy="1" r="2" className={styles.eye} />
       <circle cx="9" cy="1" r="2" className={styles.eye} />
       <path d="M0 2C0 6 -2 7.5 1.5 8" stroke={shade} className={styles.nose} />
-      <path d="M-7 16C-3.5 20 3.5 20 7 16" className={beard ? styles.smileLight : styles.smile} />
+      <path d="M-7 16C-3.5 20 3.5 20 7 16" className={lightSmile ? styles.smileLight : styles.smile} />
       {glasses && (
         <path
           d="M-16 -3.5H-3.5V2C-3.5 8 -16 8 -16 2ZM3.5 -3.5H16V2C16 8 3.5 8 3.5 2ZM-3.5 -1H3.5M-16 -2L-22 -3.5M16 -2L22 -3.5"

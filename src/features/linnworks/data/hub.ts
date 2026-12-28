@@ -19,7 +19,7 @@ export const hub = {
       'Rishvi Ltd is proud to be recognized as a Linnworks Certified Partner, demonstrating our expertise and commitment to excellence in providing tailored solutions for Linnworks users.',
     ],
     action: { label: 'Learn More About Linnworks Custom', href: 'https://linnworkscustom.com/' },
-    images: [{ src: '/linnworks/hub/partner.webp', alt: 'Linnworks' }],
+    images: [],
   },
   services: {
     kicker: 'Linnworks Services',

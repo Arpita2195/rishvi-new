@@ -22,15 +22,15 @@ export const scriptPages: ScriptPageData[] = [
     "images": [
       {
         "src": "/linnworks/custom-scripts/order-invoice-printing-history/photo-1.webp",
-        "width": 1500,
-        "height": 1000,
-        "alt": "Reviewing printed invoices with a calculator"
+        "width": 1248,
+        "height": 832,
+        "alt": "Order invoice paired with a timestamped print history log"
       },
       {
         "src": "/linnworks/custom-scripts/order-invoice-printing-history/photo-2.webp",
-        "width": 1500,
-        "height": 1000,
-        "alt": "Calculator on a desk for invoice checks"
+        "width": 1248,
+        "height": 832,
+        "alt": "SQL report table exporting order invoice history to a CSV file"
       }
     ],
     "values": [

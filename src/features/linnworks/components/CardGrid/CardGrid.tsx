@@ -2,6 +2,7 @@ import { ArrowRight } from 'lucide-react'
 import { RevealSection } from '@/shared/components/ui/RevealSection'
 import { SectionIntro } from '@/shared/components/ui/SectionIntro'
 import { pageHref, type RoutePath } from '@/shared/config/routes'
+import { cx } from '@/shared/lib/cx'
 import { FeatureCardsMotion } from '../FeatureCards/FeatureCardsMotion'
 import { GlowList, glowStyles } from '../GlowList'
 import { IconPair } from '../IconPair'
@@ -23,10 +24,10 @@ export function CardGrid({ content, cards, icon, more = 'Read More' }: Props) {
       <div className="wrap">
         <SectionIntro id="apps-heading" kicker={content.kicker} heading={content.heading} lead={content.lead} centered />
         <FeatureCardsMotion>
-        <GlowList className={styles.grid}>
+        <GlowList className={cx(styles.grid, cards.length === 4 && styles.pair)}>
           {cards.map(({ name, text, href }, i) => {
             return (
-              <li key={href} data-motion="reveal" data-delay={(i % 3) * 0.06}>
+              <li key={href} data-motion="reveal" data-delay={(i % (cards.length === 4 ? 2 : 3)) * 0.06}>
                 <a className={`${styles.card} ${glowStyles.card}`} href={pageHref(href)} data-motion="card">
                   <span className={glowStyles.glow} data-motion="glow" aria-hidden="true" />
                   <IconPair name={icon ?? href.split('/').at(-2)!} motion="marker" />

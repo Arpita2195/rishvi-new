@@ -22,15 +22,15 @@ export const macroPages: MacroPageData[] = [
     "images": [
       {
         "src": "/linnworks/macros/missing-phone-number-and-email/photo-1.webp",
-        "width": 1200,
-        "height": 801,
-        "alt": "Team working together on laptops"
+        "width": 1248,
+        "height": 832,
+        "alt": "Order record with validated shipping phone number and email address fields"
       },
       {
         "src": "/linnworks/macros/missing-phone-number-and-email/photo-2.webp",
-        "width": 1080,
-        "height": 720,
-        "alt": "Team collaborating in a modern office"
+        "width": 1248,
+        "height": 832,
+        "alt": "Automated rule checking an incoming order and populating verified contact details"
       }
     ],
     "featuresLead": "Comprehensive functionality designed for efficiency and ease of use",

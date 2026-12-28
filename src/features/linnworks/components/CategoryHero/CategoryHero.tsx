@@ -41,13 +41,15 @@ export function CategoryHero({ content, drawing }: Props) {
               </Button>
             </div>
           )}
-          <div className={styles.photos}>
-            {content.images.map(({ src, alt }, i) => (
-              <Drift key={src} distance={i === 0 ? 12 : -12}>
-                <img src={src} alt={alt} width="1200" height="679" data-motion="reveal" data-delay={i * 0.08} />
-              </Drift>
-            ))}
-          </div>
+          {content.images.length > 0 && (
+            <div className={styles.photos}>
+              {content.images.map(({ src, alt }, i) => (
+                <Drift key={src} distance={i === 0 ? 12 : -12}>
+                  <img src={src} alt={alt} width="1200" height="679" data-motion="reveal" data-delay={i * 0.08} />
+                </Drift>
+              ))}
+            </div>
+          )}
         </div>
         {drawing}
       </div>

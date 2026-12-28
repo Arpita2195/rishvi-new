@@ -36,6 +36,16 @@
   min-width: min(100%, 300px);
 }
 
+/* Four cards sit cleanly two by two instead of leaving one alone on a second row */
+.pair {
+  max-width: 960px;
+  margin-inline: auto;
+}
+
+.pair .item {
+  flex: 0 1 calc((100% - 22px) / 2);
+}
+
 .card {
   position: relative;
   width: 100%;

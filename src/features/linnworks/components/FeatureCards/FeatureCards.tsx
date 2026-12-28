@@ -38,9 +38,14 @@ export function FeatureCards({ id, kicker, heading, lead, items, image, wholeIma
           </Unveil>
         )}
         <FeatureCardsMotion>
-          <GlowList className={styles.grid}>
+          <GlowList className={cx(styles.grid, items.length === 4 && styles.pair)}>
             {items.map(({ title, points, lead: before, after }, i) => (
-              <li key={title} className={styles.item} data-motion="reveal" data-delay={(i % 3) * 0.06}>
+              <li
+                key={title}
+                className={styles.item}
+                data-motion="reveal"
+                data-delay={(i % (items.length === 4 ? 2 : 3)) * 0.06}
+              >
                 <div className={cx(styles.card, glowStyles.card)} data-motion="card">
                   <span className={glowStyles.glow} data-motion="glow" aria-hidden="true" />
                   <span className={styles.marker} data-motion="marker">

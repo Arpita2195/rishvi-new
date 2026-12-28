@@ -1,6 +1,6 @@
 'use client'
 
-import { ChevronLeft, ChevronRight, Quote } from 'lucide-react'
+import { Quote } from 'lucide-react'
 import {
   useCallback,
   useEffect,
@@ -12,8 +12,10 @@ import {
 } from 'react'
 import { gsap, useGSAP } from '@/shared/animation/gsap'
 import { media } from '@/shared/animation/media'
-import { ENTER, FADE_UP, headingReveal } from '@/shared/animation/presets'
+import { ENTER, FADE_UP, introReveal } from '@/shared/animation/presets'
 import { useReducedMotion } from '@/shared/animation/useReducedMotion'
+import { SectionIntro } from '@/shared/components/ui/SectionIntro'
+import { SliderControls } from '@/shared/components/ui/SliderControls'
 import { cx } from '@/shared/lib/cx'
 import { testimonials } from '../../data/testimonials'
 import { computeFanPose, continuousOffset, wrapIndex } from './fan'
@@ -52,10 +54,7 @@ function initialsOf(name: string) {
 
 export function Testimonials() {
   const sectionRef = useRef<HTMLElement>(null)
-  const headerRef = useRef<HTMLDivElement>(null)
-  const kickerRef = useRef<HTMLParagraphElement>(null)
-  const headingRef = useRef<HTMLHeadingElement>(null)
-  const subRef = useRef<HTMLParagraphElement>(null)
+  const introRef = useRef<HTMLDivElement>(null)
   const stageRef = useRef<HTMLDivElement>(null)
   const slotRefs = useRef<(HTMLDivElement | null)[]>([])
 
@@ -238,12 +237,7 @@ export function Testimonials() {
     applyFan()
 
     gsap.matchMedia().add(media.motion, () => {
-      headingReveal({
-        trigger: headerRef.current!,
-        kicker: kickerRef.current,
-        heading: headingRef.current!,
-        then: [subRef.current],
-      })
+      introReveal(introRef.current!)
 
       gsap.from(stageRef.current, {
         ...FADE_UP,
@@ -415,17 +409,14 @@ export function Testimonials() {
   return (
     <section className={styles.testimonialsSection} ref={sectionRef} aria-labelledby="testimonials-heading">
       <div className="wrap">
-        <div className={styles.testimonialsHeader} ref={headerRef}>
-          <p className={cx('pill', styles.testimonialsKicker)} ref={kickerRef}>
-            Testimonials
-          </p>
-          <h2 id="testimonials-heading" className={styles.testimonialsHeading} ref={headingRef}>
-            What Our Customers Say About Us
-          </h2>
-          <p className={styles.testimonialsSub} ref={subRef}>
-            Read what our clients have to say about their experience and success with us.
-          </p>
-        </div>
+        <SectionIntro
+          id="testimonials-heading"
+          kicker="Testimonials"
+          heading="What Our Customers Say About Us"
+          lead="Read what our clients have to say about their experience and success with us."
+          centered
+          ref={introRef}
+        />
       </div>
 
       <div
@@ -487,39 +478,14 @@ export function Testimonials() {
         </div>
       </div>
 
-      <div className={styles.testimonialsControls}>
-        <button
-          type="button"
-          className={styles.testimonialsNavBtn}
-          onClick={() => stepBy(-1)}
-          aria-label="Previous testimonial"
-        >
-          <ChevronLeft size={20} strokeWidth={2.2} aria-hidden="true" />
-        </button>
-
-        <div className={styles.testimonialsTicks} role="tablist" aria-label="Choose a testimonial">
-          {testimonials.map(({ author }, idx) => (
-            <button
-              key={author}
-              type="button"
-              role="tab"
-              aria-selected={idx === active}
-              aria-label={`Show testimonial from ${author}`}
-              className={cx(styles.testimonialsTick, idx === active && styles.isActive)}
-              onClick={() => goToIndex(idx)}
-            />
-          ))}
-        </div>
-
-        <button
-          type="button"
-          className={styles.testimonialsNavBtn}
-          onClick={() => stepBy(1)}
-          aria-label="Next testimonial"
-        >
-          <ChevronRight size={20} strokeWidth={2.2} aria-hidden="true" />
-        </button>
-      </div>
+      <SliderControls
+        previousLabel="Previous testimonial"
+        nextLabel="Next testimonial"
+        itemLabels={testimonials.map(({ author }) => `Show testimonial from ${author}`)}
+        active={active}
+        onMove={stepBy}
+        onSelect={goToIndex}
+      />
     </section>
   )
 }

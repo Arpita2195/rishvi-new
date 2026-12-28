@@ -1,5 +1,4 @@
 .section {
-  padding: 64px 0;
   background: linear-gradient(100deg, #9855e8 0%, #a65bd9 26%, #9870e9 52%, #7185ef 76%, #568fef 100%);
   color: #fff;
   text-align: center;
@@ -48,18 +47,12 @@
 }
 
 @media (max-width: 960px) {
-  .section {
-    padding: 54px 0;
-  }
   .grid {
     gap: 24px;
   }
 }
 
 @media (max-width: 768px) {
-  .section {
-    padding: 48px 0;
-  }
   .grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 32px 20px;

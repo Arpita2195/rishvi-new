@@ -3,16 +3,14 @@
 import { useRef, useState } from 'react'
 import { gsap, useGSAP } from '@/shared/animation/gsap'
 import { media } from '@/shared/animation/media'
-import { headingReveal, whileVisible } from '@/shared/animation/presets'
+import { introReveal, whileVisible } from '@/shared/animation/presets'
+import { SectionIntro } from '@/shared/components/ui/SectionIntro'
 import { cx } from '@/shared/lib/cx'
 import { technologies } from '../../data/technologies'
 import styles from './Technologies.module.css'
 
 export function Technologies() {
-  const headerRef = useRef<HTMLDivElement>(null)
-  const kickerRef = useRef<HTMLParagraphElement>(null)
-  const headingRef = useRef<HTMLHeadingElement>(null)
-  const subRef = useRef<HTMLParagraphElement>(null)
+  const introRef = useRef<HTMLDivElement>(null)
   const tabsRef = useRef<HTMLDivElement>(null)
   const marqueeRef = useRef<HTMLDivElement>(null)
   const trackRef = useRef<HTMLDivElement>(null)
@@ -31,12 +29,7 @@ export function Technologies() {
   // One-time entrance of the heading and tabs
   useGSAP(() => {
     gsap.matchMedia().add(media.motion, () => {
-      headingReveal({
-        trigger: headerRef.current!,
-        kicker: kickerRef.current,
-        heading: headingRef.current!,
-        then: [subRef.current, tabsRef.current],
-      })
+      introReveal(introRef.current!, [tabsRef.current])
     })
   })
 
@@ -89,31 +82,28 @@ export function Technologies() {
   return (
     <section className={styles.section} aria-labelledby="technologies-heading">
       <div className="wrap">
-        <div className={styles.header} ref={headerRef}>
-          <p className={cx('pill', styles.kicker)} ref={kickerRef}>
-            Technologies
-          </p>
-          <h2 id="technologies-heading" className={styles.heading} ref={headingRef}>
-            Technologies we use
-          </h2>
-          <p className={styles.sub} ref={subRef}>
-            Building secure, scalable and high-performance digital solutions.
-          </p>
+        <SectionIntro
+          id="technologies-heading"
+          kicker="Technologies"
+          heading="Technologies we use"
+          lead="Building secure, scalable and high-performance digital solutions."
+          centered
+          ref={introRef}
+        />
 
-          <div className={styles.tabs} ref={tabsRef} role="tablist" aria-label="Technology categories">
-            {technologies.map(({ name: category }) => (
-              <button
-                key={category}
-                type="button"
-                role="tab"
-                aria-selected={tab === category}
-                className={cx(styles.tab, tab === category && styles.isActive)}
-                onClick={() => setTab(category)}
-              >
-                {category}
-              </button>
-            ))}
-          </div>
+        <div className={styles.tabs} ref={tabsRef} role="tablist" aria-label="Technology categories">
+          {technologies.map(({ name: category }) => (
+            <button
+              key={category}
+              type="button"
+              role="tab"
+              aria-selected={tab === category}
+              className={cx(styles.tab, tab === category && styles.isActive)}
+              onClick={() => setTab(category)}
+            >
+              {category}
+            </button>
+          ))}
         </div>
       </div>
 

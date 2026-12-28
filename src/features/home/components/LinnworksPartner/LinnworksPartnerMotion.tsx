@@ -3,7 +3,7 @@
 import { useRef, type ComponentPropsWithoutRef } from 'react'
 import { gsap, useGSAP } from '@/shared/animation/gsap'
 import { media } from '@/shared/animation/media'
-import { ENTER, FADE_UP, float, headingReveal } from '@/shared/animation/presets'
+import { ENTER, FADE_UP, float, introReveal } from '@/shared/animation/presets'
 import { motionTargets } from '@/shared/animation/targets'
 import styles from './LinnworksPartner.module.css'
 
@@ -15,12 +15,7 @@ export function LinnworksPartnerMotion({ children, ...props }: ComponentPropsWit
     const mm = gsap.matchMedia()
 
     mm.add(media.motion, () => {
-      headingReveal({
-        trigger: one('copy'),
-        kicker: one('kicker'),
-        heading: one('heading'),
-        then: [one('desc'), one('cta')],
-      })
+      introReveal(one('intro'), [one('cta')])
 
       gsap.from(one('frameReveal'), {
         ...FADE_UP,

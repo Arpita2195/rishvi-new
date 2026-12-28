@@ -128,7 +128,6 @@
 
   .title {
     margin: 18px 0 10px;
-    font-size: 1.12rem;
     line-height: 1.25;
   }
 
@@ -213,9 +212,9 @@
     padding: 26px 24px;
     border: 1px solid var(--line);
     border-left: 4px solid var(--step-colour);
-    border-radius: 18px;
+    border-radius: var(--radius-small);
     background: #fff;
-    box-shadow: 0 14px 34px -20px rgba(107, 63, 214, 0.3);
+    box-shadow: var(--shadow-card);
     transition: border-color 0.35s;
   }
 
@@ -225,7 +224,6 @@
 
   .title {
     margin: 14px 0 8px;
-    font-size: 1.2rem;
     line-height: 1.3;
   }
 

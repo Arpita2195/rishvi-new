@@ -1,6 +1,5 @@
 import {
   ArrowRight,
-  ArrowUpRight,
   Boxes,
   CodeXml,
   Globe,
@@ -10,6 +9,7 @@ import {
   type LucideIcon,
 } from 'lucide-react'
 import { Button } from '@/shared/components/ui/Button'
+import { SectionIntro } from '@/shared/components/ui/SectionIntro'
 import { pageHref, routes } from '@/shared/config/routes'
 import { cx } from '@/shared/lib/cx'
 import { services } from '../../data/services'
@@ -33,19 +33,16 @@ export function FeaturedServices() {
         <span className={cx(styles.glow, styles.glowA)} data-motion="glow" aria-hidden="true" />
         <span className={cx(styles.glow, styles.glowB)} data-motion="glow" aria-hidden="true" />
 
-        <div className={styles.head} data-motion="head">
-          <p className={styles.kicker} data-motion="kicker">
-            Featured Services
-          </p>
-          <h2 id="featured-services-heading" className={styles.heading} data-motion="heading">
-            Build Audience and Grow Your Business
-          </h2>
-          <p className={styles.lead} data-motion="lead">
-            Offering tailored solutions to meet your unique needs with our featured services.
-          </p>
+        <div className={styles.head}>
+          <SectionIntro
+            id="featured-services-heading"
+            kicker="Featured Services"
+            heading="Build Audience and Grow Your Business"
+            lead="Offering tailored solutions to meet your unique needs with our featured services."
+            centered
+          />
           <Button data-motion="button" href={pageHref(routes.services)}>
             View All Services
-            <ArrowUpRight size={18} strokeWidth={2} aria-hidden="true" />
           </Button>
         </div>
 

@@ -1,7 +1,7 @@
 import { ChevronsRight } from 'lucide-react'
+import { SectionIntro } from '@/shared/components/ui/SectionIntro'
 import { pageHref } from '@/shared/config/routes'
 import { site } from '@/shared/config/site'
-import { cx } from '@/shared/lib/cx'
 import { news } from '../../data/news'
 import styles from './News.module.css'
 import { NewsMotion } from './NewsMotion'
@@ -11,17 +11,13 @@ export function News() {
   return (
     <NewsMotion className={styles.section} aria-labelledby="news-heading">
       <div className="wrap">
-        <div className={styles.header} data-motion="header">
-          <p className={cx('pill', styles.kicker)} data-motion="kicker">
-            Our Latest Update
-          </p>
-          <h2 id="news-heading" className={styles.heading} data-motion="heading">
-            Read Our Latest News
-          </h2>
-          <p className={styles.sub} data-motion="sub">
-            Stay updated with the latest news and insights from our industry and beyond.
-          </p>
-        </div>
+        <SectionIntro
+          id="news-heading"
+          kicker="Our Latest Update"
+          heading="Read Our Latest News"
+          lead="Stay updated with the latest news and insights from our industry and beyond."
+          centered
+        />
 
         <div className={styles.grid} data-motion="grid">
           {news.map(({ title, excerpt, href, bannerLines }, idx) => {

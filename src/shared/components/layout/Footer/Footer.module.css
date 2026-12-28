@@ -40,7 +40,7 @@
   height: 34px;
   border-radius: 50%;
   background: #fff;
-  color: #5b35c9;
+  color: var(--violet);
   display: grid;
   place-items: center;
   box-shadow: 0 6px 16px -4px rgba(16, 18, 42, 0.22);
@@ -190,7 +190,8 @@
 }
 
 .footer a:focus-visible {
-  outline: 2px solid #fff;
+  outline: var(--focus-ring);
+  outline-color: #fff;
   outline-offset: 3px;
 }
 

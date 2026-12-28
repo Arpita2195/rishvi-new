@@ -1,6 +1,6 @@
-import { ArrowRight } from 'lucide-react'
 import { BackgroundVideo } from '@/shared/components/ui/BackgroundVideo'
 import { Button } from '@/shared/components/ui/Button'
+import { SectionIntro } from '@/shared/components/ui/SectionIntro'
 import { pageHref, routes } from '@/shared/config/routes'
 import { cx } from '@/shared/lib/cx'
 import { ShapeShadow } from '../ShapeShadow'
@@ -22,21 +22,16 @@ export function AboutUs() {
       </svg>
 
       <div className={cx('wrap', styles.grid)}>
-        <div className={styles.copy} data-motion="copy">
-          <p className={styles.kicker} data-motion="kicker">
-            About us
-          </p>
-          <h2 id="about-us-heading" className={styles.heading} data-motion="heading">
-            We provide additional services that will grow your business
-          </h2>
-          <p className={styles.desc} data-motion="desc">
-            Provide Solutions to improve upon and exploit the weaknesses of businesses to assure increased
-            productivity and efficiency in resources utilization hence a steady growth.
-          </p>
+        <div className={styles.copy}>
+          <SectionIntro
+            id="about-us-heading"
+            kicker="About us"
+            heading="We provide additional services that will grow your business"
+            lead="Provide Solutions to improve upon and exploit the weaknesses of businesses to assure increased productivity and efficiency in resources utilization hence a steady growth."
+          />
           <div className={styles.actions} data-motion="cta">
             <Button href={pageHref(routes.aboutUs)}>
               About Us
-              <ArrowRight size={17} strokeWidth={2.2} aria-hidden="true" />
             </Button>
           </div>
         </div>

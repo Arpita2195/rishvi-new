@@ -1,4 +1,3 @@
-import { ArrowRight } from 'lucide-react'
 import { Button } from '@/shared/components/ui/Button'
 import { FlowLines } from '@/shared/components/ui/FlowLines'
 import { RevealSection } from '@/shared/components/ui/RevealSection'
@@ -23,7 +22,6 @@ export function Application() {
           <div data-motion="reveal" data-delay="0.1">
             <Button href={applicationFormUrl} target="_blank" rel="noopener" className={styles.button}>
               {application.button}
-              <ArrowRight size={18} strokeWidth={2.2} aria-hidden="true" />
             </Button>
           </div>
         </div>

@@ -4,8 +4,9 @@ import { ArrowRight } from 'lucide-react'
 import { useRef, type CSSProperties, type KeyboardEvent, type PointerEvent, type WheelEvent } from 'react'
 import { gsap, ScrollTrigger, useGSAP } from '@/shared/animation/gsap'
 import { media } from '@/shared/animation/media'
-import { ENTER, FADE_UP, headingReveal } from '@/shared/animation/presets'
+import { ENTER, FADE_UP, introReveal } from '@/shared/animation/presets'
 import { useReducedMotion } from '@/shared/animation/useReducedMotion'
+import { SectionIntro } from '@/shared/components/ui/SectionIntro'
 import { pageHref } from '@/shared/config/routes'
 import { cx } from '@/shared/lib/cx'
 import { products } from '../../data/products'
@@ -50,10 +51,7 @@ interface RingState {
 
 export function Products() {
   const sectionRef = useRef<HTMLElement>(null)
-  const headerRef = useRef<HTMLDivElement>(null)
-  const kickerRef = useRef<HTMLParagraphElement>(null)
-  const headingRef = useRef<HTMLHeadingElement>(null)
-  const descRef = useRef<HTMLParagraphElement>(null)
+  const introRef = useRef<HTMLDivElement>(null)
   const stageRef = useRef<HTMLDivElement>(null)
   const orbOneRef = useRef<HTMLDivElement>(null)
   const orbTwoRef = useRef<HTMLDivElement>(null)
@@ -172,12 +170,7 @@ export function Products() {
       })
 
       gsap.matchMedia().add(media.motion, () => {
-        headingReveal({
-          trigger: headerRef.current!,
-          kicker: kickerRef.current,
-          heading: headingRef.current!,
-          then: [descRef.current],
-        })
+        introReveal(introRef.current!)
 
         gsap.from(stageEl, { ...FADE_UP, scrollTrigger: { trigger: stageEl, start: ENTER, once: true } })
 
@@ -385,17 +378,15 @@ export function Products() {
       <div className={cx(styles.productsOrb, styles.productsOrb1)} ref={orbOneRef} aria-hidden="true" />
       <div className={cx(styles.productsOrb, styles.productsOrb2)} ref={orbTwoRef} aria-hidden="true" />
 
-      <div className={cx('wrap', styles.productsHeader)} ref={headerRef}>
-        <p className={styles.productsEyebrow} ref={kickerRef}>
-          OUR PRODUCT ECOSYSTEM
-        </p>
-        <h2 id="products-heading" className={styles.productsHeading} ref={headingRef}>
-          Explore Our Powerful Products
-        </h2>
-        <p className={styles.productsSub} ref={descRef}>
-          Discover intelligent solutions designed to simplify operations, optimise workflows and accelerate
-          business growth.
-        </p>
+      <div className={cx('wrap', styles.productsHeader)}>
+        <SectionIntro
+          id="products-heading"
+          kicker="OUR PRODUCT ECOSYSTEM"
+          heading="Explore Our Powerful Products"
+          lead="Discover intelligent solutions designed to simplify operations, optimise workflows and accelerate business growth."
+          centered
+          ref={introRef}
+        />
       </div>
 
       <div

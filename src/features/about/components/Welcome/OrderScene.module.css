@@ -145,7 +145,7 @@
 .bars i {
   flex: 1;
   border-radius: 1.1cqw;
-  background: linear-gradient(180deg, #8f5bcf, #408ee3);
+  background: linear-gradient(180deg, #8f5bcf, var(--blue));
   transform-origin: 50% 100%;
 }
 

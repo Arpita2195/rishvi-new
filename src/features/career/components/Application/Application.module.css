@@ -1,5 +1,4 @@
 .section {
-  padding: var(--section-space) 0;
   background: #fff;
 }
 
@@ -13,7 +12,7 @@
   align-items: center;
   padding: clamp(44px, 4.6vw, 68px);
   border: 1px solid var(--line);
-  border-radius: 28px;
+  border-radius: var(--radius-card);
   /* The colours of the page banner, but lighter */
   background:
     radial-gradient(ellipse 60% 140% at 0% 50%, rgba(107, 63, 214, 0.05), transparent 100%),
@@ -45,7 +44,6 @@
 }
 
 .button {
-  padding: 17px 34px;
   white-space: nowrap;
 }
 
@@ -54,7 +52,6 @@
     grid-template-columns: 1fr;
     gap: 26px;
     padding: 36px 28px 40px;
-    border-radius: 22px;
   }
   .lines {
     -webkit-mask-image: linear-gradient(180deg, transparent 72%, #000 100%);

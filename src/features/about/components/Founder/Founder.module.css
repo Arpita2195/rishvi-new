@@ -1,5 +1,4 @@
 .section {
-  padding: var(--section-space) 0;
   background: #fff;
 }
 
@@ -22,7 +21,7 @@
   content: '';
   position: absolute;
   inset: 20px 0 0 20px;
-  border-radius: 28px;
+  border-radius: var(--radius-card);
   background: linear-gradient(135deg, var(--violet-soft), rgba(156, 198, 245, 0.45));
 }
 
@@ -31,9 +30,9 @@
   display: block;
   overflow: hidden;
   border: 1px solid var(--line);
-  border-radius: 28px;
+  border-radius: var(--radius-card);
   background: #fff;
-  box-shadow: 0 22px 48px -18px rgba(107, 63, 214, 0.2);
+  box-shadow: var(--shadow-card);
 }
 
 .frame img {
@@ -45,8 +44,8 @@
 .text p {
   max-width: 62ch;
   margin-bottom: 18px;
-  font-size: 1.03rem;
-  line-height: 1.72;
+  font-size: var(--lead-size);
+  line-height: var(--lead-line);
 }
 
 .text p + a {
@@ -76,9 +75,5 @@
   }
   .portrait::before {
     inset: 14px 0 0 14px;
-  }
-  .portrait::before,
-  .frame {
-    border-radius: 22px;
   }
 }

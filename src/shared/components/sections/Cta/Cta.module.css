@@ -9,18 +9,16 @@
   position: relative;
   overflow: hidden;
   isolation: isolate;
-  border-radius: 26px;
+  border-radius: var(--radius-card);
   padding: 74px 48px;
   text-align: center;
   background:
     radial-gradient(circle at 88% 88%, rgba(252, 224, 212, 0.52), transparent 46%),
     radial-gradient(circle at 72% 92%, rgba(226, 218, 255, 0.58), transparent 50%),
     radial-gradient(circle at 14% 20%, rgba(235, 240, 255, 0.65), transparent 48%),
-    linear-gradient(120deg, #ffffff 0%, #faf8ff 52%, #f5f2fe 100%);
+    linear-gradient(120deg, #fff 0%, #faf8ff 52%, #f5f2fe 100%);
   border: 1px solid rgba(255, 255, 255, 0.95);
-  box-shadow:
-    0 28px 64px -18px rgba(32, 24, 68, 0.24),
-    0 10px 26px -10px rgba(91, 53, 201, 0.14);
+  box-shadow: var(--shadow-raised);
 }
 
 .shimmer {
@@ -128,16 +126,8 @@
   margin-inline: auto;
 }
 
-.heading {
-  color: var(--navy);
-  font-family: Sora, sans-serif;
-  font-weight: 700;
-  font-size: clamp(1.75rem, 3.1vw, 2.55rem);
-  line-height: 1.22;
-  letter-spacing: -0.02em;
-  max-width: 26ch;
-  text-wrap: balance;
-  margin: 0 auto 28px;
+.content > :first-child {
+  margin-bottom: 28px;
 }
 
 .btnWrap {
@@ -152,11 +142,6 @@
   }
   .banner {
     padding: 58px 34px;
-    border-radius: 22px;
-  }
-  .heading {
-    max-width: 24ch;
-    margin-bottom: 24px;
   }
 }
 
@@ -167,12 +152,6 @@
   }
   .banner {
     padding: 44px 22px;
-    border-radius: 20px;
-  }
-  .heading {
-    font-size: clamp(1.45rem, 6.4vw, 1.9rem);
-    max-width: none;
-    margin-bottom: 22px;
   }
   .ring1 {
     width: 170px;

@@ -1,4 +1,3 @@
-import { ArrowRight } from 'lucide-react'
 import { Button } from '@/shared/components/ui/Button'
 import { RevealSection } from '@/shared/components/ui/RevealSection'
 import { SectionIntro } from '@/shared/components/ui/SectionIntro'
@@ -21,7 +20,6 @@ export function Welcome() {
             ))}
             <Button href={site.linnworksCustomUrl} {...externalLinkProps(site.linnworksCustomUrl)}>
               {welcome.button}
-              <ArrowRight size={17} strokeWidth={2.2} aria-hidden="true" />
             </Button>
           </div>
         </div>

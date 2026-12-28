@@ -1,8 +1,8 @@
 'use client'
 
-import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react'
+import { Play } from 'lucide-react'
 import { useRef, useState } from 'react'
-import { cx } from '@/shared/lib/cx'
+import { SliderControls } from '@/shared/components/ui/SliderControls'
 import type { Video } from '../../about.types'
 import { Photo } from '../Photo'
 import styles from './OurWork.module.css'
@@ -47,50 +47,23 @@ export function VideoCarousel({ videos }: { videos: Video[] }) {
         )}
       </ul>
 
-      <div className={styles.controls}>
-        <button
-          type="button"
-          className={styles.arrow}
-          onClick={() => move(-1)}
-          aria-label="Previous videos"
-        >
-          <ChevronLeft size={20} strokeWidth={2.2} aria-hidden="true" />
-        </button>
-        <div className={styles.ticks}>
-          {videos.map(({ youtubeId }, i) => (
-            <button
-              key={youtubeId}
-              type="button"
-              className={cx(styles.tick, i === index && styles.isActive)}
-              aria-label={`Go to video ${i + 1}`}
-              aria-current={i === index}
-              onClick={() => goTo(i)}
-            />
-          ))}
-        </div>
-        <button
-          type="button"
-          className={styles.arrow}
-          onClick={() => move(1)}
-          aria-label="Next videos"
-        >
-          <ChevronRight size={20} strokeWidth={2.2} aria-hidden="true" />
-        </button>
-        {!reducedMotion && (
-          <button
-            type="button"
-            className={cx(styles.arrow, styles.toggle)}
-            onClick={() => setStopped(!stopped)}
-            aria-label={stopped ? 'Start moving the videos' : 'Stop moving the videos'}
-          >
-            {stopped ? (
-              <Play size={13} fill="currentColor" strokeWidth={0} aria-hidden="true" />
-            ) : (
-              <Pause size={13} fill="currentColor" strokeWidth={0} aria-hidden="true" />
-            )}
-          </button>
-        )}
-      </div>
+      <SliderControls
+        previousLabel="Previous videos"
+        nextLabel="Next videos"
+        itemLabels={videos.map((_, i) => `Go to video ${i + 1}`)}
+        active={index}
+        onMove={move}
+        onSelect={goTo}
+        autoplay={
+          reducedMotion
+            ? undefined
+            : {
+                stopped,
+                label: stopped ? 'Start moving the videos' : 'Stop moving the videos',
+                onToggle: () => setStopped(!stopped),
+              }
+        }
+      />
 
       {playing !== null && (
         <VideoDialog

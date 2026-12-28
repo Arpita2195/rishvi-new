@@ -1,1 +1,0 @@
-export { InnerPage } from './InnerPage'

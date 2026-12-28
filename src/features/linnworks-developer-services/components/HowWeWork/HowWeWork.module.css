@@ -1,5 +1,4 @@
 .section {
-  padding: var(--section-space) 0;
   background: var(--light);
 }
 
@@ -17,10 +16,6 @@
 
 .intro {
   grid-area: intro;
-}
-
-.intro h2 {
-  margin-bottom: 10px;
 }
 
 @media (max-width: 900px) {

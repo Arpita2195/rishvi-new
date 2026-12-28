@@ -1,5 +1,4 @@
 .section {
-  padding: var(--section-space) 0;
   background: var(--light);
 }
 
@@ -12,9 +11,9 @@
 
 .text p {
   color: var(--muted);
-  font-size: 1.05rem;
-  line-height: 1.75;
-  margin-bottom: 26px;
+  font-size: var(--lead-size);
+  line-height: var(--lead-line);
+  margin-bottom: 28px;
   text-wrap: pretty;
 }
 

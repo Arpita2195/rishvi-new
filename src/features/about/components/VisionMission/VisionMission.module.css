@@ -1,5 +1,4 @@
 .section {
-  padding: var(--section-space) 0;
   background: var(--light);
 }
 
@@ -11,9 +10,9 @@
   border: 1px solid var(--line);
   /* The accent line takes the place of the top border */
   border-top: 0;
-  border-radius: 24px;
+  border-radius: var(--radius-card);
   background: #fff;
-  box-shadow: 0 30px 70px -30px rgba(32, 34, 61, 0.16);
+  box-shadow: var(--shadow-card);
 }
 
 .accent {
@@ -83,7 +82,7 @@
 
 .title {
   color: var(--navy);
-  font-size: 1.7rem;
+  font-size: var(--title-large);
   margin-bottom: 14px;
 }
 
@@ -91,8 +90,8 @@
   max-width: 52ch;
   text-wrap: pretty;
   color: var(--muted);
-  font-size: 1.05rem;
-  line-height: 1.75;
+  font-size: var(--lead-size);
+  line-height: var(--lead-line);
 }
 
 /* Under the mouse a side lights up, its title fills with the gradient and its icon moves once */
@@ -202,11 +201,3 @@
   }
 }
 
-@media (max-width: 768px) {
-  .panel {
-    border-radius: 20px;
-  }
-  .title {
-    font-size: 1.45rem;
-  }
-}

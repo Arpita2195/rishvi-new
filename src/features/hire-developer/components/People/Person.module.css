@@ -41,6 +41,6 @@
 }
 
 .glasses {
-  stroke: #20223d;
+  stroke: var(--navy);
   stroke-width: 1.7;
 }

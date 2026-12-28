@@ -16,7 +16,7 @@
   height: 44px;
   display: grid;
   place-items: center;
-  border-radius: 14px;
+  border-radius: var(--radius-icon);
   background: var(--violet-soft);
   color: var(--violet);
   position: relative;
@@ -46,7 +46,6 @@
 
 .title {
   color: var(--navy);
-  font-size: 1.15rem;
   margin-bottom: 6px;
 }
 

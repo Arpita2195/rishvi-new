@@ -1,5 +1,5 @@
-import { ArrowRight } from 'lucide-react'
 import { Button } from '@/shared/components/ui/Button'
+import { SectionIntro } from '@/shared/components/ui/SectionIntro'
 import { pageHref, routes } from '@/shared/config/routes'
 import { cx } from '@/shared/lib/cx'
 import styles from './Cta.module.css'
@@ -18,13 +18,14 @@ export function Cta() {
           <span className={cx(styles.ring, styles.ring2)} data-motion="ringTwo" aria-hidden="true" />
 
           <div className={styles.content}>
-            <h2 id="cta-heading" className={styles.heading} data-motion="heading">
-              Our experts can guide you on what&apos;s best for Your Business&apos; Growth!
-            </h2>
+            <SectionIntro
+              id="cta-heading"
+              heading="Our experts can guide you on what's best for Your Business' Growth!"
+              centered
+            />
             <div className={styles.btnWrap} data-motion="btnWrap">
               <Button href={pageHref(routes.contactUs)}>
                 Get in Touch
-                <ArrowRight size={17} strokeWidth={2.2} aria-hidden="true" />
               </Button>
             </div>
           </div>

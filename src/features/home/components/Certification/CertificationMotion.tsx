@@ -3,7 +3,7 @@
 import { useRef, type ComponentPropsWithoutRef } from 'react'
 import { gsap, useGSAP } from '@/shared/animation/gsap'
 import { media } from '@/shared/animation/media'
-import { ENTER, FADE_UP, headingReveal } from '@/shared/animation/presets'
+import { ENTER, FADE_UP, introReveal } from '@/shared/animation/presets'
 import { motionTargets } from '@/shared/animation/targets'
 
 export function CertificationMotion({ children, ...props }: ComponentPropsWithoutRef<'section'>) {
@@ -16,12 +16,7 @@ export function CertificationMotion({ children, ...props }: ComponentPropsWithou
     gsap.matchMedia().add({ motion: media.motion, wide: '(min-width: 641px)' }, ({ conditions }) => {
       if (!conditions!.motion) return
 
-      headingReveal({
-        trigger: one('header'),
-        kicker: one('kicker'),
-        heading: one('heading'),
-        then: [one('sub')],
-      })
+      introReveal(one('intro'))
 
       gsap.from(all('slot'), {
         ...FADE_UP,

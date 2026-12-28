@@ -1,5 +1,4 @@
 .section {
-  padding: var(--section-space) 0;
   background: #fff;
 }
 
@@ -36,13 +35,11 @@
   width: 100%;
   padding: 0;
   border: 0;
-  border-radius: 20px;
+  border-radius: var(--radius-card);
   background: var(--violet-soft);
   cursor: pointer;
-  box-shadow:
-    0 18px 34px -16px rgba(107, 63, 214, 0.3),
-    0 6px 16px -8px rgba(32, 34, 61, 0.14);
-  transition: translate 0.3s ease;
+  box-shadow: var(--shadow-card);
+  transition: var(--lift-transition);
 }
 
 .video img {
@@ -80,88 +77,13 @@
 }
 
 .video:is(:hover, :focus-visible) {
-  translate: 0 -4px;
+  translate: var(--lift);
+  box-shadow: var(--shadow-raised);
 }
 
 .video:is(:hover, :focus-visible) .play {
   background-position: 100% 50%;
   scale: 1.08;
-}
-
-/* Same controls as the testimonials on the homepage */
-.controls {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 22px;
-  position: relative;
-  width: fit-content;
-  margin-inline: auto;
-}
-
-.arrow {
-  width: 42px;
-  height: 42px;
-  display: grid;
-  place-items: center;
-  border: 1px solid var(--line);
-  border-radius: 50%;
-  background: #fff;
-  color: var(--navy);
-  cursor: pointer;
-  box-shadow: 0 8px 20px -8px rgba(32, 34, 61, 0.14);
-  transition:
-    translate 0.25s ease,
-    border-color 0.25s ease,
-    color 0.25s ease,
-    opacity 0.25s ease;
-}
-
-.arrow:hover {
-  translate: 0 -2px;
-  border-color: var(--violet-tint);
-  color: var(--violet);
-}
-
-/* Beside the arrows without pushing them off centre */
-.toggle {
-  position: absolute;
-  top: calc(50% - 16px);
-  left: calc(100% + 14px);
-  width: 32px;
-  height: 32px;
-}
-
-.ticks {
-  display: flex;
-  align-items: center;
-  height: 28px;
-}
-
-/* A thin line inside a wider button, so it is easy to tap */
-.tick {
-  width: 24px;
-  height: 28px;
-  display: grid;
-  place-items: center;
-  border: 0;
-  background: none;
-  cursor: pointer;
-}
-
-.tick::before {
-  content: '';
-  width: 3px;
-  height: 14px;
-  border-radius: 999px;
-  background: var(--violet-tint);
-  transition: height 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.tick.isActive::before {
-  width: 4px;
-  height: 26px;
-  background: var(--violet);
 }
 
 .dialog {
@@ -185,7 +107,7 @@
   width: 100%;
   aspect-ratio: 16 / 9;
   border: 0;
-  border-radius: 18px;
+  border-radius: var(--radius-small);
   background: #000;
 }
 
@@ -219,8 +141,3 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .video:is(:hover, :focus-visible) {
-    translate: 0 0;
-  }
-}

@@ -62,6 +62,7 @@ export function Header() {
             </div>
           ))}
           <Button
+            arrow={false}
             className={cx(styles.button, styles.headerSupportBtn)}
             href={pageHref(routes.linnworksTechnicalSupport)}
           >

@@ -2,7 +2,6 @@
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  padding: var(--section-space) 0;
   background: var(--light);
 }
 
@@ -29,9 +28,9 @@
 
 .text p {
   color: var(--muted);
-  font-size: 1.03rem;
-  line-height: 1.72;
-  margin-bottom: 16px;
+  font-size: var(--lead-size);
+  line-height: var(--lead-line);
+  margin-bottom: 18px;
   text-wrap: pretty;
 }
 

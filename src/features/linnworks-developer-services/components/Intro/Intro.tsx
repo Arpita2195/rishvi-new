@@ -1,4 +1,3 @@
-import { ArrowRight } from 'lucide-react'
 import { Button } from '@/shared/components/ui/Button'
 import { FlowLines } from '@/shared/components/ui/FlowLines'
 import { RevealSection } from '@/shared/components/ui/RevealSection'
@@ -22,7 +21,6 @@ export function Intro() {
             ))}
             <Button href={pageHref(routes.hireDeveloper)}>
               {intro.button}
-              <ArrowRight size={17} strokeWidth={2.2} aria-hidden="true" />
             </Button>
           </div>
         </div>

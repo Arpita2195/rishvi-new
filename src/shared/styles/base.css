@@ -34,7 +34,8 @@ h4 {
 }
 
 h3 {
-  font-size: 1.1rem;
+  font-size: var(--title-small);
+  font-weight: 700;
   margin-bottom: 8px;
 }
 
@@ -49,7 +50,7 @@ a {
 
 a:focus-visible,
 button:focus-visible {
-  outline: 3px solid var(--blue);
+  outline: var(--focus-ring);
   outline-offset: 3px;
 }
 
@@ -58,19 +59,20 @@ button:focus-visible {
   margin-inline: auto;
 }
 
-/* The small label above a section heading */
+/* The small label above a section heading (SectionIntro) */
 .pill {
   display: inline-flex;
   align-items: center;
   padding: 5px 13px;
   border-radius: 999px;
-  background: rgba(107, 63, 214, 0.08);
-  border: 1px solid rgba(107, 63, 214, 0.16);
+  background: rgba(107, 63, 214, 0.09);
+  border: 1px solid rgba(107, 63, 214, 0.18);
   color: var(--violet);
   font-size: 0.8rem;
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
+  margin-bottom: 14px;
 }
 
 main {
@@ -82,8 +84,7 @@ section {
   scroll-margin-top: 60px;
 }
 
-h1,
-h2 {
+h1 {
   margin-bottom: 20px;
 }
 
@@ -109,7 +110,7 @@ h2 {
 }
 
 section {
-  padding: 120px 0;
+  padding: var(--section-space) 0;
 }
 
 h1 {
@@ -119,14 +120,12 @@ h1 {
 }
 
 h2 {
-  font-size: clamp(2rem, 3.8vw, 3.1rem);
-  letter-spacing: -0.02em;
-}
-
-@media (max-width: 600px) {
-  section {
-    padding: 72px 0;
-  }
+  color: var(--navy);
+  font-size: var(--heading-size);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.16;
+  margin-bottom: 18px;
 }
 
 main {

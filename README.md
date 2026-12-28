@@ -24,7 +24,9 @@ Imports go one way: `app` uses `features`, and `features` uses `shared`. Other c
 - Components are Server Components unless they need the browser. An animated section keeps its content in `Section.tsx` and its GSAP code in `SectionMotion.tsx`.
 - `SmoothScroll` (Lenis) lets the page glide after the mouse wheel. Give an element that scrolls by itself `data-lenis-prevent`.
 - Import GSAP from `@/shared/animation/gsap`. Animations find their elements by `data-motion`, not by class name.
-- Each component has its own CSS Module. Colours and sizes come from `src/shared/styles/tokens.css`.
+- Each component has its own CSS Module. Colours, sizes, corners and shadows come from `src/shared/styles/tokens.css`.
+- Every section starts with `SectionIntro`; `base.css` already gives it the space above and below. `Button` brings its own arrow, and sliders use `SliderControls`.
+- Cards use `--radius-card` (or `--radius-small`) with `--shadow-card`, and `--lift` with `--shadow-raised` under the mouse.
 - Links come from `src/shared/config/routes.ts`. Pages that are not built yet open on the live site. When you build one, add it to `builtRoutes`.
 
 ## Before WordPress is switched off

@@ -140,11 +140,6 @@
   margin-bottom: 28px;
 }
 
-.cta .button {
-  padding: 14px 30px;
-  font-size: 1rem;
-}
-
 @media (min-width: 901px) {
   /* Lines the text up with the header logo */
   .section .inner {

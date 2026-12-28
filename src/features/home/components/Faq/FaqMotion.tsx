@@ -3,7 +3,7 @@
 import { useRef, type ComponentPropsWithoutRef } from 'react'
 import { gsap, useGSAP } from '@/shared/animation/gsap'
 import { media } from '@/shared/animation/media'
-import { ENTER, FADE_UP, float, headingReveal } from '@/shared/animation/presets'
+import { ENTER, FADE_UP, float, introReveal } from '@/shared/animation/presets'
 import { motionTargets } from '@/shared/animation/targets'
 
 export function FaqMotion({ children, ...props }: ComponentPropsWithoutRef<'section'>) {
@@ -16,12 +16,7 @@ export function FaqMotion({ children, ...props }: ComponentPropsWithoutRef<'sect
     gsap.matchMedia().add({ motion: media.motion, stackable: '(min-width: 641px)' }, ({ conditions }) => {
       if (!conditions!.motion) return
 
-      headingReveal({
-        trigger: one('intro'),
-        kicker: one('kicker'),
-        heading: one('heading'),
-        then: [one('imageWrap')],
-      })
+      introReveal(one('intro'), [one('imageWrap')])
 
       // Continuous floating of the 3D visual and the small orbs
       gsap.set(one('imageFloat'), { y: 6, rotation: -0.6 })

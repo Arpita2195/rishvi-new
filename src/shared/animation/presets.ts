@@ -60,6 +60,15 @@ export function headingReveal({ trigger, kicker, heading, then = [] }: HeadingRe
   then.forEach((target, i) => timeline.from(target, { ...FADE_UP }, Math.min((i + 1) * 0.05, 0.1)))
 }
 
+/** The same entrance for a SectionIntro, followed by the elements after it. */
+export function introReveal(intro: Element, then: Target[] = []) {
+  const heading = intro.querySelector('[data-motion="heading"]')!
+  const others = Array.from(intro.querySelectorAll('[data-motion="reveal"]'))
+  const kicker = others.filter(el => el.compareDocumentPosition(heading) & Node.DOCUMENT_POSITION_FOLLOWING)
+  const lead = others.filter(el => !kicker.includes(el))
+  headingReveal({ trigger: intro, kicker, heading, then: [...(lead.length ? [lead] : []), ...then] })
+}
+
 /** Runs an endless animation only while its trigger is on the screen. */
 export function whileVisible(trigger: Element | null): ScrollTrigger.Vars {
   return { trigger, start: 'top bottom', end: 'bottom top', toggleActions: 'play pause resume pause' }

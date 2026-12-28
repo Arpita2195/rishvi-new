@@ -27,7 +27,7 @@
   overflow: auto;
   background: #fff;
   padding: 10px 16px;
-  box-shadow: 0 16px 40px #20223d22;
+  box-shadow: 0 16px 40px rgba(32, 34, 61, 0.13);
   border-top: 3px solid var(--violet);
 }
 
@@ -106,7 +106,7 @@
 }
 
 .header.stuck {
-  box-shadow: 0 6px 24px #20223d14;
+  box-shadow: 0 6px 24px rgba(32, 34, 61, 0.08);
   border-bottom-color: transparent;
 }
 

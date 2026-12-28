@@ -1,3 +1,4 @@
+import { SectionIntro } from '@/shared/components/ui/SectionIntro'
 import { cx } from '@/shared/lib/cx'
 import { ShapeShadow } from '../ShapeShadow'
 import styles from './Faq.module.css'
@@ -19,13 +20,8 @@ export function Faq() {
       </svg>
 
       <div className={cx('wrap', styles.layout)}>
-        <div className={styles.intro} data-motion="intro">
-          <p className={styles.kicker} data-motion="kicker">
-            Need help?
-          </p>
-          <h2 id="faq-heading" className={styles.heading} data-motion="heading">
-            Frequently Asked Questions
-          </h2>
+        <div className={styles.intro}>
+          <SectionIntro id="faq-heading" kicker="Need help?" heading="Frequently Asked Questions" />
           <div className={styles.visualStage} data-motion="imageWrap">
             <div className={styles.visualGlow} aria-hidden="true" />
             <div className={styles.visualEcho} aria-hidden="true" />

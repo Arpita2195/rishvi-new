@@ -3,7 +3,7 @@
 import { useRef, type ComponentPropsWithoutRef } from 'react'
 import { gsap, useGSAP } from '@/shared/animation/gsap'
 import { media } from '@/shared/animation/media'
-import { ENTER, FADE_UP, headingReveal } from '@/shared/animation/presets'
+import { ENTER, FADE_UP, introReveal } from '@/shared/animation/presets'
 import { motionTargets } from '@/shared/animation/targets'
 
 export function NewsMotion({ children, ...props }: ComponentPropsWithoutRef<'section'>) {
@@ -17,12 +17,7 @@ export function NewsMotion({ children, ...props }: ComponentPropsWithoutRef<'sec
       if (!conditions!.motion) return
       const grid = one('grid')
 
-      headingReveal({
-        trigger: one('header'),
-        kicker: one('kicker'),
-        heading: one('heading'),
-        then: [one('sub')],
-      })
+      introReveal(one('intro'))
 
       gsap.from(Array.from(grid.children), {
         ...FADE_UP,

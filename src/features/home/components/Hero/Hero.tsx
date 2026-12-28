@@ -50,7 +50,7 @@ export function Hero() {
             Your Trusted Partner for Linnworks Custom Script Service Provider
           </p>
           <div className={styles.cta}>
-            <Button className={styles.button} href={pageHref(routes.contactUs)}>
+            <Button href={pageHref(routes.contactUs)}>
               Request For Demo
             </Button>
           </div>

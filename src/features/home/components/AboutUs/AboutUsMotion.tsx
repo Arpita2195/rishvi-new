@@ -3,7 +3,7 @@
 import { useRef, type ComponentPropsWithoutRef } from 'react'
 import { gsap, useGSAP } from '@/shared/animation/gsap'
 import { media } from '@/shared/animation/media'
-import { CLEAR_REVEAL, ENTER, headingReveal } from '@/shared/animation/presets'
+import { CLEAR_REVEAL, ENTER, introReveal } from '@/shared/animation/presets'
 import { motionTargets } from '@/shared/animation/targets'
 
 export function AboutUsMotion({ children, ...props }: ComponentPropsWithoutRef<'section'>) {
@@ -16,12 +16,7 @@ export function AboutUsMotion({ children, ...props }: ComponentPropsWithoutRef<'
     gsap.matchMedia().add({ motion: media.motion, desktop: '(min-width: 769px)' }, ({ conditions }) => {
       if (!conditions!.motion) return
 
-      headingReveal({
-        trigger: one('copy'),
-        kicker: one('kicker'),
-        heading: one('heading'),
-        then: [one('desc'), one('cta')],
-      })
+      introReveal(one('intro'), [one('cta')])
 
       gsap.from(one('videoReveal'), {
         autoAlpha: 0,

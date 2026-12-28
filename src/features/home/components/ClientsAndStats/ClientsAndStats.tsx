@@ -1,5 +1,6 @@
 import type { CSSProperties } from 'react'
 import { Stats } from '@/shared/components/sections/Stats'
+import { SectionIntro } from '@/shared/components/ui/SectionIntro'
 import { cx } from '@/shared/lib/cx'
 import { clients } from '../../data/clients'
 import styles from './ClientsAndStats.module.css'
@@ -36,18 +37,13 @@ export function ClientsAndStats() {
     <ClientsAndStatsMotion data-motion="wrapper">
       <section className={styles.clientsSection} aria-labelledby="clients-heading">
         <div className="wrap">
-          <div className={styles.clientsHeader} data-motion="header">
-            <p className={cx('pill', styles.clientsKicker)} data-motion="kicker">
-              We work with
-            </p>
-            <h2 id="clients-heading" className={styles.clientsHeading} data-motion="heading">
-              550+ Ecommerce Companies Growing with Our Technical Solutions
-            </h2>
-            <p className={styles.clientsSub} data-motion="desc">
-              We work with businesses to streamline processes and enhance efficiency through tailored
-              solutions.
-            </p>
-          </div>
+          <SectionIntro
+            id="clients-heading"
+            kicker="We work with"
+            heading="550+ Ecommerce Companies Growing with Our Technical Solutions"
+            lead="We work with businesses to streamline processes and enhance efficiency through tailored solutions."
+            centered
+          />
         </div>
 
         <div className={styles.clientsMarquee} data-motion="marquee">

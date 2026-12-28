@@ -1,5 +1,4 @@
 .section {
-  padding: var(--section-space) 0;
   background: #fff;
 }
 
@@ -13,8 +12,8 @@
 .text p {
   max-width: 54ch;
   margin-bottom: 18px;
-  font-size: 1.03rem;
-  line-height: 1.7;
+  font-size: var(--lead-size);
+  line-height: var(--lead-line);
 }
 
 .text p + a {

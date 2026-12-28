@@ -1,0 +1,78 @@
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  position: relative;
+  width: fit-content;
+  margin-inline: auto;
+}
+
+.arrow {
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--navy);
+  cursor: pointer;
+  box-shadow: var(--shadow-small);
+  transition:
+    border-color 0.25s ease,
+    color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+@media (hover: hover) {
+  .arrow:hover {
+    border-color: var(--violet-tint);
+    color: var(--violet);
+    box-shadow: var(--shadow-card);
+  }
+}
+
+/* Beside the arrows without pushing them off centre */
+.toggle {
+  position: absolute;
+  top: calc(50% - 16px);
+  left: calc(100% + 14px);
+  width: 32px;
+  height: 32px;
+}
+
+.ticks {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  height: 28px;
+}
+
+/* A thin line inside a wider button, so it is easy to tap */
+.tick {
+  width: 24px;
+  min-width: 0;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.tick::before {
+  content: '';
+  width: 3px;
+  height: 14px;
+  border-radius: 999px;
+  background: var(--violet-tint);
+  transition: height 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tick.isActive::before {
+  width: 4px;
+  height: 26px;
+  background: var(--violet);
+}

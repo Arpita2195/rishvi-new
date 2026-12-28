@@ -19,9 +19,47 @@
   /* Blue to purple; twice as wide as the button, so hovering can slide it (Button.module.css) */
   --btn-grad: linear-gradient(110deg, #287df4, #a34df4 50%, #287df4);
   --line: #e4def5;
+  /* The space above and below the content of every section */
+  --section-space: 60px;
+  /* Section headings and the text under them (SectionIntro) */
+  --heading-size: clamp(1.95rem, 3.1vw, 2.65rem);
+  --lead-size: 1.03rem;
+  --lead-line: 1.68;
+  /* Card titles come in two sizes */
+  --title-large: clamp(1.3rem, 1.7vw, 1.5rem);
+  --title-small: 1.1rem;
+  /* Cards and panels; small cards and tiles; the tile behind an icon */
+  --radius-card: 24px;
+  --radius-small: 16px;
+  --radius-icon: 12px;
+  --shadow-card: 0 14px 30px -14px rgba(107, 63, 214, 0.18), 0 4px 12px -6px rgba(32, 34, 61, 0.08);
+  --shadow-raised: 0 22px 40px -16px rgba(107, 63, 214, 0.3), 0 8px 18px -8px rgba(32, 34, 61, 0.1);
+  --shadow-small: 0 8px 20px -8px rgba(32, 34, 61, 0.14);
+  /* What a card does under the mouse: `translate: var(--lift)` with --shadow-raised */
+  --lift: 0 -4px;
+  --lift-transition: translate 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  --focus-ring: 3px solid var(--violet);
   --header-h: 76px;
   /* Width of the header bar; the hero text uses it too, so it lines up with the logo */
   --bar-width: min(1360px, 100% - 32px);
+}
+
+@media (max-width: 960px) {
+  :root {
+    --section-space: 48px;
+  }
+}
+
+@media (max-width: 600px) {
+  :root {
+    --section-space: 40px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --lift: none;
+  }
 }
 
 @media (min-width: 1600px) {

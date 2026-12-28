@@ -1,17 +1,12 @@
 .section {
   position: relative;
-  padding: 92px 0;
   background: var(--light);
   overflow-x: clip;
 }
 
-.section :global(.wrap) {
-  width: min(1340px, 100% - 40px);
-}
-
 .grid {
   display: grid;
-  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.35fr);
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.2fr);
   gap: 36px;
   align-items: center;
 }
@@ -22,40 +17,8 @@
   min-width: 0;
 }
 
-.kicker {
-  display: inline-flex;
-  align-items: center;
-  padding: 5px 13px;
-  border-radius: 999px;
-  background: rgba(107, 63, 214, 0.09);
-  border: 1px solid rgba(107, 63, 214, 0.18);
-  color: var(--violet);
-  font-size: 0.8rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  margin-bottom: 16px;
-}
-
-.heading {
-  color: var(--navy);
-  font-size: clamp(1.95rem, 3.1vw, 2.65rem);
-  font-weight: 700;
-  line-height: 1.16;
-  letter-spacing: -0.025em;
-  margin-bottom: 18px;
-  max-width: 20ch;
-}
-
-.desc {
-  color: var(--muted);
-  font-size: 1.02rem;
-  line-height: 1.72;
-  max-width: 48ch;
-  margin-bottom: 28px;
-}
-
 .actions {
+  margin-top: 28px;
   display: flex;
   align-items: center;
 }
@@ -108,7 +71,6 @@
   position: relative;
   width: 100%;
   aspect-ratio: 16/11;
-  min-height: 500px;
   overflow: hidden;
   background: var(--light);
   -webkit-clip-path: url(#about-organic-clip);
@@ -149,16 +111,9 @@
 }
 
 @media (max-width: 960px) {
-  .section {
-    padding: 72px 0;
-  }
   .grid {
     grid-template-columns: 1fr;
     gap: 36px;
-  }
-  .heading,
-  .desc {
-    max-width: none;
   }
   .visual {
     max-width: 780px;
@@ -180,9 +135,6 @@
 }
 
 @media (max-width: 600px) {
-  .section {
-    padding: 54px 0;
-  }
   .grid {
     gap: 28px;
   }

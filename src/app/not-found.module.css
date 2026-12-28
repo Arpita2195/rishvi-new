@@ -1,16 +1,18 @@
 .section {
-  padding: 96px 0;
   background: var(--light);
   text-align: center;
 }
 
 .heading {
-  margin: 16px 0 12px;
+  margin-bottom: 18px;
   color: var(--navy);
-  font-size: clamp(2rem, 4vw, 3rem);
+  font-size: var(--heading-size);
   letter-spacing: -0.025em;
+  line-height: 1.16;
 }
 
 .text {
   margin-bottom: 28px;
+  font-size: var(--lead-size);
+  line-height: var(--lead-line);
 }

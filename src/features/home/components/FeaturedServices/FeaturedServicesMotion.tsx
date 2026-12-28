@@ -3,7 +3,7 @@
 import { useRef, type ComponentPropsWithoutRef } from 'react'
 import { gsap, useGSAP } from '@/shared/animation/gsap'
 import { media } from '@/shared/animation/media'
-import { ENTER, FADE_UP, headingReveal } from '@/shared/animation/presets'
+import { ENTER, FADE_UP, introReveal } from '@/shared/animation/presets'
 import { motionTargets } from '@/shared/animation/targets'
 
 export function FeaturedServicesMotion({ children, ...props }: ComponentPropsWithoutRef<'section'>) {
@@ -18,12 +18,7 @@ export function FeaturedServicesMotion({ children, ...props }: ComponentPropsWit
       const cards = all('card')
       const inners = all('cardInner')
 
-      headingReveal({
-        trigger: one('head'),
-        kicker: one('kicker'),
-        heading: one('heading'),
-        then: [one('lead'), one('button')],
-      })
+      introReveal(one('intro'), [one('button')])
 
       // Soft background glows drift at different speeds
       all('glow').forEach((glow, i) => {

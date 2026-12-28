@@ -1,6 +1,5 @@
 .productsSection {
   position: relative;
-  padding: 96px 0 88px;
   overflow-x: clip;
   isolation: isolate;
   background: linear-gradient(110deg, #eef4fe 0%, #f0ebfc 36%, #f6ecf9 68%, #fceefa 100%);
@@ -58,42 +57,6 @@
 .productsHeader {
   position: relative;
   z-index: 2;
-  text-align: center;
-  max-width: 780px;
-  margin: 0 auto 44px;
-}
-
-.productsEyebrow {
-  display: inline-flex;
-  align-items: center;
-  padding: 6px 15px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.82);
-  border: 1px solid rgba(107, 63, 214, 0.16);
-  color: #5b35c9;
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  margin-bottom: 14px;
-}
-
-.productsHeading {
-  color: #20213d;
-  font-family: Sora, sans-serif;
-  font-size: clamp(2rem, 3.6vw, 3rem);
-  font-weight: 700;
-  line-height: 1.15;
-  letter-spacing: -0.028em;
-  margin-bottom: 14px;
-}
-
-.productsSub {
-  color: rgba(32, 33, 61, 0.8);
-  font-size: 1.04rem;
-  line-height: 1.62;
-  max-width: 58ch;
-  margin-inline: auto;
 }
 
 .productsStage {
@@ -165,7 +128,7 @@
   height: 426px;
   margin: -213px 0 0 -165px;
   padding: 22px 22px 24px;
-  border-radius: 26px;
+  border-radius: var(--radius-card);
   background: var(--card-grad);
   color: #fff;
   border: 1px solid rgba(255, 255, 255, 0.32);
@@ -286,7 +249,7 @@
 .productTitle {
   color: #fff;
   font-family: Sora, sans-serif;
-  font-size: 1.18rem;
+  font-size: var(--title-small);
   font-weight: 700;
   line-height: 1.25;
   margin: 0;
@@ -342,12 +305,11 @@
 }
 
 @media (max-width: 960px) {
-  .productsSection {
-    padding: 76px 0 68px;
-  }
-  .productsHeader {
-    margin-bottom: 30px;
-  }
+.productsHeader {
+  position: relative;
+  z-index: 2;
+}
+
   .productsStage {
     height: 440px;
     width: 100%;
@@ -361,19 +323,11 @@
 }
 
 @media (max-width: 600px) {
-  .productsSection {
-    padding: 60px 0 54px;
-  }
-  .productsHeader {
-    margin-bottom: 22px;
-  }
-  .productsHeading {
-    font-size: clamp(1.65rem, 7.2vw, 2.1rem);
-  }
-  .productsSub {
-    font-size: 0.94rem;
-    padding-inline: 8px;
-  }
+.productsHeader {
+  position: relative;
+  z-index: 2;
+}
+
   .productsStage {
     height: 386px;
     width: 100%;
@@ -387,7 +341,6 @@
     height: 348px;
     margin: -174px 0 0 -114px;
     padding: 16px;
-    border-radius: 22px;
   }
   .productMockSvg {
     max-height: 132px;

@@ -1,4 +1,3 @@
-import { InnerPage } from '@/shared/components/layout/InnerPage'
 import { Banner } from '@/shared/components/sections/Banner'
 import { Cta } from '@/shared/components/sections/Cta'
 import { Stats } from '@/shared/components/sections/Stats'
@@ -13,7 +12,7 @@ import { WhyUs } from './components/WhyUs'
 /** The About Us sections, in page order. */
 export function AboutPage() {
   return (
-    <InnerPage>
+    <>
       <Banner title="About Us" />
       <Welcome />
       <Stats />
@@ -24,6 +23,6 @@ export function AboutPage() {
       <OurWork />
       <Values />
       <Cta />
-    </InnerPage>
+    </>
   )
 }

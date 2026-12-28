@@ -1,7 +1,7 @@
 import { site } from '@/shared/config/site'
 import type { TextItem } from '@/shared/types/content'
 
-/** The page's words, as on rishvi.co.uk/contact-us/, spelling included */
+/** The page's words, as on rishvi.co.uk/contact-us/, with two spelling mistakes corrected */
 export interface Channel extends TextItem {
   drawing: 'chat' | 'email' | 'phone'
   action: string
@@ -19,7 +19,7 @@ export const channels: Channel[] = [
   {
     drawing: 'email',
     title: 'Email Us',
-    text: "Simple drop us an email at info@rishvi.co.uk and you'll receive a reply within 24 hours",
+    text: "Simply drop us an email at info@rishvi.co.uk and you'll receive a reply within 24 hours",
     action: 'Email Us',
     href: `mailto:${site.email}`,
   },
@@ -157,7 +157,7 @@ export const offices: Office[] = [
   },
   {
     country: 'India',
-    city: 'Ahemdabad',
+    city: 'Ahmedabad',
     address: 'Office No.612, Sun Gravitas, Near Shyamal Cross Road, Satellite, Ahmedabad - 380015',
     directions: 'https://maps.app.goo.gl/z3dGYpugXAQC14Tx9',
     place: 'Office No.612,Sun Gravitas,Near Shyamal Cross Road,Satellite, Ahmedabad, 380015',

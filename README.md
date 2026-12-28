@@ -28,10 +28,10 @@ Imports go one way: `app` uses `features`, and `features` uses `shared`. Other c
 
 1. Add `content/posts/[section]/[slug].mdx`. The folder and the file name become the address: `content/posts/odoo/my-article.mdx` opens at `/odoo/my-article/`.
 2. Copy the header (between the `---` lines) from another article and fill it in. The build stops when something is missing there.
-3. Write the text in Markdown: `##` for a section, `###` below it, `-` and `1.` for lists. Headings that start with `1.` or `Step 1:` get a number tile, `## Conclusion` a frame, and the `###` questions under `## FAQs` open and close. Links to our own pages are written as `/contact-us/`.
+3. Write the text in Markdown: `##` for a section, `###` below it, `-` and `1.` for lists. Headings that start with `1.` or `Step 1:` get a number tile, `## Conclusion` and `## A practical example` a frame, and the `###` questions under `## FAQs` open and close. Points that all start with bold words (`- **Time:** text`) become the rows of a table, and numbered ones a path of steps. A part with a paragraph that is only a link becomes the dark closing box, with the link as its button. Links to our own pages and articles are written as `/contact-us/`.
 4. Add the picture in `public/posts/[section]/`, 1200 by 675 pixels, as `.webp` and `.jpg`.
 
-The table of contents, the reading time, the cards on the Odoo Partner page (the three newest from `odoo`) and the two articles at the end follow by themselves.
+The table of contents, the reading time, the cards on the homepage (the three newest of all) and on the Odoo Partner page (the three newest from `odoo`), and the two articles at the end (the same folder first) follow by themselves. Links to an article open it in this app as soon as its file exists.
 
 ## Adding a documentation page
 

@@ -54,11 +54,6 @@ export const routes = {
   dataProcessingAgreement: '/data-processing-agreement/',
   businessConsultation: '/business-consultation/',
   hypershipAi: '/linnworks/hypership-ai/',
-  linnworksHealthCheckAPracticalChecklist: '/linnworks/linnworks-health-check-a-practical-checklist/',
-  marketplaceExpansionWhatToReviewBeforeAddingAnotherChannel:
-    '/linnworks/marketplace-expansion-what-to-review-before-adding-another-channel/',
-  buildingManagementReportingAroundLinnworksData:
-    '/linnworks/building-management-reporting-around-linnworks-data/',
   docsOdooImplementation: '/docs/odoo-implementation/',
   docsOdooCustomization: '/docs/odoo-customization/',
   docsOdooIntegration: '/docs/odoo-integration/',

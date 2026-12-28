@@ -7,13 +7,15 @@ import { readSections, type Post } from '@/shared/lib/content'
 import { contact, contentsTitle } from '../../data/content'
 import { Contents } from '../Contents'
 import styles from './Article.module.css'
-import { ArticleList } from './elements'
+import { ArticleList, ArticleSteps } from './elements'
 import { Sections } from './Sections'
 
 /** The text of the article, with its table of contents beside it, or above it on small screens. */
 export function Article({ post: { Content } }: { post: Post }) {
   // Called, not rendered, so the headings can be read from the result
-  const { intro, sections } = readSections(Content({ components: { a: ContentLink, p: ContentText, ul: ArticleList } }))
+  const { intro, sections } = readSections(
+    Content({ components: { a: ContentLink, p: ContentText, ul: ArticleList, ol: ArticleSteps } }),
+  )
   // The questions open and close, so only their heading is in the table of contents
   const faq = sections.findIndex(({ text, level }) => level === 2 && text.startsWith('FAQ'))
   const headings = sections

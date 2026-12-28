@@ -1,15 +1,9 @@
 import { News as NewsSection } from '@/shared/components/sections/News'
-import { news, newsIntro } from '../../data/news'
-import { ThumbIllustration } from './ThumbIllustration'
+import { getPosts, postCard } from '@/shared/lib/content'
+import { newsIntro } from '../../data/news'
 
-export function News() {
-  return (
-    <NewsSection
-      intro={newsIntro}
-      items={news}
-      art={news.map(({ href }, i) => (
-        <ThumbIllustration key={href} index={i} />
-      ))}
-    />
-  )
+/** The three newest articles. */
+export async function News() {
+  const posts = await getPosts()
+  return <NewsSection intro={newsIntro} items={posts.slice(0, 3).map(postCard)} />
 }

@@ -47,95 +47,6 @@
   height: auto;
 }
 
-.thumb {
-  position: relative;
-  height: 212px;
-  overflow: hidden;
-  background: #9875cf;
-}
-
-.thumbBg {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(130deg, #9875cf 0%, #c4a7f7 36%, #e8a9d0 68%, #f2c6dc 88%, #f5dceb 100%);
-  background-size: 180% 180%;
-  background-position: 12% 40%;
-  transition:
-    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-    background-position 0.85s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.card:hover .thumbBg,
-.card:focus-visible .thumbBg {
-  background-position: 45% 50%;
-  transform: scale(1.05);
-}
-
-.thumbContent {
-  position: relative;
-  z-index: 1;
-  height: 100%;
-  display: grid;
-  grid-template-columns: 1fr 142px;
-  align-items: center;
-  gap: 10px;
-  padding: 16px 16px 16px 18px;
-  /* Behind the white title, so it is easy to read */
-  background: linear-gradient(90deg, rgba(80, 46, 158, 0.7) 0%, rgba(80, 46, 158, 0.68) 50%, transparent 82%);
-}
-
-.thumbLeft {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  justify-content: space-between;
-  padding-bottom: 18px;
-  min-width: 0;
-}
-
-.thumbLogo {
-  display: block;
-  width: 110px;
-  height: auto;
-  object-fit: contain;
-  filter: drop-shadow(0 2px 6px rgba(64, 38, 108, 0.18));
-}
-
-.thumbTitle {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  color: #fff;
-  font-family: Sora, sans-serif;
-  font-size: 0.76rem;
-  line-height: 1.35;
-  margin: auto 0;
-  text-shadow: 0 1px 8px rgba(64, 38, 108, 0.22);
-}
-
-.thumbTitle .isBold {
-  font-weight: 700;
-}
-
-.thumbArt {
-  width: 142px;
-  height: 142px;
-  flex-shrink: 0;
-}
-
-.thumbArt svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.card:hover .thumbArt svg,
-.card:focus-visible .thumbArt svg {
-  transform: scale(1.06);
-}
-
 .body {
   flex: 1;
   display: flex;
@@ -210,37 +121,16 @@
     grid-template-columns: minmax(0, 1fr);
     gap: 20px;
   }
-  .thumb {
-    height: 196px;
-  }
-  .thumbContent {
-    grid-template-columns: 1fr 126px;
-    padding: 14px;
-  }
-  .thumbArt {
-    width: 126px;
-    height: 126px;
-  }
   .body {
     padding: 24px 20px 22px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .thumbBg {
-    animation: none !important;
-  }
-  .thumbBg,
-  .thumbArt svg,
   .arrow {
-    transition: none !important;
+    transition: none;
   }
-  .card:hover .thumbBg,
-  .card:hover .thumbArt svg,
   .card:hover .arrow {
     transform: none;
-  }
-  .thumbArt {
-    transform: none !important;
   }
 }

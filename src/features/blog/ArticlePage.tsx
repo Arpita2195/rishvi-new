@@ -9,7 +9,11 @@ import { structuredData } from './structuredData'
 
 /** One article: its title area, the text, two other articles and the closing banner. */
 export async function ArticlePage({ post }: { post: Post }) {
-  const others = (await getPosts()).filter(({ href }) => href !== post.href).slice(0, 2)
+  // Articles of the same section first, the newest at the front
+  const others = (await getPosts())
+    .filter(({ href }) => href !== post.href)
+    .sort((a, b) => Number(b.section === post.section) - Number(a.section === post.section))
+    .slice(0, 2)
 
   return (
     <>

@@ -10,7 +10,7 @@ export function NewsMotion({ children, ...props }: ComponentPropsWithoutRef<'sec
   const root = useRef<HTMLElement>(null)
 
   useGSAP(() => {
-    const { one, all } = motionTargets(root)
+    const { one } = motionTargets(root)
 
     // The width condition rebuilds the animations when the layout switches
     gsap.matchMedia().add({ motion: media.motion, desktop: '(min-width: 769px)' }, ({ conditions }) => {
@@ -23,19 +23,6 @@ export function NewsMotion({ children, ...props }: ComponentPropsWithoutRef<'sec
         ...FADE_UP,
         stagger: 0.05,
         scrollTrigger: { trigger: grid, start: ENTER, once: true },
-      })
-
-      // Subtle scroll parallax on the illustration in each thumbnail
-      all('art').forEach(art => {
-        gsap.fromTo(
-          art,
-          { y: -7 },
-          {
-            y: 7,
-            ease: 'none',
-            scrollTrigger: { trigger: grid, start: 'top bottom', end: 'bottom top', scrub: 0.3 },
-          },
-        )
       })
     })
   })

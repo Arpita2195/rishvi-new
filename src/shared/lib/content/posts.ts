@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs'
 import { readdir, readFile } from 'node:fs/promises'
 import path from 'node:path'
 import type { MDXContent } from 'mdx/types'
@@ -67,6 +68,12 @@ export async function getPosts(section?: string): Promise<Post[]> {
 
 export async function getPost(section: string, slug: string): Promise<Post | undefined> {
   return (await getPosts(section)).find(post => post.slug === slug)
+}
+
+/** Whether an address like /odoo/my-article/ is an article in this app. */
+export function isPost(href: string): boolean {
+  const [, section, slug] = /^\/([\w-]+)\/([\w-]+)\/$/.exec(href) ?? []
+  return Boolean(slug) && existsSync(path.join(folder, section, `${slug}.mdx`))
 }
 
 /** An article as a card for the News section. */

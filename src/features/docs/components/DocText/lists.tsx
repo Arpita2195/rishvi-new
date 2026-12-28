@@ -1,7 +1,7 @@
 import { Check } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { keepWhole } from '@/shared/lib/keepWhole'
-import { readItems, type Item } from '../../readItems'
+import { readItems, type Item } from '@/shared/lib/content'
 import styles from './DocText.module.css'
 
 function Title({ item: { title, mark } }: { item: Item }) {

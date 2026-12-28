@@ -1,4 +1,8 @@
-import type { ContentSection } from '@/shared/lib/content'
+import { Children, isValidElement } from 'react'
+import { Button } from '@/shared/components/ui/Button'
+import { contentHref, ContentLink, ContentText } from '@/shared/components/ui/ContentLink'
+import type { Block, ContentSection } from '@/shared/lib/content'
+import { cx } from '@/shared/lib/cx'
 import { Questions } from '../Questions'
 import styles from './Article.module.css'
 
@@ -18,6 +22,22 @@ function HeadingText({ text }: { text: string }) {
   )
 }
 
+/** The link of a paragraph that holds nothing else. It is shown as a button. */
+function onlyLink({ type, props }: Block) {
+  const [link, ...rest] = Children.toArray(props.children)
+  return type === ContentText && !rest.length && isValidElement<{ href: string; children: string }>(link) && link.type === ContentLink
+    ? link.props
+    : undefined
+}
+
+/** The look of a part comes from what it is: the words of its heading, a number in it, or a button in the text. */
+function lookOf({ text, level, blocks }: ContentSection) {
+  if (text === 'Conclusion') return styles.conclusion
+  if (text === 'A practical example') return styles.example
+  if (blocks.some(onlyLink)) return styles.closing
+  return cx(styles.part, level === 3 && /^\d/.test(text) && styles.numbered)
+}
+
 interface SectionsProps {
   sections: readonly ContentSection[]
   /** Position of the heading above the questions, or -1. Everything after it is a question. */
@@ -30,14 +50,23 @@ export function Sections({ sections, faq }: SectionsProps) {
 
   return (
     <>
-      {text.map(({ id, text, level, blocks }) => {
+      {text.map(section => {
+        const { id, text, level, blocks } = section
         const Tag = level === 2 ? 'h2' : 'h3'
         return (
-          <div key={id} className={text === 'Conclusion' ? styles.conclusion : styles.part}>
+          <div key={id} className={lookOf(section)}>
             <Tag id={id}>
               <HeadingText text={text} />
             </Tag>
-            {blocks}
+            {blocks.map(block => {
+              const link = onlyLink(block)
+              if (!link) return block
+              return (
+                <p key={block.key}>
+                  <Button href={contentHref(link.href)}>{link.children}</Button>
+                </p>
+              )
+            })}
           </div>
         )
       })}

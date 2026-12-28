@@ -1,1 +1,1 @@
-export { ContentLink, ContentText } from './ContentLink'
+export { contentHref, ContentLink, ContentText } from './ContentLink'

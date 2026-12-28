@@ -1,99 +1,145 @@
-# Rules for AI agents
+# Rishvi website: rules for AI agents
 
-This is the Rishvi website: Next.js (App Router), React, TypeScript in strict mode, CSS Modules, GSAP and Lenis. It replaces the WordPress site at rishvi.co.uk page by page. Follow these rules in every change. `README.md` says what each page's folder holds.
+Read this file before you change any code. It says how the project is organised, which rules every change follows, and where new code goes. If a request breaks a rule here, say so and ask before you go on.
 
-## Commands
+This is the rebuild of rishvi.co.uk (WordPress) as one Next.js App Router application in TypeScript. Pages are moved over one at a time. The words stay the same as on the live page; the design follows this project.
 
-    npm run dev        # http://localhost:3000
-    npx tsc --noEmit   # type check
-    npm run build      # must pass before a change is done
+## 1. Architecture
 
-There is no test runner and no linter. Check your work in the browser (see "Before you finish").
+A feature-based modular monolith with three layers. Imports go in one direction only:
 
-## Architecture
+    src/app  ->  src/features/*  ->  src/shared
 
-    src/app/<route>/page.tsx      Route: metadata and one page component, nothing else
-    src/features/<page>/          One folder per page
-      index.ts                    Exports only the page component
-      <Page>Page.tsx              The page's sections, in order
-      components/<Section>/       One folder per section
-      data/                       The page's texts and lists
-    src/shared/                   What more than one page uses
-      animation/                  GSAP setup, presets and helpers
-      components/layout/          Header, footer and what is around every page
-      components/sections/        Whole sections used on several pages (Banner, Cta, Stats)
-      components/ui/              Small building blocks (Button, SectionIntro, Accordion ...)
-      config/                     routes.ts, site.ts, navigation.ts
-      lib/, styles/, types/       Helper functions, design tokens and base styles, shared types
+| Layer | What it holds | Rule |
+| --- | --- | --- |
+| `src/app/` | URLs, page metadata, the root layout | Keep files short. No business logic and no large markup |
+| `src/features/` | Components, data and types of one page or business area | May use `shared/`. Never imports another feature or `app/` |
+| `src/shared/` | Code that two or more features use | Never imports from `features/` or `app/` |
 
-1. Imports go one way: `app` -> `features` -> `shared`. `shared` never imports from `features`.
-2. A feature never imports from another feature. When a second page needs something, move it to `shared`.
-3. Import a feature or a component folder through its `index.ts`. Use `@/` for `shared` and `features`, and relative paths inside a feature.
-4. Look in `shared` before you write a new component. Do not copy one to change a detail.
-5. Do not add a package without asking first.
+- Import a feature or a component folder from outside only through its `index.ts`, for example `@/features/home`.
+- When a second feature needs something, move it to `shared/`. Do not copy it and do not import it across features.
+- Use the `@/` alias between layers and relative paths inside a feature.
 
-## Components
+## 2. Where new code goes
 
-- Components are Server Components. Add `'use client'` only to the small part that needs the browser, not to the whole section.
-- An animated section has two files: `Section.tsx` with the content and `SectionMotion.tsx` (client) with the GSAP code.
-- One folder per component: `Name.tsx`, `Name.module.css`, `index.ts`. Use named exports; only files in `src/app` use default exports.
-- No `any`, no `@ts-ignore`. Give props an interface.
-- Comments are short and say why, not what.
+| I want to | Put it in |
+| --- | --- |
+| Add a page with its own design | `src/app/[url]/page.tsx` and its own folder in `src/features/` |
+| Add or change a section | `src/features/[feature]/components/[Section]/` |
+| Change text, lists or numbers on a page | `src/features/[feature]/data/` |
+| Change the header or footer | `src/shared/components/layout/` |
+| Add a reusable button, card or control | `src/shared/components/ui/` |
+| Add a section that several pages show | `src/shared/components/sections/` |
+| Add a colour, size, corner or shadow | `src/shared/styles/tokens.css` |
+| Add an internal link | `src/shared/config/routes.ts` |
+| Change menus | `src/shared/config/navigation.ts` |
+| Change the numbers in the `Stats` band | `src/shared/config/stats.ts` |
+| Change company details or social links | `src/shared/config/site.ts` |
 
-## Content and links
+These parts are planned but do not exist yet. When one is needed, create it in this place and nowhere else:
 
-- Texts live in `data/`, not in the JSX. Copy words, order, page title and description exactly from the live page. Do not invent or improve text; report mistakes you find.
-- Never write an internal address by hand. Use `routes` with `pageHref()` or `linkHref()` from `src/shared/config/routes.ts`. They lead to the live site until a page is in `builtRoutes`.
-- Spread `externalLinkProps(href)` on links to other websites, so they open in a new tab.
-- Company details such as email, phone and social links come from `src/shared/config/site.ts`.
+- `src/features/marketing-pages/`: service and Linnworks pages made from standard blocks, one data entry per page.
+- `src/features/blog/` and `src/features/docs/`: how posts and documentation look. Their MDX files go in `content/posts/` and `content/docs/`.
+- `src/features/lead-capture/`: all forms, one Zod schema per form, and the server-only code that sends the email.
+- `src/features/legal/`: privacy, terms, cookies and other legal pages.
+- `src/shared/config/redirects.ts`: redirects for old URLs.
 
-## Design
+## 3. What a feature looks like
 
-- Colours, sizes, corners, shadows and spacing come from `src/shared/styles/tokens.css`. Do not write a new value where a token fits. Only drawings may have colours of their own.
-- The theme has four colours: navy, violet, blue and a light tint, plus white. Do not add another.
-- Every section starts with `SectionIntro` (label, heading, lead). `base.css` already gives the space above and below; do not add more.
-- `Button` is the only main button and brings its own arrow. Sliders use `SliderControls`.
-- Cards: `--radius-card` or `--radius-small`, a `--line` border and `--shadow-card`. Under the mouse: `--lift` and `--shadow-raised`.
-- The look is professional first, creative second. No 3D tilt, no needless height or empty space.
-- The same thing looks the same on every page.
+    src/features/contact-us/
+      index.ts                  exports the page component only
+      ContactUsPage.tsx         the sections in page order
+      data/content.ts           the text and lists, typed
+      components/Channels/
+        Channels.tsx            Server Component: text and markup
+        ChannelsMotion.tsx      'use client': animation only
+        Channels.module.css     styles of this component only
+        index.ts
 
-## Animation
+A feature with types that several files use keeps them in `[feature].types.ts`. The route file only sets `metadata` and returns the page component; `src/app/contact-us/page.tsx` is the example to follow.
 
-- Import GSAP only from `@/shared/animation/gsap`, where the plugins are registered. Use `useGSAP`.
-- Put every animation inside `gsap.matchMedia()` with `media.motion`, so visitors who ask for less motion get none.
-- Find elements with `motionTargets` and `data-motion`, never by class name.
-- Start with `RevealSection`, `introReveal` or `BuildOnScroll` before you write something new. Spread presets (`{ ...FADE_UP }`), because GSAP changes the object it gets.
-- Content must be complete and visible without JavaScript. Hide things only from the animation code.
-- Movement follows the scroll and never jumps. Do not hold the page in place while someone scrolls.
-- Give an element that scrolls by itself `data-lenis-prevent`.
+## 4. Code rules
 
-## Accessibility and speed
+- **Server Components by default.** Add `'use client'` only for hooks, browser features, forms or GSAP, and keep that component small.
+- **Strict types.** Type all data. No `any`, no `@ts-ignore`.
+- **Named exports.** Only files in `src/app/` use default exports.
+- **No hard-coded URLs.** Internal links come from `routes` through `pageHref()`, which opens pages that are not built yet on the live site. Use `externalLinkProps()` for other websites.
+- **Keep the WordPress URLs.** Slugs match the live site and end with a slash.
+- **SEO text** (title and description) lives only in the `metadata` of the route file.
+- **Forms** are validated on the server with a Zod schema (planned; there are no forms here yet). Never trust only the browser.
+- **Not in this project:** Tailwind, Redux, a database, a separate backend. Ask before you add any package.
+- **Secrets** and private details never go in the code. The repository is public.
+- **Comments** are short and say why, not what. Leave no unused code or files behind.
 
-- One `h1` per page, headings in order, and `aria-labelledby` on sections.
-- Everything works with the keyboard and shows the focus ring (`--focus-ring`). Text contrast is at least 4.5:1.
-- Decoration gets `aria-hidden="true"` or an empty `alt`. Other pictures get a real `alt`.
-- Pictures and frames have a fixed size, so nothing shifts, and `loading="lazy"` below the first screen.
-- CSS Modules rename ids as well as classes. For an id from another component write `[id='name']`, not `#name`.
+## 5. Styles
 
-## Adding a page
+- One CSS Module per component, with values from `tokens.css`. No new colours or sizes when a token fits; only drawings have some colours of their own.
+- The theme is navy, violet, blue and a light tint, plus white. Do not add another theme colour.
+- Never style bare elements such as `section` or `h2` in a component file. `base.css` does that for the whole site.
+- `base.css` already gives every section its space above and below. Do not add your own.
+- CSS Modules rename ids as well as classes. For an id of another component write `[id='name']`, not `#name`.
+- Professional first, creative second: no 3D tilt, no needless height or empty space.
 
-1. Read the live page: words, links, title and description.
-2. Create `src/features/<page>/` and `src/app/<route>/page.tsx`. Keep the live address, with a slash at the end.
-3. Add the route to `builtRoutes` in `routes.ts`, and the folder to the README.
-4. Start the page with `Banner`. End it with `Cta` if the live page has a closing banner.
+The site must look the same on every page, so use the shared parts:
 
-## Before you finish
+| For | Use |
+| --- | --- |
+| Label, heading and lead text of a section | `SectionIntro` |
+| The main button | `Button` (it brings its own arrow) |
+| The title area of an inner page | `Banner` |
+| The closing banner, if the live page has one | `Cta` |
+| Slider arrows and lines | `SliderControls` |
+| Numbered steps or questions that open and close | `Accordion` (the homepage FAQ and the job list have their own) |
+| Illustrated people | `People` |
+| Cards | `--radius-card` or `--radius-small` with `--shadow-card`; under the mouse `--lift` with `--shadow-raised` |
+
+When you change one of these, check every page that uses it.
+
+## 6. Animation
+
+- Import GSAP only from `@/shared/animation/gsap`, and use `useGSAP()`.
+- Run animations inside `gsap.matchMedia()` with `media.motion`, so visitors who asked for less motion see a still page.
+- The content must be visible and readable without JavaScript. Never hide it in CSS and wait for an animation to show it.
+- Find elements by `data-motion`, never by class name. Parts of a drawing use `data-build` (see `build.ts`).
+- Use the ready-made parts first: `RevealSection` for entrances, `BuildOnScroll` for drawings, `presets.ts` for the site's timing. Always spread a preset (`{ ...FADE_UP }`), because GSAP changes the object it gets.
+- Simple hover and fade effects are plain CSS.
+- Prefer animating `transform` and `opacity`. No large CSS blur filters; they made the homepage slow. Use gradients.
+- Nothing may jump or move the layout while it loads or scrolls. Give pictures and frames a fixed size, and do not hold the page in place while someone scrolls.
+- `SmoothScroll` (Lenis) runs on every page. Give an element that scrolls by itself `data-lenis-prevent`.
+
+## 7. Adding a page
+
+1. Read the live page and keep its words exactly. Report mistakes in the text instead of changing them silently.
+2. Create the feature folder as in part 3 and the route file in `src/app/`.
+3. Build it from the shared parts in part 5.
+4. Add its route to `builtRoutes` in `src/shared/config/routes.ts`, so the menus open it here.
+5. Add the feature to the structure list in `README.md`.
+
+## 8. Before you say it is done
 
 - `npx tsc --noEmit` and `npm run build` pass.
-- Look at the page at 1510, 820 and 390 pixels wide: no sideways scroll, no console errors.
-- Try the keyboard, less motion (`prefers-reduced-motion`) and JavaScript switched off.
-- Never submit the forms on rishvi.co.uk while testing.
-- No unused files, code or packages are left behind.
+- The page works at 1510, 820 and 390 pixels wide: no sideways scrolling, no console errors.
+- It has one `h1`, headings in order, alt text on pictures, a visible keyboard focus and readable contrast (4.5:1).
+- It is still complete with reduced motion and without JavaScript.
+- No feature imports another feature, and `shared/` imports nothing from `features/` or `app/`. There is no linter yet, so check this yourself.
+- You never submitted a form on the live site.
+- Say what you did not test.
 
-## Git
+## 9. Git
 
-- Commit or push only when you are asked. A push to `main` puts the site online.
-- This repository is public. Never commit passwords, API keys, `.env` files or private details.
+- Commit small, finished steps with a clear message, and only when the owner asks for the change.
+- Push only when the owner asks. Never force-push.
+- `main` on GitHub is published automatically by Vercel, so a push to it changes the online site.
+
+## 10. Known gaps
+
+The code does not follow the plan here yet. Do not fix these in passing; they are separate tasks for the owner to approve.
+
+- Internal links are plain `a` elements. The plan is `next/link`, changed everywhere in one go.
+- There is no linter for the import direction, and there are no automated tests.
+- `sitemap.ts` and `robots.ts` do not exist yet.
+- Two drawings still use a CSS blur: `WhyUsScene` (About Us) and `PlatformScene` (Linnworks Developer Services).
+- The Career and Contact Us buttons open the forms on the current live site. See "Before WordPress is switched off" in `README.md`.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

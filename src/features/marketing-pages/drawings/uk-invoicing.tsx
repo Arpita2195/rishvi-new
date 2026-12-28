@@ -1,64 +1,10 @@
-import { BarChart3, Calculator, ClipboardCheck, Cog, FileCheck2, FileText, Globe, Link2, Mail, MessagesSquare, Printer, Send, Settings, ShieldCheck, ShoppingCart, Store, Truck, Zap } from 'lucide-react'
+import { Calculator, ClipboardCheck, FileCheck2, FileText, Link2, MessagesSquare, Send, ShieldCheck, ShoppingCart, Zap } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { Portrait } from '@/shared/components/ui/People'
 import styles from './drawings.module.css'
-import { Area, Bar, Canvas, Invoice, Page, ShopFront, Somebody, Tick, Tile } from './flat'
+import { Area, Bar, Canvas, Invoice, Page, Somebody, Tick, Tile } from './flat'
 
 // The drawings of the UK E-Invoicing page, in page order.
-
-/** A card with structured data: names on the left, values on the right. */
-function DataCard({ x, y, at }: { x: number; y: number; at: number }) {
-  return (
-    <g transform={`translate(${x} ${y})`}>
-      <rect className={styles.frame} width="150" height="158" rx="16" />
-      {[18, 32, 46].map(dot => (
-        <circle key={dot} className={styles.dot} cx={dot} cy="17" r="3.500" />
-      ))}
-      {[36, 60, 84, 108, 132].map((row, i) => (
-        <g key={row}>
-          <Bar x={16} y={row} w={[34, 44, 30, 40, 34][i] ?? 0} h={9} tone="tint" at={at + i * 0.08} />
-          <Bar x={74} y={row} w={[58, 40, 50, 30, 54][i] ?? 0} h={9} tone="blue" at={at + 0.06 + i * 0.08} />
-        </g>
-      ))}
-    </g>
-  )
-}
-
-/** A paper invoice of one business becomes data for the other, in front of a skyline. */
-export function UkInvoiceScene() {
-  return (
-    <Canvas w={540} h={380}>
-      <g className={styles.skylineBlue}>
-        <path d="M44 336V126H40V116H46L60 66L74 116H80V126H76V336Z" />
-        <path d="M352 336C342 246 352 152 374 122C396 152 406 246 396 336Z" />
-      </g>
-      <g className={styles.skyline}>
-        <path d="M438 336L470 52L502 336ZM86 336V252H128V336ZM196 336V214H232V336ZM244 336V176L282 158V336ZM296 336V236H340V336Z" />
-      </g>
-      <circle className={styles.white} cx="60" cy="146" r="11" />
-      <path className={styles.clock} d="M60 139V146H65" />
-      <g className={styles.wheel}>
-        <circle cx="160" cy="214" r="72" />
-        <path d="M160 142V286M88 214H232M109 163L211 265M211 163L109 265M160 214L128 336M160 214L192 336" />
-      </g>
-      <rect className={styles.desk} x="10" y="336" width="520" height="12" rx="6" />
-
-      <ShopFront x={14} y={229} scale={1.16} />
-      <ShopFront x={400} y={229} scale={1.16} blue />
-
-      <g transform="rotate(-6 178 160)">
-        <Invoice x={112} y={82} scale={2} />
-      </g>
-      <DataCard x={302} y={78} at={0.15} />
-      <path className={styles.track} d="M136 306H404" />
-      <path className={styles.curve} d="M136 306H404" pathLength={1} data-build="draw" data-at="0" data-span="0.7" />
-      <Tick x={270} y={306} at={0.4} />
-      <circle className={styles.halo} cx="270" cy="160" r="38" />
-      <Tile icon={Zap} x={270} y={160} at={0} size={56} blue />
-      <Tick x={448} y={82} at={0.7} />
-    </Canvas>
-  )
-}
 
 /** The invoicing system, with one area for each of the six capabilities and in their order. */
 export function InvoicingHubScene() {
@@ -123,42 +69,6 @@ export function InvoicingHubScene() {
         ))}
         <path className={styles.connection} d="M300 398L335 384L369 392L403 368L438 352" />
       </Area>
-    </Canvas>
-  )
-}
-
-/** Paper, print and e-mail on one side; the invoices of all systems in one place on the other. */
-export function TransitionScene() {
-  return (
-    <Canvas w={540} h={360}>
-      <path className={styles.backdrop} d="M20 186C12 76 122 16 276 18C432 20 528 88 522 194C516 290 418 344 266 342C114 340 28 288 20 186Z" />
-      {[[58, 214, -9], [84, 196, 5], [46, 176, -4], [78, 156, 7]].map(([x = 0, y = 0, turn = 0], i) => (
-        <g key={y} transform={`rotate(${turn} ${x + 40} ${y + 50})`}>
-          <Invoice x={x} y={y - 6} scale={1.24} blue={i % 2 === 1} />
-        </g>
-      ))}
-      <g transform="translate(72 90)">
-        <rect className={styles.paper} x="-28" y="-24" width="56" height="48" rx="14" />
-        <Mail className={styles.iconMuted} x="-13" y="-13" size={26} strokeWidth={2} />
-      </g>
-      <g transform="translate(150 84)">
-        <rect className={styles.paper} x="-28" y="-24" width="56" height="48" rx="14" />
-        <Printer className={styles.iconMuted} x="-13" y="-13" size={26} strokeWidth={2} />
-      </g>
-      <path className={styles.route} d="M178 196H262" />
-      <path className={styles.curve} d="M178 196H262M262 196L248 184M262 196L248 208" pathLength={1} data-build="draw" data-at="0" data-span="0.4" />
-      <Page x={276} y={62} w={236} h={222}>
-        <Bar x={18} y={38} w={86} h={10} tone="navy" />
-        {[62, 100, 138, 176].map((y, i) => (
-          <g key={y}>
-            <rect className={i % 2 ? styles.blueSoft : styles.violetSoft} x="14" y={y} width="208" height="30" rx="9" />
-            <FileText className={i % 2 ? styles.iconBlue : styles.icon} x="24" y={y + 6} size={18} strokeWidth={2.2} />
-            <Bar x={52} y={y + 11} w={[88, 70, 98, 78][i] ?? 0} h={8} tone={i % 2 ? 'blueTint' : 'tint'} at={0.2 + i * 0.12} />
-            <Tick x={200} y={y + 15} at={0.4 + i * 0.13} />
-          </g>
-        ))}
-      </Page>
-      <Tile icon={Cog} x={276} y={270} at={0.2} size={58} blue />
     </Canvas>
   )
 }
@@ -248,39 +158,5 @@ export function GaugeScene() {
         </g>
       ))}
     </Small>
-  )
-}
-
-/** Businesses all around exchange their invoices. */
-export function ExchangeScene() {
-  const places = [
-    { icon: Store, x: 270, y: 58 },
-    { icon: Calculator, x: 436, y: 132 },
-    { icon: Truck, x: 436, y: 284 },
-    { icon: BarChart3, x: 270, y: 354 },
-    { icon: Settings, x: 104, y: 284 },
-    { icon: ShoppingCart, x: 104, y: 132 },
-  ]
-  return (
-    <Canvas w={540} h={410}>
-      <path className={styles.backdrop} d="M18 206C10 84 120 12 280 14C436 16 530 98 524 216C518 326 420 398 266 396C112 394 26 322 18 206Z" />
-      <circle className={styles.route} cx="270" cy="207" r="150" />
-      {places.map(({ x, y }, i) => (
-        <path key={i} className={i % 2 ? styles.curveBlue : styles.curve} d={`M270 207L${x} ${y}`} pathLength={1} data-build="draw" data-at={i * 0.08} data-span="0.4" />
-      ))}
-      <circle className={styles.halo} cx="270" cy="207" r="82" />
-      <circle className={styles.frame} cx="270" cy="207" r="60" />
-      <Globe className={styles.iconLight} x="230" y="167" size={80} strokeWidth={1.3} />
-      {places.map(({ icon, x, y }, i) => (
-        <g key={i}>
-          <rect className={styles.paper} x={x - 42} y={y - 38} width="84" height="76" rx="20" />
-          <Tile icon={icon} x={x} y={y} at={0.05 + i * 0.06} size={48} blue={i % 2 === 1} />
-        </g>
-      ))}
-      <Invoice x={336} y={142} scale={0.62} at={0.4} blue />
-      <Invoice x={166} y={222} scale={0.62} at={0.5} />
-      <Invoice x={336} y={226} scale={0.62} at={0.6} />
-      <Invoice x={166} y={138} scale={0.62} at={0.7} blue />
-    </Canvas>
   )
 }

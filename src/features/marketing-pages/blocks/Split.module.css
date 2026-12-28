@@ -96,16 +96,12 @@
   gap: 44px;
 }
 
-.wideDrawing .drawing {
-  width: min(100%, 700px);
+.flip.wideDrawing {
+  grid-template-columns: minmax(0, 1.16fr) minmax(0, 1fr);
 }
 
-.drawingText {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
+.wideDrawing .drawing {
+  width: min(100%, 700px);
 }
 
 /* Under the banner the drawing begins level with the heading and stays beside a long text */
@@ -123,7 +119,8 @@
 @media (max-width: 960px) {
   .grid,
   .flip,
-  .wideDrawing {
+  .wideDrawing,
+  .flip.wideDrawing {
     grid-template-columns: minmax(0, 1fr);
     gap: 32px;
   }

@@ -49,6 +49,8 @@
   transition: stroke 0.3s ease;
 }
 
+.tinted { fill: #f1f0fd; }
+
 .node[data-on] .card {
   stroke: var(--violet);
   stroke-width: 2.5;
@@ -93,6 +95,8 @@
   stroke-linejoin: round;
   transition: stroke 0.3s ease;
 }
+
+.dashed { stroke-dasharray: 8 6; }
 
 .arrow { fill: #7a56d6; }
 

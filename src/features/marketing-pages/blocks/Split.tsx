@@ -38,8 +38,7 @@ export function Split({ kicker, heading, paragraphs = [], points, button, facts,
             </div>
           )}
         </div>
-        <Drawing name={drawing} className={styles.drawing} atOnce={place.first} />
-        {drawingText && <p className={styles.drawingText}>{drawingText}</p>}
+        <Drawing name={drawing} className={styles.drawing} text={drawingText} atOnce={place.first} />
       </div>
       {facts && (
         <ul className={styles.facts}>

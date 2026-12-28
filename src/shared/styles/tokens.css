@@ -6,8 +6,11 @@
   --light: #f7f6fc;
   /* Shades and tints of them */
   --violet-dark: #5a32bd;
+  --violet-mid: #9b83e8;
   --violet-tint: #b9a5ee;
   --violet-soft: #e9e2fb;
+  /* The other end of the logo */
+  --magenta: #c749eb;
   --blue-dark: #2f6fc4;
   --blue-tint: #9cc6f5;
   /* Paragraphs; headings and titles are navy */

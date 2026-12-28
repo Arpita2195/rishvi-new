@@ -13,8 +13,8 @@ export function ChartMotion({ className, children }: { className?: string; child
     const { all } = motionTargets(root)
     gsap.matchMedia().add(media.motion, () => {
       gsap.from(all('bar'), {
-        scaleX: 0.2,
-        transformOrigin: '0 50%',
+        scaleY: 0.2,
+        transformOrigin: '50% 100%',
         duration: 0.8,
         ease: 'power3.out',
         stagger: 0.05,

@@ -270,7 +270,7 @@ export interface MarketingPage {
   description: string
   title: string
   /** For a page that opens with its message and a drawing instead of only its title. */
-  hero?: { label: string; heading: string; lead: string; buttons: readonly ButtonLink[]; drawing: DrawingName }
+  hero?: { label: string; heading: string; lead: string; buttons: readonly ButtonLink[]; drawing: DrawingName; drawingText?: string }
   /** The original of this text, if that is on another website. */
   canonical?: string
   /** The page above this one, for the breadcrumb. */

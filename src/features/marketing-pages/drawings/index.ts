@@ -24,6 +24,7 @@ import {
   OneStepScene,
   PluginsScene,
 } from './magento'
+import { GlobeScene } from './GlobeScene'
 import { JammedScene } from './JammedScene'
 import { MagentoScene } from './MagentoScene'
 import { ShopifyScene } from './ShopifyScene'
@@ -38,16 +39,13 @@ import {
   StuckScene,
   TestingScene,
 } from './uae-invoicing'
-import { UaeHubScene, UaeNetworkScene } from './uae-systems'
+import { OrbitScene, SoftwareHubScene, UaeNetworkScene } from './systems'
 import {
   ConsultationScene,
-  ExchangeScene,
   GaugeScene,
   InvoicingHubScene,
   PlannerScene,
   RolloutScene,
-  TransitionScene,
-  UkInvoiceScene,
 } from './uk-invoicing'
 import { WebsiteScene } from './WebsiteScene'
 import { WizardScene } from './WizardScene'
@@ -127,7 +125,9 @@ export const drawings = {
   ledger: LedgerScene,
   ongoing: OngoingScene,
   jammed: JammedScene,
-  uaeHub: UaeHubScene,
+  softwareHub: SoftwareHubScene,
+  orbits: OrbitScene,
+  globe: GlobeScene,
   stuck: StuckScene,
   readiness: ReadinessScene,
   erp: ErpScene,
@@ -136,14 +136,11 @@ export const drawings = {
   testing: TestingScene,
   advisory: AdvisoryScene,
   uaeNetwork: UaeNetworkScene,
-  ukInvoice: UkInvoiceScene,
   invoicingHub: InvoicingHubScene,
-  transition: TransitionScene,
   planner: PlannerScene,
   consultation: ConsultationScene,
   rollout: RolloutScene,
   gauge: GaugeScene,
-  exchange: ExchangeScene,
 }
 
 export type DrawingName = keyof typeof drawings

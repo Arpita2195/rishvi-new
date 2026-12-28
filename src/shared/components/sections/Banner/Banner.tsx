@@ -17,14 +17,16 @@ interface BannerProps {
   children?: ReactNode
   /** A drawing beside the title, in place of a picture. */
   drawing?: ReactNode
+  /** A drawing under the words that stands on the lower edge; the breadcrumb is above the words then. */
+  foot?: ReactNode
   /** The places between Home and this page. */
   trail?: readonly { label: string; href?: string }[]
 }
 
 /** The coloured band with the page title at the top of every page except the homepage. */
-export function Banner({ title, heading, label, picture, children, drawing, trail = [] }: BannerProps) {
+export function Banner({ title, heading, label, picture, children, drawing, foot, trail = [] }: BannerProps) {
   return (
-    <section className={styles.section} aria-labelledby="page-heading">
+    <section className={cx(styles.section, Boolean(foot) && styles.withFoot)} aria-labelledby="page-heading">
       <FlowLines className={styles.waves} />
       <div className={cx('wrap', Boolean(picture || drawing) && styles.split)}>
         <div className={styles.copy}>
@@ -47,6 +49,7 @@ export function Banner({ title, heading, label, picture, children, drawing, trai
           <Photo src={picture} alt="" width={1200} height={675} loading="eager" imgClassName={styles.picture} />
         )}
         {drawing}
+        {foot}
       </div>
     </section>
   )

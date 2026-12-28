@@ -75,7 +75,7 @@ function HeadCard({ corner: { label, title, lines }, w, h, small }: { corner: Co
   const row = (h - head - 10) / lines.length
   return (
     <>
-      <rect className={styles.card} width={w} height={h} rx="16" />
+      <rect className={cx(styles.card, styles.tinted)} width={w} height={h} rx="16" />
       <path className={styles.tile} d={`M0 ${head}V16A16 16 0 0 1 16 0H${w - 16}A16 16 0 0 1 ${w} 16V${head}Z`} />
       <text className={styles.onTile}>
         <tspan className={styles.corner} x="18" y={small ? 21 : 24}>
@@ -101,7 +101,7 @@ function HeadCard({ corner: { label, title, lines }, w, h, small }: { corner: Co
 }
 
 function Drawing({ name, size }: { name: ModelName; size: 'wide' | 'tall' }) {
-  const { corners, [size]: layout }: Model = models[name]
+  const { corners, dashed, [size]: layout }: Model = models[name]
   const { width, height, places, ways, notes = [] } = layout
   const arrow = `corner-model-${name}-${size}`
   const small = size === 'tall'
@@ -114,7 +114,7 @@ function Drawing({ name, size }: { name: ModelName; size: 'wide' | 'tall' }) {
       </defs>
       {ways.map(({ d, both, label, trip = d, to }) => (
         <g key={d} className={styles.way} data-motion={to === undefined ? undefined : 'way'} data-to={to}>
-          <path className={styles.route} d={d} markerEnd={`url(#${arrow})`} markerStart={both ? `url(#${arrow})` : undefined} />
+          <path className={cx(styles.route, dashed && styles.dashed)} d={d} markerEnd={`url(#${arrow})`} markerStart={both ? `url(#${arrow})` : undefined} />
           {to !== undefined && <path d={trip} fill="none" data-motion="trip" />}
           {label && <Text {...label} />}
         </g>

@@ -29,10 +29,11 @@ export function PathMotion({ className, children }: { className?: string; childr
           scrub: 0.3,
         },
       })
-      // Across on wide screens, else downwards; a drawn line has a length of 1
-      timeline
-        .fromTo(all('line'), conditions.wide ? { scaleX: 0 } : { scaleY: 0 }, { scaleX: 1, scaleY: 1 }, 0)
-        .from(all('path'), { strokeDashoffset: 1.01 }, 0)
+      // The timeline lasts as long without a line, so the dates still light up one by one
+      timeline.set({}, {}, 1)
+      const line = all('line')
+      // Across on wide screens, else downwards
+      if (line.length) timeline.fromTo(line, conditions.wide ? { scaleX: 0 } : { scaleY: 0 }, { scaleX: 1, scaleY: 1 }, 0)
       light()
       return () => stops.forEach(stop => stop.removeAttribute('data-waiting'))
     })

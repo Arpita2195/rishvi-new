@@ -42,6 +42,8 @@ interface Layout {
 
 export interface Model {
   title: string
+  /** Dashed lines. */
+  dashed?: boolean
   corners: readonly Corner[]
   /** The same way in words, for screen readers. */
   steps: readonly string[]
@@ -125,6 +127,7 @@ export const models = {
   },
   uk: {
     title: 'How UK e-Invoicing Works',
+    dashed: true,
     corners: [
       { label: 'Corner 1', title: 'Seller / Supplier', lines: ['Creates Invoice', 'Sends Invoice Data', 'ERP / Accounting System'] },
       { label: 'Corner 2', title: 'Seller Access Point', lines: ['Validates Invoice', 'Structured Format Conversion', 'Secure Invoice Transmission'], tone: 'blue' },

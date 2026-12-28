@@ -295,25 +295,7 @@
   stroke-width: 9;
 }
 
-/* Invoicing: the cities behind the drawings, and small parts */
-.skyline { fill: #d3c7f4; }
-.skylineBlue { fill: #c3d8f6; }
 .halo { fill: rgba(255, 255, 255, 0.55); }
-
-.clock {
-  fill: none;
-  stroke: var(--navy);
-  stroke-width: 2;
-  stroke-linecap: round;
-}
-
-.wheel {
-  fill: none;
-  stroke: #bfaeec;
-  stroke-width: 4;
-}
-
-.wheel path { stroke-width: 2; }
 
 .curveBlue {
   fill: none;
@@ -390,4 +372,29 @@
   .wideOnly { display: none; }
   .tallOnly { display: block; }
   .tallOnly .words { font-size: 14.4px; }
+}
+
+/* The arcs in the banner of the UK E-Invoicing page */
+.cut { overflow: hidden; }
+
+.orbit {
+  fill: none;
+  stroke: #7d6bb8;
+  stroke-width: 2;
+  stroke-dasharray: 9 7;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .glide { animation: glide 11s ease-in-out infinite alternate; }
+  .glide .upright { animation: glide-back 11s ease-in-out infinite alternate; }
+  .glideBack { animation: glide-back 11s ease-in-out infinite alternate; }
+  .glideBack .upright { animation: glide 11s ease-in-out infinite alternate; }
+}
+
+@keyframes glide {
+  to { transform: rotate(5deg); }
+}
+
+@keyframes glide-back {
+  to { transform: rotate(-5deg); }
 }

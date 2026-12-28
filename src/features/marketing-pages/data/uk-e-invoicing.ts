@@ -20,7 +20,8 @@ export const ukEInvoicing: MarketingPage = {
       { label: 'Book a Consultation', href: '#contact' },
       { label: 'Learn About UK e-Invoicing', href: '#about-ukeinvoicing' },
     ],
-    drawing: 'ukInvoice',
+    drawing: 'orbits',
+    drawingText: 'Rishvi in the middle of QuickBooks, Shopify, Sage, Xero, Odoo, Tally and other software.',
   },
   blocks: [
     {
@@ -64,9 +65,10 @@ export const ukEInvoicing: MarketingPage = {
         'Our approach focuses on practical implementation — connecting accounting systems, ERP platforms, and business applications so that companies can move away from manual invoicing and adopt efficient digital processes.',
       ],
       button: { label: 'Contact Us', href: '#contact' },
-      // The words in the picture of the live page
-      facts: ['VAT Validation', 'Invoice Processing', 'Document Archiving', 'Data Synchronization'],
-      drawing: 'transition',
+      drawing: 'softwareHub',
+      drawingText:
+        'Rishvi joins Tally, Xero, Shopify, Odoo, IRIS, QuickBooks, Sage and other software, for VAT Validation, Invoice Processing, Document Archiving and Data Synchronization.',
+      wideDrawing: true,
       flip: true,
     },
     {
@@ -256,7 +258,7 @@ export const ukEInvoicing: MarketingPage = {
           text: 'Build invoicing processes that can adapt to future regulatory changes and digital transformation initiatives.',
         },
       ],
-      drawing: 'exchange',
+      drawing: 'globe',
       flip: true,
     },
     {

@@ -4,9 +4,9 @@ import { Portrait } from '@/shared/components/ui/People'
 import styles from './drawings.module.css'
 import { Bar, Invoice } from './flat'
 
-// Two pictures of the live UAE E-Invoicing page, drawn in our style with the same parts, words and lines.
+// Pictures of the live E-Invoicing pages, drawn in our style with the same parts, words and lines.
 
-/** The logos in public/uae-e-invoicing/, from the top of the arc to its end; w and h fit a tile of 66. */
+/** The logos in public/software-logos/, from the top of the arc to its end; w and h fit a tile of 66. */
 const software = [
   { file: 'tally', w: 54, h: 28 },
   { file: 'xero', w: 40, h: 40 },
@@ -21,15 +21,15 @@ const results = ['VAT Validation', 'Invoice Processing', 'Document Archiving', '
 
 const round = (value: number) => Math.round(value * 10) / 10
 
-function Logo({ index, x, y }: { index: number; x: number; y: number }) {
+function Logo({ index, x, y, at = index * 0.03 }: { index: number; x: number; y: number; at?: number }) {
   const logo = software[index]
   if (!logo) return null
   const { file, w, h } = logo
   return (
     <g transform={`translate(${x} ${y})`}>
-      <g data-build="pop" data-at={index * 0.03} data-span="0.16">
+      <g data-build="pop" data-at={at} data-span="0.16">
         <rect className={styles.paper} x="-33" y="-33" width="66" height="66" rx="17" />
-        <image href={`/uae-e-invoicing/${file}.webp`} x={-w / 2} y={-h / 2} width={w} height={h} />
+        <image href={`/software-logos/${file}.webp`} x={-w / 2} y={-h / 2} width={w} height={h} />
       </g>
     </g>
   )
@@ -160,8 +160,8 @@ function TallHub() {
   )
 }
 
-/** The software that Rishvi joins, and what happens with the invoices. */
-export function UaeHubScene() {
+/** Both E-Invoicing pages: the software that Rishvi joins, and what happens with the invoices. */
+export function SoftwareHubScene() {
   return (
     <>
       <WideHub />
@@ -190,7 +190,7 @@ function Gear({ x, y, r }: { x: number; y: number; r: number }) {
   )
 }
 
-/** The systems of a business, joined in one place: accounting, invoices, ERP and people. */
+/** UAE: the systems of a business, joined in one place: accounting, invoices, ERP and people. */
 export function UaeNetworkScene() {
   return (
     <svg className={styles.drawing} viewBox="0 0 560 464" focusable="false">
@@ -277,5 +277,78 @@ export function UaeNetworkScene() {
       <Letter x={394} y={240} dx={-36} at={0.45} span={0.45} blue />
       <Letter x={366} y={400} dx={-74} at={0.5} span={0.5} />
     </svg>
+  )
+}
+
+/** Where the logos stand on the two arcs: degrees from the right, so 90 is the top. */
+const orbits = {
+  outer: [
+    { file: 'quickbooks', angle: 145 },
+    { file: 'software', angle: 90 },
+    { file: 'shopify', angle: 35 },
+  ],
+  inner: [
+    { file: 'sage', angle: 155 },
+    { file: 'xero', angle: 119 },
+    { file: 'odoo', angle: 61 },
+    { file: 'tally', angle: 25 },
+  ],
+}
+
+interface OrbitsProps {
+  className?: string
+  width: number
+  height: number
+  /** Height of the middle of the arcs. */
+  y: number
+  outer: number
+  inner: number
+  /** Middle and size of our own mark. */
+  mark: { y: number; r: number }
+  tile: number
+}
+
+function Orbits({ className, width, height, y, outer, inner, mark, tile }: OrbitsProps) {
+  const x = width / 2
+  const radius = { outer, inner }
+  return (
+    <svg className={`${styles.drawing} ${styles.cut} ${className}`} viewBox={`0 0 ${width} ${height}`} focusable="false">
+      <circle className={styles.halo} cx={x} cy={y} r={outer} opacity="0.5" />
+      <circle className={styles.halo} cx={x} cy={y} r={inner} opacity="0.7" />
+      {[outer, inner].map(r => (
+        <circle key={r} className={styles.orbit} cx={x} cy={y} r={r} />
+      ))}
+      <g transform={`translate(${x} ${mark.y})`}>
+        <circle className={styles.paper} r={mark.r} />
+        <image href="/logo-icon.svg" x={-mark.r * 0.74} y={-mark.r * 0.74} width={mark.r * 1.48} height={mark.r * 1.48} />
+      </g>
+      {(['outer', 'inner'] as const).map(name => (
+        <g key={name} transform={`translate(${x} ${y})`}>
+          <g className={name === 'outer' ? styles.glide : styles.glideBack}>
+            {orbits[name].map(({ file, angle }, i) => {
+              const rad = (angle * Math.PI) / 180
+              return (
+                <g key={file} transform={`translate(${round(radius[name] * Math.cos(rad))} ${round(-radius[name] * Math.sin(rad))}) scale(${tile / 66})`}>
+                  {/* Turns the other way, so the logo stays upright */}
+                  <g className={styles.upright}>
+                    <Logo index={software.findIndex(logo => logo.file === file)} at={i * 0.1} x={0} y={0} />
+                  </g>
+                </g>
+              )
+            })}
+          </g>
+        </g>
+      ))}
+    </svg>
+  )
+}
+
+/** UK: the software around our mark, on two arcs that rise from the lower edge of the banner. */
+export function OrbitScene() {
+  return (
+    <>
+      <Orbits className={styles.wideOnly} width={720} height={306} y={340} outer={300} inner={205} mark={{ y: 236, r: 58 }} tile={64} />
+      <Orbits className={styles.tallOnly} width={380} height={222} y={204} outer={172} inner={112} mark={{ y: 176, r: 36 }} tile={46} />
+    </>
   )
 }

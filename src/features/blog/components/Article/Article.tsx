@@ -1,20 +1,30 @@
+import type { ComponentProps } from 'react'
 import { Button } from '@/shared/components/ui/Button'
 import { ContentLink, ContentText } from '@/shared/components/ui/ContentLink'
+import { CornerModel } from '@/shared/components/ui/CornerModel'
 import { FoldBox } from '@/shared/components/ui/FoldBox'
 import { pageHref, routes } from '@/shared/config/routes'
 import { cx } from '@/shared/lib/cx'
 import { readSections, type Post } from '@/shared/lib/content'
 import { contact, contentsTitle } from '../../data/content'
 import { Contents } from '../Contents'
+import { Video } from '../Video'
 import styles from './Article.module.css'
 import { ArticleList, ArticleSteps } from './elements'
 import { Sections } from './Sections'
+
+/** The corner model with space around it. */
+const Model = (props: ComponentProps<typeof CornerModel>) => (
+  <div className={styles.model}>
+    <CornerModel {...props} />
+  </div>
+)
 
 /** The text of the article, with its table of contents beside it, or above it on small screens. */
 export function Article({ post: { Content } }: { post: Post }) {
   // Called, not rendered, so the headings can be read from the result
   const { intro, sections } = readSections(
-    Content({ components: { a: ContentLink, p: ContentText, ul: ArticleList, ol: ArticleSteps } }),
+    Content({ components: { a: ContentLink, p: ContentText, ul: ArticleList, ol: ArticleSteps, CornerModel: Model, Video } }),
   )
   // The questions open and close, so only their heading is in the table of contents
   const faq = sections.findIndex(({ text, level }) => level === 2 && text.startsWith('FAQ'))

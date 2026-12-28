@@ -33,10 +33,3 @@ export interface ClientLogo {
   aspectRatio?: number
 }
 
-export interface Certification {
-  image: string
-  width: number
-  height: number
-  alt: string
-  text: string
-}

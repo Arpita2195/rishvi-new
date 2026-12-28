@@ -2,6 +2,7 @@ import { ChevronsRight } from 'lucide-react'
 import { Photo } from '@/shared/components/ui/Photo'
 import { SectionIntro } from '@/shared/components/ui/SectionIntro'
 import { cx } from '@/shared/lib/cx'
+import { externalLinkProps } from '@/shared/lib/externalLink'
 import { keepWhole } from '@/shared/lib/keepWhole'
 import styles from './News.module.css'
 import { NewsMotion } from './NewsMotion'
@@ -13,11 +14,11 @@ export interface NewsItem {
   /** The picture of the article; `src` as in Photo. */
   picture: { src: string; alt: string }
   /** Like "January 27, 2026". */
-  date: string
+  date?: string
 }
 
 interface NewsProps {
-  intro: { kicker: string; heading: string; lead: string }
+  intro: { kicker?: string; heading: string; lead: string }
   items: readonly NewsItem[]
 }
 
@@ -31,7 +32,7 @@ export function News({ intro, items }: NewsProps) {
         <div className={cx(styles.grid, items.length === 2 && styles.pair)} data-motion="grid">
           {items.map(({ title, excerpt, href, picture, date }) => (
             <div className={styles.cardSlot} key={href}>
-              <a className={styles.card} href={href}>
+              <a className={styles.card} href={href} {...externalLinkProps(href)}>
                 <Photo {...picture} width={1200} height={675} imgClassName={styles.picture} />
                 <div className={styles.body}>
                   <h3>{keepWhole(title)}</h3>
@@ -45,7 +46,7 @@ export function News({ intro, items }: NewsProps) {
                       aria-hidden="true"
                     />
                   </span>
-                  <span className={styles.date}>{date}</span>
+                  {date && <span className={styles.date}>{date}</span>}
                 </div>
               </a>
             </div>

@@ -49,6 +49,7 @@
 }
 
 @media (min-width: 1101px) {
+  .six .tile,
   .tile:nth-child(n + 5):nth-child(-n + 7) {
     grid-column: span 4;
   }
@@ -63,7 +64,7 @@
     grid-column: span 6;
   }
 
-  .tile:last-child {
+  .grid:not(.six) .tile:last-child {
     grid-column: 1 / -1;
   }
 }

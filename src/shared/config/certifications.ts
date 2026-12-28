@@ -1,6 +1,12 @@
-import type { Certification } from '../home.types'
+interface Certificate {
+  image: string
+  width: number
+  height: number
+  alt: string
+  text: string
+}
 
-export const certifications: Certification[] = [
+export const certifications: readonly Certificate[] = [
   {
     image: '/uploads/iso-27001-logo.webp',
     width: 473,

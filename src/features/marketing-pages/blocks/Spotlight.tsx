@@ -2,7 +2,7 @@ import { SectionIntro } from '@/shared/components/ui/SectionIntro'
 import type { TextItem } from '@/shared/types/content'
 import { cx } from '@/shared/lib/cx'
 import { keepWhole } from '@/shared/lib/keepWhole'
-import { AdminScene } from '../drawings/AdminScene'
+import { drawings } from '../drawings'
 import type { SpotlightBlock } from '../marketing-pages.types'
 import type { Placement } from '../PageRenderer'
 import { PointsMotion } from './PointsMotion'
@@ -22,7 +22,8 @@ function Points({ items, from, className }: { items: readonly TextItem[]; from: 
   )
 }
 
-export function Spotlight({ kicker, heading, lead, items, ...place }: SpotlightBlock & Placement) {
+export function Spotlight({ kicker, heading, lead, items, drawing, ...place }: SpotlightBlock & Placement) {
+  const Scene = drawings[drawing]
   const half = Math.ceil(items.length / 2)
   return (
     <Section {...place}>
@@ -30,7 +31,7 @@ export function Spotlight({ kicker, heading, lead, items, ...place }: SpotlightB
       <PointsMotion className={styles.grid}>
         <Points items={items.slice(0, half)} from={0} />
         <div className={styles.scene} data-motion="scene" aria-hidden="true">
-          <AdminScene />
+          <Scene />
         </div>
         <Points items={items.slice(half)} from={half} />
       </PointsMotion>

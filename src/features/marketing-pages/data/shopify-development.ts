@@ -21,6 +21,7 @@ export const shopifyDevelopment: MarketingPage = {
     },
     {
       type: 'spotlight',
+      drawing: 'admin',
       kicker: 'Shopify Development',
       heading: 'Why Invest in Shopify Development Store?',
       lead: 'The maximum outstanding issue of Shopify that makes it a famous e-trade platform is its basic low renovation cost, simplicity in addition to user-friendliness. Some of its out-of-the-container capabilities include:',

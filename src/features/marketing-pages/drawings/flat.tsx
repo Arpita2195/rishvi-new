@@ -118,3 +118,40 @@ export function Somebody({ who, x, y, scale = 1 }: { who: keyof typeof people; x
     </g>
   )
 }
+
+/**
+ * One part of a drawing that belongs to a list of points. It gets a frame while its point in the text is on. A solid part shows its
+ * empty box from the beginning, so the drawing is never blank.
+ */
+export function Area({ point, x, y, w, h, solid, children }: { point: number; x: number; y: number; w: number; h: number; solid?: boolean; children: ReactNode }) {
+  return (
+    <g data-point={point}>
+      {solid && <rect className={styles.violetSoft} x={x + 4} y={y + 4} width={w - 8} height={h - 8} rx="12" />}
+      <g data-build="pop" data-at={point + 0.1} data-span="0.6">
+        {children}
+      </g>
+      <rect className={styles.area} x={x} y={y} width={w} height={h} rx="14" />
+    </g>
+  )
+}
+
+/** A printed invoice, 60 wide and 78 high. */
+export function Invoice({ x, y, scale = 1, at, blue }: { x: number; y: number; scale?: number; at?: number; blue?: boolean }) {
+  const build = at === undefined ? {} : { 'data-build': 'pop', 'data-at': at, 'data-span': 0.18 }
+  return (
+    <g transform={`translate(${x} ${y}) scale(${scale})`}>
+      <g {...build}>
+        <path className={styles.paper} d="M0 8A8 8 0 0 1 8 0H44L60 16V70A8 8 0 0 1 52 78H8A8 8 0 0 1 0 70Z" />
+        <path className={blue ? styles.blueTint : styles.violetTint} d="M44 0L60 16H50A6 6 0 0 1 44 10Z" />
+        <rect className={blue ? styles.blue : styles.violet} x="10" y="12" width="20" height="8" rx="4" />
+        {[30, 41, 52].map((line, i) => (
+          <g key={line}>
+            <rect className={styles.violetSoft} x="10" y={line} width={[22, 16, 20][i]} height="5" rx="2.500" />
+            <rect className={blue ? styles.blueTint : styles.violetTint} x="38" y={line} width="12" height="5" rx="2.500" />
+          </g>
+        ))}
+        <rect className={styles.navy} x="32" y="63" width="18" height="6" rx="3" />
+      </g>
+    </g>
+  )
+}

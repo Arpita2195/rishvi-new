@@ -1,4 +1,5 @@
 import { SectionIntro } from '@/shared/components/ui/SectionIntro'
+import { cx } from '@/shared/lib/cx'
 import { keepWhole } from '@/shared/lib/keepWhole'
 import type { ServicesBlock } from '../marketing-pages.types'
 import type { Placement } from '../PageRenderer'
@@ -10,7 +11,7 @@ export function Services({ kicker, heading, lead, items, ...place }: ServicesBlo
   return (
     <Section {...place}>
       <SectionIntro id={place.id} kicker={kicker} heading={heading} lead={lead} centered />
-      <ul className={styles.grid}>
+      <ul className={cx(styles.grid, items.length === 6 && styles.six)}>
         {items.map(({ title, text, drawing }) => (
           <li key={title} className={styles.tile} data-motion="reveal">
             <Drawing name={drawing} className={styles.scene} />

@@ -1,0 +1,134 @@
+.model {
+  position: relative;
+  container-type: inline-size;
+}
+
+/* For screen readers: the drawing shows the same */
+.words {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.wide,
+.tall {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.tall {
+  display: none;
+  max-width: 440px;
+  margin-inline: auto;
+}
+
+/* Also in an article, whose text is not wide */
+@container (max-width: 1040px) {
+  .wide {
+    display: none;
+  }
+
+  .tall {
+    display: block;
+  }
+}
+
+.violet { --tone: var(--violet); }
+.blue { --tone: var(--blue-dark); }
+.navy { --tone: var(--navy); }
+
+.card {
+  fill: #fff;
+  stroke: var(--line);
+  stroke-width: 1.5;
+  filter: drop-shadow(0 8px 12px rgba(32, 34, 61, 0.09));
+  transition: stroke 0.3s ease;
+}
+
+.node[data-on] .card {
+  stroke: var(--violet);
+  stroke-width: 2.5;
+}
+
+.tile { fill: var(--tone); }
+.icon { color: #fff; }
+
+.corner {
+  fill: var(--tone);
+  font: 700 13px Manrope, sans-serif;
+  letter-spacing: 0.04em;
+}
+
+.title {
+  fill: var(--navy);
+  font: 700 17px Sora, sans-serif;
+}
+
+.line {
+  fill: var(--text);
+  font: 500 14.5px Manrope, sans-serif;
+}
+
+.onTile .corner,
+.onTile .title {
+  fill: #fff;
+}
+
+.tick {
+  fill: none;
+  stroke: var(--violet);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.route {
+  fill: none;
+  stroke: #9279da;
+  stroke-width: 2.2;
+  stroke-linejoin: round;
+  transition: stroke 0.3s ease;
+}
+
+.arrow { fill: #7a56d6; }
+
+.way[data-on] .route { stroke: var(--violet); stroke-width: 3; }
+
+.label {
+  fill: var(--navy);
+  font: 700 14.5px Manrope, sans-serif;
+}
+
+.number {
+  fill: var(--navy);
+  transition: fill 0.3s ease;
+}
+
+.way[data-on] .number { fill: var(--violet); }
+
+.digit {
+  fill: #fff;
+  font: 700 12.5px Manrope, sans-serif;
+  text-anchor: middle;
+}
+
+.document {
+  visibility: hidden;
+}
+
+.document rect {
+  fill: var(--blue);
+  stroke: #fff;
+  stroke-width: 2;
+}
+
+.document path {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}

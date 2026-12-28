@@ -56,6 +56,16 @@
   margin-inline: auto;
 }
 
+.logosOnly .card {
+  justify-content: center;
+  padding-block: 28px;
+}
+
+.logosOnly .logo {
+  height: 200px;
+  margin-bottom: 0;
+}
+
 @media (max-width: 960px) {
   .grid {
     gap: 24px;
@@ -79,6 +89,9 @@
   .logo {
     height: 200px;
     margin-bottom: 22px;
+  }
+  .logosOnly .logo {
+    height: 160px;
   }
 }
 

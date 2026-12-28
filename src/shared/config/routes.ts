@@ -86,6 +86,7 @@ const builtRoutes: readonly RoutePath[] = [
   routes.bigcommerce,
   routes.wordpressDevelopment,
   routes.linnworksEfficiencyAudit,
+  routes.uaeEInvoicing,
 ]
 
 /** Link to a page: inside this app once it is built, on the live site until then. */

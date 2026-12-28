@@ -26,6 +26,7 @@ export const linnworksEfficiencyAudit: MarketingPage = {
     },
     {
       type: 'signs',
+      drawing: 'jammed',
       heading: 'Most Linnworks Problems Are Not Platform Problems They Are Setup, Workflow and Automation Problems',
       lead: 'Many growing e-commerce businesses rely on Linnworks every day, but their setup often becomes inefficient as order volume, marketplaces, SKUs, warehouses and fulfilment processes increase.',
       question: 'If you recognise any of the following, your Linnworks setup may need a review:',

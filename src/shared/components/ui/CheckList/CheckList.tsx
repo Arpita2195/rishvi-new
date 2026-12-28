@@ -3,7 +3,7 @@ import type { TextItem } from '@/shared/types/content'
 import { keepWhole } from '@/shared/lib/keepWhole'
 import styles from './CheckList.module.css'
 
-export function CheckList({ items }: { items: TextItem[] }) {
+export function CheckList({ items }: { items: readonly TextItem[] }) {
   return (
     <ul className={styles.list}>
       {items.map(({ title, text }, i) => (

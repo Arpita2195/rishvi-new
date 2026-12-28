@@ -1,0 +1,38 @@
+.band {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px 48px;
+  padding: 40px 48px;
+  border-radius: var(--radius-card);
+  background:
+    radial-gradient(70% 150% at 100% 0%, #453aa3, transparent 70%),
+    radial-gradient(60% 150% at 0% 100%, #2a5796, transparent 70%),
+    var(--navy);
+}
+
+.band > div {
+  max-width: 44em;
+  margin-bottom: 0;
+}
+
+.band h2 {
+  color: #fff;
+}
+
+.band p {
+  margin-bottom: 0;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.band > a {
+  flex-shrink: 0;
+}
+
+@media (max-width: 760px) {
+  .band {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 28px 22px;
+  }
+}

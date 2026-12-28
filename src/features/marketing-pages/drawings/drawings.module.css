@@ -294,3 +294,50 @@
   stroke: var(--violet);
   stroke-width: 9;
 }
+
+/* Invoicing: the cities behind the drawings, and small parts */
+.skyline { fill: #d3c7f4; }
+.skylineBlue { fill: #c3d8f6; }
+.halo { fill: rgba(255, 255, 255, 0.55); }
+
+.clock {
+  fill: none;
+  stroke: var(--navy);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.wheel {
+  fill: none;
+  stroke: #bfaeec;
+  stroke-width: 4;
+}
+
+.wheel path { stroke-width: 2; }
+
+.curveBlue {
+  fill: none;
+  stroke: var(--blue);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-dasharray: 1 2;
+}
+
+.chosen {
+  fill: none;
+  stroke: var(--violet);
+  stroke-width: 3;
+}
+
+.gauge,
+.gaugeOn {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 20;
+  stroke-linecap: round;
+}
+
+.gaugeOn {
+  stroke: var(--violet);
+  stroke-dasharray: 0.72 2;
+}

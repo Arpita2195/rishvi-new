@@ -24,10 +24,22 @@ import {
   OneStepScene,
   PluginsScene,
 } from './magento'
+import { JammedScene } from './JammedScene'
 import { MagentoScene } from './MagentoScene'
 import { ShopifyScene } from './ShopifyScene'
 import { BuildingStage, DiscoveryStage, MockupStage, OpenStage, PlanningStage } from './stages'
 import { StoreSetupScene } from './StoreSetupScene'
+import {
+  AdvisersScene,
+  AdvisoryScene,
+  ErpScene,
+  MappingScene,
+  ProviderScene,
+  ReadinessScene,
+  StuckScene,
+  TestingScene,
+  UaeInvoiceScene,
+} from './uae-invoicing'
 import { WebsiteScene } from './WebsiteScene'
 import { WizardScene } from './WizardScene'
 import {
@@ -105,6 +117,16 @@ export const drawings = {
   shelves: ShelvesScene,
   ledger: LedgerScene,
   ongoing: OngoingScene,
+  jammed: JammedScene,
+  uaeInvoice: UaeInvoiceScene,
+  stuck: StuckScene,
+  readiness: ReadinessScene,
+  erp: ErpScene,
+  provider: ProviderScene,
+  mapping: MappingScene,
+  testing: TestingScene,
+  advisory: AdvisoryScene,
+  advisers: AdvisersScene,
 }
 
 export type DrawingName = keyof typeof drawings

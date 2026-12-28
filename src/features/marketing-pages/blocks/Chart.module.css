@@ -1,0 +1,111 @@
+.panel {
+  max-width: 940px;
+  margin-inline: auto;
+  padding: 26px 36px 28px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: #fff;
+  box-shadow: var(--shadow-card);
+}
+
+/* A table whose rows are drawn as two bars under each other */
+.chart {
+  --first: var(--blue);
+  --second: var(--violet);
+  display: block;
+}
+
+.chart thead tr {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 28px;
+  margin-bottom: 14px;
+}
+
+.chart thead td {
+  display: none;
+}
+
+.chart thead th {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--navy);
+  font-size: var(--text-card);
+  font-weight: 700;
+}
+
+.chart thead th::before {
+  content: '';
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  background: var(--first);
+}
+
+.chart thead th:last-child::before {
+  background: var(--second);
+}
+
+.chart tbody {
+  display: block;
+}
+
+.chart tbody tr {
+  display: grid;
+  grid-template-columns: 210px minmax(0, 1fr);
+  align-items: center;
+  column-gap: 20px;
+  padding: 11px 0;
+  border-top: 1px solid var(--line);
+}
+
+.chart tbody th {
+  grid-row: span 2;
+  color: var(--navy);
+  font-size: var(--text-card);
+  font-weight: 700;
+  text-align: left;
+}
+
+.chart tbody td {
+  grid-column: 2;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 21px;
+}
+
+.bar {
+  height: 17px;
+  border-radius: 0 4px 4px 0;
+  background: var(--first);
+}
+
+.chart td:last-child .bar {
+  background: var(--second);
+}
+
+.value {
+  color: var(--navy);
+  font-size: var(--text-small);
+  font-weight: 700;
+}
+
+@media (max-width: 600px) {
+  .panel {
+    padding: 18px 18px 14px;
+  }
+
+  .chart tbody tr {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 2px;
+  }
+
+  .chart tbody th,
+  .chart tbody td {
+    grid-column: 1;
+    grid-row: auto;
+  }
+}

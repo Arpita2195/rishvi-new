@@ -7,7 +7,7 @@ import styles from './Faq.module.css'
 import { Questions } from './Questions'
 
 interface FaqProps {
-  intro: { kicker: string; heading: string; lead?: string }
+  intro: { kicker?: string; heading: string; lead?: string }
   items: readonly AccordionItem[]
   /** The person who asks. */
   who: keyof typeof people

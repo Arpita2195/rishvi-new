@@ -19,7 +19,7 @@ The Vite homepage in Next.js (App Router) and TypeScript, with the same design a
 - `src/features/contact-us/` holds the Contact Us page.
 - `src/features/blog/` holds the look of an article. The articles themselves are in `content/posts/`.
 - `src/features/docs/` holds the look of a documentation page. The pages themselves are in `content/docs/`.
-- `src/features/marketing-pages/` holds the service pages made from standard blocks: Website Development with its five platform pages, and the Linnworks Efficiency Audit.
+- `src/features/marketing-pages/` holds the service pages made from standard blocks: Website Development with its five platform pages, the Linnworks Efficiency Audit, and UAE E-Invoicing.
 - `src/shared/` holds what every page can use: header, footer, button, site settings, routes, animation helpers and design tokens.
 
 Imports go one way: `app` uses `features`, and `features` uses `shared`. Other code imports a feature only through its `index.ts`.
@@ -29,7 +29,8 @@ Imports go one way: `app` uses `features`, and `features` uses `shared`. Other c
 1. Add `content/posts/[section]/[slug].mdx`. The folder and the file name become the address: `content/posts/odoo/my-article.mdx` opens at `/odoo/my-article/`.
 2. Copy the header (between the `---` lines) from another article and fill it in. The build stops when something is missing there.
 3. Write the text in Markdown: `##` for a section, `###` below it, `-` and `1.` for lists. Headings that start with `1.` or `Step 1:` get a number tile, `## Conclusion` and `## A practical example` a frame, and the `###` questions under `## FAQs` open and close. Points that all start with bold words (`- **Time:** text`) become the rows of a table, and numbered ones a path of steps. A part with a paragraph that is only a link becomes the dark closing box, with the link as its button. Links to our own pages and articles are written as `/contact-us/`.
-4. Add the picture in `public/posts/[section]/`, 1200 by 675 pixels, as `.webp` and `.jpg`.
+4. `<CornerModel name="uae" />` shows the drawn 5-corner model (its words are in `src/shared/components/ui/CornerModel/models.ts`), and `<Video id="…" title="…" />` a YouTube video that loads after a click.
+5. Add the picture in `public/posts/[section]/`, 1200 by 675 pixels, as `.webp` and `.jpg`.
 
 The table of contents, the reading time, the cards on the homepage (the three newest of all) and on the Odoo Partner page (the three newest from `odoo`), and the two articles at the end (the same folder first) follow by themselves. Links to an article open it in this app as soon as its file exists.
 
@@ -60,6 +61,6 @@ The table of contents, the reading time, the cards on the homepage (the three ne
 
 ## Before WordPress is switched off
 
-The Career page's Send Message button opens the application form on rishvi.co.uk (`applicationFormUrl` in `src/shared/config/routes.ts`). The Contact Us page does the same for messages (`contactFormUrl`). Give both a new way in first, or those links will point back to their own pages.
+The Career page's Send Message button opens the application form on rishvi.co.uk (`applicationFormUrl` in `src/shared/config/routes.ts`). The Contact Us page does the same for messages (`contactFormUrl`), and the Linnworks Efficiency Audit page for its request (`auditFormUrl`). Give all three a new way in first, or those links will point back to their own pages.
 
 Three client logos in `src/features/home/data/clients.ts` still load from rishvi.co.uk: `OrangeLogo_y.svg`, `amrita-logo.svg` and `logo-1.svg`. Copy them to `public/uploads` and update the paths.

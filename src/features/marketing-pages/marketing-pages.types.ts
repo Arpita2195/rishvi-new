@@ -1,3 +1,5 @@
+import type { NewsItem } from '@/shared/components/sections/News'
+import type { ModelName } from '@/shared/components/ui/CornerModel'
 import type { RoutePath } from '@/shared/config/routes'
 import type { Testimonial } from '@/shared/config/testimonials'
 import type { FaqItem } from '@/shared/types/common'
@@ -36,6 +38,10 @@ export interface SplitBlock extends Intro {
   button?: ButtonLink
   /** Short facts in one line under the text and the drawing. */
   facts?: readonly string[]
+  /** A sentence after the points. */
+  note?: string
+  /** Points with a title and a text, in place of short ones. */
+  items?: readonly TextItem[]
   drawing: DrawingName
   /** The drawing on the left. */
   flip?: boolean
@@ -43,10 +49,11 @@ export interface SplitBlock extends Intro {
   anchor?: string
 }
 
-/** Points on both sides of the drawn shop admin. The drawing has one area per point. */
+/** Points on both sides of a drawing that has one area per point. */
 export interface SpotlightBlock extends Intro {
   type: 'spotlight'
   lead: string
+  drawing: DrawingName
   items: readonly TextItem[]
 }
 
@@ -90,10 +97,10 @@ export interface StoreMapBlock extends Intro {
   items: readonly TextItem[]
 }
 
-/** Services with a drawing each, in tiles of different sizes. Made for seven. */
+/** Services with a drawing each, in tiles of different sizes. Made for six or seven. */
 export interface MosaicBlock extends Intro {
   type: 'mosaic'
-  lead: string
+  lead?: string
   items: readonly (TextItem & { drawing: DrawingName })[]
 }
 
@@ -111,11 +118,13 @@ export interface OthersBlock {
 export interface SignsBlock extends Intro {
   type: 'signs'
   lead: string
+  drawing: DrawingName
   /** The sentence above the signs. */
   question: string
   items: readonly string[]
   /** The sentence under them. */
   result: string
+  button?: ButtonLink
 }
 
 /** Texts on one sheet, ticked off with the scroll. */
@@ -127,7 +136,7 @@ export interface ReportBlock extends Intro {
   note: string
 }
 
-/** Many services with a small drawing each. Made for eleven: four, three and four in a row. */
+/** Many services with a small drawing each. Made for eleven (four, three and four in a row) or six. */
 export interface ServicesBlock extends Intro {
   type: 'services'
   lead: string
@@ -144,10 +153,73 @@ export interface CompareBlock extends Intro {
 
 export interface FaqBlock {
   type: 'faq'
-  intro: { kicker: string; heading: string }
+  intro: { kicker?: string; heading: string; lead?: string }
   items: readonly FaqItem[]
   /** The person who asks. */
   who: 'maya' | 'sam' | 'lena' | 'noah'
+}
+
+/** Dates along a road that fills with the scroll. Made for four. */
+export interface RoadBlock extends Intro {
+  type: 'road'
+  lead: string
+  stops: readonly {
+    title: string
+    mark: 'start' | 'large' | 'small' | 'government'
+    /** Like "Annual Revenue:" and "Above AED 50 Million". */
+    facts: readonly (readonly [label: string, value: string])[]
+    text?: string
+  }[]
+  /** The sentence under the road. */
+  quote: string
+  button: ButtonLink
+}
+
+/** Dates on steps that lead up to the last one. Made for four. */
+export interface ClimbBlock extends Intro {
+  type: 'climb'
+  lead: string
+  steps: readonly (TextItem & { date: string })[]
+  anchor?: string
+}
+
+/** Bars that compare two things in several measures. */
+export interface ChartBlock extends Intro {
+  type: 'chart'
+  lead: string
+  /** The two things. */
+  names: readonly [string, string]
+  measures: readonly { name: string; values: readonly [number, number] }[]
+  /** The end of the scale. */
+  max: number
+}
+
+/** The way of an e-invoice from corner to corner. */
+export interface CornersBlock extends Intro {
+  type: 'corners'
+  lead: string
+  model: ModelName
+}
+
+/** A call to action in a coloured band. */
+export interface BandBlock extends Intro {
+  type: 'band'
+  text: string
+  button: ButtonLink
+}
+
+/** The certificates of the company, with the text of the homepage or their own. */
+export interface CertificationBlock {
+  type: 'certification'
+  intro?: { heading: string; lead: string }
+  logosOnly?: boolean
+}
+
+/** Article cards: the three newest of a folder in content/posts/, or the ones given here. */
+export interface NewsBlock {
+  type: 'news'
+  intro: { kicker?: string; heading: string; lead: string }
+  from: string | readonly NewsItem[]
 }
 
 /** The band with the numbers of the company. */
@@ -176,6 +248,13 @@ export type Block =
   | ReportBlock
   | ServicesBlock
   | CompareBlock
+  | RoadBlock
+  | ClimbBlock
+  | ChartBlock
+  | CornersBlock
+  | BandBlock
+  | CertificationBlock
+  | NewsBlock
   | FaqBlock
   | StatsBlock
   | TestimonialsBlock
@@ -186,7 +265,13 @@ export interface MarketingPage {
   seoTitle: string
   description: string
   title: string
+  /** For a page that opens with its message and a drawing instead of only its title. */
+  hero?: { label: string; heading: string; lead: string; buttons: readonly ButtonLink[]; drawing: DrawingName }
+  /** The original of this text, if that is on another website. */
+  canonical?: string
   /** The page above this one, for the breadcrumb. */
   parent?: { label: string; path: RoutePath }
   blocks: readonly Block[]
+  /** The live page does not end with the closing banner. */
+  noCta?: boolean
 }

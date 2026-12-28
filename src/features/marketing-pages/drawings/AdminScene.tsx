@@ -1,23 +1,7 @@
 import { Lock, Puzzle, Star, TicketPercent, Zap } from 'lucide-react'
-import type { ReactNode } from 'react'
 import { Portrait } from '@/shared/components/ui/People'
 import styles from './drawings.module.css'
-
-/**
- * One part of the shop admin. It gets a frame while its point in the text is on. A solid part shows its
- * empty box from the beginning, so the admin is never blank.
- */
-function Area({ point, x, y, w, h, solid, children }: { point: number; x: number; y: number; w: number; h: number; solid?: boolean; children: ReactNode }) {
-  return (
-    <g data-point={point}>
-      {solid && <rect className={styles.violetSoft} x={x + 4} y={y + 4} width={w - 8} height={h - 8} rx="12" />}
-      <g data-build="pop" data-at={point + 0.1} data-span="0.6">
-        {children}
-      </g>
-      <rect className={styles.area} x={x} y={y} width={w} height={h} rx="14" />
-    </g>
-  )
-}
+import { Area } from './flat'
 
 /** The admin of a shop, with one area for each of the eight points and in their order. */
 export function AdminScene() {

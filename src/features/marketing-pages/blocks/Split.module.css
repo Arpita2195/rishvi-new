@@ -19,6 +19,16 @@
   max-width: 37em;
 }
 
+.text:not(:empty):has(+ ul) {
+  margin-bottom: 18px;
+}
+
+/* A list with titles needs more room */
+.text:not(:empty):has(+ ul h3) {
+  margin-bottom: 28px;
+}
+
+.note,
 .text p {
   color: var(--navy);
   font-size: var(--text-body);
@@ -30,6 +40,10 @@
   font-weight: 700;
   text-decoration: underline;
   text-underline-offset: 4px;
+}
+
+.note {
+  margin-top: 18px;
 }
 
 .action {
@@ -70,10 +84,6 @@
 .facts svg {
   flex-shrink: 0;
   color: var(--violet);
-}
-
-.text:not(:empty) + ul {
-  margin-top: 18px;
 }
 
 .drawing {

@@ -1,0 +1,37 @@
+.lead {
+  max-width: 36em;
+  margin-bottom: 24px;
+  color: var(--navy);
+  font-size: var(--text-body);
+  line-height: var(--text-body-line);
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+/* The second button steps back */
+.buttons a + a {
+  border: 1.5px solid var(--violet);
+  background: rgba(255, 255, 255, 0.75);
+  box-shadow: none;
+  color: var(--violet-dark);
+}
+
+.buttons a + a:hover {
+  background: #fff;
+}
+
+.scene {
+  width: 100%;
+}
+
+@media (max-width: 700px) {
+  .scene {
+    width: min(100%, 400px);
+    margin-inline: auto;
+  }
+}

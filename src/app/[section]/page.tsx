@@ -15,7 +15,9 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const page = getMarketingPage((await params).section)
-  return page ? { title: page.seoTitle, description: page.description } : {}
+  if (!page) return {}
+  const { seoTitle, description, canonical } = page
+  return { title: seoTitle, description, ...(canonical && { alternates: { canonical } }) }
 }
 
 export default async function Page({ params }: PageProps) {

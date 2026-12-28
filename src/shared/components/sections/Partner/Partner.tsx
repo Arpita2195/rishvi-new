@@ -1,10 +1,16 @@
 import { RevealSection } from '@/shared/components/ui/RevealSection'
 import { SectionIntro } from '@/shared/components/ui/SectionIntro'
 import { cx } from '@/shared/lib/cx'
-import { partner } from '../../data/content'
 import styles from './Partner.module.css'
 
-export function Partner() {
+const partner = {
+  kicker: 'Partner',
+  heading: 'Linnworks Certified Partner',
+  lead: 'Trusted Linnworks Certified Partner delivering expert solutions for your ecommerce needs.',
+}
+
+/** The certificate and badge, on the About Us and Linnworks pages. */
+export function Partner({ directional }: { directional?: boolean }) {
   return (
     <RevealSection className={styles.section} aria-labelledby="partner-heading">
       <div className="wrap">
@@ -16,7 +22,7 @@ export function Partner() {
           centered
         />
         <div className={styles.grid}>
-          <div className={styles.card} data-motion="reveal">
+          <div className={styles.card} data-motion={directional ? 'reveal-left' : 'reveal'}>
             <div className={styles.tile}>
               <img
                 src="/uploads/linnworks-certificate.webp"
@@ -28,7 +34,7 @@ export function Partner() {
               />
             </div>
           </div>
-          <div className={styles.card} data-motion="reveal" data-delay="0.1">
+          <div className={styles.card} data-motion={directional ? 'reveal-right' : 'reveal'} data-delay="0.1">
             <div className={styles.tile}>
               <img
                 src="/uploads/linnworks-certified-shield.webp"

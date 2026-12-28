@@ -1,8 +1,10 @@
 import type { ReactNode } from 'react'
+import { Button } from '@/shared/components/ui/Button'
 import { FlowLines } from '@/shared/components/ui/FlowLines'
 import { RevealSection } from '@/shared/components/ui/RevealSection'
 import { SectionIntro } from '@/shared/components/ui/SectionIntro'
 import { cx } from '@/shared/lib/cx'
+import { externalLinkProps } from '@/shared/lib/externalLink'
 import type { Picture } from '../../linnworks.types'
 import { Drift } from '../Drift'
 import styles from './CategoryHero.module.css'
@@ -13,6 +15,7 @@ interface Props {
     heading: string
     paragraphs: string[]
     images: Pick<Picture, 'src' | 'alt'>[]
+    action?: { label: string; href: string }
   }
   /** The page's one drawing, beside the words. */
   drawing: ReactNode
@@ -31,6 +34,13 @@ export function CategoryHero({ content, drawing }: Props) {
               <p key={text}>{text}</p>
             ))}
           </div>
+          {content.action && (
+            <div className={styles.action} data-motion="pop" data-delay="0.15">
+              <Button href={content.action.href} {...externalLinkProps(content.action.href)}>
+                {content.action.label}
+              </Button>
+            </div>
+          )}
           <div className={styles.photos}>
             {content.images.map(({ src, alt }, i) => (
               <Drift key={src} distance={i === 0 ? 12 : -12}>

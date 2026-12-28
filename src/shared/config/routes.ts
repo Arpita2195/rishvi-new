@@ -116,6 +116,7 @@ const builtRoutes: readonly RoutePath[] = [
   routes.shippingIntegrations,
   routes.onScreenAutomation,
   routes.channelIntegrations,
+  routes.linnworks,
   routes.customizationApps,
   routes.linnworksOptimisationServices,
   routes.linnworksAutomationRulesEngine,

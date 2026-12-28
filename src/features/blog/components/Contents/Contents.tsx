@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { cx } from '@/shared/lib/cx'
-import type { Heading } from '../../blog.types'
+import type { Heading } from '@/shared/lib/content'
 import styles from './Contents.module.css'
 
 /** A section counts as the current one once its heading is this far from the top of the window. */

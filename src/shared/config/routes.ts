@@ -78,6 +78,12 @@ const builtRoutes: readonly RoutePath[] = [
   routes.hireDeveloper,
   routes.odooPartner,
   routes.contactUs,
+  routes.docsOdooImplementation,
+  routes.docsOdooCustomization,
+  routes.docsOdooIntegration,
+  routes.docsOdooMigration,
+  routes.docsOdooTrainingSupport,
+  routes.docsOdooConsulting,
 ]
 
 /** Link to a page: inside this app once it is built, on the live site until then. */

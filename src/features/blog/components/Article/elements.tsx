@@ -1,23 +1,11 @@
 import { Check } from 'lucide-react'
-import { Children, isValidElement, type ComponentPropsWithoutRef, type ReactNode } from 'react'
-import { linkHref, type RoutePath } from '@/shared/config/routes'
+import { Children, isValidElement, type ReactNode } from 'react'
 import { cx } from '@/shared/lib/cx'
-import { externalLinkProps } from '@/shared/lib/externalLink'
-import { textOf } from '../../readArticle'
+import { textOf } from '@/shared/lib/content'
 import styles from './Article.module.css'
 
 /** Up to this many letters the points of a list fit side by side. */
 const SHORT = 42
-
-/** Our own pages are written as /contact-us/ in the file, other websites with https:// */
-export function ArticleLink({ href = '', children }: ComponentPropsWithoutRef<'a'>) {
-  const address = href.startsWith('#') ? href : linkHref(href as RoutePath | `https://${string}`)
-  return (
-    <a href={address} {...externalLinkProps(address)}>
-      {children}
-    </a>
-  )
-}
 
 export function ArticleList({ children }: { children?: ReactNode }) {
   const items = Children.toArray(children).filter(item => isValidElement<{ children?: ReactNode }>(item))

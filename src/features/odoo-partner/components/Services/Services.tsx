@@ -1,14 +1,21 @@
 import { ArrowRight } from 'lucide-react'
 import { BuildOnScroll } from '@/shared/components/ui/BuildOnScroll'
+import { odooScenes } from '@/shared/components/ui/OdooScenes'
 import { RevealSection } from '@/shared/components/ui/RevealSection'
 import { SectionIntro } from '@/shared/components/ui/SectionIntro'
 import { pageHref } from '@/shared/config/routes'
 import { serviceItems, services } from '../../data/content'
-import { Consulting, Customization, Implementation, Integration, Migration, Training } from './scenes'
 import styles from './Services.module.css'
 
 /** In the order of the services. */
-const scenes = [Implementation, Customization, Integration, Migration, Training, Consulting]
+const scenes = [
+  odooScenes.implementation,
+  odooScenes.customization,
+  odooScenes.integration,
+  odooScenes.migration,
+  odooScenes.training,
+  odooScenes.consulting,
+]
 
 export function Services() {
   return (

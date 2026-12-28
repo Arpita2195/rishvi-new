@@ -26,6 +26,8 @@ A feature-based modular monolith with three layers. Imports go in one direction 
 | --- | --- |
 | Add or change an article | `content/posts/[section]/[slug].mdx` and its picture in `public/posts/`; see `README.md` |
 | Change how articles look | `src/features/blog/` |
+| Add or change a documentation page | `content/docs/[slug].mdx`; see `README.md` |
+| Change how documentation pages look | `src/features/docs/` |
 | Add a page with its own design | `src/app/[url]/page.tsx` and its own folder in `src/features/` |
 | Add or change a section | `src/features/[feature]/components/[Section]/` |
 | Change text, lists or numbers on a page | `src/features/[feature]/data/` |
@@ -41,7 +43,6 @@ A feature-based modular monolith with three layers. Imports go in one direction 
 These parts are planned but do not exist yet. When one is needed, create it in this place and nowhere else:
 
 - `src/features/marketing-pages/`: service and Linnworks pages made from standard blocks, one data entry per page.
-- `src/features/docs/`: how documentation pages look. Their MDX files go in `content/docs/`.
 - `src/features/lead-capture/`: all forms, one Zod schema per form, and the server-only code that sends the email.
 - `src/features/legal/`: privacy, terms, cookies and other legal pages.
 - `src/shared/config/redirects.ts`: redirects for old URLs.
@@ -67,8 +68,8 @@ A feature with types that several files use keeps them in `[feature].types.ts`. 
 - **Named exports.** Only files in `src/app/` use default exports.
 - **No hard-coded URLs.** Internal links come from `routes` through `pageHref()`, which opens pages that are not built yet on the live site. Use `externalLinkProps()` for other websites.
 - **Keep the WordPress URLs.** Slugs match the live site and end with a slash.
-- **SEO text** (title and description) lives only in the `metadata` of the route file, or in the header of an article.
-- **Articles** are read through `@/shared/lib/content`. Their title, date, excerpt and picture are written only in their own file.
+- **SEO text** (title and description) lives only in the `metadata` of the route file, or in the header of an article or documentation page.
+- **Articles and documentation pages** are read through `@/shared/lib/content`. Their title, date and other details are written only in their own file.
 - **Forms** are validated on the server with a Zod schema (planned; there are no forms here yet). Never trust only the browser.
 - **Not in this project:** Tailwind, Redux, a database, a separate backend. Ask before you add any package.
 - **Secrets** and private details never go in the code. The repository is public.
@@ -94,6 +95,8 @@ The site must look the same on every page, so use the shared parts:
 | Slider arrows and lines | `SliderControls` |
 | Numbered steps or questions that open and close | `Accordion` (the homepage FAQ and the job list have their own) |
 | Illustrated people | `People` |
+| The drawings of the Odoo services | `OdooScenes` |
+| Links in an MDX file; a list of links that opens on small screens | `ContentLink`; `FoldBox` |
 | A video that opens over the page | `VideoDialog` with `PlayMark` |
 | A band with numbers | `Stats` (company numbers, or the page's own) |
 | The questions of an inner page | `Faq` |
@@ -108,7 +111,7 @@ When you change one of these, check every page that uses it.
 - Run animations inside `gsap.matchMedia()` with `media.motion`, so visitors who asked for less motion see a still page.
 - The content must be visible and readable without JavaScript. Never hide it in CSS and wait for an animation to show it.
 - Find elements by `data-motion`, never by class name. Parts of a drawing use `data-build` (see `build.ts`).
-- Use the ready-made parts first: `RevealSection` for entrances, `BuildOnScroll` for drawings, `presets.ts` for the site's timing. Always spread a preset (`{ ...FADE_UP }`), because GSAP changes the object it gets.
+- Use the ready-made parts first: `RevealSection` for entrances, `BuildOnScroll` for drawings (`BuildOnLoad` at the top of a page), `presets.ts` for the site's timing. Always spread a preset (`{ ...FADE_UP }`), because GSAP changes the object it gets.
 - Simple hover and fade effects are plain CSS.
 - Prefer animating `transform` and `opacity`. No large CSS blur filters; they made the homepage slow. Use gradients.
 - Nothing may jump or move the layout while it loads or scrolls. Give pictures and frames a fixed size.

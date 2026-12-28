@@ -18,6 +18,7 @@ The Vite homepage in Next.js (App Router) and TypeScript, with the same design a
 - `src/features/odoo-partner/` holds the Odoo Partner page.
 - `src/features/contact-us/` holds the Contact Us page.
 - `src/features/blog/` holds the look of an article. The articles themselves are in `content/posts/`.
+- `src/features/docs/` holds the look of a documentation page. The pages themselves are in `content/docs/`.
 - `src/shared/` holds what every page can use: header, footer, button, site settings, routes, animation helpers and design tokens.
 
 Imports go one way: `app` uses `features`, and `features` uses `shared`. Other code imports a feature only through its `index.ts`.
@@ -31,6 +32,13 @@ Imports go one way: `app` uses `features`, and `features` uses `shared`. Other c
 
 The table of contents, the reading time, the cards on the Odoo Partner page (the three newest from `odoo`) and the two articles at the end follow by themselves.
 
+## Adding a documentation page
+
+1. Add `content/docs/[slug].mdx`. It opens at `/docs/[slug]/`.
+2. Copy the header from another page there and fill it in. Pages with the same `category` are listed beside each other in their `order`; `scene` (a drawing beside the title) can be left out.
+3. Write the text in Markdown. Points written as `- **Title**, text` become a table of features, or a panel with check marks under a heading that starts with "Benefits". A numbered list becomes a path of steps. `## Get Started` becomes the closing box, where a paragraph that starts with a link to `/contact-us/` shows it as the button.
+4. If other pages link to it, add its address to `routes` and `builtRoutes` in `src/shared/config/routes.ts`. If its category has a page of its own, add that to `categoryPages` in `src/features/docs/data/content.ts`.
+
 ## Conventions
 
 - Components are Server Components unless they need the browser. An animated section keeps its content in `Section.tsx` and its GSAP code in `SectionMotion.tsx`.
@@ -39,7 +47,7 @@ The table of contents, the reading time, the cards on the Odoo Partner page (the
 - Each component has its own CSS Module. Colours, sizes, corners and shadows come from `src/shared/styles/tokens.css`.
 - Every section starts with `SectionIntro`; `base.css` already gives it the space above and below. `Button` brings its own arrow, and sliders use `SliderControls`.
 - Cards use `--radius-card` (or `--radius-small`) with `--shadow-card`, and `--lift` with `--shadow-raised` under the mouse.
-- The people in drawings come from `src/shared/components/ui/People`. `BuildOnScroll` builds a drawing with the scroll.
+- The people in drawings come from `src/shared/components/ui/People`. `BuildOnScroll` builds a drawing with the scroll, `BuildOnLoad` when the page opens.
 - Links come from `src/shared/config/routes.ts`. Pages that are not built yet open on the live site. When you build one, add it to `builtRoutes`.
 
 ## Before WordPress is switched off

@@ -1,19 +1,19 @@
-import { ChevronDown } from 'lucide-react'
 import { Button } from '@/shared/components/ui/Button'
+import { ContentLink } from '@/shared/components/ui/ContentLink'
+import { FoldBox } from '@/shared/components/ui/FoldBox'
 import { pageHref, routes } from '@/shared/config/routes'
 import { cx } from '@/shared/lib/cx'
-import type { Post } from '@/shared/lib/content'
+import { readSections, type Post } from '@/shared/lib/content'
 import { contact, contentsTitle } from '../../data/content'
-import { readArticle } from '../../readArticle'
 import { Contents } from '../Contents'
 import styles from './Article.module.css'
-import { ArticleLink, ArticleList } from './elements'
+import { ArticleList } from './elements'
 import { Sections } from './Sections'
 
 /** The text of the article, with its table of contents beside it, or above it on small screens. */
 export function Article({ post: { Content } }: { post: Post }) {
   // Called, not rendered, so the headings can be read from the result
-  const { intro, sections } = readArticle(Content({ components: { a: ArticleLink, ul: ArticleList } }))
+  const { intro, sections } = readSections(Content({ components: { a: ContentLink, ul: ArticleList } }))
   // The questions open and close, so only their heading is in the table of contents
   const faq = sections.findIndex(({ text, level }) => level === 2 && text.startsWith('FAQ'))
   const headings = sections
@@ -23,15 +23,9 @@ export function Article({ post: { Content } }: { post: Post }) {
   return (
     <section className={styles.section} aria-label="Article">
       <div className={cx('wrap', styles.grid)}>
-        <details className={styles.smallContents}>
-          <summary>
-            {contentsTitle}
-            <ChevronDown size={20} strokeWidth={2} aria-hidden="true" />
-          </summary>
-          <nav aria-label={contentsTitle}>
-            <Contents headings={headings} />
-          </nav>
-        </details>
+        <FoldBox className={styles.smallContents} title={contentsTitle}>
+          <Contents headings={headings} />
+        </FoldBox>
 
         <article className={styles.text}>
           {intro}

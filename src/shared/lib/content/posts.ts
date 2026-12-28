@@ -3,6 +3,7 @@ import path from 'node:path'
 import type { MDXContent } from 'mdx/types'
 import { z } from 'zod'
 import type { NewsItem } from '@/shared/components/sections/News'
+import { formatDate } from './formatDate'
 
 /** What the header of every file in content/posts/ must hold. A mistake there stops the build. */
 const detailsSchema = z.strictObject({
@@ -45,7 +46,7 @@ async function loadPost(section: string, slug: string): Promise<Post> {
     section,
     slug,
     href: `/${section}/${slug}/`,
-    dateLabel: new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(details.date)),
+    dateLabel: formatDate(details.date),
     minutes: Math.max(1, Math.ceil(words / WORDS_PER_MINUTE)),
     Content: file.default,
   }

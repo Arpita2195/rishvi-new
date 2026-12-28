@@ -1,0 +1,39 @@
+.box {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-small);
+  background: var(--light);
+}
+
+.box summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 54px;
+  padding: 0 18px;
+  border-radius: inherit;
+  font: 700 1.05rem/1.3 Sora, sans-serif;
+  list-style: none;
+  cursor: pointer;
+}
+
+.box summary::-webkit-details-marker {
+  display: none;
+}
+
+.box summary:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.box summary svg {
+  color: var(--violet);
+  transition: rotate 0.3s ease;
+}
+
+.box[open] summary svg {
+  rotate: 180deg;
+}
+
+.box nav {
+  padding: 0 18px 16px;
+}

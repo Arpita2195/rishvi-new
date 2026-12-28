@@ -1,4 +1,4 @@
-import type { ArticleSection } from '../../blog.types'
+import type { ContentSection } from '@/shared/lib/content'
 import { Questions } from '../Questions'
 import styles from './Article.module.css'
 
@@ -19,7 +19,7 @@ function HeadingText({ text }: { text: string }) {
 }
 
 interface SectionsProps {
-  sections: readonly ArticleSection[]
+  sections: readonly ContentSection[]
   /** Position of the heading above the questions, or -1. Everything after it is a question. */
   faq: number
 }

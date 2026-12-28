@@ -1,0 +1,91 @@
+.path {
+  --number: 42px;
+  position: relative;
+}
+
+.steps {
+  list-style: none;
+  position: relative;
+}
+
+.steps > li {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--number) minmax(0, 1fr);
+  gap: 20px;
+  padding-bottom: 20px;
+}
+
+.steps > li:last-child {
+  background: #fff;
+  padding-bottom: 0;
+}
+
+/* The last step is white and hides the line below its number */
+.track {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--number) / 2 - 1.5px);
+  width: 3px;
+  border-radius: 3px;
+  background: var(--violet-soft);
+}
+
+.line {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(var(--blue), var(--violet));
+}
+
+.number {
+  display: grid;
+  place-items: center;
+  width: var(--number);
+  height: var(--number);
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--blue-dark), var(--violet));
+  box-shadow: 0 0 0 5px #fff;
+  color: #fff;
+  font: 700 1.05rem/1 Sora, sans-serif;
+}
+
+.steps > li[data-waiting] .number {
+  background: var(--violet-soft);
+  color: var(--violet-dark);
+}
+
+.words {
+  padding-top: 7px;
+}
+
+.title {
+  color: var(--navy);
+  font-size: 1.12rem;
+  line-height: 1.4;
+  margin-bottom: 2px;
+}
+
+@media (min-width: 1100px) {
+  .words:has(> .title) {
+    display: grid;
+    grid-template-columns: 300px minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .title {
+    margin-bottom: 0;
+  }
+}
+
+/* One point under a step reads as a sentence, several as a list */
+.words ul {
+  padding-left: 20px;
+  gap: 2px;
+}
+
+.words ul:has(> :only-child) {
+  list-style: none;
+  padding-left: 0;
+}

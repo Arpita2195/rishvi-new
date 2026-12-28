@@ -1,5 +1,17 @@
-import { Children, Fragment, isValidElement, type ReactNode } from 'react'
-import type { ArticleSection, Block } from './blog.types'
+import { Children, Fragment, isValidElement, type ReactElement, type ReactNode } from 'react'
+
+export interface Heading {
+  id: string
+  text: string
+  level: 2 | 3
+}
+
+export type Block = ReactElement<{ children?: ReactNode }>
+
+/** A heading with everything up to the next one. */
+export interface ContentSection extends Heading {
+  blocks: Block[]
+}
 
 /** The plain words inside an element. */
 export function textOf(node: ReactNode): string {
@@ -15,12 +27,12 @@ function slugify(text: string): string {
     .replace(/^-|-$/g, '')
 }
 
-/** Splits the article at its headings (## and ### in the file). */
-export function readArticle(content: ReactNode): { intro: Block[]; sections: ArticleSection[] } {
+/** Splits the text of an MDX file at its headings (## and ### in the file). */
+export function readSections(content: ReactNode): { intro: Block[]; sections: ContentSection[] } {
   // MDX puts everything in one fragment
   const root = isValidElement<{ children?: ReactNode }>(content) && content.type === Fragment ? content.props.children : content
   const intro: Block[] = []
-  const sections: ArticleSection[] = []
+  const sections: ContentSection[] = []
 
   for (const block of Children.toArray(root)) {
     // Line breaks between the blocks

@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { Fragment, type ReactNode } from 'react'
 import { FlowLines } from '@/shared/components/ui/FlowLines'
 import { Photo } from '@/shared/components/ui/Photo'
 import { routes } from '@/shared/config/routes'
@@ -14,14 +14,18 @@ interface BannerProps {
   label?: string
   picture?: string
   children?: ReactNode
+  /** A drawing beside the title, in place of a picture. */
+  drawing?: ReactNode
+  /** The places between Home and this page. */
+  trail?: readonly { label: string; href?: string }[]
 }
 
 /** The coloured band with the page title at the top of every page except the homepage. */
-export function Banner({ title, heading, label, picture, children }: BannerProps) {
+export function Banner({ title, heading, label, picture, children, drawing, trail = [] }: BannerProps) {
   return (
     <section className={styles.section} aria-labelledby="page-heading">
       <FlowLines className={styles.waves} />
-      <div className={cx('wrap', picture && styles.split)}>
+      <div className={cx('wrap', Boolean(picture || drawing) && styles.split)}>
         <div className={styles.copy}>
           {label && <span className={cx('pill', styles.label)}>{label}</span>}
           <h1 id="page-heading" className={cx(styles.heading, heading && styles.long)}>
@@ -29,12 +33,19 @@ export function Banner({ title, heading, label, picture, children }: BannerProps
           </h1>
           {children}
           <nav className={styles.breadcrumb} aria-label="Breadcrumb">
-            <a href={routes.home}>Home</a> || <span aria-current={picture ? undefined : 'page'}>{title}</span>
+            <a href={routes.home}>Home</a> ||{' '}
+            {trail.map(({ label, href }) => (
+              <Fragment key={label}>
+                {href ? <a href={href}>{label}</a> : label} ||{' '}
+              </Fragment>
+            ))}
+            <span aria-current={picture ? undefined : 'page'}>{title}</span>
           </nav>
         </div>
         {picture && (
           <Photo src={picture} alt="" width={1200} height={675} loading="eager" imgClassName={styles.picture} />
         )}
+        {drawing}
       </div>
     </section>
   )

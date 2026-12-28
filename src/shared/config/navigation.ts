@@ -155,7 +155,7 @@ export const headerMenu: NavItem[] = [
     href: routes.uaeEInvoicing,
     children: [
       { label: 'UAE E-Invoicing', href: routes.uaeEInvoicing },
-      { label: 'UK E-Invoicing', href: 'https://ukeinvoice.co.uk/' },
+      { label: 'UK E-Invoicing', href: routes.ukEInvoicing },
     ],
   },
 ]

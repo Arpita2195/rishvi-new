@@ -6,6 +6,12 @@
   color: #fff;
 }
 
+/* The space above is for the Cta panel, which hangs over the footer.
+   Not #cta-heading: CSS Modules would rename it */
+main:not(:has([id='cta-heading'])) ~ .footer {
+  padding-top: var(--section-space);
+}
+
 .main {
   display: grid;
   grid-template-columns: 1.15fr 0.9fr 1.05fr 1fr 0.9fr;
@@ -23,7 +29,7 @@
 
 .tagline {
   color: rgba(255, 255, 255, 0.92);
-  font-size: 0.94rem;
+  font-size: var(--text-small);
   line-height: 1.65;
   max-width: 24ch;
   margin-bottom: 22px;
@@ -75,7 +81,7 @@
   display: inline-block;
   padding-block: 4px;
   color: rgba(255, 255, 255, 0.92);
-  font-size: 0.95rem;
+  font-size: var(--text-small);
   transition:
     color 0.2s ease,
     opacity 0.2s ease;
@@ -95,7 +101,7 @@
   padding-block: 4px;
   gap: 12px;
   color: rgba(255, 255, 255, 0.94);
-  font-size: 0.95rem;
+  font-size: var(--text-small);
   overflow-wrap: anywhere;
   transition: opacity 0.2s ease;
 }
@@ -148,7 +154,7 @@
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 14px 24px;
-  font-size: 0.9rem;
+  font-size: var(--text-small);
   color: rgba(255, 255, 255, 0.92);
 }
 

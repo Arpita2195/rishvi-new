@@ -12,7 +12,7 @@ import { onScreenCards, onScreenHub } from './data/onScreen'
 export function OnScreenPage() {
   return (
     <>
-      <Banner title="On Screen Automation" parents={[{ label: 'Linnworks', href: routes.linnworks }]} />
+      <Banner title="On Screen Automation" trail={[{ label: 'Linnworks', href: routes.linnworks }]} />
       <CategoryHero content={onScreenHub.intro} drawing={<ScreenScene />} />
       <CardGrid content={onScreenHub.apps} cards={onScreenCards} icon="frame" />
       <ScriptsAbout about={onScreenHub.about} strengths={onScreenHub.strengths} />

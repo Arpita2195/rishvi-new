@@ -1,0 +1,147 @@
+/* Two wide cards, then three narrow ones */
+.grid {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.card {
+  position: relative;
+  grid-column: span 2;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: #fff;
+  box-shadow: var(--shadow-card);
+  transition: var(--lift-transition);
+}
+
+.card:nth-child(-n + 2) {
+  grid-column: span 3;
+  grid-template-rows: none;
+  grid-template-columns: 52% minmax(0, 1fr);
+}
+
+.scene {
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  background: linear-gradient(120deg, #e4effd, var(--violet-soft));
+}
+
+.card:nth-child(even) .scene {
+  background: linear-gradient(120deg, var(--violet-soft), #e4effd);
+}
+
+.scene svg {
+  height: 216px;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 20px 24px 22px;
+}
+
+.card:nth-child(-n + 2) .body {
+  justify-content: center;
+  padding: 24px 28px;
+}
+
+.title {
+  color: var(--navy);
+  font-size: var(--title-small);
+  margin-bottom: 10px;
+}
+
+.text {
+  margin-bottom: 14px;
+  color: var(--text);
+  font-size: var(--text-card);
+  line-height: var(--text-card-line);
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--violet);
+  font-weight: 600;
+}
+
+.card:nth-child(n + 3) .link {
+  margin-top: auto;
+}
+
+.link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-card);
+}
+
+.link:focus-visible {
+  outline: none;
+}
+
+.link:focus-visible::after {
+  outline: var(--focus-ring);
+  outline-offset: -3px;
+}
+
+.arrow {
+  transition: translate 0.3s ease;
+}
+
+@media (hover: hover) {
+  .card:hover {
+    translate: var(--lift);
+    border-color: var(--violet-tint);
+    box-shadow: var(--shadow-raised);
+  }
+
+  .card:hover .arrow {
+    translate: 4px 0;
+  }
+}
+
+@media (max-width: 960px) {
+  .card,
+  .card:nth-child(-n + 2) {
+    grid-column: 1 / -1;
+    grid-template-rows: none;
+    grid-template-columns: 44% minmax(0, 1fr);
+  }
+
+  .card .body {
+    justify-content: center;
+  }
+
+  .card:nth-child(n + 3) .link {
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .grid {
+    gap: 16px;
+  }
+
+  .card,
+  .card:nth-child(-n + 2) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .card .body,
+  .card:nth-child(-n + 2) .body {
+    padding: 18px 20px 20px;
+  }
+
+  .scene svg {
+    height: 190px;
+  }
+}

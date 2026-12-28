@@ -1,0 +1,85 @@
+/* Two wide tiles, three narrow ones, two wide ones */
+.mosaic {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.tile {
+  grid-column: span 3;
+  display: grid;
+  align-content: start;
+  gap: 16px;
+  padding: 22px 28px 26px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: linear-gradient(180deg, #e4effd, #fff 58%);
+  box-shadow: var(--shadow-card);
+}
+
+.tile:nth-child(even) {
+  background: linear-gradient(180deg, #eae2fc, #fff 58%);
+}
+
+/* Two, three and two in a row */
+@media (min-width: 961px) {
+  .mosaic:not(.six) .tile:nth-child(n + 3):nth-child(-n + 5) {
+    grid-column: span 2;
+  }
+}
+
+.scene {
+  width: min(100%, 410px);
+  margin-inline: auto;
+}
+
+.title {
+  color: var(--navy);
+  font-size: var(--title-small);
+  margin-bottom: 10px;
+}
+
+.copy p {
+  color: var(--navy);
+  font-size: var(--text-card);
+  line-height: var(--text-card-line);
+}
+
+/* A wide and a narrow tile in turns */
+@media (min-width: 961px) {
+  .six .tile {
+    grid-column: span 2;
+  }
+
+  .six .tile:is(:nth-child(1), :nth-child(4), :nth-child(5)) {
+    grid-column: span 4;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    align-content: center;
+    align-items: center;
+    gap: 32px;
+    background: linear-gradient(100deg, #e4effd, #fff 72%);
+  }
+
+  .six .tile:nth-child(4) {
+    background: linear-gradient(100deg, #eae2fc, #fff 72%);
+  }
+}
+
+@media (max-width: 960px) {
+  .mosaic:not(.six) .tile:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 600px) {
+  .mosaic {
+    gap: 14px;
+  }
+
+  .tile:nth-child(n) {
+    grid-column: 1 / -1;
+    gap: 12px;
+    padding: 18px 20px 20px;
+  }
+}

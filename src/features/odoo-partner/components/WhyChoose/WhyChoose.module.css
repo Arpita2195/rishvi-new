@@ -1,0 +1,85 @@
+.section {
+  background: #fff;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(36px, 5vw, 76px);
+  align-items: center;
+}
+
+.scene {
+  width: min(100%, 600px);
+  margin-inline: auto;
+}
+
+.text {
+  margin-bottom: 8px;
+  color: var(--navy);
+  font-size: var(--text-body);
+  line-height: var(--text-body-line);
+  text-wrap: pretty;
+}
+
+.points {
+  display: grid;
+  gap: 11px;
+  margin-top: 16px;
+  list-style: none;
+}
+
+.point {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr);
+  gap: 14px;
+  color: var(--navy);
+  font-size: var(--text-card);
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.tick {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 10px;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--violet-soft);
+  color: #fff;
+  transition: color 0.25s ease;
+}
+
+/* Lit once the panel of this point is on the screen in the drawing */
+.tick::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(135deg, var(--blue), var(--violet));
+  transition: opacity 0.25s ease;
+}
+
+.point[data-waiting] .tick {
+  color: var(--violet);
+}
+
+.point[data-waiting] .tick::before {
+  opacity: 0;
+}
+
+@media (max-width: 960px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+
+  /* The heading comes before the drawing */
+  .scene {
+    order: 1;
+    width: min(100%, 520px);
+  }
+}

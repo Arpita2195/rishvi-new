@@ -1,0 +1,94 @@
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 480px) minmax(0, 1fr);
+  gap: 28px;
+}
+
+.scene {
+  align-self: center;
+}
+
+.points {
+  list-style: none;
+  display: grid;
+  grid-auto-rows: 1fr;
+  gap: 8px;
+}
+
+.points li {
+  position: relative;
+  padding: 12px 14px 12px 34px;
+  border-radius: var(--radius-small);
+  transition: background-color 0.25s ease;
+}
+
+/* The mark lights up with its part of the drawing */
+.points li::before {
+  content: '';
+  position: absolute;
+  top: 19px;
+  left: 12px;
+  width: 11px;
+  height: 11px;
+  border-radius: 4px;
+  background: linear-gradient(135deg, var(--blue-dark), var(--violet));
+}
+
+.points li[data-waiting]::before {
+  background: var(--violet-tint);
+}
+
+.points li[data-on] {
+  background: var(--violet-soft);
+}
+
+.title {
+  text-wrap: balance;
+  color: var(--navy);
+  line-height: 1.35;
+  margin-bottom: 6px;
+}
+
+.points p {
+  color: var(--text);
+  font-size: var(--text-card);
+  line-height: var(--text-card-line);
+}
+
+@media (max-width: 1100px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+
+  .scene {
+    order: -1;
+    grid-column: 1 / -1;
+    width: min(100%, 480px);
+    margin-inline: auto;
+  }
+}
+
+@media (max-width: 600px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .points {
+    grid-auto-rows: auto;
+  }
+
+  .scene {
+    margin-bottom: 14px;
+  }
+
+  .points li {
+    padding: 9px 0 9px 26px;
+  }
+
+  .points li::before {
+    top: 16px;
+    left: 2px;
+  }
+}

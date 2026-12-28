@@ -1,0 +1,171 @@
+.text,
+.text p {
+  color: var(--navy);
+  font-size: var(--text-card);
+  line-height: var(--text-card-line);
+}
+
+.text a:not([class]) {
+  color: var(--violet);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.text a:not([class]):hover {
+  color: var(--violet-dark);
+}
+
+.intro {
+  display: grid;
+  gap: 14px;
+}
+
+.text .intro p {
+  font-size: var(--text-body);
+  line-height: var(--text-body-line);
+}
+
+.part {
+  margin-top: 40px;
+}
+
+.text h2 {
+  font-size: clamp(1.5rem, 2.2vw, 1.9rem);
+  line-height: 1.25;
+  margin-bottom: 20px;
+}
+
+.text .title {
+  color: var(--navy);
+  font-size: var(--title-small);
+  line-height: 1.35;
+  margin-bottom: 4px;
+}
+
+/* The comma of the sentence is for screen readers; the line break replaces it for the eye */
+.mark {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.plain {
+  list-style: disc;
+  display: grid;
+  gap: 8px;
+  padding-left: 22px;
+}
+
+.plain li::marker {
+  color: var(--violet);
+}
+
+/* One frame; the lines between the fields are the gaps */
+.features {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--line);
+  box-shadow: var(--shadow-card);
+}
+
+.features li {
+  position: relative;
+  padding: 20px 26px 22px;
+  background: #fff;
+  transition: background-color 0.25s ease;
+}
+
+.features li:last-child:nth-child(odd),
+.benefits li:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+@media (hover: hover) {
+  .features li:hover {
+    background: #fbfaff;
+  }
+}
+
+.benefits {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px 36px;
+  padding: 28px 30px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: linear-gradient(120deg, #eef5fe, #f1ecfd);
+}
+
+.benefits li {
+  display: flex;
+  gap: 14px;
+}
+
+.tick {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--blue-dark), var(--violet));
+  color: #fff;
+}
+
+.closing {
+  margin-top: 40px;
+  padding: 28px 30px;
+  border-radius: var(--radius-card);
+  background: var(--navy);
+}
+
+.closing h2,
+.closing p {
+  color: #fff;
+}
+
+.text .closing h2 {
+  margin-bottom: 10px;
+}
+
+.action {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 18px;
+  margin-top: 18px;
+}
+
+@media (max-width: 700px) {
+  .part,
+  .closing {
+    margin-top: 34px;
+  }
+
+  .features,
+  .benefits {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .features li {
+    padding: 16px 20px 18px;
+  }
+
+  .benefits,
+  .closing {
+    padding: 24px 20px;
+  }
+
+  .benefits {
+    gap: 18px;
+  }
+}

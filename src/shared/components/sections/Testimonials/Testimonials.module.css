@@ -1,0 +1,203 @@
+.testimonialsSection {
+  position: relative;
+  background: #fff;
+  overflow: hidden;
+}
+
+.testimonialsStage {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  padding: 12px 0 18px;
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 48px), transparent);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 48px), transparent);
+  touch-action: pan-y;
+  cursor: grab;
+  outline: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.testimonialsStage.isDragging,
+.testimonialsStage:active {
+  cursor: grabbing;
+}
+
+.testimonialsStage:focus-visible .testimonialSlot.isActive .testimonialCard {
+  outline: var(--focus-ring);
+  outline-offset: 4px;
+}
+
+.testimonialsDeck {
+  position: relative;
+  width: 100%;
+  height: 430px;
+  perspective: 1400px;
+  transform-style: preserve-3d;
+}
+
+.testimonialSlot {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  margin-left: -195px;
+  width: 390px;
+  transform-origin: center center;
+}
+
+.testimonialCard {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 335px;
+  padding: 26px 26px 22px;
+  border-radius: var(--radius-card);
+  background: var(--card-gradient);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-card);
+  cursor: pointer;
+  user-select: none;
+  transition: var(--lift-transition);
+}
+
+.testimonialSlot.isActive .testimonialCard {
+  cursor: grab;
+  box-shadow: var(--shadow-raised);
+}
+
+.testimonialsStage.isDragging .testimonialSlot.isActive .testimonialCard {
+  cursor: grabbing;
+}
+
+.testimonialsStage:not(.isDragging) .testimonialSlot:hover .testimonialCard {
+  translate: var(--lift);
+  box-shadow: var(--shadow-raised);
+}
+
+.testimonialCardTop {
+  display: flex;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.testimonialQuoteIcon {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-icon);
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.82);
+  color: var(--violet);
+  box-shadow: 0 6px 14px -6px rgba(107, 63, 214, 0.22);
+}
+
+.testimonialText {
+  color: var(--navy);
+  font-size: var(--text-card);
+  line-height: var(--text-card-line);
+  white-space: pre-line;
+  margin-bottom: 18px;
+}
+
+.testimonialAuthor {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid rgba(107, 63, 214, 0.14);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.testimonialAvatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--violet);
+  color: #fff;
+  font-family: Sora, sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.testimonialName {
+  font-family: Sora, sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+@media (max-width: 960px) {
+  .testimonialsDeck {
+    height: 445px;
+  }
+  .testimonialSlot {
+    width: 340px;
+    margin-left: -170px;
+  }
+  .testimonialCard {
+    min-height: 325px;
+    padding: 24px 22px 20px;
+  }
+}
+
+@media (max-width: 640px) {
+  .testimonialsDeck {
+    height: 420px;
+  }
+  .testimonialSlot {
+    width: min(320px, calc(100vw - 48px));
+    margin-left: calc(min(320px, calc(100vw - 48px)) / -2);
+  }
+  .testimonialCard {
+    min-height: 315px;
+    padding: 22px 18px 18px;
+  }
+  .testimonialText {
+    font-size: var(--text-small);
+    line-height: var(--text-small-line);
+  }
+}
+
+
+/* Without JavaScript the cards cannot fan out: a row that scrolls sideways, without the buttons */
+@media (scripting: none) {
+  .testimonialsStage {
+    overflow-x: auto;
+    padding-bottom: 26px;
+    -webkit-mask-image: none;
+    mask-image: none;
+    touch-action: auto;
+    cursor: auto;
+    user-select: text;
+    -webkit-user-select: text;
+  }
+
+  .testimonialsStage + * {
+    display: none;
+  }
+
+  .testimonialsDeck {
+    display: flex;
+    gap: 20px;
+    width: max-content;
+    height: auto;
+    padding-inline: max(20px, calc((100vw - 1180px) / 2));
+    perspective: none;
+  }
+
+  .testimonialSlot {
+    position: static;
+    display: flex;
+    margin-left: 0;
+  }
+
+  .testimonialCard,
+  .testimonialSlot.isActive .testimonialCard {
+    box-shadow: var(--shadow-card);
+    cursor: auto;
+    user-select: text;
+  }
+}

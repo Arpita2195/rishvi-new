@@ -14,7 +14,12 @@ The Vite homepage in Next.js (App Router) and TypeScript, with the same design a
 - `src/features/about/` holds the About Us page in the same way. Its pictures are in `public/about-us/`.
 - `src/features/career/` holds the Career page. Edit the job openings in `data/jobs.ts`.
 - `src/features/linnworks-developer-services/` holds the Linnworks Developer Services page. Its drawings are SVG components next to their section.
-- `src/features/hire-developer/` holds the Hire Developer page. The people in its drawings come from `components/People`.
+- `src/features/hire-developer/` holds the Hire Developer page.
+- `src/features/odoo-partner/` holds the Odoo Partner page.
+- `src/features/contact-us/` holds the Contact Us page.
+- `src/features/blog/` holds the look of an article. The articles themselves are in `content/posts/`.
+- `src/features/docs/` holds the look of a documentation page. The pages themselves are in `content/docs/`.
+- `src/features/marketing-pages/` holds the service pages made from standard blocks: Website Development with its five platform pages, the Linnworks Efficiency Audit, and UAE E-Invoicing and UK E-Invoicing.
 - `src/features/linnworks/` holds the Macros page and the page of each macro (`/linnworks/<slug>/`). The macro pages' words and picture paths are in `data/pages.ts`; their pictures are in `public/linnworks/macros/`.
 - The Custom Scripts page and its 18 script pages are in the same feature: the words are in `data/customScripts.ts` and `data/scripts.ts`, the pictures in `public/linnworks/custom-scripts/`.
 - The Shipping Integration page and its 3 integration pages are there too: the words are in `data/shipping.ts`, the pictures in `public/linnworks/shipping-integrations/`.
@@ -24,6 +29,30 @@ The Vite homepage in Next.js (App Router) and TypeScript, with the same design a
 
 Imports go one way: `app` uses `features`, and `features` uses `shared`. Other code imports a feature only through its `index.ts`.
 
+## Adding an article
+
+1. Add `content/posts/[section]/[slug].mdx`. The folder and the file name become the address: `content/posts/odoo/my-article.mdx` opens at `/odoo/my-article/`.
+2. Copy the header (between the `---` lines) from another article and fill it in. The build stops when something is missing there.
+3. Write the text in Markdown: `##` for a section, `###` below it, `-` and `1.` for lists. Headings that start with `1.` or `Step 1:` get a number tile, `## Conclusion` and `## A practical example` a frame, and the `###` questions under `## FAQs` open and close. Points that all start with bold words (`- **Time:** text`) become the rows of a table, and numbered ones a path of steps. A part with a paragraph that is only a link becomes the dark closing box, with the link as its button. Links to our own pages and articles are written as `/contact-us/`.
+4. `<CornerModel name="uae" />` shows the drawn 5-corner model (its words are in `src/shared/components/ui/CornerModel/models.ts`), and `<Video id="…" title="…" />` a YouTube video that loads after a click.
+5. Add the picture in `public/posts/[section]/`, 1200 by 675 pixels, as `.webp` and `.jpg`.
+
+The table of contents, the reading time, the cards on the homepage (the three newest of all) and on the Odoo Partner page (the three newest from `odoo`), and the two articles at the end (the same folder first) follow by themselves. Links to an article open it in this app as soon as its file exists.
+
+## Adding a documentation page
+
+1. Add `content/docs/[slug].mdx`. It opens at `/docs/[slug]/`.
+2. Copy the header from another page there and fill it in. Pages with the same `category` are listed beside each other in their `order`; `scene` (a drawing beside the title) can be left out.
+3. Write the text in Markdown. Points written as `- **Title**, text` become a table of features, or a panel with check marks under a heading that starts with "Benefits". A numbered list becomes a path of steps. `## Get Started` becomes the closing box, where a paragraph that starts with a link to `/contact-us/` shows it as the button.
+4. If other pages link to it, add its address to `routes` and `builtRoutes` in `src/shared/config/routes.ts`. If its category has a page of its own, add that to `categoryPages` in `src/features/docs/data/content.ts`.
+
+## Adding a service page
+
+1. Add `src/features/marketing-pages/data/[page].ts`: address, title, description and the blocks in page order. The block types are in `marketing-pages.types.ts`. Words between `**` and `**` are shown in bold. `[words](/about-us/)` is a link.
+2. Add the page to the list in `src/features/marketing-pages/registry.ts`. It opens at `/[page]/`.
+3. If it needs a drawing of its own, add it to `drawings/` and to the list in `drawings/index.ts`. The helpers for scenes with depth are in `drawings/iso.tsx`.
+4. Add its address to `routes` and `builtRoutes` in `src/shared/config/routes.ts`.
+
 ## Conventions
 
 - Components are Server Components unless they need the browser. An animated section keeps its content in `Section.tsx` and its GSAP code in `SectionMotion.tsx`.
@@ -32,10 +61,15 @@ Imports go one way: `app` uses `features`, and `features` uses `shared`. Other c
 - Each component has its own CSS Module. Colours, sizes, corners and shadows come from `src/shared/styles/tokens.css`.
 - Every section starts with `SectionIntro`; `base.css` already gives it the space above and below. `Button` brings its own arrow, and sliders use `SliderControls`.
 - Cards use `--radius-card` (or `--radius-small`) with `--shadow-card`, and `--lift` with `--shadow-raised` under the mouse.
+- The people in drawings come from `src/shared/components/ui/People`. `BuildOnScroll` builds a drawing with the scroll, `BuildOnLoad` when the page opens.
 - Links come from `src/shared/config/routes.ts`. Pages that are not built yet open on the live site. When you build one, add it to `builtRoutes`.
+
+## UK E-Invoicing
+
+The text of `/uk-e-invoicing/` comes from the separate website ukeinvoice.co.uk. While both are online, `canonical` in `src/features/marketing-pages/data/uk-e-invoicing.ts` names that website as the original for search engines, and its three article cards open there. Before that website is switched off, remove `canonical` and bring the articles over.
 
 ## Before WordPress is switched off
 
-The Career page's Send Message button opens the application form on rishvi.co.uk (`applicationFormUrl` in `src/shared/config/routes.ts`). Give applications a new way in first, or that link will point back to its own page.
+The Career page's Send Message button opens the application form on rishvi.co.uk (`applicationFormUrl` in `src/shared/config/routes.ts`). The Contact Us page does the same for messages (`contactFormUrl`), and the Linnworks Efficiency Audit page for its request (`auditFormUrl`). Give all three a new way in first, or those links will point back to their own pages.
 
 Three client logos in `src/features/home/data/clients.ts` still load from rishvi.co.uk: `OrangeLogo_y.svg`, `amrita-logo.svg` and `logo-1.svg`. Copy them to `public/uploads` and update the paths.

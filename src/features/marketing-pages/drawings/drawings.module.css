@@ -1,0 +1,400 @@
+.drawing {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* The colours of the three visible sides of a block */
+.toneViolet { --box-top: #8a63e6; --box-left: var(--violet); --box-right: var(--violet-dark); }
+.toneBlue { --box-top: #6fadf0; --box-left: var(--blue); --box-right: var(--blue-dark); }
+.toneWhite { --box-top: #fff; --box-left: #f4f1fd; --box-right: #dcd5f3; }
+.toneNavy { --box-top: #4a4d76; --box-left: #2c2f52; --box-right: var(--navy); }
+.toneViolet2 { --box-top: #d3c6f6; --box-left: var(--violet-tint); --box-right: #9f88df; }
+.toneBlue2 { --box-top: #c9e0fb; --box-left: var(--blue-tint); --box-right: #7fb0e8; }
+.toneFloor { --box-top: #f3effd; --box-left: #ddd3f7; --box-right: #cbbdf0; }
+
+.slope { fill: var(--box-top); }
+.hem { fill: var(--box-left); }
+.awningEnd { fill: #cbbdf0; }
+
+.shadow { fill: rgba(32, 34, 61, 0.07); }
+.white { fill: #fff; }
+.dot { fill: #9a9dc4; }
+.navy { fill: var(--navy); }
+.violet { fill: var(--violet); }
+.violetDark { fill: var(--violet-dark); }
+.violetTint { fill: var(--violet-tint); }
+.violetSoft { fill: var(--violet-soft); }
+.blue { fill: var(--blue); }
+.blueDark { fill: var(--blue-dark); }
+.blueTint { fill: var(--blue-tint); }
+.blueSoft { fill: #e4effd; }
+.glass { fill: #cfe3fb; }
+.light { fill: var(--light); }
+
+.line,
+.lineSoft,
+.lineBlue {
+  fill: none;
+  stroke: var(--violet);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1 2;
+}
+
+.lineBlue { stroke: var(--blue); }
+
+.lineSoft {
+  stroke: var(--violet-tint);
+  stroke-width: 2;
+}
+
+.outline {
+  fill: none;
+  stroke: var(--violet-tint);
+  stroke-width: 1.8;
+}
+
+.mark {
+  fill: var(--violet);
+  stroke: #fff;
+  stroke-width: 3;
+}
+
+.warning {
+  fill: #d9526d;
+  stroke: #fff;
+  stroke-width: 3;
+}
+
+.warningSign {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 3.4;
+  stroke-linecap: round;
+}
+
+.markTick {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 3.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Flat drawings */
+.backdrop { fill: var(--violet-soft); }
+
+.paper {
+  fill: #fff;
+  stroke: var(--line);
+  filter: drop-shadow(0 8px 12px rgba(32, 34, 61, 0.1));
+}
+
+.frame { fill: var(--navy); }
+
+.icon { color: var(--violet); }
+.iconBlue { color: var(--blue-dark); }
+.iconLight { color: #fff; }
+
+.curve {
+  fill: none;
+  stroke: var(--violet);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-dasharray: 1 2;
+}
+
+.area {
+  fill: transparent;
+  stroke: transparent;
+  stroke-width: 3;
+  transition: stroke 0.25s ease;
+}
+
+[data-point][data-on] > .area {
+  stroke: var(--violet);
+}
+
+.desk { fill: #a894e6; }
+.deskEdge { fill: #8e78dc; }
+.sleeve {
+  fill: none;
+  stroke-width: 20;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.outlineFill {
+  fill: rgba(255, 255, 255, 0.55);
+  stroke: #fff;
+  stroke-width: 1.5;
+}
+
+.tickLine,
+.curveLight {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.bagHandle {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.pointer {
+  color: #fff;
+  fill: var(--navy);
+}
+
+.track {
+  fill: none;
+  stroke: var(--violet-soft);
+  stroke-width: 3.5;
+}
+
+.shield {
+  fill: var(--violet);
+}
+
+.alert {
+  fill: none;
+  stroke: #a5aac6;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 3 7;
+}
+
+.iconMuted {
+  color: #8d93b3;
+}
+
+.awningWhite {
+  fill: #fff;
+  stroke: var(--violet-soft);
+}
+
+.slot {
+  fill: var(--violet-soft);
+  stroke: var(--violet-tint);
+  stroke-width: 2;
+  stroke-dasharray: 5 5;
+}
+
+.ground { fill: rgba(32, 34, 61, 0.09); }
+
+.glow { fill: rgba(255, 255, 255, 0.1); }
+
+/* The store with its six parts */
+.part {
+  transition: opacity 0.25s ease;
+}
+
+/* While one part is pointed at, the others step back */
+.map:has([data-on]) .part:not([data-on]) {
+  opacity: 0.35;
+}
+
+.connection {
+  fill: none;
+  stroke: var(--navy);
+  stroke-width: 3;
+}
+
+.paperLine {
+  fill: none;
+  stroke: var(--violet);
+  stroke-width: 2.4;
+  stroke-linejoin: round;
+}
+
+.plotLine {
+  fill: none;
+  stroke: var(--violet);
+  stroke-width: 2;
+  stroke-dasharray: 6 5;
+}
+
+.pole {
+  fill: none;
+  stroke: #8e93bd;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.lens {
+  fill: rgba(207, 227, 251, 0.75);
+  stroke: var(--navy);
+  stroke-width: 5;
+}
+
+.swatch {
+  fill: none;
+  stroke: var(--violet-tint);
+  stroke-width: 2;
+}
+
+.faded { opacity: 0.5; }
+
+.route {
+  fill: none;
+  stroke: var(--violet-tint);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 2 8;
+}
+
+.shieldEdge {
+  fill: var(--violet);
+  stroke: #fff;
+  stroke-width: 5;
+  stroke-linejoin: round;
+}
+
+.markTickLarge {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1 2;
+}
+
+.markTickSmall {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.handle {
+  fill: none;
+  stroke: var(--navy);
+  stroke-width: 8;
+  stroke-linecap: round;
+}
+
+.planLine {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2.2;
+  stroke-linejoin: round;
+}
+
+.pencil {
+  fill: none;
+  stroke: var(--violet);
+  stroke-width: 9;
+}
+
+.halo { fill: rgba(255, 255, 255, 0.55); }
+
+.curveBlue {
+  fill: none;
+  stroke: var(--blue);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-dasharray: 1 2;
+}
+
+.chosen {
+  fill: none;
+  stroke: var(--violet);
+  stroke-width: 3;
+}
+
+.gauge,
+.gaugeOn {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 20;
+  stroke-linecap: round;
+}
+
+.gaugeOn {
+  stroke: var(--violet);
+  stroke-dasharray: 0.72 2;
+}
+
+/* The systems of the UAE E-Invoicing page */
+.ring {
+  fill: #fff;
+  stroke: var(--violet);
+  stroke-width: 5;
+  filter: drop-shadow(0 8px 14px rgba(32, 34, 61, 0.14));
+}
+
+.ringLine {
+  fill: none;
+  stroke: var(--blue);
+  stroke-width: 1.8;
+}
+
+.dashes {
+  fill: none;
+  stroke: #9279da;
+  stroke-width: 2.4;
+  stroke-dasharray: 7 7;
+}
+
+.circuit {
+  fill: none;
+  stroke: var(--violet-tint);
+  stroke-width: 3;
+}
+
+.words {
+  fill: var(--navy);
+  font: 700 16.5px Manrope, sans-serif;
+}
+
+.money {
+  fill: var(--violet);
+  font: 700 21px Sora, sans-serif;
+}
+
+.chip {
+  fill: #fff;
+  font: 700 17px Sora, sans-serif;
+}
+
+.tallOnly { display: none; }
+
+@media (max-width: 600px) {
+  .wideOnly { display: none; }
+  .tallOnly { display: block; }
+  .tallOnly .words { font-size: 14.4px; }
+}
+
+/* The arcs in the banner of the UK E-Invoicing page */
+.cut { overflow: hidden; }
+
+.orbit {
+  fill: none;
+  stroke: #7d6bb8;
+  stroke-width: 2;
+  stroke-dasharray: 9 7;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .glide { animation: glide 11s ease-in-out infinite alternate; }
+  .glide .upright { animation: glide-back 11s ease-in-out infinite alternate; }
+  .glideBack { animation: glide-back 11s ease-in-out infinite alternate; }
+  .glideBack .upright { animation: glide 11s ease-in-out infinite alternate; }
+}
+
+@keyframes glide {
+  to { transform: rotate(5deg); }
+}
+
+@keyframes glide-back {
+  to { transform: rotate(-5deg); }
+}

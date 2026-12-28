@@ -13,7 +13,7 @@ export function HyperLookPage() {
 
   return (
     <>
-      <Banner title={hyperLook.name} parents={[{ label: 'Linnworks', href: routes.linnworks }]} />
+      <Banner title={hyperLook.name} trail={[{ label: 'Linnworks', href: routes.linnworks }]} />
       <GuideIntro kicker={intro.kicker} heading={intro.heading} intro={intro.paragraphs} images={intro.images} />
       <FeatureCards id="why-heading" {...whyUs} icons />
       <ScreenGallery kicker={screens.kicker} heading={screens.heading} screens={screens.items} />

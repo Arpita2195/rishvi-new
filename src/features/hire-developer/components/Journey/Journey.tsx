@@ -1,5 +1,6 @@
 import { RevealSection } from '@/shared/components/ui/RevealSection'
 import { SectionIntro } from '@/shared/components/ui/SectionIntro'
+import { keepWhole } from '@/shared/lib/keepWhole'
 import { journey, steps } from '../../data/content'
 import { Folder } from './Folder'
 import styles from './Journey.module.css'
@@ -52,8 +53,8 @@ export function Journey() {
                     <Station />
                   </div>
                   <div className={styles.copy}>
-                    <h3 className={styles.title}>{title}</h3>
-                    <p className={styles.text}>{text}</p>
+                    <h3 className={styles.title}>{keepWhole(title)}</h3>
+                    <p className={styles.text}>{keepWhole(text)}</p>
                   </div>
                 </li>
               )

@@ -25,7 +25,7 @@ function AiPage({ page, facts, children }: FrameProps) {
 
   return (
     <>
-      <Banner title={page.name} parents={[{ label: 'Linnworks', href: routes.linnworks }]} />
+      <Banner title={page.name} trail={[{ label: 'Linnworks', href: routes.linnworks }]} />
       <GuideIntro
         kicker={intro.kicker}
         heading={intro.heading}

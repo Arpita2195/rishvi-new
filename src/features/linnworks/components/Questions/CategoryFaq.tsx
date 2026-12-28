@@ -20,7 +20,11 @@ export function CategoryFaq({ content, questions, prefix = 'Rishvi Ltd: ', tinte
         <QuestionsMotion>
           <Questions
             className={styles.list}
-            items={questions.map(({ title, text }) => ({ title, content: <p>{prefix + text}</p> }))}
+            items={questions.map(({ title, text }, i) => ({
+              // Every question shows its number
+              title: /^\d+\. /.test(title) ? title : `${i + 1}. ${title}`,
+              content: <p>{prefix + text}</p>,
+            }))}
           />
         </QuestionsMotion>
       </div>

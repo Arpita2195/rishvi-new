@@ -1,8 +1,9 @@
 import { Check } from 'lucide-react'
 import type { TextItem } from '@/shared/types/content'
+import { keepWhole } from '@/shared/lib/keepWhole'
 import styles from './CheckList.module.css'
 
-export function CheckList({ items }: { items: TextItem[] }) {
+export function CheckList({ items }: { items: readonly TextItem[] }) {
   return (
     <ul className={styles.list}>
       {items.map(({ title, text }, i) => (
@@ -11,8 +12,8 @@ export function CheckList({ items }: { items: TextItem[] }) {
             <Check size={20} strokeWidth={2.6} />
           </span>
           <div>
-            <h3 className={styles.title}>{title}</h3>
-            <p className={styles.text}>{text}</p>
+            <h3 className={styles.title}>{keepWhole(title)}</h3>
+            <p className={styles.text}>{keepWhole(text)}</p>
           </div>
         </li>
       ))}

@@ -53,6 +53,16 @@ export function StatIcon({ name }: { name: StatIconName }) {
     )
   }
 
+  if (name === 'industries') {
+    return (
+      <svg {...common}>
+        <path d="M7 40.500V23.500l10 -6.500v6.500l10 -6.500v6.500h4" />
+        <path d="M31 23.500l2 -15h4.500l2.500 32H7" />
+        <path d="M13 29.500h4M22 29.500h4M13 35h4M22 35h4M31.500 29.500h3.500" />
+      </svg>
+    )
+  }
+
   return (
     <svg {...common}>
       <path d="M18.5 33.5h11M20 37.8h8M22 41.8h4" />

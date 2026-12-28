@@ -1,0 +1,136 @@
+.section {
+  position: relative;
+  background: linear-gradient(180deg, #fff, var(--light));
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  align-items: stretch;
+}
+
+.pair {
+  grid-template-columns: repeat(2, minmax(0, 380px));
+  justify-content: center;
+}
+
+.cardSlot {
+  display: flex;
+  min-width: 0;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--radius-card);
+  background: #fff;
+  border: 1px solid var(--line);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  transition: var(--lift-transition);
+}
+
+@media (hover: hover) {
+  .card:hover {
+    translate: var(--lift);
+    border-color: var(--violet-tint);
+    box-shadow: var(--shadow-raised);
+  }
+}
+
+.picture {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 28px 26px 26px;
+}
+
+.body h3 {
+  color: var(--navy);
+  line-height: 1.36;
+  margin-bottom: 14px;
+  transition: color 0.25s ease;
+}
+
+.card:hover .body h3,
+.card:focus-visible .body h3 {
+  color: var(--violet);
+}
+
+.body p {
+  color: var(--text);
+  font-size: var(--text-card);
+  line-height: var(--text-card-line);
+  margin-bottom: 24px;
+}
+
+.readmore {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--violet);
+  font-size: var(--text-small);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition: color 0.25s ease;
+}
+
+.date {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  color: var(--text);
+  font-size: var(--text-small);
+}
+
+.arrow {
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card:hover .readmore,
+.card:focus-visible .readmore {
+  color: var(--violet-dark);
+}
+
+.card:hover .arrow,
+.card:focus-visible .arrow {
+  transform: translateX(5px);
+}
+
+@media (max-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+}
+
+@media (max-width: 640px) {
+  .grid,
+  .pair {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+  .body {
+    padding: 24px 20px 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arrow {
+    transition: none;
+  }
+  .card:hover .arrow {
+    transform: none;
+  }
+}

@@ -12,7 +12,7 @@ export function RevolutionizingPage() {
 
   return (
     <>
-      <Banner title={revolutionizing.name} parents={[{ label: 'Linnworks', href: routes.linnworks }]} />
+      <Banner title={revolutionizing.name} trail={[{ label: 'Linnworks', href: routes.linnworks }]} />
       <GuideIntro kicker={intro.kicker} heading={intro.heading} intro={intro.paragraphs} images={intro.images} />
       <FeatureCards id="efficient-heading" {...efficient} wholeImage />
       <ScriptsAbout about={about} strengths={[]} />

@@ -29,7 +29,7 @@
 
 .text {
   margin: 0;
-  color: var(--muted);
+  color: var(--text);
 }
 
 .pole {
@@ -132,8 +132,8 @@
   }
 
   .text {
-    font-size: 0.94rem;
-    line-height: 1.6;
+    font-size: var(--text-small);
+    line-height: var(--text-small-line);
   }
 
   .step[data-waiting] .icon {
@@ -228,8 +228,8 @@
   }
 
   .text {
-    font-size: 1rem;
-    line-height: 1.65;
+    font-size: var(--text-small);
+    line-height: var(--text-small-line);
   }
 
   .tread,

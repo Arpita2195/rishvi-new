@@ -1,0 +1,217 @@
+.grid {
+  /* From the top of a text to the middle of its title */
+  --title-middle: 24px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 440px) minmax(0, 1fr);
+}
+
+.points {
+  list-style: none;
+  position: relative;
+  display: grid;
+  grid-auto-rows: 1fr;
+}
+
+.points li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 10px 0;
+}
+
+.points li[data-on] .title {
+  text-wrap: balance;
+  color: var(--violet);
+}
+
+.title {
+  text-wrap: balance;
+  color: var(--navy);
+  transition: color 0.25s ease;
+  line-height: 1.3;
+  margin-bottom: 6px;
+}
+
+.points p {
+  color: var(--text);
+  font-size: var(--text-card);
+  line-height: var(--text-card-line);
+}
+
+.scene {
+  position: relative;
+}
+
+.lead {
+  display: none;
+}
+
+/* The scene is as high as the texts, so each lead begins at the middle of its text */
+@media (min-width: 1100px) {
+  .scene {
+    container-type: inline-size;
+  }
+
+  .scene svg {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+  }
+
+  /* From the middle of a title on the left (bottom) to the part of the store (top); the others are mirrored */
+  .lead {
+    --unit: calc(100cqw / 480);
+    --bend: calc(16 * var(--unit));
+    position: absolute;
+    left: 0;
+    display: block;
+    width: calc(50% + var(--x) * var(--unit));
+    color: var(--violet-tint);
+    pointer-events: none;
+    scale: var(--mirror-x, 1) var(--mirror-y, 1);
+  }
+
+  .lead[data-on] {
+    color: var(--violet);
+  }
+
+  .fromRight {
+    --mirror-x: -1;
+    right: 0;
+    left: auto;
+  }
+
+  .row0,
+  .row1 {
+    --mirror-y: -1;
+    top: var(--title-middle);
+    bottom: calc(50% - var(--y) * var(--unit));
+  }
+
+  .row1 {
+    top: calc(100% / 3 + var(--title-middle));
+  }
+
+  .row2 {
+    top: calc(50% + var(--y) * var(--unit));
+    bottom: calc(100% / 3 - var(--title-middle));
+  }
+
+  .stub,
+  .along,
+  .up,
+  .end {
+    position: absolute;
+    background: currentcolor;
+  }
+
+  .along {
+    inset: auto 0 0;
+    height: 2px;
+  }
+
+  .up {
+    inset: 0 0 0 auto;
+    width: 2px;
+  }
+
+  .row1 .stub {
+    bottom: 0;
+    left: 0;
+    width: var(--bend);
+    height: 2px;
+  }
+
+  .row1 .up {
+    right: auto;
+    left: var(--bend);
+  }
+
+  .row1 .along {
+    inset: 0 0 auto var(--bend);
+  }
+
+  .end {
+    top: -5px;
+    right: -5px;
+    width: 12px;
+    height: 12px;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    background: var(--violet);
+  }
+
+  .grid {
+    min-height: 620px;
+  }
+
+  /* The mark where a lead begins */
+  .points li::after {
+    content: '';
+    position: absolute;
+    z-index: 1;
+    top: calc(var(--title-middle) - 9px);
+    width: 12px;
+    height: 12px;
+    border: 3px solid var(--violet);
+    border-radius: 50%;
+    background: #fff;
+  }
+
+  .points li[data-waiting]::after {
+    border-color: var(--violet-tint);
+  }
+
+  .left li {
+    padding-right: 28px;
+  }
+
+  .left li::after {
+    right: -5px;
+  }
+
+  .right li {
+    padding-left: 28px;
+  }
+
+  .right li::after {
+    left: -5px;
+  }
+}
+
+@media (min-width: 1600px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 500px) minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 1099px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 16px;
+  }
+
+  .scene {
+    order: -1;
+    grid-column: 1 / -1;
+    width: min(100%, 400px);
+    margin: 0 auto 12px;
+  }
+
+  .points li {
+    justify-content: flex-start;
+    border-top: 2px solid var(--violet-tint);
+    padding: 18px 4px;
+  }
+}
+
+@media (max-width: 600px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .points {
+    grid-auto-rows: auto;
+  }
+}

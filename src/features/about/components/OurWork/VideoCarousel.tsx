@@ -1,13 +1,12 @@
 'use client'
 
-import { Play } from 'lucide-react'
 import { useRef, useState } from 'react'
 import { SliderControls } from '@/shared/components/ui/SliderControls'
+import { PlayMark, VideoDialog } from '@/shared/components/ui/VideoDialog'
 import type { Video } from '../../about.types'
-import { Photo } from '../Photo'
+import { Photo } from '@/shared/components/ui/Photo'
 import styles from './OurWork.module.css'
 import { COPIES, useVideoLoop } from './useVideoLoop'
-import { VideoDialog } from './VideoDialog'
 
 /** An endless row of video thumbnails that moves by itself. A click opens the video. */
 export function VideoCarousel({ videos }: { videos: Video[] }) {
@@ -37,9 +36,7 @@ export function VideoCarousel({ videos }: { videos: Video[] }) {
                   onClick={() => setPlaying(i)}
                 >
                   <Photo src={thumbnail} alt="" width={1280} height={720} />
-                  <span className={styles.play} aria-hidden="true">
-                    <Play size={24} fill="currentColor" strokeWidth={0} />
-                  </span>
+                  <PlayMark />
                 </button>
               </li>
             )

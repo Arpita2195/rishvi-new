@@ -1,4 +1,5 @@
 import type { Ref } from 'react'
+import { keepWhole } from '@/shared/lib/keepWhole'
 import styles from './SectionIntro.module.css'
 
 interface SectionIntroProps {
@@ -20,12 +21,13 @@ export function SectionIntro({ id, heading, kicker, lead, centered, ref }: Secti
           {kicker}
         </p>
       )}
+      {/* The entrance moves whole words: without keepWhole the heading could wrap differently before it */}
       <h2 id={id} data-motion="heading">
-        {heading}
+        {keepWhole(heading)}
       </h2>
       {lead && (
         <p className={styles.lead} data-motion="reveal" data-delay="0.1">
-          {lead}
+          {keepWhole(lead)}
         </p>
       )}
     </div>

@@ -12,7 +12,7 @@ import { integrationCards, shippingHub } from './data/shipping'
 export function ShippingPage() {
   return (
     <>
-      <Banner title="Shipping Integration" parents={[{ label: 'Linnworks', href: routes.linnworks }]} />
+      <Banner title="Shipping Integration" trail={[{ label: 'Linnworks', href: routes.linnworks }]} />
       <CategoryHero content={shippingHub.intro} drawing={<ShippingScene />} />
       <CardGrid content={shippingHub.apps} cards={integrationCards} icon="frame" />
       <ScriptsAbout about={shippingHub.about} strengths={shippingHub.strengths} />

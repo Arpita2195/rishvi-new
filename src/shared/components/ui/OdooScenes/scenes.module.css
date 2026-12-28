@@ -1,0 +1,192 @@
+.scene {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.paper {
+  fill: #fff;
+  stroke: var(--line);
+  filter: drop-shadow(0 8px 10px rgba(32, 34, 61, 0.1));
+}
+
+.strong {
+  fill: var(--violet);
+  filter: drop-shadow(0 8px 10px rgba(107, 63, 214, 0.28));
+}
+
+.icon {
+  color: var(--violet);
+}
+
+.iconLight {
+  color: #fff;
+}
+
+.bar {
+  fill: var(--navy);
+}
+
+.dot {
+  fill: #8d90b8;
+}
+
+.white {
+  fill: #fff;
+}
+
+.violet {
+  fill: var(--violet);
+}
+
+.blue {
+  fill: var(--blue);
+}
+
+.violetTint {
+  fill: var(--violet-tint);
+}
+
+.blueTint {
+  fill: var(--blue-tint);
+}
+
+.soft {
+  fill: var(--violet-soft);
+}
+
+.gradient {
+  fill: var(--blue);
+}
+
+.onColour,
+.onColourThin {
+  stroke: #fff;
+  stroke-width: 5;
+  stroke-linecap: round;
+  opacity: 0.85;
+}
+
+.onColourThin {
+  stroke-width: 3.5;
+}
+
+.track {
+  stroke: var(--violet-soft);
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+
+.knob,
+.knobBlue {
+  fill: #fff;
+  stroke: var(--violet);
+  stroke-width: 4;
+}
+
+.knobBlue {
+  stroke: var(--blue);
+}
+
+.link {
+  fill: none;
+  stroke: var(--violet);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 1 2;
+}
+
+.halo {
+  fill: #fff;
+  opacity: 0.55;
+}
+
+.old {
+  fill: #e6e8f1;
+  stroke: #bfc3d8;
+  stroke-width: 1.5;
+}
+
+.oldLine {
+  stroke: #bfc3d8;
+  stroke-width: 1.5;
+}
+
+.ghost {
+  fill: none;
+  stroke: #a5aac6;
+  stroke-width: 1.5;
+  stroke-dasharray: 4 3;
+}
+
+.arrow {
+  fill: none;
+  stroke: var(--violet);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.knot {
+  fill: none;
+  stroke: #a5aac6;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 2 7;
+}
+
+.way {
+  fill: none;
+  stroke: var(--violet);
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-dasharray: 1 2;
+}
+
+.wayHead {
+  fill: none;
+  stroke: var(--violet);
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.node {
+  fill: #fff;
+  stroke: var(--blue);
+  stroke-width: 5;
+}
+
+.nodeEnd {
+  fill: var(--violet);
+  stroke: #fff;
+  stroke-width: 3;
+}
+
+.nodeTick {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1 2;
+}
+
+.lens {
+  fill: rgba(156, 198, 245, 0.35);
+  stroke: var(--navy);
+  stroke-width: 6;
+}
+
+.handle {
+  stroke: var(--navy);
+  stroke-width: 11;
+  stroke-linecap: round;
+}
+
+.shine {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 4;
+  stroke-linecap: round;
+}

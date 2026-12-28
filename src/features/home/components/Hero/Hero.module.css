@@ -7,7 +7,7 @@
 }
 
 .kicker {
-  color: var(--muted);
+  color: var(--text);
   font-weight: 400;
 }
 
@@ -133,7 +133,7 @@
 }
 
 .section .desc {
-  color: #4b506a;
+  color: var(--text);
   font-size: clamp(1rem, 1.15vw, 1.1rem);
   line-height: 1.6;
   max-width: 48ch;

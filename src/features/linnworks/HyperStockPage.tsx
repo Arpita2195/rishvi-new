@@ -12,7 +12,7 @@ export function HyperStockPage() {
 
   return (
     <>
-      <Banner title={hyperStock.name} parents={[{ label: 'Linnworks', href: routes.linnworks }]} />
+      <Banner title={hyperStock.name} trail={[{ label: 'Linnworks', href: routes.linnworks }]} />
       <GuideIntro kicker={intro.kicker} heading={intro.heading} intro={[]} list={intro.list} images={intro.images} />
       {/* The video's own section is light; white keeps it apart from the top of the page */}
       <div style={{ background: '#fff' }}>

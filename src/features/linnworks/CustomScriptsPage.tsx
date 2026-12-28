@@ -12,7 +12,7 @@ import { customScripts, scriptCards } from './data/customScripts'
 export function CustomScriptsPage() {
   return (
     <>
-      <Banner title="Custom Scripts" parents={[{ label: 'Linnworks', href: routes.linnworks }]} />
+      <Banner title="Custom Scripts" trail={[{ label: 'Linnworks', href: routes.linnworks }]} />
       <CategoryHero content={customScripts.intro} drawing={<QueryScene />} />
       <CardGrid content={customScripts.apps} cards={scriptCards} icon="frame" />
       <ScriptsAbout

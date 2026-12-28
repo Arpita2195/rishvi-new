@@ -12,7 +12,7 @@ import { channelCards, channelHub } from './data/channels'
 export function ChannelsPage() {
   return (
     <>
-      <Banner title="Channel Integrations" parents={[{ label: 'Linnworks', href: routes.linnworks }]} />
+      <Banner title="Channel Integrations" trail={[{ label: 'Linnworks', href: routes.linnworks }]} />
       <CategoryHero content={channelHub.intro} drawing={<ChannelScene />} />
       <CardGrid content={channelHub.apps} cards={channelCards} icon="frame" />
       <ScriptsAbout about={channelHub.about} strengths={channelHub.strengths} />

@@ -1,8 +1,8 @@
 /* The label is .pill and the heading is h2, both in base.css */
 .lead {
-  color: var(--muted);
-  font-size: var(--lead-size);
-  line-height: var(--lead-line);
+  color: var(--text);
+  font-size: var(--text-body);
+  line-height: var(--text-body-line);
 }
 
 .centered {

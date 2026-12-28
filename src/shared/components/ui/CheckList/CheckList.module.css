@@ -51,6 +51,6 @@
 
 .text {
   max-width: 52ch;
-  font-size: 1rem;
-  line-height: 1.65;
+  font-size: var(--text-card);
+  line-height: var(--text-card-line);
 }

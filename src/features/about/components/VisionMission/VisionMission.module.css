@@ -89,9 +89,9 @@
 .column p {
   max-width: 52ch;
   text-wrap: pretty;
-  color: var(--muted);
-  font-size: var(--lead-size);
-  line-height: var(--lead-line);
+  color: var(--text);
+  font-size: var(--text-body);
+  line-height: var(--text-body-line);
 }
 
 /* Under the mouse a side lights up, its title fills with the gradient and its icon moves once */

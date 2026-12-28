@@ -32,7 +32,7 @@ export function AppPage({ page, category }: Props) {
 
   return (
     <>
-      <Banner title={page.name} parents={parents} />
+      <Banner title={page.name} trail={parents} />
       <GuideIntro
         kicker={page.kicker}
         heading={page.heading}

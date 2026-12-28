@@ -1,71 +1,9 @@
-import { ChevronsRight } from 'lucide-react'
-import { SectionIntro } from '@/shared/components/ui/SectionIntro'
-import { pageHref } from '@/shared/config/routes'
-import { site } from '@/shared/config/site'
-import { news } from '../../data/news'
-import styles from './News.module.css'
-import { NewsMotion } from './NewsMotion'
-import { ThumbIllustration } from './ThumbIllustration'
+import { News as NewsSection } from '@/shared/components/sections/News'
+import { getPosts, postCard } from '@/shared/lib/content'
+import { newsIntro } from '../../data/news'
 
-export function News() {
-  return (
-    <NewsMotion className={styles.section} aria-labelledby="news-heading">
-      <div className="wrap">
-        <SectionIntro
-          id="news-heading"
-          kicker="Our Latest Update"
-          heading="Read Our Latest News"
-          lead="Stay updated with the latest news and insights from our industry and beyond."
-          centered
-        />
-
-        <div className={styles.grid} data-motion="grid">
-          {news.map(({ title, excerpt, href, bannerLines }, idx) => {
-            return (
-              <div className={styles.cardSlot} key={href}>
-                <a className={styles.card} href={pageHref(href)}>
-                  <div className={styles.thumb} aria-hidden="true">
-                    <div className={styles.thumbBg} />
-                    <div className={styles.thumbContent}>
-                      <div className={styles.thumbLeft}>
-                        <img src={site.logoWhite} alt="" width="281" height="93" className={styles.thumbLogo} loading="lazy" />
-                        <div className={styles.thumbTitle}>
-                          {bannerLines.map((line, i) => (
-                            <span
-                              key={i}
-                              className={i === bannerLines.length - 1 ? styles.isBold : undefined}
-                            >
-                              {line}
-                            </span>
-                          ))}
-                        </div>
-                      </div>
-
-                      <div className={styles.thumbArt} data-motion="art">
-                        <ThumbIllustration index={idx} />
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className={styles.body}>
-                    <h3>{title}</h3>
-                    <p>{excerpt}</p>
-                    <span className={styles.readmore}>
-                      READ MORE
-                      <ChevronsRight
-                        className={styles.arrow}
-                        size={15}
-                        strokeWidth={2.4}
-                        aria-hidden="true"
-                      />
-                    </span>
-                  </div>
-                </a>
-              </div>
-            )
-          })}
-        </div>
-      </div>
-    </NewsMotion>
-  )
+/** The three newest articles. */
+export async function News() {
+  const posts = await getPosts()
+  return <NewsSection intro={newsIntro} items={posts.slice(0, 3).map(postCard)} />
 }

@@ -12,7 +12,7 @@ import { customizationCards, customizationHub } from './data/customizationApps'
 export function CustomizationPage() {
   return (
     <>
-      <Banner title="Customization Apps" parents={[{ label: 'Linnworks', href: routes.linnworks }]} />
+      <Banner title="Customization Apps" trail={[{ label: 'Linnworks', href: routes.linnworks }]} />
       <CategoryHero content={customizationHub.intro} drawing={<AppsScene />} />
       <CardGrid content={customizationHub.apps} cards={customizationCards} icon="frame" />
       <ScriptsAbout about={customizationHub.about} strengths={customizationHub.strengths} />

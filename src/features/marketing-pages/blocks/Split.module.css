@@ -1,0 +1,161 @@
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 64px;
+}
+
+.flip {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+}
+
+.flip .drawing {
+  order: -1;
+}
+
+.text {
+  display: grid;
+  gap: 18px;
+  max-width: 37em;
+}
+
+.text:not(:empty):has(+ ul) {
+  margin-bottom: 18px;
+}
+
+/* A list with titles needs more room */
+.text:not(:empty):has(+ ul h3) {
+  margin-bottom: 28px;
+}
+
+.note,
+.text p {
+  color: var(--navy);
+  font-size: var(--text-body);
+  line-height: var(--text-body-line);
+}
+
+.text a {
+  color: var(--violet);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.note {
+  margin-top: 18px;
+}
+
+.action {
+  margin-top: 26px;
+}
+
+/* An intro without text keeps its own space above the button */
+.text:empty + .action {
+  margin-top: 0;
+}
+
+.facts {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: 40px;
+  padding: 20px 8px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-small);
+  background: linear-gradient(100deg, #eef5fe, #f1ecfd);
+}
+
+.facts li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 4px 20px;
+  color: var(--navy);
+  font-size: var(--text-card);
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.facts li + li {
+  border-left: 1px solid var(--violet-tint);
+}
+
+.facts svg {
+  flex-shrink: 0;
+  color: var(--violet);
+}
+
+.drawing {
+  width: min(100%, 540px);
+  margin-inline: auto;
+}
+
+.wideDrawing {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.16fr);
+  gap: 44px;
+}
+
+.flip.wideDrawing {
+  grid-template-columns: minmax(0, 1.16fr) minmax(0, 1fr);
+}
+
+.wideDrawing .drawing {
+  width: min(100%, 700px);
+}
+
+/* Under the banner the drawing begins level with the heading and stays beside a long text */
+.first {
+  align-items: start;
+}
+
+@media (min-width: 961px) {
+  .first .drawing {
+    position: sticky;
+    top: 96px;
+  }
+}
+
+@media (max-width: 960px) {
+  .grid,
+  .flip,
+  .wideDrawing,
+  .flip.wideDrawing {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+
+  .flip .drawing {
+    order: 0;
+  }
+
+  .drawing {
+    width: min(100%, 460px);
+  }
+
+  .wideDrawing .drawing {
+    width: min(100%, 620px);
+  }
+
+  .facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 0;
+    margin-top: 32px;
+  }
+
+  .facts li:nth-child(3) {
+    border-left: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .facts {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    padding: 16px 0;
+  }
+
+  .facts li + li {
+    border-left: 0;
+  }
+}

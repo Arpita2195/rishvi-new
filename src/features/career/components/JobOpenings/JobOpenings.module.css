@@ -80,9 +80,9 @@
   grid-template-columns: 17px minmax(0, 1fr);
   gap: 13px;
   max-width: 68ch;
-  color: var(--muted);
-  font-size: 1rem;
-  line-height: 1.6;
+  color: var(--text);
+  font-size: var(--text-card);
+  line-height: var(--text-card-line);
   text-wrap: pretty;
 }
 

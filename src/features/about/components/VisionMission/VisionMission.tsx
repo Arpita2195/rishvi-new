@@ -2,6 +2,7 @@ import { Eye, Target } from 'lucide-react'
 import { RevealSection } from '@/shared/components/ui/RevealSection'
 import { SectionIntro } from '@/shared/components/ui/SectionIntro'
 import { cx } from '@/shared/lib/cx'
+import { keepWhole } from '@/shared/lib/keepWhole'
 import { visionMission } from '../../data/content'
 import styles from './VisionMission.module.css'
 import { VisionMissionMotion } from './VisionMissionMotion'
@@ -29,8 +30,8 @@ export function VisionMission() {
             <article key={title} className={styles.column} data-motion="column">
               <span className={styles.glow} data-motion="glow" aria-hidden="true" />
               <Icon className={cx(styles.icon, motion)} size={32} strokeWidth={1.5} aria-hidden="true" />
-              <h3 className={styles.title}>{title}</h3>
-              <p>{text}</p>
+              <h3 className={styles.title}>{keepWhole(title)}</h3>
+              <p>{keepWhole(text)}</p>
             </article>
           ))}
         </VisionMissionMotion>

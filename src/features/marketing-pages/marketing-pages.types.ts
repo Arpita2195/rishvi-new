@@ -1,0 +1,281 @@
+import type { NewsItem } from '@/shared/components/sections/News'
+import type { ModelName } from '@/shared/components/ui/CornerModel'
+import type { RoutePath } from '@/shared/config/routes'
+import type { Testimonial } from '@/shared/config/testimonials'
+import type { FaqItem } from '@/shared/types/common'
+import type { TextItem } from '@/shared/types/content'
+import type { DrawingName } from './drawings'
+
+/** Text in which **these words** are bold, so a long paragraph can be skimmed, and [these](/about-us/) are a link. */
+type RichString = string
+
+/** A text without a title, with its drawing. */
+interface PictureItem {
+  text: RichString
+  drawing: DrawingName
+}
+
+export interface ButtonLink {
+  label: string
+  /** A page, a full address, or #id for a place on this page. */
+  href: string
+  /** For our forms that are still on the live site; other websites always open in a new tab. */
+  newTab?: boolean
+}
+
+interface Intro {
+  /** The small label above the heading. */
+  kicker?: string
+  heading: string
+}
+
+/** Text beside a drawing. */
+export interface SplitBlock extends Intro {
+  type: 'split'
+  paragraphs?: readonly RichString[]
+  /** Points with a tick, after the paragraphs. */
+  points?: readonly RichString[]
+  button?: ButtonLink
+  /** Short facts in one line under the text and the drawing. */
+  facts?: readonly string[]
+  /** A sentence after the points. */
+  note?: string
+  /** Points with a title and a text, in place of short ones. */
+  items?: readonly TextItem[]
+  drawing: DrawingName
+  /** For screen readers, when the drawing shows words or logos. */
+  drawingText?: string
+  /** More room for a drawing with words in it. */
+  wideDrawing?: boolean
+  /** The drawing on the left. */
+  flip?: boolean
+  /** Id of the section, for a button that scrolls to it. */
+  anchor?: string
+}
+
+/** Points on both sides of a drawing that has one area per point. */
+export interface SpotlightBlock extends Intro {
+  type: 'spotlight'
+  lead: string
+  drawing: DrawingName
+  items: readonly TextItem[]
+}
+
+/** A numbered path with a drawing at each step, down the page or side by side. */
+export interface StepsBlock extends Intro {
+  type: 'steps'
+  items: readonly (TextItem & { drawing: DrawingName })[]
+  row?: boolean
+}
+
+/** Short reasons and a drawing in a dark panel. */
+export interface ReasonsBlock extends Intro {
+  type: 'reasons'
+  lead: string
+  points: readonly string[]
+  drawing: DrawingName
+}
+
+/** Texts in tiles of different sizes, each with its scene. Made for eight. */
+export interface BentoBlock extends Intro {
+  type: 'bento'
+  items: readonly PictureItem[]
+}
+
+/** Many short points in one panel beside a drawing. */
+export interface ChecklistBlock extends Intro {
+  type: 'checklist'
+  items: readonly string[]
+  drawing: DrawingName
+}
+
+/** Numbered cards with a picture beside the text; the picture changes sides from row to row. */
+export interface PicturesBlock extends Intro {
+  type: 'pictures'
+  items: readonly PictureItem[]
+}
+
+/** Six services around a drawn store that has one part for each of them. */
+export interface StoreMapBlock extends Intro {
+  type: 'storeMap'
+  items: readonly TextItem[]
+}
+
+/** Services with a drawing each, in tiles of different sizes. Made for six or seven. */
+export interface MosaicBlock extends Intro {
+  type: 'mosaic'
+  lead?: string
+  items: readonly (TextItem & { drawing: DrawingName })[]
+}
+
+/** The cards of the five shop and website platforms. */
+export interface PlatformsBlock extends Intro {
+  type: 'platforms'
+}
+
+/** The other platforms, at the end of a platform page. */
+export interface OthersBlock {
+  type: 'others'
+}
+
+/** Signs of a problem beside a drawing that has one part for each of them. */
+export interface SignsBlock extends Intro {
+  type: 'signs'
+  lead: string
+  drawing: DrawingName
+  /** The sentence above the signs. */
+  question: string
+  items: readonly string[]
+  /** The sentence under them. */
+  result: string
+  button?: ButtonLink
+}
+
+/** Texts on one sheet, ticked off with the scroll. */
+export interface ReportBlock extends Intro {
+  type: 'report'
+  lead: string
+  items: readonly TextItem[]
+  button: ButtonLink
+  note: string
+}
+
+/** Many services with a small drawing each. Made for eleven (four, three and four in a row) or six. */
+export interface ServicesBlock extends Intro {
+  type: 'services'
+  lead: string
+  items: readonly (TextItem & { drawing: DrawingName })[]
+}
+
+/** A table with two sides. */
+export interface CompareBlock extends Intro {
+  type: 'compare'
+  before: string
+  after: string
+  rows: readonly (readonly [before: string, after: string])[]
+}
+
+export interface FaqBlock {
+  type: 'faq'
+  intro: { kicker?: string; heading: string; lead?: string }
+  items: readonly FaqItem[]
+  /** The person who asks. */
+  who: 'maya' | 'sam' | 'lena' | 'noah'
+}
+
+/** Dates along a road that fills with the scroll. Made for four. */
+export interface RoadBlock extends Intro {
+  type: 'road'
+  lead: string
+  stops: readonly {
+    title: string
+    mark: 'start' | 'large' | 'small' | 'government'
+    /** Like "Annual Revenue:" and "Above AED 50 Million". */
+    facts: readonly (readonly [label: string, value: string])[]
+    text?: string
+  }[]
+  /** The sentence under the road. */
+  quote: string
+  button: ButtonLink
+}
+
+/** Dates on steps that lead up to the last one. Made for four. */
+export interface ClimbBlock extends Intro {
+  type: 'climb'
+  lead: string
+  steps: readonly (TextItem & { date: string })[]
+  anchor?: string
+}
+
+/** Bars that compare two things in several measures. */
+export interface ChartBlock extends Intro {
+  type: 'chart'
+  lead: string
+  /** The two things. */
+  names: readonly [string, string]
+  measures: readonly { name: string; values: readonly [number, number] }[]
+  /** The end of the scale. */
+  max: number
+}
+
+/** The way of an e-invoice from corner to corner. */
+export interface CornersBlock extends Intro {
+  type: 'corners'
+  lead: string
+  model: ModelName
+}
+
+/** A call to action in a coloured band. */
+export interface BandBlock extends Intro {
+  type: 'band'
+  text: string
+  button: ButtonLink
+}
+
+/** The certificates of the company, with the text of the homepage or their own. */
+export interface CertificationBlock {
+  type: 'certification'
+  intro?: { heading: string; lead: string }
+  logosOnly?: boolean
+}
+
+/** Article cards: the three newest of a folder in content/posts/, or the ones given here. */
+export interface NewsBlock {
+  type: 'news'
+  intro: { kicker?: string; heading: string; lead: string }
+  from: string | readonly NewsItem[]
+}
+
+/** The band with the numbers of the company. */
+export interface StatsBlock {
+  type: 'stats'
+}
+
+export interface TestimonialsBlock {
+  type: 'testimonials'
+  items: readonly Testimonial[]
+}
+
+export type Block =
+  | SplitBlock
+  | SpotlightBlock
+  | StepsBlock
+  | ReasonsBlock
+  | BentoBlock
+  | ChecklistBlock
+  | PicturesBlock
+  | StoreMapBlock
+  | MosaicBlock
+  | PlatformsBlock
+  | OthersBlock
+  | SignsBlock
+  | ReportBlock
+  | ServicesBlock
+  | CompareBlock
+  | RoadBlock
+  | ClimbBlock
+  | ChartBlock
+  | CornersBlock
+  | BandBlock
+  | CertificationBlock
+  | NewsBlock
+  | FaqBlock
+  | StatsBlock
+  | TestimonialsBlock
+
+/** One page: what search engines see, the title and the blocks in page order. */
+export interface MarketingPage {
+  path: RoutePath
+  seoTitle: string
+  description: string
+  title: string
+  /** For a page that opens with its message and a drawing instead of only its title. */
+  hero?: { label: string; heading: string; lead: string; buttons: readonly ButtonLink[]; drawing: DrawingName; drawingText?: string }
+  /** The original of this text, if that is on another website. */
+  canonical?: string
+  /** The page above this one, for the breadcrumb. */
+  parent?: { label: string; path: RoutePath }
+  blocks: readonly Block[]
+  /** The live page does not end with the closing banner. */
+  noCta?: boolean
+}

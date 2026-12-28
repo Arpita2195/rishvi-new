@@ -1,0 +1,71 @@
+import { CalendarDays } from 'lucide-react'
+import { Banner } from '@/shared/components/sections/Banner'
+import { Cta } from '@/shared/components/sections/Cta'
+import { BuildOnLoad } from '@/shared/components/ui/BuildOnScroll'
+import { FoldBox } from '@/shared/components/ui/FoldBox'
+import { MetaLine } from '@/shared/components/ui/MetaLine'
+import { odooScenes } from '@/shared/components/ui/OdooScenes'
+import { RevealSection } from '@/shared/components/ui/RevealSection'
+import { pageHref } from '@/shared/config/routes'
+import { cx } from '@/shared/lib/cx'
+import { getDocs, type Doc } from '@/shared/lib/content'
+import { DocEnd } from './components/DocEnd'
+import { DocNav } from './components/DocNav'
+import { DocText } from './components/DocText'
+import { categoryPages, docsLabel, updatedLabel } from './data/content'
+import styles from './DocPage.module.css'
+import { structuredData } from './structuredData'
+
+/** One documentation page, with the other pages of its category beside it. */
+export async function DocPage({ doc }: { doc: Doc }) {
+  const { title, category, updated, scene } = doc
+  const pages = (await getDocs()).filter(other => other.category === category)
+  const categoryPage = categoryPages[category]
+  const Scene = scene && odooScenes[scene]
+
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: structuredData(doc) }} />
+      <Banner
+        title={title}
+        trail={[{ label: docsLabel }, { label: category, href: categoryPage && pageHref(categoryPage) }]}
+        drawing={
+          Scene && (
+            <BuildOnLoad className={styles.scene}>
+              <Scene />
+            </BuildOnLoad>
+          )
+        }
+      >
+        <MetaLine>
+          <span>
+            <CalendarDays size={16} aria-hidden="true" />
+            <time dateTime={updated}>
+              {updatedLabel} {doc.updatedLabel}
+            </time>
+          </span>
+        </MetaLine>
+      </Banner>
+      <RevealSection className={styles.section} aria-label={title}>
+        <div className={cx('wrap', styles.grid)}>
+          <FoldBox className={styles.smallNav} title={category}>
+            <DocNav pages={pages} current={doc.slug} />
+          </FoldBox>
+          <aside className={styles.side}>
+            <nav aria-labelledby="docs-nav-heading">
+              <p id="docs-nav-heading" className={styles.sideTitle}>
+                {category}
+              </p>
+              <DocNav pages={pages} current={doc.slug} />
+            </nav>
+          </aside>
+          <div>
+            <DocText doc={doc} />
+            <DocEnd doc={doc} pages={pages} />
+          </div>
+        </div>
+      </RevealSection>
+      <Cta />
+    </>
+  )
+}

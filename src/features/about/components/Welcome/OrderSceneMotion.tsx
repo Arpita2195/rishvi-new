@@ -12,7 +12,10 @@ const SCATTER = [
   { xPercent: 78, yPercent: -28, rotation: -13 },
 ]
 
-/** Pixels of scrolling from scattered to finished. */
+/** This much of the story plays when the page opens: the shops line up and connect. */
+const OPENING = 0.46
+
+/** Pixels of scrolling from there to finished. */
 const STORY_LENGTH = 360
 
 export function OrderSceneMotion({ children, ...props }: ComponentPropsWithoutRef<'div'>) {
@@ -31,15 +34,10 @@ export function OrderSceneMotion({ children, ...props }: ComponentPropsWithoutRe
         return Math.max(0, top - window.innerHeight * 0.78)
       }
 
-      // The scroll position drives the whole story, forwards and backwards. Nothing is pinned.
-      const story = gsap.timeline({
-        defaults: { ease: 'power2.out' },
-        scrollTrigger: {
-          start: storyStart,
-          end: () => storyStart() + STORY_LENGTH,
-          scrub: 0.3,
-        },
-      })
+      // The scroll position drives the story after its opening, forwards and backwards. Nothing is pinned.
+      const story = gsap.timeline({ paused: true, defaults: { ease: 'power2.out' } })
+      const done = { opening: 0, scroll: 0 }
+      const show = () => story.progress(done.opening * OPENING + done.scroll * (1 - OPENING))
 
       // 1. The scattered shops line up and connect
       all('channel').forEach((channel, i) => {
@@ -87,12 +85,20 @@ export function OrderSceneMotion({ children, ...props }: ComponentPropsWithoutRe
           { strokeDashoffset: 0, duration: 0.24, stagger: 0.04, ease: 'none' },
           0.5,
         )
-        .from(all('card'), { scale: 0.86, opacity: 0.4, duration: 0.2, stagger: 0.05 }, 0.66)
-        .from(all('bar'), { scaleY: 0.12, duration: 0.2, stagger: 0.025 }, 0.72)
+        .from(all('card'), { scale: 0.92, duration: 0.2, stagger: 0.05 }, 0.66)
+        .from(all('bar'), { scaleY: 0.45, duration: 0.2, stagger: 0.025 }, 0.72)
         .from(all('tick'), { scale: 0, duration: 0.14, stagger: 0.04, ease: 'back.out(2)' }, 0.78)
         .from(one('truck'), { xPercent: -170, duration: 0.24 }, 0.78)
-        .from(one('road'), { scaleX: 0, duration: 0.24 }, 0.78)
+        .from(one('road'), { scaleX: 0.3, duration: 0.24 }, 0.78)
         .from(all('flow'), { opacity: 0, duration: 0.06 }, 0.98)
+
+      gsap.to(done, { opening: 1, duration: 1.2, ease: 'power1.inOut', onUpdate: show })
+      gsap.to(done, {
+        scroll: 1,
+        ease: 'none',
+        onUpdate: show,
+        scrollTrigger: { start: storyStart, end: () => storyStart() + STORY_LENGTH, scrub: 0.3 },
+      })
     })
   })
 

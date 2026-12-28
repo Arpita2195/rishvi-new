@@ -1,0 +1,39 @@
+.lead {
+  max-width: 60em;
+  margin: 0 auto 18px;
+  color: var(--navy);
+  font-size: var(--text-body);
+  line-height: var(--text-body-line);
+  text-wrap: balance;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+/* The second button steps back */
+.buttons a + a {
+  border: 1.5px solid var(--violet);
+  background: rgba(255, 255, 255, 0.75);
+  box-shadow: none;
+  color: var(--violet-dark);
+}
+
+.buttons a + a:hover {
+  background: #fff;
+}
+
+.scene {
+  /* A bit smaller in a low window, so the arcs are in the first view */
+  width: min(100%, clamp(540px, (100svh - 476px) * 2.35, 640px));
+  margin: 14px auto 0;
+}
+
+@media (max-width: 600px) {
+  .scene {
+    width: min(100%, 400px);
+  }
+}

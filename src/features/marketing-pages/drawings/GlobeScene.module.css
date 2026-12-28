@@ -1,0 +1,69 @@
+.globe {
+  position: relative;
+  /* Fits under the header on a low laptop screen */
+  max-width: 520px;
+  margin-inline: auto;
+}
+
+.globe img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.globe svg {
+  position: absolute;
+  inset: 0;
+}
+
+.arc,
+.light {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.45);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+/* Without motion only the arcs are there */
+.light {
+  stroke: #fff;
+  stroke-width: 3.5;
+  stroke-linecap: butt;
+  stroke-dasharray: calc(var(--length) * 1px) 3px;
+  stroke-dashoffset: calc(var(--length) * 1px);
+  opacity: 0;
+}
+
+.point {
+  fill: #fff;
+}
+
+.pulse {
+  fill: rgba(255, 255, 255, 0.35);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .light {
+    opacity: 0.24;
+    animation: travel 6.6s linear infinite;
+  }
+
+  .pulse {
+    animation: pulse 4s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes travel {
+  to {
+    stroke-dashoffset: calc(var(--length) * 1px - 1.6px);
+  }
+}
+
+@keyframes pulse {
+  from {
+    transform: scale(0.6);
+  }
+  to {
+    transform: scale(1.25);
+  }
+}

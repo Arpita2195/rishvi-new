@@ -14,7 +14,7 @@ const parents = [
 export function ScriptPage({ page }: { page: ScriptPageData }) {
   return (
     <>
-      <Banner title={page.name} parents={parents} />
+      <Banner title={page.name} trail={parents} />
       <ScriptIntro page={page} visual={<ScriptReportVisual page={page} />} />
       <ScriptReport page={page} />
       <Cta />

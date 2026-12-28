@@ -5,6 +5,35 @@ import { gsap, ScrollTrigger, useGSAP } from '@/shared/animation/gsap'
 import { media } from '@/shared/animation/media'
 
 /**
+ * An address like /contact-us/#support opens at that section. The browser's own way there
+ * is cut off when Lenis starts, so go again now, and once more when everything has its size.
+ */
+function openAtHash(lenis: Lenis) {
+  const [visit] = performance.getEntriesByType('navigation') as PerformanceNavigationTiming[]
+  const target = document.getElementById(window.location.hash.slice(1))
+  // After a reload or "back" the browser returns to where the visitor was
+  if (!target || visit?.type !== 'navigate') return () => {}
+
+  const stop = new AbortController()
+  const { signal } = stop
+  const go = () => lenis.scrollTo(target, { immediate: true, force: true })
+  go()
+  // Not when the visitor is already on the way somewhere else
+  for (const move of ['wheel', 'touchstart', 'keydown', 'pointerdown']) {
+    window.addEventListener(move, () => stop.abort(), { once: true, passive: true, signal })
+  }
+  const settled = async () => {
+    if (document.readyState !== 'complete') {
+      await new Promise(resolve => window.addEventListener('load', resolve, { once: true, signal }))
+    }
+    await document.fonts.ready
+    requestAnimationFrame(() => !signal.aborted && go())
+  }
+  void settled()
+  return () => stop.abort()
+}
+
+/**
  * Lets the page glide after the mouse wheel instead of moving in steps. Touch and keyboard
  * scroll as the browser does. Give something that scrolls by itself data-lenis-prevent.
  */
@@ -29,7 +58,10 @@ export function SmoothScroll() {
       gsap.ticker.add(run, false, true)
       gsap.ticker.lagSmoothing(0)
 
+      const stopOpening = openAtHash(lenis)
+
       return () => {
+        stopOpening()
         gsap.ticker.remove(run)
         gsap.ticker.lagSmoothing(500, 33)
         lenis.destroy()

@@ -73,7 +73,7 @@ export function revealLines(heading: Element, trigger = heading) {
 
 interface HeadingRevealOptions {
   trigger: Element
-  kicker: Target
+  kicker?: Target
   heading: Element
   /** Text and buttons that fade up with the heading. */
   then?: Target[]
@@ -83,10 +83,8 @@ interface HeadingRevealOptions {
 export function headingReveal({ trigger, kicker, heading, then = [] }: HeadingRevealOptions) {
   revealLines(heading, trigger)
 
-  const timeline = gsap
-    .timeline({ scrollTrigger: { trigger, start: ENTER, once: true } })
-    .from(kicker, { ...FADE_UP }, 0)
-
+  const timeline = gsap.timeline({ scrollTrigger: { trigger, start: ENTER, once: true } })
+  if (kicker) timeline.from(kicker, { ...FADE_UP }, 0)
   then.forEach((target, i) => timeline.from(target, { ...FADE_UP }, Math.min((i + 1) * 0.05, 0.1)))
 }
 
@@ -96,7 +94,7 @@ export function introReveal(intro: Element, then: Target[] = []) {
   const others = Array.from(intro.querySelectorAll('[data-motion="reveal"]'))
   const kicker = others.filter(el => el.compareDocumentPosition(heading) & Node.DOCUMENT_POSITION_FOLLOWING)
   const lead = others.filter(el => !kicker.includes(el))
-  headingReveal({ trigger: intro, kicker, heading, then: [...(lead.length ? [lead] : []), ...then] })
+  headingReveal({ trigger: intro, kicker: kicker.length ? kicker : undefined, heading, then: [...(lead.length ? [lead] : []), ...then] })
 }
 
 /** Runs an endless animation only while its trigger is on the screen. */

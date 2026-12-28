@@ -22,7 +22,7 @@ interface Props {
 export function MacroPage({ page, parents = macroParents }: Props) {
   return (
     <>
-      <Banner title={page.name} parents={parents} />
+      <Banner title={page.name} trail={parents} />
       <GuideIntro
         kicker={page.layout === 'guide' ? (page.code ?? `Start Using ${page.name}`) : page.name}
         heading={page.heading}

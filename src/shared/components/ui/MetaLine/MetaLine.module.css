@@ -1,0 +1,19 @@
+.details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 22px;
+  margin-bottom: 14px;
+  color: var(--navy);
+  font-size: 0.96rem;
+  font-weight: 600;
+}
+
+.details span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.details svg {
+  color: var(--violet-dark);
+}

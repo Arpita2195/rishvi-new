@@ -4,6 +4,7 @@ import { ChevronDown } from 'lucide-react'
 import { useState, type CSSProperties } from 'react'
 import { ScrollTrigger } from '@/shared/animation/gsap'
 import { cx } from '@/shared/lib/cx'
+import { keepWhole } from '@/shared/lib/keepWhole'
 import { faqs } from '../../data/faqs'
 import styles from './Faq.module.css'
 
@@ -60,7 +61,7 @@ export function FaqStack() {
               </h3>
 
               <div id={answerId} className={styles.answerWrap} hidden={!isOpen}>
-                <p className={styles.answer}>{answer}</p>
+                <p className={styles.answer}>{keepWhole(answer)}</p>
               </div>
             </article>
           </div>

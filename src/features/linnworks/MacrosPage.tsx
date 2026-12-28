@@ -13,7 +13,7 @@ import { apps, faq, macroCards, macrosIntro, questions } from './data/content'
 export function MacrosPage() {
   return (
     <>
-      <Banner title="Macros" parents={[{ label: 'Linnworks', href: routes.linnworks }]} />
+      <Banner title="Macros" trail={[{ label: 'Linnworks', href: routes.linnworks }]} />
       <CategoryHero content={macrosIntro} drawing={<RuleScene />} />
       <CardGrid content={apps} cards={macroCards} />
       <MacroTypes />

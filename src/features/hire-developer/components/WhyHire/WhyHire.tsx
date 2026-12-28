@@ -3,8 +3,9 @@ import { RevealSection } from '@/shared/components/ui/RevealSection'
 import { SectionIntro } from '@/shared/components/ui/SectionIntro'
 import { pageHref, routes } from '@/shared/config/routes'
 import { cx } from '@/shared/lib/cx'
+import { keepWhole } from '@/shared/lib/keepWhole'
 import { whyHire } from '../../data/content'
-import { BuildOnScroll } from '../BuildOnScroll'
+import { BuildOnScroll } from '@/shared/components/ui/BuildOnScroll'
 import { TeamScene } from './TeamScene'
 import styles from './WhyHire.module.css'
 
@@ -15,7 +16,7 @@ export function WhyHire() {
         <div>
           <SectionIntro id="why-hire-heading" kicker={whyHire.kicker} heading={whyHire.heading} />
           <div className={styles.text} data-motion="reveal" data-delay="0.1">
-            <p>{whyHire.text}</p>
+            <p>{keepWhole(whyHire.text)}</p>
             <Button href={pageHref(routes.contactUs)}>
               {whyHire.button}
             </Button>

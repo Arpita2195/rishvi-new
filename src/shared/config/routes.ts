@@ -1,6 +1,9 @@
 import { site } from './site'
 
-/** Every internal page. Paths match the live WordPress URLs, with a trailing slash. */
+/**
+ * Every internal page; articles come from content/posts/. Paths match the live WordPress URLs, with a trailing slash.
+ * Only /uk-e-invoicing/ is new: that page is a website of its own, https://ukeinvoice.co.uk/
+ */
 export const routes = {
   home: '/',
   aboutUs: '/about-us/',
@@ -54,6 +57,7 @@ export const routes = {
   odooPartner: '/odoo-partner/',
   contactUs: '/contact-us/',
   uaeEInvoicing: '/uae-e-invoicing/',
+  ukEInvoicing: '/uk-e-invoicing/',
   linnworksTechnicalSupport: '/linnworks-technical-support/',
   linnacademy2025: '/linnacademy-2025/',
   portfolio: '/portfolio/',
@@ -65,11 +69,6 @@ export const routes = {
   dataProcessingAgreement: '/data-processing-agreement/',
   businessConsultation: '/business-consultation/',
   hypershipAi: '/linnworks/hypership-ai/',
-  linnworksHealthCheckAPracticalChecklist: '/linnworks/linnworks-health-check-a-practical-checklist/',
-  marketplaceExpansionWhatToReviewBeforeAddingAnotherChannel:
-    '/linnworks/marketplace-expansion-what-to-review-before-adding-another-channel/',
-  buildingManagementReportingAroundLinnworksData:
-    '/linnworks/building-management-reporting-around-linnworks-data/',
   missingPhoneNumberAndEmail: '/linnworks/missing-phone-number-and-email/',
   printShippingLabelAndSaveInFtp: '/linnworks/print-shipping-label-and-save-in-ftp/',
   assignPaymentMethodBySource: '/linnworks/assign-payment-method-by-source-and-sub-source/',
@@ -99,6 +98,12 @@ export const routes = {
   skusWithInvalidBinRackInAisle: '/linnworks/skus-with-invalid-bin-rack-in-aisle/',
   retrieveLinkedSkusAndReplace: '/linnworks/retrieve-linked-skus-and-replace/',
   retrieveLinkedChannelSkus: '/linnworks/retrieve-linked-channel-skus/',
+  docsOdooImplementation: '/docs/odoo-implementation/',
+  docsOdooCustomization: '/docs/odoo-customization/',
+  docsOdooIntegration: '/docs/odoo-integration/',
+  docsOdooMigration: '/docs/odoo-migration/',
+  docsOdooTrainingSupport: '/docs/odoo-training-support/',
+  docsOdooConsulting: '/docs/odoo-consulting/',
 } as const
 
 export type RoutePath = (typeof routes)[keyof typeof routes]
@@ -131,7 +136,6 @@ const builtRoutes: readonly RoutePath[] = [
   routes.convertChannelNotesToExternalNotes,
   routes.activeAntsFulfilment,
   routes.hyperPosForLinnworks,
-  routes.linnworksEfficiencyAudit,
   routes.bandcampChannelIntegration,
   routes.ecwidChannelIntegration,
   routes.shopwareChannelIntegration,
@@ -172,6 +176,23 @@ const builtRoutes: readonly RoutePath[] = [
   routes.autoFileManifest,
   routes.amazonCustomisation,
   routes.orderAddressCharacterReplacement,
+  routes.odooPartner,
+  routes.contactUs,
+  routes.docsOdooImplementation,
+  routes.docsOdooCustomization,
+  routes.docsOdooIntegration,
+  routes.docsOdooMigration,
+  routes.docsOdooTrainingSupport,
+  routes.docsOdooConsulting,
+  routes.websiteDevelopment,
+  routes.shopifyDevelopment,
+  routes.magentoServices,
+  routes.woocommerceDevelopment,
+  routes.bigcommerce,
+  routes.wordpressDevelopment,
+  routes.linnworksEfficiencyAudit,
+  routes.uaeEInvoicing,
+  routes.ukEInvoicing,
 ]
 
 /** Link to a page: inside this app once it is built, on the live site until then. */
@@ -191,3 +212,17 @@ export function linkHref(href: RoutePath | `https://${string}`): string {
  */
 export const applicationFormUrl =
   `${site.url}${routes.career}#form-field-name:~:text=Please%20fill%20out%20the%20form%20below` as const
+
+/**
+ * Messages also still go through the form on the current WordPress site. The part after # brings the
+ * middle of the form into view: its heading cannot be used, it is still invisible when the browser looks for it.
+ * Change this before rishvi.co.uk moves to this project: the link would then point to its own page.
+ */
+export const contactFormUrl =
+  `${site.url}${routes.contactUs}#form-field-name:~:text=Phone%20Number` as const
+
+/**
+ * Requests for a Linnworks audit too: the part after # is the section with the form on the current WordPress site.
+ * Change this before rishvi.co.uk moves to this project: the link would then point to its own page.
+ */
+export const auditFormUrl = `${site.url}${routes.linnworksEfficiencyAudit}#contact` as const

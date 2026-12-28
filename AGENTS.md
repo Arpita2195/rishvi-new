@@ -1,3 +1,160 @@
+# Rishvi website: rules for AI agents
+
+Read this file before you change any code. It says how the project is organised, which rules every change follows, and where new code goes. If a request breaks a rule here, say so and ask before you go on.
+
+This is the rebuild of rishvi.co.uk (WordPress) as one Next.js App Router application in TypeScript. Pages are moved over one at a time. The words stay the same as on the live page; the design follows this project.
+
+## 1. Architecture
+
+A feature-based modular monolith with three layers. Imports go in one direction only:
+
+    src/app  ->  src/features/*  ->  src/shared
+
+| Layer | What it holds | Rule |
+| --- | --- | --- |
+| `src/app/` | URLs, page metadata, the root layout | Keep files short. No business logic and no large markup |
+| `src/features/` | Components, data and types of one page or business area | May use `shared/`. Never imports another feature or `app/` |
+| `src/shared/` | Code that two or more features use | Never imports from `features/` or `app/` |
+
+- Import a feature or a component folder from outside only through its `index.ts`, for example `@/features/home`.
+- When a second feature needs something, move it to `shared/`. Do not copy it and do not import it across features.
+- Use the `@/` alias between layers and relative paths inside a feature.
+
+## 2. Where new code goes
+
+| I want to | Put it in |
+| --- | --- |
+| Add or change an article | `content/posts/[section]/[slug].mdx` and its picture in `public/posts/`; see `README.md` |
+| Change how articles look | `src/features/blog/` |
+| Add or change a documentation page | `content/docs/[slug].mdx`; see `README.md` |
+| Change how documentation pages look | `src/features/docs/` |
+| Add or change a service page made from blocks | `src/features/marketing-pages/data/`; see `README.md` |
+| Change what clients say | `src/shared/config/testimonials.ts` |
+| Add a page with its own design | `src/app/[url]/page.tsx` and its own folder in `src/features/` |
+| Add or change a section | `src/features/[feature]/components/[Section]/` |
+| Change text, lists or numbers on a page | `src/features/[feature]/data/` |
+| Change the header or footer | `src/shared/components/layout/` |
+| Add a reusable button, card or control | `src/shared/components/ui/` |
+| Add a section that several pages show | `src/shared/components/sections/` |
+| Add a colour, size, corner or shadow | `src/shared/styles/tokens.css` |
+| Add an internal link | `src/shared/config/routes.ts` |
+| Change menus | `src/shared/config/navigation.ts` |
+| Change the numbers in the `Stats` band | `src/shared/config/stats.ts` |
+| Change company details or social links | `src/shared/config/site.ts` |
+
+These parts are planned but do not exist yet. When one is needed, create it in this place and nowhere else:
+
+- `src/features/lead-capture/`: all forms, one Zod schema per form, and the server-only code that sends the email.
+- `src/features/legal/`: privacy, terms, cookies and other legal pages.
+- `src/shared/config/redirects.ts`: redirects for old URLs.
+
+## 3. What a feature looks like
+
+    src/features/contact-us/
+      index.ts                  exports the page component only
+      ContactUsPage.tsx         the sections in page order
+      data/content.ts           the text and lists, typed
+      components/Channels/
+        Channels.tsx            Server Component: text and markup
+        ChannelsMotion.tsx      'use client': animation only
+        Channels.module.css     styles of this component only
+        index.ts
+
+A feature with types that several files use keeps them in `[feature].types.ts`. The route file only sets `metadata` and returns the page component; `src/app/contact-us/page.tsx` is the example to follow.
+
+## 4. Code rules
+
+- **Server Components by default.** Add `'use client'` only for hooks, browser features, forms or GSAP, and keep that component small.
+- **Strict types.** Type all data. No `any`, no `@ts-ignore`.
+- **Named exports.** Only files in `src/app/` use default exports.
+- **No hard-coded URLs.** Internal links come from `routes` through `pageHref()`, which opens pages that are not built yet on the live site. Use `externalLinkProps()` for other websites.
+- **Keep the WordPress URLs.** Slugs match the live site and end with a slash.
+- **SEO text** (title and description) lives only in the `metadata` of the route file, or in the header of an article or documentation page.
+- **Articles and documentation pages** are read through `@/shared/lib/content`. Their title, date and other details are written only in their own file.
+- **Forms** are validated on the server with a Zod schema (planned; there are no forms here yet). Never trust only the browser.
+- **Not in this project:** Tailwind, Redux, a database, a separate backend. Ask before you add any package.
+- **Secrets** and private details never go in the code. The repository is public.
+- **Comments** are short and say why, not what. Leave no unused code or files behind.
+
+## 5. Styles
+
+- One CSS Module per component, with values from `tokens.css`. No new colours or sizes when a token fits; only drawings have some colours of their own.
+- **Text has three sizes**, the same on every page: `--text-body` for paragraphs and leads, `--text-card` for text in cards, lists and answers, `--text-small` for dates, notes and tight places. Each has its own `-line` height. Text is `--text` or `--navy`, never grey, and never below 15px; only labels, the menu and the bar above it are smaller. Card titles use `--title-small`, or `--title-large` for large cards.
+- Show text from `data/` with `keepWhole(text)`, so words like e-commerce stay on one line. In a flex or grid row, put it in a `<span>`.
+- The theme is navy, violet, blue and a light tint, plus white. Do not add another theme colour.
+- Never style bare elements such as `section` or `h2` in a component file. `base.css` does that for the whole site.
+- `base.css` already gives every section its space above and below. Do not add your own.
+- CSS Modules rename ids as well as classes. For an id of another component write `[id='name']`, not `#name`.
+- Professional first, creative second: no 3D tilt, no needless height or empty space.
+
+The site must look the same on every page, so use the shared parts:
+
+| For | Use |
+| --- | --- |
+| Label, heading and lead text of a section | `SectionIntro` |
+| The main button | `Button` (it brings its own arrow) |
+| The title area of an inner page | `Banner` |
+| The closing banner, if the live page has one | `Cta` |
+| Slider arrows and lines | `SliderControls` |
+| Numbered steps or questions that open and close | `Accordion` (the homepage FAQ and the job list have their own) |
+| Illustrated people | `People` |
+| The drawings of the Odoo services | `OdooScenes` |
+| Links in an MDX file; a list of links that opens on small screens | `ContentLink`; `FoldBox` |
+| A video that opens over the page | `VideoDialog` with `PlayMark` |
+| A band with numbers | `Stats` (company numbers, or the page's own) |
+| The questions of an inner page | `Faq` |
+| Article cards | `News`; `postCard()` makes a card from an article |
+| Cards | `--radius-card` or `--radius-small` with `--shadow-card`; under the mouse `--lift` with `--shadow-raised` |
+
+When you change one of these, check every page that uses it.
+
+## 6. Animation
+
+- Import GSAP only from `@/shared/animation/gsap`, and use `useGSAP()`.
+- Run animations inside `gsap.matchMedia()` with `media.motion`, so visitors who asked for less motion see a still page.
+- The content must be visible and readable without JavaScript. Never hide it in CSS and wait for an animation to show it.
+- Find elements by `data-motion`, never by class name. Parts of a drawing use `data-build` (see `build.ts`).
+- Use the ready-made parts first: `RevealSection` for entrances, `BuildOnScroll` for drawings (`BuildOnLoad` at the top of a page; both start with a part already drawn, so no frame is empty), `presets.ts` for the site's timing. Always spread a preset (`{ ...FADE_UP }`), because GSAP changes the object it gets.
+- Simple hover and fade effects are plain CSS.
+- Prefer animating `transform` and `opacity`. No large CSS blur filters; they made the homepage slow. Use gradients.
+- Nothing may jump or move the layout while it loads or scrolls. Give pictures and frames a fixed size.
+- Do not hold the page in place while someone scrolls. The walking person on the Career page is the one approved exception.
+- `SmoothScroll` (Lenis) runs on every page. Give an element that scrolls by itself `data-lenis-prevent`.
+
+## 7. Adding a page
+
+1. Read the live page and keep its words exactly. Report mistakes in the text instead of changing them silently.
+2. Create the feature folder as in part 3 and the route file in `src/app/`.
+3. Build it from the shared parts in part 5.
+4. Add its route to `builtRoutes` in `src/shared/config/routes.ts`, so the menus open it here.
+5. Add the feature to the structure list in `README.md`.
+
+## 8. Before you say it is done
+
+- `npx tsc --noEmit` and `npm run build` pass.
+- The page works at 1510, 820 and 390 pixels wide: no sideways scrolling, no console errors.
+- It has one `h1`, headings in order, alt text on pictures, a visible keyboard focus and readable contrast (4.5:1).
+- It is still complete with reduced motion and without JavaScript.
+- No feature imports another feature, and `shared/` imports nothing from `features/` or `app/`. There is no linter yet, so check this yourself.
+- You never submitted a form on the live site.
+- Say what you did not test.
+
+## 9. Git
+
+- Commit small, finished steps with a clear message, and only when the owner asks for the change.
+- Push only when the owner asks. Never force-push.
+- `main` on GitHub is published automatically by Vercel, so a push to it changes the online site.
+
+## 10. Known gaps
+
+The code does not follow the plan here yet. Do not fix these in passing; they are separate tasks for the owner to approve.
+
+- Internal links are plain `a` elements. The plan is `next/link`, changed everywhere in one go.
+- There is no linter for the import direction, and there are no automated tests.
+- `sitemap.ts` and `robots.ts` do not exist yet.
+- Two drawings still use a CSS blur: `WhyUsScene` (About Us) and `PlatformScene` (Linnworks Developer Services).
+- The Career and Contact Us buttons open the forms on the current live site. See "Before WordPress is switched off" in `README.md`.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know
@@ -16,55 +173,14 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 
 <!-- END:nextjs-agent-upgrade -->
 
-## Project Architecture Rules
+## Pictures, theme and animation of new pages
 
-Feature-based modular monolith (**Next.js App Router + TypeScript**, migrating WordPress `rishvi.co.uk`).
-
-### Tech Stack
-- **Use:** Next.js (App Router), React 19, TypeScript (`strict: true`, `allowJs: false`), CSS Modules + design tokens, GSAP (`@gsap/react`), Lenis, `lucide-react`.
-- **Do NOT add:** Tailwind, Redux, a database, or a separate backend.
-
-### Layers & Import Direction (one-way only)
-```text
-src/app  ──▶  src/features/*  ──▶  src/shared
- (URLs)        (business areas)     (reused code)
-```
-- `src/app/` — Routes, metadata, root layout, global CSS imports. Keep route files short and free of business logic or large markup.
-- `src/features/*` — Feature components, data, types, and logic. May import from `src/shared/`, **never** from another feature's private files. External code imports a feature only through its barrel `index.ts`.
-- `src/shared/` — Code reused across features (layout, sections, UI primitives, animation, config, lib, styles, types). **Never** imports from `features/` or `app/`.
-- Path alias: `@/*` maps to `./src/*`.
-
-### Folder Structure
-- **Currently built in `src/features/`:** `home`, `about`, `career`, `hire-developer`, `linnworks-developer-services` (each has `<Name>Page.tsx`, `components/<Section>/`, `data/`, optional `*.types.ts`, and `index.ts`).
-- **Currently built in `src/shared/`:** `animation/`, `components/layout/`, `components/sections/`, `components/ui/`, `config/`, `lib/`, `styles/`, `types/`.
-- **Planned (not built yet — do not assume they exist):** `content/` (MDX posts/docs), `scripts/`, `tests/`, `src/features/company/`, `marketing-pages/`, `blog/`, `docs/`, `lead-capture/`, `legal/`, Zod, MDX loader, `api/contact/route.ts`, `sitemap.ts`, `robots.ts`, `shared/lib/seo.ts`, `shared/lib/jsonld.ts`.
-
-### Development Rules
-1. **Server Components by default.** Add `'use client'` only for hooks, browser APIs, forms, or GSAP.
-2. **Split animated sections** into `Section.tsx` (Server Component: content/markup) and `SectionMotion.tsx` (`'use client'`: GSAP animation only).
-3. **GSAP & SmoothScroll:** Import GSAP only from `@/shared/animation/gsap` (where plugins are registered). Use `useGSAP()`, target elements via `data-motion` (not class names), respect `prefers-reduced-motion`, and keep content visible without JS. Add `data-lenis-prevent` to independently scrollable elements.
-4. **Routing & URLs:** Keep WordPress-style URLs with a trailing slash (`trailingSlash: true`). Never hard-code internal URLs — use `src/shared/config/routes.ts` (`pageHref` / `linkHref`) and add newly built pages to `builtRoutes`.
-5. **Styling:** One `*.module.css` per component using tokens from `src/shared/styles/tokens.css`. Do not style bare elements (`section`, `h2`, etc.) in component CSS modules.
-6. **TypeScript:** Type all data and avoid `any`.
-7. **Forms & Content (when added):** Validate forms and MDX frontmatter with Zod on both server and client; keep SEO fields in the page entry or post frontmatter.
-8. **Images:** Save new pictures in `public/` as **WebP**, including ones downloaded from the live site. Convert PNG and JPG before adding them, and check that text in screenshots and logo edges stay sharp. Keep SVG for vector art and AVIF files as they are. Keep another format only when WebP would be larger or the format is required (`opengraph-image.png`, `apple-icon.png` and `icon.svg` in `src/app/`, and video posters that have a JPG fallback).
-9. **Theme and animation:** New pages follow the look and motion polish of the About Us section (About Us, Career, Linnworks Developer Services, Hire Developer). Reuse `Banner`, `SectionIntro`, `RevealSection` and `Cta`, the styles in `src/shared/styles/tokens.css`, and the helpers in `src/shared/animation/`. Alternate `white` and `--light` section backgrounds where possible. Avoid heavy one-off scroll scenes on every detail page, and instead reuse the standard motion patterns so pages never feel static:
-   - **Directional reveals (`RevealSection`):** Use `data-motion="reveal"` (fade up), `reveal-left`, `reveal-right`, and `pop` (with optional `data-delay`) to give paired columns clear left/right balance instead of uniform fade-ups.
-   - **Card grids:** `GlowList` mouse-tracking glow, clean rounded `1px solid var(--line)` border (avoid full-width top gradient bars on every card in a grid — reserve edge accent bars for single featured panels like `VisionMission`), icon/number marker pop, and staggered bullet/text reveals (`FeatureCardsMotion` pattern).
-   - **Numbered step lists:** Cascading step entrance with a drawing connector/progress line (`SetupStepsMotion` / `ConfigureStepsMotion`), plus scroll-scrubbed screenshot settle (`scale: 0.96 → 1`).
-   - **Tables, media & lightboxes:** Staggered row reveals with a scroll-linked top progress bar (`RowsMotion`), subtle `Drift` parallax on paired/editorial images, `Unveil` wipe reveals on feature media, and native `<dialog>` lightboxes with `data-lenis-prevent`, backdrop/Escape close, focus restore, and soft scale-in animation (`VideoDialog` / `ScreenshotButton` pattern) instead of opening screenshots in a new tab.
-   - **Hub/category pages:** One animated SVG scene (`BuildOnEnter`) with subtle continuous `.flow` pulses and ambient `FlowLines` drift.
-   - **Scroll direction (`scrub` vs `once`):** Use `scrub: 0.3` (reversible on scroll up) for visual diagrams, connector/progress lines, and media parallax/wipes (`BuildOnEnter`, `SetupStepsMotion` line, `ConfigureStepsMotion`, `RowsMotion` bar, `Drift`, `Unveil`). Keep readable text, headings, cards, FAQ items, and table rows `once: true` so content never disappears when scrolling back up to re-read.
-   - **Always:** Gate motion behind `media.motion` / `prefers-reduced-motion`, keep content visible without JS, and do not add sections or wording that are not on the live page unless asked.
-
-### Where to Add New Code
-- Homepage section: `src/features/home/components/<Section>/`
-- Existing bespoke page update: owning feature in `src/features/<feature>/`
-- New page route: folder in `src/app/` (add to `builtRoutes` in `src/shared/config/routes.ts`)
-- Header / footer / global layout: `src/shared/components/layout/`
-- Reusable UI primitive: `src/shared/components/ui/`
-- Shared page section (Banner, Cta, Stats): `src/shared/components/sections/`
-- Colors, font sizes, spacing, shadows, radii: `src/shared/styles/tokens.css`
-- Code shared by two or more features: move it into `src/shared/`
-
-See `README.md` for current conventions and pre-cutover caveats.
+- **Images:** Save new pictures in `public/` as **WebP**, including ones downloaded from the live site. Convert PNG and JPG before adding them, and check that text in screenshots and logo edges stay sharp. Keep SVG for vector art and AVIF files as they are. Keep another format only when WebP would be larger or the format is required (`opengraph-image.png`, `apple-icon.png` and `icon.svg` in `src/app/`, and video posters that have a JPG fallback).
+- **Theme and animation:** New pages follow the look and motion polish of the About Us section (About Us, Career, Linnworks Developer Services, Hire Developer). Reuse `Banner`, `SectionIntro`, `RevealSection` and `Cta`, the styles in `src/shared/styles/tokens.css`, and the helpers in `src/shared/animation/`. Alternate `white` and `--light` section backgrounds where possible. Avoid heavy one-off scroll scenes on every detail page, and instead reuse the standard motion patterns so pages never feel static:
+  - **Directional reveals (`RevealSection`):** Use `data-motion="reveal"` (fade up), `reveal-left`, `reveal-right`, and `pop` (with optional `data-delay`) to give paired columns clear left/right balance instead of uniform fade-ups.
+  - **Card grids:** `GlowList` mouse-tracking glow, clean rounded `1px solid var(--line)` border (avoid full-width top gradient bars on every card in a grid — reserve edge accent bars for single featured panels like `VisionMission`), icon/number marker pop, and staggered bullet/text reveals (`FeatureCardsMotion` pattern).
+  - **Numbered step lists:** Cascading step entrance with a drawing connector/progress line (`SetupStepsMotion` / `ConfigureStepsMotion`), plus scroll-scrubbed screenshot settle (`scale: 0.96 → 1`).
+  - **Tables, media & lightboxes:** Staggered row reveals with a scroll-linked top progress bar (`RowsMotion`), subtle `Drift` parallax on paired/editorial images, `Unveil` wipe reveals on feature media, and native `<dialog>` lightboxes with `data-lenis-prevent`, backdrop/Escape close, focus restore, and soft scale-in animation (`VideoDialog` / `ScreenshotButton` pattern) instead of opening screenshots in a new tab.
+  - **Hub/category pages:** One animated SVG scene (`BuildOnEnter`) with subtle continuous `.flow` pulses and ambient `FlowLines` drift.
+  - **Scroll direction (`scrub` vs `once`):** Use `scrub: 0.3` (reversible on scroll up) for visual diagrams, connector/progress lines, and media parallax/wipes (`BuildOnEnter`, `SetupStepsMotion` line, `ConfigureStepsMotion`, `RowsMotion` bar, `Drift`, `Unveil`). Keep readable text, headings, cards, FAQ items, and table rows `once: true` so content never disappears when scrolling back up to re-read.
+  - **Always:** Gate motion behind `media.motion` / `prefers-reduced-motion`, keep content visible without JS, and do not add sections or wording that are not on the live page unless asked.

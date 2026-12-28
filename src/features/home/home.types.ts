@@ -23,18 +23,6 @@ export interface Product {
   glow: string
 }
 
-export interface NewsItem {
-  title: string
-  excerpt: string
-  href: RoutePath
-  bannerLines: string[]
-}
-
-export interface Testimonial {
-  author: string
-  quote: string
-}
-
 export interface TechnologyCategory {
   name: string
   items: { name: string; logo: string }[]
@@ -45,10 +33,3 @@ export interface ClientLogo {
   aspectRatio?: number
 }
 
-export interface Certification {
-  image: string
-  width: number
-  height: number
-  alt: string
-  text: string
-}

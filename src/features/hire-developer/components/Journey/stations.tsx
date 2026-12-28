@@ -1,5 +1,5 @@
 import { cx } from '@/shared/lib/cx'
-import { Portrait } from '../People'
+import { Portrait } from '@/shared/components/ui/People'
 import styles from './stations.module.css'
 
 /** All stations share this frame; they stand on its lower edge. data-build: see addParts. */

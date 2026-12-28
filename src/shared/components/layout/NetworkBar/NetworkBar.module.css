@@ -104,7 +104,7 @@
     font-weight: 600;
     letter-spacing: 0.04em;
     text-transform: uppercase;
-    color: var(--muted);
+    color: var(--text);
   }
   .logos {
     width: 100%;

@@ -1,0 +1,120 @@
+.scene {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.from {
+  stop-color: var(--blue);
+}
+
+.to {
+  stop-color: var(--violet);
+}
+
+.ground {
+  fill: var(--violet-soft);
+  opacity: 0.55;
+}
+
+/* The floor plates */
+.sales {
+  --box-top: #ddd2fa;
+  --box-left: #b9a5ee;
+  --box-right: #a28be2;
+}
+
+.accounts {
+  --box-top: #cfe3fb;
+  --box-left: #8fbcf0;
+  --box-right: #74a8e6;
+}
+
+.making {
+  --box-top: #dbe9fc;
+  --box-left: #9cc6f5;
+  --box-right: #83b3ea;
+}
+
+.stock {
+  --box-top: #e9e2fb;
+  --box-left: #c4b3f0;
+  --box-right: #ab95e6;
+}
+
+/* What stands on them */
+.violet {
+  --box-top: #9a78ea;
+  --box-left: #6b3fd6;
+  --box-right: #5630b4;
+}
+
+.blue {
+  --box-top: #7db4f0;
+  --box-left: #408ee3;
+  --box-right: #2f6fc4;
+}
+
+.white {
+  --box-top: #fff;
+  --box-left: #eeeafb;
+  --box-right: #dcd4f5;
+}
+
+.belt {
+  --box-top: #3b3e63;
+  --box-left: #2b2e50;
+  --box-right: #20223d;
+}
+
+.carton {
+  --box-top: #f6f2ff;
+  --box-left: #b7a1f0;
+  --box-right: #8f74dc;
+}
+
+.tape {
+  fill: var(--violet);
+  opacity: 0.8;
+}
+
+.coin {
+  fill: #b9d8fa;
+  stroke: #408ee3;
+  stroke-width: 1.2;
+}
+
+.coinSide {
+  fill: #408ee3;
+}
+
+.entry {
+  fill: none;
+  stroke: var(--blue-tint);
+  stroke-width: 3;
+}
+
+.edge {
+  fill: none;
+  stroke: url(#modules-edge);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1 2;
+}
+
+.pin {
+  fill: #fff;
+  filter: drop-shadow(0 6px 8px rgba(32, 34, 61, 0.18));
+}
+
+.badge {
+  fill: #fff;
+  stroke: var(--line);
+  filter: drop-shadow(0 8px 10px rgba(32, 34, 61, 0.12));
+}
+
+.icon {
+  color: var(--violet);
+}

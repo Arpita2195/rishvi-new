@@ -1,0 +1,195 @@
+.frame {
+  margin: 20px 0 24px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: #fff;
+  box-shadow: var(--shadow-card);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-size);
+  font-weight: 500;
+  line-height: 1.45;
+  text-align: left;
+}
+
+.table thead th {
+  padding: 12px 14px;
+  background: var(--violet-soft);
+  color: var(--navy);
+  font-size: var(--text-size);
+  font-weight: 700;
+}
+
+.table tbody :is(th, td) {
+  padding: 10px 14px;
+  border-top: 1px solid var(--line);
+  color: var(--navy);
+  vertical-align: middle;
+}
+
+@media (min-width: 901px) {
+  .table tbody tr:first-child > * {
+    border-top: 0;
+  }
+  .table :is(th, td):first-child {
+    padding-left: 24px;
+  }
+  .table :is(th, td):last-child {
+    padding-right: 24px;
+  }
+}
+
+/* From violet to light blue */
+.table [data-code] {
+  --tone: var(--violet);
+  --tone-text: #fff;
+  --urgency: 100%;
+}
+
+.table [data-code='P2'] {
+  --tone: #5561d0;
+  --urgency: 74%;
+}
+
+.table [data-code='P3'] {
+  --tone: var(--blue-dark);
+  --urgency: 46%;
+}
+
+.table [data-code='P4'] {
+  --tone: var(--blue-tint);
+  --tone-text: var(--navy);
+  --urgency: 22%;
+}
+
+.table tbody .priority {
+  width: 168px;
+  color: var(--navy);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.code {
+  display: inline-grid;
+  place-items: center;
+  width: 42px;
+  height: 36px;
+  margin-right: 12px;
+  border-radius: var(--radius-icon);
+  background: var(--tone);
+  color: var(--tone-text);
+  font-family: Sora, sans-serif;
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+/* The coloured tile takes the place of the comma */
+.comma {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: pre;
+}
+
+.meaning {
+  width: 34%;
+}
+
+.table tbody .response {
+  width: 248px;
+}
+
+.response strong {
+  display: block;
+  color: var(--navy);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.bar {
+  display: block;
+  height: 5px;
+  margin-top: 6px;
+  border-radius: 3px;
+  background: var(--violet-soft);
+}
+
+.bar > span {
+  display: block;
+  width: var(--urgency);
+  height: 100%;
+  border-radius: 3px;
+  background: var(--tone);
+}
+
+/* Each row is a card */
+@media (max-width: 900px) {
+  .frame {
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+  .table,
+  .table tbody {
+    display: block;
+  }
+  .table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .table tbody {
+    display: grid;
+    gap: 12px;
+  }
+  .table tbody tr {
+    display: grid;
+    gap: 10px;
+    padding: 16px 18px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-small);
+    background: #fff;
+    box-shadow: var(--shadow-card);
+  }
+  .table tbody :is(th, td) {
+    display: block;
+    width: auto;
+    padding: 0;
+    border: 0;
+  }
+  .table tbody .priority,
+  .table tbody .response {
+    width: auto;
+  }
+  .table tbody td::before {
+    content: attr(data-label);
+    display: block;
+    color: var(--violet);
+    font-size: 1rem;
+    font-weight: 700;
+  }
+  .table tbody .response {
+    padding-top: 10px;
+    border-top: 1px solid var(--line);
+  }
+}
+
+/* Two cards beside each other on tablets */
+@media (min-width: 640px) and (max-width: 900px) {
+  .table tbody {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .table tbody tr {
+    grid-template-rows: auto auto 1fr auto;
+  }
+}

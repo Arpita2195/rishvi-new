@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
+import { articleMetadata, ArticlePage } from '@/features/blog'
 import {
   AppPage,
   channelPages,
@@ -12,6 +13,7 @@ import {
   solutionPages,
 } from '@/features/linnworks'
 import { routes } from '@/shared/config/routes'
+import { getPost, getPosts } from '@/shared/lib/content'
 
 /** The pages that share one layout, under the category each belongs to. */
 const categories = [
@@ -23,9 +25,10 @@ const categories = [
 // Only the pages listed here exist; any other address is a 404
 export const dynamicParams = false
 
-export function generateStaticParams() {
+export async function generateStaticParams() {
   const apps = categories.flatMap(category => category.pages)
-  return [...macroPages, ...scriptPages, ...apps, ...solutionPages].map(({ slug }) => ({ slug }))
+  const posts = (await getPosts()).filter(({ section }) => section === 'linnworks')
+  return [...macroPages, ...scriptPages, ...apps, ...solutionPages, ...posts].map(({ slug }) => ({ slug }))
 }
 
 type Props = { params: Promise<{ slug: string }> }
@@ -46,10 +49,14 @@ async function findPage({ params }: Props) {
 }
 
 export async function generateMetadata(props: Props): Promise<Metadata> {
+  const post = await getPost('linnworks', (await props.params).slug)
+  if (post) return articleMetadata(post)
   const { meta } = await findPage(props)
   return { title: meta.metaTitle, description: meta.metaDescription }
 }
 
 export default async function Page(props: Props) {
+  const post = await getPost('linnworks', (await props.params).slug)
+  if (post) return <ArticlePage post={post} />
   return (await findPage(props)).content
 }

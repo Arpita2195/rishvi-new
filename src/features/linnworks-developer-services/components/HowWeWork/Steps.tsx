@@ -7,6 +7,7 @@ import { motionTargets } from '@/shared/animation/targets'
 import { Accordion } from '@/shared/components/ui/Accordion'
 import { cx } from '@/shared/lib/cx'
 import type { TextItem } from '@/shared/types/content'
+import { keepWhole } from '@/shared/lib/keepWhole'
 import styles from './Steps.module.css'
 
 interface StepsProps {
@@ -80,7 +81,7 @@ export function Steps({ steps, drawings }: StepsProps) {
         id="work-step"
         className={styles.steps}
         contentClassName={styles.text}
-        items={steps.map(({ title, text }) => ({ title, content: <p>{text}</p> }))}
+        items={steps.map(({ title, text }) => ({ title, content: <p>{keepWhole(text)}</p> }))}
         open={open}
         onOpen={show}
       />

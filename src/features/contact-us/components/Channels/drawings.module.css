@@ -1,0 +1,87 @@
+.drawing {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.from {
+  stop-color: var(--blue);
+}
+
+.to {
+  stop-color: var(--violet);
+}
+
+.disc {
+  fill: var(--violet-soft);
+}
+
+.paper {
+  fill: #fff;
+  stroke: var(--line);
+  filter: drop-shadow(0 6px 8px rgba(32, 34, 61, 0.1));
+}
+
+.raised {
+  filter: drop-shadow(0 8px 10px rgba(107, 63, 214, 0.26));
+}
+
+.line {
+  fill: var(--violet-tint);
+}
+
+.linePale {
+  fill: #dad4ee;
+}
+
+.dot {
+  fill: var(--blue-tint);
+}
+
+.white {
+  fill: #fff;
+}
+
+.flap {
+  fill: var(--violet-dark);
+}
+
+.inside {
+  fill: var(--violet-dark);
+}
+
+.crease {
+  stroke: rgba(255, 255, 255, 0.45);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+.wave {
+  fill: none;
+  stroke: var(--violet-tint);
+  stroke-width: 3.4;
+  stroke-linecap: round;
+  stroke-dasharray: 1 2;
+}
+
+.phone {
+  fill: var(--navy);
+  filter: drop-shadow(0 8px 10px rgba(32, 34, 61, 0.2));
+}
+
+.screen {
+  fill: #fff;
+}
+
+.speaker {
+  fill: var(--navy);
+}
+
+.caller {
+  fill: var(--violet-soft);
+}
+
+.callerInk {
+  fill: var(--violet);
+}

@@ -1,0 +1,124 @@
+.panel {
+  position: relative;
+  max-width: 920px;
+  margin-inline: auto;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: #fff;
+  box-shadow: var(--shadow-card);
+}
+
+.progress {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 2;
+  height: 3px;
+  background: linear-gradient(90deg, var(--blue), var(--violet));
+  transform-origin: 0 50%;
+  pointer-events: none;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  table-layout: fixed;
+  overflow-wrap: anywhere;
+}
+
+.table th,
+.table td {
+  padding: 13px 22px;
+  vertical-align: top;
+}
+
+.table thead th {
+  background: var(--navy);
+  color: #fff;
+  font:
+    600 0.95rem Sora,
+    sans-serif;
+}
+
+.table thead th:first-child {
+  width: 36%;
+}
+
+.table tbody tr + tr {
+  border-top: 1px solid var(--line);
+}
+
+.table tbody th {
+  color: var(--violet);
+  font-weight: 600;
+}
+
+.table td {
+  color: var(--text);
+}
+
+@media (hover: hover) {
+  .table tbody tr:hover {
+    background: var(--light);
+  }
+}
+
+.tinted {
+  background: var(--light);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+}
+
+.alone {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 920px;
+  margin-inline: auto;
+}
+
+.card {
+  width: 100%;
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: #fff;
+  box-shadow: var(--shadow-card);
+  overflow-wrap: anywhere;
+}
+
+.card .title {
+  font-size: var(--title-large);
+  margin-bottom: 14px;
+}
+
+.parameters {
+  display: grid;
+  gap: 12px;
+  padding-left: 20px;
+  color: var(--text);
+}
+
+.parameters li::marker {
+  color: var(--violet);
+  font-weight: 600;
+}
+
+@media (max-width: 860px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .table th,
+  .table td {
+    padding: 11px 14px;
+    font-size: 0.92rem;
+  }
+}

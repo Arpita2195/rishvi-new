@@ -1,7 +1,6 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import { ArticlePage } from '@/features/blog'
-import { site } from '@/shared/config/site'
+import { articleMetadata, ArticlePage } from '@/features/blog'
 import { getPost, getPosts } from '@/shared/lib/content'
 
 interface PageProps {
@@ -12,30 +11,17 @@ interface PageProps {
 export const dynamicParams = false
 
 export async function generateStaticParams() {
-  return (await getPosts()).map(({ section, slug }) => ({ section, slug }))
+  // The Linnworks articles are shown by app/linnworks/[slug], which owns every address under /linnworks/
+  return (await getPosts())
+    .filter(({ section }) => section !== 'linnworks')
+    .map(({ section, slug }) => ({ section, slug }))
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { section, slug } = await params
   const post = await getPost(section, slug)
   if (!post) return {}
-  const images = [{ url: `${post.image}.jpg`, width: 1200, height: 675, alt: post.title }]
-
-  return {
-    title: post.seoTitle,
-    description: post.description,
-    // Replaces the one in the layout, so the general values are here again
-    openGraph: {
-      type: 'article',
-      siteName: site.name,
-      locale: 'en_GB',
-      url: './',
-      publishedTime: post.date,
-      section: post.category,
-      images,
-    },
-    twitter: { card: 'summary_large_image', images },
-  }
+  return articleMetadata(post)
 }
 
 export default async function Page({ params }: PageProps) {

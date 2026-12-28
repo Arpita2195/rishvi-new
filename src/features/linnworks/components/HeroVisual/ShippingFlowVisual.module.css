@@ -1,0 +1,44 @@
+.label {
+  padding: 14px 18px;
+  border: 2px dashed var(--violet-tint);
+  border-radius: var(--radius-small);
+}
+
+.carrier {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 10px;
+}
+
+.logo {
+  width: 40px;
+  height: auto;
+}
+
+/* Every other bar is a gap */
+.barcode {
+  display: flex;
+  height: 44px;
+}
+
+.barcode span {
+  flex-basis: 0;
+}
+
+.barcode span:nth-child(odd) {
+  background: var(--navy);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-built] .barcode {
+    animation: scanned 2.6s ease-in-out infinite;
+  }
+}
+
+@keyframes scanned {
+  50% {
+    opacity: 0.55;
+  }
+}

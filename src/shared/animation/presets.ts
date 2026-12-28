@@ -5,8 +5,8 @@ type Target = gsap.TweenTarget
 /** Clears what a finished reveal leaves behind, so CSS hover effects keep working. */
 export const CLEAR_REVEAL = 'transform,opacity,visibility'
 
-/** Entrances start as soon as something is just inside the screen. */
-export const ENTER = 'top 96%'
+/** Entrances start as the element enters the lower tenth of the screen, so the eye catches the motion. */
+export const ENTER = 'top 90%'
 
 /** The site's entrance: a short, small fade up. Always spread it: GSAP writes into the object it gets. */
 export const FADE_UP = {
@@ -14,6 +14,33 @@ export const FADE_UP = {
   autoAlpha: 0,
   duration: 0.45,
   ease: 'power3.out',
+  clearProps: CLEAR_REVEAL,
+} satisfies gsap.TweenVars
+
+/** Slide gently in from the left. Always spread it. */
+export const SLIDE_LEFT = {
+  x: -24,
+  autoAlpha: 0,
+  duration: 0.5,
+  ease: 'power3.out',
+  clearProps: CLEAR_REVEAL,
+} satisfies gsap.TweenVars
+
+/** Slide gently in from the right. Always spread it. */
+export const SLIDE_RIGHT = {
+  x: 24,
+  autoAlpha: 0,
+  duration: 0.5,
+  ease: 'power3.out',
+  clearProps: CLEAR_REVEAL,
+} satisfies gsap.TweenVars
+
+/** Crisp pop-in scale reveal. Always spread it. */
+export const POP_IN = {
+  scale: 0.9,
+  autoAlpha: 0,
+  duration: 0.42,
+  ease: 'back.out(1.6)',
   clearProps: CLEAR_REVEAL,
 } satisfies gsap.TweenVars
 
@@ -28,14 +55,17 @@ export function revealLines(heading: Element, trigger = heading) {
     start: ENTER,
     once: true,
     onEnter: () => {
-      gsap.set(heading, { clearProps: 'opacity,visibility' })
-      const split = SplitText.create(heading, { type: 'lines', mask: 'lines' })
-      gsap.from(split.lines, {
-        yPercent: 105,
-        duration: 0.45,
-        stagger: 0.05,
-        ease: 'power3.out',
-        onComplete: () => split.revert(),
+      requestAnimationFrame(() => {
+        if (!heading.isConnected) return
+        gsap.set(heading, { clearProps: 'opacity,visibility' })
+        const split = SplitText.create(heading, { type: 'lines', mask: 'lines' })
+        gsap.from(split.lines, {
+          yPercent: 105,
+          duration: 0.45,
+          stagger: 0.05,
+          ease: 'power3.out',
+          onComplete: () => split.revert(),
+        })
       })
     },
   })

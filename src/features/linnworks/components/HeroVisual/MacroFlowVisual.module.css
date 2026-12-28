@@ -1,0 +1,5 @@
+.outputs {
+  padding: 12px;
+  border-radius: var(--radius-small);
+  background: var(--light);
+}

@@ -1,0 +1,224 @@
+.section {
+  background: var(--light);
+}
+
+.install {
+  margin-top: 36px;
+  text-align: center;
+}
+
+.track {
+  position: relative;
+  max-width: 920px;
+  margin-inline: auto;
+}
+
+.rail {
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  left: 20px;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--violet-soft);
+}
+
+.fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(var(--blue), var(--violet));
+  transform-origin: 50% 0;
+}
+
+.list {
+  display: grid;
+  gap: 34px;
+  list-style: none;
+}
+
+.step {
+  position: relative;
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+}
+
+.number {
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 2px solid var(--violet);
+  background: var(--violet);
+  color: #fff;
+  font-weight: 600;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.step[data-waiting] .number {
+  border-color: var(--violet-tint);
+  background: #fff;
+  color: var(--violet);
+}
+
+.label {
+  color: var(--violet);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.body h3 {
+  margin-bottom: 12px;
+}
+
+.body > p:not(.label) {
+  margin-bottom: 12px;
+}
+
+.shot {
+  display: block;
+  width: 100%;
+  padding: 0 10px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-small);
+  background: #fff;
+  box-shadow: var(--shadow-card);
+  cursor: pointer;
+  text-align: left;
+  transition: var(--lift-transition);
+}
+
+/* The three dots of a window */
+.dots {
+  display: block;
+  width: 9px;
+  height: 9px;
+  margin: 10px 34px 10px 2px;
+  border-radius: 50%;
+  background: var(--violet-tint);
+  box-shadow:
+    15px 0 var(--violet-soft),
+    30px 0 var(--blue-tint);
+}
+
+.shot img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin-inline: auto;
+}
+
+/* A phone's screen would fill the whole window at its own size */
+.shot img[data-tall] {
+  width: auto;
+  max-height: 460px;
+}
+
+.enlarge {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  margin-top: 8px;
+  color: var(--violet);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+@media (hover: hover) {
+  .shot:hover {
+    translate: var(--lift);
+    box-shadow: var(--shadow-raised);
+  }
+}
+
+.dialog {
+  width: min(1180px, 100vw - 32px);
+  max-height: calc(100dvh - 64px);
+  margin: auto;
+  border: 0;
+  background: none;
+  overflow: visible;
+}
+
+.dialog::backdrop {
+  background: rgba(32, 34, 61, 0.78);
+}
+
+.lightbox {
+  position: relative;
+  padding: 12px;
+  border-radius: var(--radius-small);
+  background: #fff;
+  box-shadow: var(--shadow-raised);
+}
+
+.fullImage {
+  display: block;
+  max-width: 100%;
+  max-height: calc(100dvh - 140px);
+  width: auto;
+  height: auto;
+  margin-inline: auto;
+  border-radius: 8px;
+}
+
+.close {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 12px);
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--navy);
+  cursor: pointer;
+}
+
+.close:hover {
+  color: var(--violet);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dialog[open] .lightbox {
+    animation: lightboxIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+  .dialog[open]::backdrop {
+    animation: backdropIn 0.22s ease backwards;
+  }
+}
+
+@keyframes lightboxIn {
+  from {
+    opacity: 0;
+    transform: scale(0.94) translateY(10px);
+  }
+}
+
+@keyframes backdropIn {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .rail {
+    display: none;
+  }
+  .step {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+}

@@ -1,0 +1,107 @@
+.tinted {
+  background: var(--light);
+}
+
+.image {
+  display: block;
+  width: min(100%, 760px);
+  height: 320px;
+  margin: 0 auto 32px;
+  border-radius: var(--radius-card);
+  object-fit: cover;
+  box-shadow: var(--shadow-card);
+}
+
+.whole {
+  height: auto;
+}
+
+.action {
+  margin-top: 34px;
+  text-align: center;
+}
+
+/* Flex, so that a last row with fewer cards stays in the middle */
+.grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 22px;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  flex: 0 1 calc((100% - 44px) / 3);
+  min-width: min(100%, 300px);
+}
+
+/* Four cards sit cleanly two by two instead of leaving one alone on a second row */
+.pair {
+  max-width: 960px;
+  margin-inline: auto;
+}
+
+.pair .item {
+  flex: 0 1 calc((100% - 22px) / 2);
+}
+
+.card {
+  position: relative;
+  width: 100%;
+  padding: 26px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: #fff;
+  box-shadow: var(--shadow-card);
+  overflow-wrap: anywhere;
+  overflow: hidden;
+  transition: var(--lift-transition);
+}
+
+.marker {
+  display: inline-block;
+}
+
+.number {
+  display: block;
+  margin-bottom: 10px;
+  background: var(--text-grad);
+  background-clip: text;
+  color: transparent;
+  font:
+    700 1.6rem Sora,
+    sans-serif;
+}
+
+.card p,
+.points {
+  color: var(--text);
+  font-size: 0.98rem;
+}
+
+.points {
+  display: grid;
+  gap: 8px;
+  padding-left: 18px;
+}
+
+.card .before {
+  margin-bottom: 10px;
+}
+
+.card .after {
+  margin-top: 10px;
+}
+
+.points li::marker {
+  color: var(--violet);
+}
+
+@media (hover: hover) {
+  .card:hover {
+    translate: var(--lift);
+    border-color: var(--violet-tint);
+    box-shadow: var(--shadow-raised);
+  }
+}

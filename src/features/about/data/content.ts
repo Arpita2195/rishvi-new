@@ -53,12 +53,6 @@ export const whyUs: { kicker: string; heading: string; items: TextItem[] } = {
   ],
 }
 
-export const partner = {
-  kicker: 'Partner',
-  heading: 'Linnworks Certified Partner',
-  lead: 'Trusted Linnworks Certified Partner delivering expert solutions for your ecommerce needs.',
-}
-
 export const ourWork = {
   kicker: 'Our Work',
   heading: 'Explore Our Work',

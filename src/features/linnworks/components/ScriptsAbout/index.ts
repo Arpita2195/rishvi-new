@@ -1,0 +1,1 @@
+export { ScriptsAbout } from './ScriptsAbout'

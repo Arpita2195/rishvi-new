@@ -29,7 +29,7 @@ export function LinnworksPartner() {
             <div className={styles.certFrame}>
               <div className={styles.certMat}>
                 <img
-                  src="/uploads/linnworks-certificate.png"
+                  src="/uploads/linnworks-certificate.webp"
                   alt="Certificate"
                   width="340"
                   height="240"

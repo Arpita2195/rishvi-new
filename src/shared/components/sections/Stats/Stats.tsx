@@ -8,16 +8,18 @@ import { StatsMotion } from './StatsMotion'
 
 interface StatsProps {
   items?: readonly Stat[]
+  /** The name for screen readers when there is no heading. */
+  label?: string
   /** A label and heading above the numbers. */
   intro?: { kicker: string; heading: string }
 }
 
 /** The band with numbers: those of the company, unless the page has its own. */
-export function Stats({ items = stats, intro }: StatsProps) {
+export function Stats({ items = stats, label: name = 'Company statistics', intro }: StatsProps) {
   return (
     <StatsMotion
       className={styles.section}
-      {...(intro ? { 'aria-labelledby': 'stats-heading' } : { 'aria-label': 'Company statistics' })}
+      {...(intro ? { 'aria-labelledby': 'stats-heading' } : { 'aria-label': name })}
     >
       {intro && (
         <div className={cx('wrap', styles.intro)}>

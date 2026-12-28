@@ -20,6 +20,11 @@ The Vite homepage in Next.js (App Router) and TypeScript, with the same design a
 - `src/features/blog/` holds the look of an article. The articles themselves are in `content/posts/`.
 - `src/features/docs/` holds the look of a documentation page. The pages themselves are in `content/docs/`.
 - `src/features/marketing-pages/` holds the service pages made from standard blocks: Website Development with its five platform pages, the Linnworks Efficiency Audit, and UAE E-Invoicing and UK E-Invoicing.
+- `src/features/linnworks/` holds the Macros page and the page of each macro (`/linnworks/<slug>/`). The macro pages' words and picture paths are in `data/pages.ts`; their pictures are in `public/linnworks/macros/`.
+- The Custom Scripts page and its 18 script pages are in the same feature: the words are in `data/customScripts.ts` and `data/scripts.ts`, the pictures in `public/linnworks/custom-scripts/`.
+- The Shipping Integration page and its 3 integration pages are there too: the words are in `data/shipping.ts`, the pictures in `public/linnworks/shipping-integrations/`.
+- The On Screen Automation page and its 4 app pages are there as well: `data/onScreen.ts` and `public/linnworks/on-screen-automation/`.
+- The Channel Integrations page and its 4 channel pages too: `data/channels.ts` and `public/linnworks/channel-integrations/`.
 - `src/shared/` holds what every page can use: header, footer, button, site settings, routes, animation helpers and design tokens.
 
 Imports go one way: `app` uses `features`, and `features` uses `shared`. Other code imports a feature only through its `index.ts`.

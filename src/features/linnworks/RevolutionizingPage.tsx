@@ -1,0 +1,24 @@
+import { Banner } from '@/shared/components/sections/Banner'
+import { Cta } from '@/shared/components/sections/Cta'
+import { routes } from '@/shared/config/routes'
+import { FeatureCards } from './components/FeatureCards'
+import { GuideIntro } from './components/GuideIntro'
+import { CategoryFaq } from './components/Questions'
+import { ScriptsAbout } from './components/ScriptsAbout'
+import { revolutionizing } from './data/apps'
+
+export function RevolutionizingPage() {
+  const { intro, efficient, about, whyUs, benefits } = revolutionizing
+
+  return (
+    <>
+      <Banner title={revolutionizing.name} trail={[{ label: 'Linnworks', href: routes.linnworks }]} />
+      <GuideIntro kicker={intro.kicker} heading={intro.heading} intro={intro.paragraphs} images={intro.images} />
+      <FeatureCards id="efficient-heading" {...efficient} wholeImage />
+      <ScriptsAbout about={about} strengths={[]} />
+      <FeatureCards id="why-heading" {...whyUs} icons />
+      <CategoryFaq content={benefits.content} questions={benefits.items} prefix="" tinted />
+      <Cta />
+    </>
+  )
+}

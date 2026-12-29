@@ -1,4 +1,4 @@
-import type { ComponentType } from 'react'
+import type { ComponentType, ReactNode } from 'react'
 import { Banner } from '@/shared/components/sections/Banner'
 import { Cta } from '@/shared/components/sections/Cta'
 import { RevealSection } from '@/shared/components/ui/RevealSection'
@@ -9,6 +9,7 @@ import { FeatureCards } from './components/FeatureCards'
 import { GuideIntro } from './components/GuideIntro'
 import { ChannelSyncVisual, OnScreenActionVisual, ShippingFlowVisual } from './components/HeroVisual'
 import { Topics } from './components/Topics'
+import { appDrawings } from './drawings/appPages'
 import type { AppPageData, GuideSection } from './linnworks.types'
 
 interface Props {
@@ -24,10 +25,13 @@ const visuals: Partial<Record<RoutePath, ComponentType<{ page: AppPageData }>>> 
   [routes.channelIntegrations]: ChannelSyncVisual,
 }
 
+const hasPicture = (section: GuideSection) => section.kind === 'cards' && Boolean(section.illustrated)
+
 /** One app's page: what it does, how it works and how to set it up. */
 export function AppPage({ page, category }: Props) {
   const parents = [{ label: 'Linnworks', href: routes.linnworks }, ...(category ? [category] : [])]
 
+  const own = appDrawings[page.slug]
   const Visual = category && visuals[category.href]
 
   return (
@@ -37,21 +41,20 @@ export function AppPage({ page, category }: Props) {
         kicker={page.kicker}
         heading={page.heading}
         intro={page.intro}
-        images={page.images}
-        visual={Visual && <Visual page={page} />}
+        visual={own?.top ?? (Visual && <Visual page={page} />)}
         listLead={page.listLead}
         list={page.list}
       />
       {/* The intro is light, so the sections under it start white and take turns */}
       {page.sections.map((section, i) => (
-        <Section key={section.heading} section={section} id={`section-${i + 1}`} tinted={i % 2 === 1} />
+        <Section key={section.heading} section={section} id={`section-${i + 1}`} tinted={i % 2 === 1} drawing={hasPicture(section) ? own?.benefits : undefined} />
       ))}
       <Cta />
     </>
   )
 }
 
-function Section({ section, id, tinted }: { section: GuideSection; id: string; tinted: boolean }) {
+function Section({ section, id, tinted, drawing }: { section: GuideSection; id: string; tinted: boolean; drawing?: ReactNode }) {
   const { kicker, heading, lead } = section
 
   if (section.kind === 'summary') {
@@ -83,7 +86,7 @@ function Section({ section, id, tinted }: { section: GuideSection; id: string; t
         heading={heading}
         lead={lead}
         items={section.items}
-        image={section.image}
+        drawing={drawing}
         tinted={tinted}
       />
     )

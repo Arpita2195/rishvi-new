@@ -1,0 +1,103 @@
+.text {
+  fill: var(--navy);
+  font-family: Manrope, sans-serif;
+  font-weight: 700;
+}
+
+.head {
+  font-family: Sora, sans-serif;
+}
+
+.soft { fill: var(--text); font-weight: 600; }
+.light { fill: #fff; }
+.violet { fill: var(--violet); }
+.blue { fill: var(--blue-dark); }
+
+.pillViolet { fill: var(--violet-soft); }
+.pillBlue { fill: #e4effd; }
+.pillStrong { fill: var(--violet); }
+.pillNavy { fill: #41456e; }
+.pillWhite { fill: #fff; stroke: var(--line); }
+
+.bubble { fill: var(--violet); }
+.answer {
+  fill: #fff;
+  stroke: var(--violet-tint);
+  stroke-width: 1.5;
+}
+
+.dark {
+  fill: var(--navy);
+  filter: drop-shadow(0 12px 16px rgba(32, 34, 61, 0.2));
+}
+
+.row {
+  fill: #fff;
+  stroke: var(--line);
+}
+
+.rowOn {
+  fill: var(--violet-soft);
+  stroke: var(--violet-tint);
+}
+
+/* One round dot that travels along its line; still and hidden until the drawing is alive */
+.dot {
+  fill: none;
+  stroke: var(--violet);
+  stroke-width: 13;
+  stroke-linecap: round;
+  stroke-dasharray: 0.001 1;
+  opacity: 0;
+}
+
+.dotBlue { stroke: var(--blue); }
+.dotLight { stroke: #fff; }
+
+.cursor { fill: var(--violet); }
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-live] .dot { animation: travel 3.6s ease-in-out infinite 1.2s; }
+  [data-live] .sway { animation: sway 5s ease-in-out infinite alternate; }
+  [data-live] .cursor { animation: blink 1.2s steps(2, jump-none) infinite; }
+  [data-live] .glow { animation: glow 3s ease-in-out infinite; }
+  [data-live] .turn {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: turn 14s linear infinite;
+  }
+  [data-live] .beat {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: beat 2.8s ease-in-out infinite;
+  }
+}
+
+@keyframes travel {
+  0% { stroke-dashoffset: 0; opacity: 0; }
+  12% { opacity: 1; }
+  60% { opacity: 1; }
+  72%, 100% { stroke-dashoffset: -1; opacity: 0; }
+}
+
+@keyframes sway {
+  from { transform: translateY(-3px); }
+  to { transform: translateY(4px); }
+}
+
+@keyframes blink {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes glow {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
+}
+
+@keyframes turn { to { transform: rotate(360deg); } }
+
+@keyframes beat {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+}

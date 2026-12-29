@@ -395,12 +395,7 @@ export const onScreenPages: AppPageData[] = [
             ]
           }
         ],
-        "image": {
-          "src": "/linnworks/on-screen-automation/run-macro/benefits.webp",
-          "width": 1200,
-          "height": 801,
-          "alt": "Laptop on a white table"
-        }
+        "illustrated": true
       }
     ]
   },
@@ -478,12 +473,7 @@ export const onScreenPages: AppPageData[] = [
             ]
           }
         ],
-        "image": {
-          "src": "/linnworks/on-screen-automation/rename-sku/benefits.webp",
-          "width": 1200,
-          "height": 766,
-          "alt": "Team walking through a busy warehouse aisle"
-        }
+        "illustrated": true
       }
     ]
   }

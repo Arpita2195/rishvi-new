@@ -3,7 +3,7 @@ import { RevealSection } from '@/shared/components/ui/RevealSection'
 import { SectionIntro } from '@/shared/components/ui/SectionIntro'
 import { routes, type RoutePath } from '@/shared/config/routes'
 import { site } from '@/shared/config/site'
-import type { Picture } from '../../linnworks.types'
+import type { ReactNode } from 'react'
 import styles from './AuditRequest.module.css'
 
 /**
@@ -14,14 +14,13 @@ interface Props {
   heading: string
   topics: string[]
   note: string
-  image: Picture
+  /** A drawing of the team, until there is a photo of the real one. */
+  drawing?: ReactNode
   /** The page whose form on the current site is used. */
   page?: RoutePath
 }
 
-export function AuditRequest({ heading, topics, note, image, page = routes.linnworksEfficiencyAudit }: Props) {
-  const { alt, ...picture } = image
-
+export function AuditRequest({ heading, topics, note, drawing, page = routes.linnworksEfficiencyAudit }: Props) {
   return (
     <RevealSection id="request-audit" className={styles.section} aria-labelledby="request-heading">
       <div className="wrap">
@@ -39,7 +38,7 @@ export function AuditRequest({ heading, topics, note, image, page = routes.linnw
             <Button href={`${site.url}${page}#contact`}>Request My Free Audit</Button>
             <p className={styles.note}>{note}</p>
           </div>
-          <img {...picture} alt={alt} loading="lazy" data-motion="reveal-right" />
+          {drawing}
         </div>
       </div>
     </RevealSection>

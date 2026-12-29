@@ -1045,13 +1045,7 @@ export const macroPages: MacroPageData[] = [
           "Deliver exactly what the customer expects, boosting brand loyalty and reducing returns."
         ]
       }
-    ],
-    "benefitsImage": {
-      "src": "/linnworks/macros/amazon-customisation/benefits.webp",
-      "width": 1200,
-      "height": 986,
-      "alt": "Personalising a product with an engraving tool"
-    }
+    ]
   },
   {
     "slug": "order-address-character-replacement",
@@ -1119,13 +1113,7 @@ export const macroPages: MacroPageData[] = [
           "Ensure more labels get printed correctly, especially for carriers with strict formatting requirements."
         ]
       }
-    ],
-    "benefitsImage": {
-      "src": "/linnworks/macros/order-address-character-replacement/benefits.webp",
-      "width": 1500,
-      "height": 1000,
-      "alt": "Parcel with an address label"
-    }
+    ]
   },
   {
     "slug": "hypership-ai",

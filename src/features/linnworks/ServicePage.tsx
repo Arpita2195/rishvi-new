@@ -8,11 +8,13 @@ import { FeatureCards } from './components/FeatureCards'
 import { GuideIntro } from './components/GuideIntro'
 import { PointList } from './components/PointList'
 import { serviceShared, type ServicePageData } from './data/services'
+import { servicePageDrawings } from './drawings/servicePages'
 
 /** One Linnworks service: how an engagement runs, what it fixes and how to ask for a review. */
 export function ServicePage({ page }: { page: ServicePageData }) {
   const { action, badges, outcomesLead, note, request } = serviceShared
   const unsure = page.unsure
+  const drawings = servicePageDrawings[page.path]
 
   return (
     <>
@@ -23,7 +25,7 @@ export function ServicePage({ page }: { page: ServicePageData }) {
         intro={page.intro}
         action={action}
         badges={badges}
-        images={[page.image]}
+        visual={drawings?.top}
       />
       <ConfigureSteps heading="What a Typical Engagement Looks Like" steps={page.steps} plain />
       <FeatureCards
@@ -41,7 +43,7 @@ export function ServicePage({ page }: { page: ServicePageData }) {
         heading={page.outcomesHeading}
         lead={outcomesLead}
         items={page.outcomes}
-        image={page.outcomesImage}
+        drawing={drawings?.outcomes}
       />
       <PointList
         id="unsure-heading"
@@ -49,13 +51,13 @@ export function ServicePage({ page }: { page: ServicePageData }) {
         heading={unsure.heading}
         lead={[unsure.text]}
         action={{ label: 'Book Your Free Efficiency Review', href: pageHref(routes.linnworksEfficiencyAudit) }}
-        images={unsure.images}
+        drawing={drawings?.unsure}
       />
       <AuditRequest
         page={page.path}
         heading={request.heading}
         topics={request.topics}
-        image={request.image}
+        drawing={drawings?.team}
         note={note}
       />
       <Cta />

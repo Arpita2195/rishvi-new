@@ -14,7 +14,7 @@ export function RevolutionizingPage() {
     <>
       <Banner title={revolutionizing.name} trail={[{ label: 'Linnworks', href: routes.linnworks }]} />
       <GuideIntro kicker={intro.kicker} heading={intro.heading} intro={intro.paragraphs} images={intro.images} />
-      <FeatureCards id="efficient-heading" {...efficient} wholeImage />
+      <FeatureCards id="efficient-heading" {...efficient} />
       <ScriptsAbout about={about} strengths={[]} />
       <FeatureCards id="why-heading" {...whyUs} icons />
       <CategoryFaq content={benefits.content} questions={benefits.items} prefix="" tinted />

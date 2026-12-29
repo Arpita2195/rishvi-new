@@ -27,10 +27,6 @@ export const amazonNotes: AppPageData = {
     'Save Customization Details as a Note in the Open Order: Record the cleanedup customization details as a note within the open order.',
     'Mark the Note as an External Note: Ensure the note is marked as an external note, making it accessible for further processing.',
   ],
-  images: [
-    picture('amazon-custom-information-to-notes/photo-1', 1280, 720, 'Fulfilment warehouse with boxes and pallets'),
-    picture('amazon-custom-information-to-notes/photo-2', 1240, 822, 'Personalised gift box with a ribbon'),
-  ],
   sections: [],
 }
 
@@ -46,10 +42,6 @@ export const activeAnts: AppPageData = {
   intro: [
     'At Rishvi Ltd, our certified Linnworks integration expertise enables seamless connectivity with Active Ants, helping ecommerce businesses automate fulfilment operations with confidence. Whether you need to sync orders, track deliveries, or maintain accurate stock levels, our tailored integration ensures that your fulfilment process runs smoothly and efficiently.',
     'With a decade of experience and a deep understanding of warehouse operations, Rishvi Ltd empowers you to eliminate manual tasks, reduce fulfilment errors, and maintain marketplace compliance, all while delivering a better customer experience.',
-  ],
-  images: [
-    picture('active-ants-fulfilment/photo-1', 1600, 1067, 'Active Ants Fulfilment'),
-    picture('active-ants-fulfilment/photo-2', 1200, 900, 'Active Ants Fulfilment 1'),
   ],
   sections: [
     {
@@ -80,7 +72,7 @@ export const activeAnts: AppPageData = {
       kind: 'cards',
       kicker: 'Benefits',
       heading: 'Why Choose Active Ants Integration by Rishvi Ltd?',
-      image: picture('active-ants-fulfilment/network', 1200, 833, 'Connected network cables for system integration'),
+      illustrated: true,
       items: [
         { title: 'Reduced Manual Effort', points: ['Automate repetitive tasks and eliminate the need for manual entry.'] },
         { title: 'Improved Accuracy', points: ['Minimise errors in order dispatching, inventory levels, and tracking updates.'] },
@@ -105,10 +97,6 @@ export const hyperPos: AppPageData = {
     'This powerful integration is built to help retailers unify sales channels, reduce manual processes, and offer a seamless in-store experience backed by Linnworks automation.',
     'With live stock visibility and order management directly from your POS system, you can confidently manage both ecommerce and in-store transactions from a single source of truth.',
   ],
-  images: [
-    picture('hyper-pos-for-linnworks/photo-1', 1280, 720, 'Paying at a point-of-sale machine in a store'),
-    picture('hyper-pos-for-linnworks/photo-2', 1200, 645, 'Customer paying at a shop counter'),
-  ],
   sections: [
     {
       kind: 'cards',
@@ -127,7 +115,7 @@ export const hyperPos: AppPageData = {
       kind: 'cards',
       kicker: 'Benefits',
       heading: 'Why Choose Hyper POS Integration by Rishvi Ltd?',
-      image: picture('hyper-pos-for-linnworks/assistant', 1500, 1000, 'Shop assistant using a digital point-of-sale system'),
+      illustrated: true,
       items: [
         { title: 'Retail Meets Automation', points: ['Merge the flexibility of retail checkout with Linnworks automation and backend order control.'] },
         { title: 'Live Bi-Directional Sync', points: ['Ensure consistency between POS stock levels, orders, and Linnworks system in real time.'] },
@@ -159,7 +147,6 @@ export const convertNotes: MacroPageData = {
     'Configure the macro.',
     'Configure the rule in the Rules Engine screen.',
   ],
-  images: [note('photo-1', 1052, 640, 'Convert Channel Notes to External Notes')],
   featuresLead: 'Comprehensive functionality designed for efficiency and ease of use',
   features: [
     {

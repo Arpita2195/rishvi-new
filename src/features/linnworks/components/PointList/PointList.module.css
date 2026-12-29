@@ -49,19 +49,6 @@
   color: var(--violet);
 }
 
-.photos {
-  display: grid;
-  gap: 18px;
-}
-
-.photos img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: var(--radius-card);
-  box-shadow: var(--shadow-raised);
-}
-
 @media (max-width: 960px) {
   .grid {
     grid-template-columns: minmax(0, 1fr);

@@ -888,12 +888,7 @@ export const integrationPages: AppPageData[] = [
             "points": []
           }
         ],
-        "image": {
-          "src": "/linnworks/shipping-integrations/stream-shipping-and-planning/logistics-yard.webp",
-          "width": 900,
-          "height": 600,
-          "alt": "Aerial view of a logistics yard"
-        }
+        "illustrated": true
       },
       {
         "kind": "topics",

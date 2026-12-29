@@ -11,16 +11,21 @@ import { PointList } from './components/PointList'
 import { CategoryFaq } from './components/Questions'
 import { Topics } from './components/Topics'
 import { agent, hai, mcp } from './data/ai'
+import { AgentScene, AskScene, CustomAgentScene, GuardedScene, JoinedScene, OneCallScene, QuestionsScene, ToolsScene, VersusScene } from './drawings/ai'
+import { TeamScene } from './drawings/team'
 
 interface FrameProps {
   page: typeof hai | typeof agent | typeof mcp
   facts: Stat[]
+  /** The drawings at the top and beside how to get in touch. */
+  top: ReactNode
+  closing: ReactNode
   /** The sections between the numbers and the questions. */
   children: ReactNode
 }
 
 /** What the three AI pages share: the top, the numbers, the questions and how to get in touch. */
-function AiPage({ page, facts, children }: FrameProps) {
+function AiPage({ page, facts, top, closing, children }: FrameProps) {
   const { intro } = page
 
   return (
@@ -31,12 +36,12 @@ function AiPage({ page, facts, children }: FrameProps) {
         heading={intro.heading}
         intro={intro.paragraphs}
         action={intro.action}
-        images={intro.images}
+        visual={top}
       />
       <Stats items={facts} label="Key Facts" />
       {children}
       <CategoryFaq content={page.faq} questions={page.questions} prefix="" />
-      <PointList id="closing-heading" {...page.closing} tinted />
+      <PointList id="closing-heading" {...page.closing} drawing={closing} tinted />
       <Cta />
     </>
   )
@@ -44,10 +49,10 @@ function AiPage({ page, facts, children }: FrameProps) {
 
 export function HaiPage() {
   return (
-    <AiPage page={hai} facts={hai.facts}>
-      <PointList id="problem-heading" {...hai.problem} />
+    <AiPage page={hai} facts={hai.facts} top={<AskScene />} closing={<TeamScene page="hai" />}>
+      <PointList id="problem-heading" {...hai.problem} drawing={<QuestionsScene />} />
       <FeatureCards id="capabilities-heading" {...hai.capabilities} tinted />
-      <PointList id="multi-heading" {...hai.multi} />
+      <PointList id="multi-heading" {...hai.multi} drawing={<JoinedScene />} />
     </AiPage>
   )
 }
@@ -56,7 +61,7 @@ export function AgentPage() {
   const { versus, playbooks, custom } = agent
 
   return (
-    <AiPage page={agent} facts={agent.facts}>
+    <AiPage page={agent} facts={agent.facts} top={<AgentScene />} closing={<TeamScene page="agent" />}>
       <PointList
         id="versus-heading"
         kicker={versus.kicker}
@@ -68,21 +73,21 @@ export function AgentPage() {
           </>,
           versus.shared,
         ]}
-        images={versus.images}
+        drawing={<VersusScene />}
       />
       <Comparison columns={versus.columns} rows={versus.rows} />
       <FeatureCards id="playbooks-heading" {...playbooks} tinted />
-      <PointList id="custom-heading" {...custom} />
+      <PointList id="custom-heading" {...custom} drawing={<CustomAgentScene />} />
     </AiPage>
   )
 }
 
 export function McpPage() {
   return (
-    <AiPage page={mcp} facts={mcp.facts}>
-      <PointList id="what-heading" {...mcp.what} />
+    <AiPage page={mcp} facts={mcp.facts} top={<GuardedScene />} closing={<TeamScene page="mcp" />}>
+      <PointList id="what-heading" {...mcp.what} drawing={<ToolsScene />} />
       <Topics id="tools-heading" {...mcp.inventory} tinted />
-      <PointList id="api-heading" {...mcp.versus} />
+      <PointList id="api-heading" {...mcp.versus} drawing={<OneCallScene />} />
     </AiPage>
   )
 }

@@ -90,7 +90,7 @@ const pills = {
 } as const
 
 /** About as wide as the words, in Manrope 700. */
-const widthOf = (text: string, size: number) => text.length * size * 0.56
+const widthOf = (text: string, size: number) => text.length * size * (/[A-Z0-9@]{4}|@/.test(text) ? 0.64 : 0.56)
 
 /** A rounded label. With `end`, x is its right edge. */
 export function Pill({ x, y, size = 14, tone = 'violet', end, children }: { x: number; y: number; size?: number; tone?: keyof typeof pills; end?: boolean; children: string }) {

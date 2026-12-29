@@ -1,4 +1,5 @@
 import { Layers, Store } from 'lucide-react'
+import { results } from '../../drawings/results'
 import type { AppPageData } from '../../linnworks.types'
 import styles from './ChannelSyncVisual.module.css'
 import base from './HeroVisual.module.css'
@@ -37,6 +38,11 @@ export function ChannelSyncVisual({ page }: { page: AppPageData }) {
           </span>
         </div>
         <Connector twoWay />
+        {results[page.slug] && (
+          <div className={base.result} data-motion="node">
+            {results[page.slug]}
+          </div>
+        )}
         <ul className={styles.chips}>
           {highlights(page).map(name => (
             <li key={name} className={styles.chip} data-motion="mark">

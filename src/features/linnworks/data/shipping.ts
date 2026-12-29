@@ -105,6 +105,14 @@ export const integrationPages: AppPageData[] = [
       "This integration enables orders created in Linnworks to be automatically sent to Stream for shipment processing. Once shipments are created, Stream synchronizes shipment details, tracking numbers, and delivery updates back to Linnworks.",
       "By connecting these systems, businesses can streamline their fulfillment workflow, reduce manual operations, and gain full visibility of shipment processing."
     ],
+    "images": [
+      {
+        "src": "/linnworks/shipping-integrations/stream-shipping-integration/logo.webp",
+        "width": 1112,
+        "height": 1047,
+        "alt": "Stream Shipping Integration"
+      }
+    ],
     "sections": [
       {
         "kind": "topics",
@@ -675,6 +683,14 @@ export const integrationPages: AppPageData[] = [
     "intro": [
       "The Stream - Linnworks integration is designed to automate and simplify order dispatch, delivery route planning, and tracking, all directly within Linnworks.",
       "Once Stream is selected as the shipping vendor for an order, The integration automatically transfers the order to Stream, manages route planning, and syncs all key updates back to Linnworks."
+    ],
+    "images": [
+      {
+        "src": "/linnworks/shipping-integrations/stream-shipping-and-planning/logo.webp",
+        "width": 1112,
+        "height": 1047,
+        "alt": "Stream Shipping Integration"
+      }
     ],
     "sections": [
       {

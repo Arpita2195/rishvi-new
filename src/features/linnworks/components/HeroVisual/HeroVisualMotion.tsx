@@ -30,7 +30,10 @@ export function HeroVisualMotion({ className, children }: { className?: string; 
         const card = root.current
         if (!card) return
 
-        const timeline = gsap.timeline({ paused: true, onComplete: () => card.toggleAttribute('data-built', true) })
+        // The endless movement rests while the card is off screen
+        const live = () => card.toggleAttribute('data-built', timeline.progress() === 1 && watch.isActive)
+        const watch = ScrollTrigger.create({ trigger: card, start: 'top bottom', end: 'bottom top', onToggle: () => live() })
+        const timeline = gsap.timeline({ paused: true, onComplete: live })
         card.querySelectorAll<HTMLElement>('[data-motion]').forEach((part, i) => {
           timeline.from(part, entrance(part.dataset.motion), i * 0.05)
         })

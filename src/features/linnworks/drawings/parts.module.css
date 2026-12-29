@@ -54,6 +54,9 @@
 .dotBlue { stroke: var(--blue); }
 .dotLight { stroke: #fff; }
 
+/* Two states that take turns; without movement only the finished one is there */
+.before { opacity: 0; }
+
 /* A real photo in the place of a drawing */
 .photo {
   display: block;
@@ -68,6 +71,10 @@
 .cursor { fill: var(--violet); }
 
 @media (prefers-reduced-motion: no-preference) {
+  [data-live] .before { animation: hideLater 5.4s ease infinite 1.2s; }
+  [data-live] .after { animation: showLater 5.4s ease infinite 1.2s; }
+  [data-live] .printed { animation: printed 5.4s ease-in-out infinite 1.2s; }
+  [data-live] .sink { animation: sink 5.4s ease-in infinite 1.2s; }
   [data-live] .dot { animation: travel 3.6s ease-in-out infinite 1.2s; }
   [data-live] .sway { animation: sway 5s ease-in-out infinite alternate; }
   [data-live] .cursor { animation: blink 1.2s steps(2, jump-none) infinite; }
@@ -111,4 +118,31 @@
 @keyframes beat {
   0%, 100% { transform: scale(1); }
   50% { transform: scale(1.06); }
+}
+
+@keyframes hideLater {
+  0%, 4% { opacity: 0; }
+  12%, 48% { opacity: 1; }
+  56%, 100% { opacity: 0; }
+}
+
+@keyframes showLater {
+  0%, 4% { opacity: 1; }
+  12%, 48% { opacity: 0; }
+  56%, 100% { opacity: 1; }
+}
+
+/* The printer covers the label at the start */
+@keyframes printed {
+  0% { clip-path: inset(0 0 0 0); }
+  8% { clip-path: inset(0 0 100% 0); }
+  50%, 100% { clip-path: inset(0 0 0 0); }
+}
+
+@keyframes sink {
+  0%, 12% { transform: none; opacity: 1; }
+  48% { transform: translateY(46px); opacity: 1; }
+  56% { transform: translateY(58px); opacity: 0; }
+  60% { transform: translateY(-8px); opacity: 0; }
+  72%, 100% { transform: none; opacity: 1; }
 }

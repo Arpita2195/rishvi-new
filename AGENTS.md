@@ -102,6 +102,7 @@ The site must look the same on every page, so use the shared parts:
 | Illustrated people | `People` |
 | The drawings of the Odoo services | `OdooScenes` |
 | Parts for flat drawings: tiles, bars, windows, boxes | `FlatDrawing` |
+| A drawing on a Linnworks page | `LiveDrawing` with a scene from `features/linnworks/drawings/`; build it from `parts.tsx` and add it to the page's map (`servicePages`, `appPages`, `results`) |
 | The icon of a card on the Linnworks pages | `CardIcon` in `features/linnworks`; add the title to its `icons.ts` |
 | Links in an MDX file; a list of links that opens on small screens | `ContentLink`; `FoldBox` |
 | A video that opens over the page | `VideoDialog` with `PlayMark` |

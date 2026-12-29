@@ -1,3 +1,33 @@
+/* Arial, stretched to the widths of our fonts. Until those have loaded, the lines already break at the same words */
+@font-face {
+  font-family: 'Manrope Fallback';
+  src: local('Arial');
+  font-weight: 400 500;
+  size-adjust: 105.09%;
+  ascent-override: 101.4%;
+  descent-override: 28.5%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Manrope Fallback';
+  src: local('Arial Bold');
+  font-weight: 600 700;
+  size-adjust: 101.15%;
+  ascent-override: 105.4%;
+  descent-override: 29.7%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Sora Fallback';
+  src: local('Arial Bold');
+  size-adjust: 107.7%;
+  ascent-override: 90.1%;
+  descent-override: 26.9%;
+  line-gap-override: 0%;
+}
+
 * {
   box-sizing: border-box;
   margin: 0;
@@ -19,8 +49,7 @@ html:has(dialog[open]) {
 
 body {
   font:
-    500 17px/1.65 Manrope,
-    sans-serif;
+    500 17px/1.65 Manrope, 'Manrope Fallback', sans-serif;
   color: var(--navy);
   overflow-x: clip;
 }
@@ -29,7 +58,7 @@ h1,
 h2,
 h3,
 h4 {
-  font-family: Sora, sans-serif;
+  font-family: Sora, 'Sora Fallback', sans-serif;
   line-height: var(--title-line);
 }
 
@@ -104,7 +133,7 @@ button:focus-visible {
   border-radius: 999px;
   background: rgba(107, 63, 214, 0.09);
   border: 1px solid rgba(107, 63, 214, 0.18);
-  color: var(--violet);
+  color: var(--violet-dark);
   font-size: var(--text-label);
   font-weight: 600;
   letter-spacing: 0.06em;

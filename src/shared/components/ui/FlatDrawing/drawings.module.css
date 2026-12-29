@@ -353,17 +353,17 @@
 
 .words {
   fill: var(--navy);
-  font: 700 16.5px Manrope, sans-serif;
+  font: 700 16.5px Manrope, 'Manrope Fallback', sans-serif;
 }
 
 .money {
   fill: var(--violet);
-  font: 700 21px Sora, sans-serif;
+  font: 700 21px Sora, 'Sora Fallback', sans-serif;
 }
 
 .chip {
   fill: #fff;
-  font: 700 17px Sora, sans-serif;
+  font: 700 17px Sora, 'Sora Fallback', sans-serif;
 }
 
 .tallOnly { display: none; }

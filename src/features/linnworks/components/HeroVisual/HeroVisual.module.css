@@ -56,7 +56,7 @@
 
 .title {
   color: var(--navy);
-  font-family: Sora, sans-serif;
+  font-family: Sora, 'Sora Fallback', sans-serif;
   font-weight: 600;
   line-height: 1.35;
 }
@@ -94,7 +94,7 @@
 .nodeMeta {
   display: block;
   color: var(--text);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -142,7 +142,7 @@
   display: block;
   margin-bottom: 2px;
   color: var(--violet-tint);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;

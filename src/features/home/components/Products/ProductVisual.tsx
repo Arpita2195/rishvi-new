@@ -116,7 +116,7 @@ export function ProductVisual({ id }: { id: ProductId }) {
           <rect x="118" y="120" width="12" height="32" rx="3" fill="#f3e8ff" />
           <path
             d="M148 144l20-12 18 6 24-16 26 8"
-            stroke="#f5d0fe"
+            stroke="#e9d5ff"
             strokeWidth="2.2"
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -138,16 +138,16 @@ export function ProductVisual({ id }: { id: ProductId }) {
             stroke="rgba(255,255,255,0.2)"
           />
           <rect x="24" y="24" width="58" height="46" rx="8" fill="rgba(255,255,255,0.14)" />
-          <rect x="34" y="34" width="26" height="14" rx="4" fill="rgba(249,168,212,0.55)" />
+          <rect x="34" y="34" width="26" height="14" rx="4" fill="rgba(196,181,253,0.55)" />
           <rect x="34" y="54" width="38" height="5" rx="2.5" fill="rgba(255,255,255,0.72)" />
           <rect x="90" y="24" width="58" height="46" rx="8" fill="rgba(255,255,255,0.1)" />
-          <rect x="100" y="34" width="26" height="14" rx="4" fill="rgba(244,114,182,0.55)" />
+          <rect x="100" y="34" width="26" height="14" rx="4" fill="rgba(167,139,250,0.55)" />
           <rect x="100" y="54" width="38" height="5" rx="2.5" fill="rgba(255,255,255,0.65)" />
           <rect x="24" y="78" width="58" height="46" rx="8" fill="rgba(255,255,255,0.1)" />
           <rect x="34" y="88" width="26" height="14" rx="4" fill="rgba(216,180,254,0.55)" />
           <rect x="34" y="108" width="34" height="5" rx="2.5" fill="rgba(255,255,255,0.65)" />
           <rect x="90" y="78" width="58" height="46" rx="8" fill="rgba(255,255,255,0.14)" />
-          <rect x="100" y="88" width="26" height="14" rx="4" fill="rgba(251,191,36,0.45)" />
+          <rect x="100" y="88" width="26" height="14" rx="4" fill="rgba(196,181,253,0.45)" />
           <rect x="100" y="108" width="36" height="5" rx="2.5" fill="rgba(255,255,255,0.72)" />
           <rect
             x="160"
@@ -155,18 +155,18 @@ export function ProductVisual({ id }: { id: ProductId }) {
             width="96"
             height="136"
             rx="10"
-            fill="rgba(38,14,48,0.46)"
-            stroke="rgba(249,168,212,0.32)"
+            fill="rgba(28,16,58,0.46)"
+            stroke="rgba(196,181,253,0.32)"
           />
-          <rect x="172" y="38" width="54" height="6" rx="3" fill="#fbcfe8" />
+          <rect x="172" y="38" width="54" height="6" rx="3" fill="#ddd6fe" />
           <rect x="172" y="56" width="72" height="5" rx="2.5" fill="rgba(255,255,255,0.5)" />
           <rect x="172" y="70" width="60" height="5" rx="2.5" fill="rgba(255,255,255,0.38)" />
           <rect x="172" y="84" width="68" height="5" rx="2.5" fill="rgba(255,255,255,0.5)" />
           <line x1="172" y1="104" x2="244" y2="104" stroke="rgba(255,255,255,0.18)" />
-          <rect x="172" y="122" width="72" height="24" rx="7" fill="#f472b6" />
+          <rect x="172" y="122" width="72" height="24" rx="7" fill="#a78bfa" />
           <rect x="188" y="131" width="40" height="6" rx="3" fill="#fff" />
           <rect x="24" y="134" width="124" height="26" rx="8" fill="rgba(255,255,255,0.1)" />
-          <circle cx="38" cy="147" r="4" fill="#86efac" />
+          <circle cx="38" cy="147" r="4" fill="#93c5fd" />
           <rect x="48" y="144" width="82" height="6" rx="3" fill="rgba(255,255,255,0.78)" />
         </svg>
       )
@@ -194,10 +194,10 @@ export function ProductVisual({ id }: { id: ProductId }) {
           />
           <rect x="36" y="38" width="72" height="6" rx="3" fill="#fff" />
           <rect x="36" y="58" width="124" height="20" rx="6" fill="rgba(255,255,255,0.1)" />
-          <circle cx="48" cy="68" r="4" fill="#86efac" />
+          <circle cx="48" cy="68" r="4" fill="#93c5fd" />
           <rect x="58" y="65" width="76" height="6" rx="3" fill="rgba(255,255,255,0.72)" />
           <rect x="36" y="86" width="124" height="20" rx="6" fill="rgba(255,255,255,0.1)" />
-          <circle cx="48" cy="96" r="4" fill="#fde047" />
+          <circle cx="48" cy="96" r="4" fill="#c4b5fd" />
           <rect x="58" y="93" width="64" height="6" rx="3" fill="rgba(255,255,255,0.72)" />
           <rect x="36" y="114" width="124" height="20" rx="6" fill="rgba(255,255,255,0.1)" />
           <circle cx="48" cy="124" r="4" fill="#93c5fd" />
@@ -219,7 +219,7 @@ export function ProductVisual({ id }: { id: ProductId }) {
             strokeWidth="1.8"
             strokeLinecap="round"
           />
-          <line x1="200" y1="68" x2="240" y2="68" stroke="#f9a8d4" strokeWidth="1.8" />
+          <line x1="200" y1="68" x2="240" y2="68" stroke="#c4b5fd" strokeWidth="1.8" />
           <rect x="196" y="102" width="48" height="6" rx="3" fill="rgba(255,255,255,0.8)" />
           <rect x="196" y="116" width="34" height="5" rx="2.5" fill="rgba(255,255,255,0.5)" />
           <rect x="196" y="132" width="48" height="16" rx="6" fill="#93c5fd" />
@@ -267,7 +267,7 @@ export function ProductVisual({ id }: { id: ProductId }) {
             cx="220"
             cy="68"
             r="22"
-            stroke="#fbcfe8"
+            stroke="#ddd6fe"
             strokeWidth="7"
             strokeDasharray="36 140"
             strokeDashoffset="-92"
@@ -336,10 +336,10 @@ export function ProductVisual({ id }: { id: ProductId }) {
             fill="rgba(16,28,58,0.48)"
             stroke="rgba(196,181,253,0.34)"
           />
-          <circle cx="230" cy="47" r="8" fill="rgba(134,239,172,0.24)" />
+          <circle cx="230" cy="47" r="8" fill="rgba(147,197,253,0.24)" />
           <path
             d="M226 47l3 3 5-5.5"
-            stroke="#86efac"
+            stroke="#93c5fd"
             strokeWidth="1.8"
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -348,7 +348,7 @@ export function ProductVisual({ id }: { id: ProductId }) {
           <circle cx="40" cy="101" r="5" fill="#93c5fd" />
           <rect x="54" y="95" width="128" height="5" rx="2.5" fill="rgba(255,255,255,0.84)" />
           <rect x="54" y="105" width="84" height="4" rx="2" fill="rgba(255,255,255,0.5)" />
-          <rect x="208" y="94" width="34" height="14" rx="7" fill="rgba(134,239,172,0.24)" />
+          <rect x="208" y="94" width="34" height="14" rx="7" fill="rgba(147,197,253,0.24)" />
           <rect x="24" y="126" width="232" height="34" rx="9" fill="rgba(255,255,255,0.09)" />
           <circle cx="40" cy="143" r="5" fill="#d8b4fe" />
           <rect x="54" y="137" width="140" height="5" rx="2.5" fill="rgba(255,255,255,0.78)" />

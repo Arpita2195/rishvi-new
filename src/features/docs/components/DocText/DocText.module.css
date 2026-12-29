@@ -63,6 +63,15 @@
   padding-left: 22px;
 }
 
+.plain li {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.plain li :global(.whole) {
+  white-space: normal;
+}
+
 .plain li::marker {
   color: var(--violet);
 }
@@ -141,7 +150,8 @@
 }
 
 .closing h2,
-.closing p {
+.closing p,
+.text .closing strong {
   color: #fff;
 }
 

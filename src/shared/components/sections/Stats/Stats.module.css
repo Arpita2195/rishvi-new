@@ -1,5 +1,5 @@
 .section {
-  background: linear-gradient(100deg, #9855e8 0%, #a65bd9 26%, #9870e9 52%, #7185ef 76%, #568fef 100%);
+  background: linear-gradient(100deg, #914be6 0%, #9f4fd6 26%, #8455e4 52%, #4f68e8 76%, #266ce4 100%);
   color: #fff;
   text-align: center;
 }
@@ -39,7 +39,7 @@
 
 .value {
   display: block;
-  font-family: Sora, sans-serif;
+  font-family: Sora, 'Sora Fallback', sans-serif;
   font-size: clamp(2.15rem, 3.6vw, 3rem);
   font-weight: 700;
   line-height: 1.1;
@@ -52,7 +52,7 @@
 .label {
   font-size: var(--text-control);
   font-weight: 600;
-  color: rgba(255, 255, 255, 0.88);
+  color: #fff;
   line-height: 1.4;
 }
 

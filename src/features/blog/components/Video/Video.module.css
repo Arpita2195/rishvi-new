@@ -25,7 +25,7 @@
 
 .title {
   max-width: 26em;
-  font: 700 var(--title-small) / 1.4 Sora, sans-serif;
+  font: 700 var(--title-small) / 1.4 Sora, 'Sora Fallback', sans-serif;
   text-align: center;
   text-wrap: balance;
 }

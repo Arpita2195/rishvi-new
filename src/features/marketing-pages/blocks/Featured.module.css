@@ -57,7 +57,7 @@
 .listTitle {
   margin: 20px 0 12px;
   color: var(--navy);
-  font: 700 1.0625rem/1.4 Sora, sans-serif;
+  font: 700 1.0625rem/1.4 Sora, 'Sora Fallback', sans-serif;
 }
 
 .points {

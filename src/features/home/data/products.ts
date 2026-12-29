@@ -9,7 +9,7 @@ export const products: Product[] = [
     description:
       'AI-powered shipping and packaging optimisation to improve shipping efficiency and reduce operational costs.',
     href: routes.hypershipAi,
-    gradient: 'linear-gradient(128deg, #3a72c8 0%, #4a79d1 48%, #6e5ec7 100%)',
+    gradient: 'linear-gradient(128deg, #3269c0 0%, #3d6ccb 48%, #6e5ec7 100%)',
     glow: 'rgba(58, 114, 200, 0.36)',
   },
   {
@@ -19,7 +19,7 @@ export const products: Product[] = [
     description:
       'An AI-powered inventory assistant that helps businesses understand stock, orders and inventory data.',
     href: routes.hyperstockAiHai,
-    gradient: 'linear-gradient(128deg, #4a79d1 0%, #6e5ec7 48%, #8c56c2 100%)',
+    gradient: 'linear-gradient(128deg, #3d6ccb 0%, #6e5ec7 48%, #8c56c2 100%)',
     glow: 'rgba(110, 94, 199, 0.36)',
   },
   {
@@ -39,7 +39,7 @@ export const products: Product[] = [
     description:
       'Simplify warehouse operations with smart inventory tracking, stock management and scanning capabilities.',
     href: routes.hyperstockInventoryManagement,
-    gradient: 'linear-gradient(128deg, #3a72c8 0%, #4a79d1 52%, #6e5ec7 100%)',
+    gradient: 'linear-gradient(128deg, #3269c0 0%, #3d6ccb 52%, #6e5ec7 100%)',
     glow: 'rgba(74, 121, 209, 0.36)',
   },
   {
@@ -49,7 +49,7 @@ export const products: Product[] = [
     description:
       'Get meaningful business insights through sales analytics, revenue tracking and operational reporting.',
     href: routes.hyperlookForLinnworks,
-    gradient: 'linear-gradient(128deg, #4a79d1 0%, #6e5ec7 44%, #9d52bd 100%)',
+    gradient: 'linear-gradient(128deg, #3d6ccb 0%, #6e5ec7 44%, #9d52bd 100%)',
     glow: 'rgba(110, 94, 199, 0.36)',
   },
   {
@@ -59,7 +59,7 @@ export const products: Product[] = [
     description:
       'AI-powered operational assistance for inventory monitoring, order management and business workflows.',
     href: routes.linnworksAiAgent,
-    gradient: 'linear-gradient(128deg, #3a72c8 0%, #6e5ec7 54%, #8c56c2 100%)',
+    gradient: 'linear-gradient(128deg, #3269c0 0%, #6e5ec7 54%, #8c56c2 100%)',
     glow: 'rgba(110, 94, 199, 0.36)',
   },
 ]

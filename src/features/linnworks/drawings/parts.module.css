@@ -1,13 +1,13 @@
 .text {
   fill: var(--navy);
-  font-family: Manrope, sans-serif;
+  font-family: Manrope, 'Manrope Fallback', sans-serif;
   font-weight: 700;
   /* A drawing can ask for larger letters on phones */
   font-size: calc(var(--size) * var(--letters, 1));
 }
 
 .head {
-  font-family: Sora, sans-serif;
+  font-family: Sora, 'Sora Fallback', sans-serif;
 }
 
 .soft { fill: var(--text); font-weight: 600; }
@@ -147,4 +147,20 @@
   56% { transform: translateY(58px); opacity: 0; }
   60% { transform: translateY(-8px); opacity: 0; }
   72%, 100% { transform: none; opacity: 1; }
+}
+
+/* A wide drawing whose letters would be too small on a phone has a second, narrower version */
+.onlyPhone {
+  --letters: 1.15;
+  display: none;
+}
+
+@media (max-width: 600px) {
+  .onlyWide {
+    display: none;
+  }
+
+  .onlyPhone {
+    display: block;
+  }
 }

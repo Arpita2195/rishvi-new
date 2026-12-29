@@ -12,9 +12,9 @@
 
 .shirt { fill: #f4f8ff; }
 .shirtShade { fill: #cfdef3; }
-.strap { fill: none; stroke: #e08a3c; stroke-width: 2.6; stroke-linecap: round; }
-.bag { fill: #f2a154; }
-.bagShade { fill: #e08a3c; }
+.strap { fill: none; stroke: var(--violet); stroke-width: 2.6; stroke-linecap: round; }
+.bag { fill: var(--violet-mid); }
+.bagShade { fill: var(--violet); }
 
 .sleeve,
 .sleeveFar,

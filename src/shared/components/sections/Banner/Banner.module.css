@@ -110,6 +110,11 @@
   color: var(--violet-dark);
 }
 
+/* The line with the date stands in the middle too, unless a picture is beside the words */
+.section :global(.wrap):not(.split) .copy > p {
+  justify-content: center;
+}
+
 .breadcrumb {
   color: var(--navy);
   font-size: var(--text-control);
@@ -119,6 +124,7 @@
 .breadcrumb a {
   color: var(--violet-dark);
   text-underline-offset: 4px;
+  padding-block: 5px;
 }
 
 .breadcrumb a:hover {

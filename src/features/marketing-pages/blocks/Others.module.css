@@ -33,7 +33,7 @@
   gap: 10px;
   padding: 13px 16px;
   color: var(--navy);
-  font: 700 1rem/1.35 Sora, sans-serif;
+  font: 700 1rem/1.35 Sora, 'Sora Fallback', sans-serif;
 }
 
 .title svg {

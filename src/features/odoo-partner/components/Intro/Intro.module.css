@@ -25,7 +25,7 @@
   border-radius: 0 var(--radius-small) var(--radius-small) 0;
   background: linear-gradient(90deg, var(--violet-soft), var(--light));
   color: var(--navy);
-  font-family: Sora, sans-serif;
+  font-family: Sora, 'Sora Fallback', sans-serif;
   font-size: 1.1rem;
   font-weight: 600;
   line-height: 1.5;

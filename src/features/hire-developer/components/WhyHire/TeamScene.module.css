@@ -67,17 +67,17 @@
 
 .stem {
   fill: none;
-  stroke: #4f8f7b;
+  stroke: var(--violet);
   stroke-width: 3;
   stroke-linecap: round;
 }
 
 .leaf {
-  fill: #6fb59d;
+  fill: var(--violet-tint);
 }
 
 .leafDark {
-  fill: #559c85;
+  fill: var(--violet-mid);
 }
 
 .pot {

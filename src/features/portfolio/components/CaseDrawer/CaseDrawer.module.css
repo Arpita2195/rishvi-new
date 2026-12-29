@@ -89,7 +89,7 @@
   border-radius: 999px;
   background: none;
   color: var(--navy);
-  font: 600 var(--text-small) Manrope, sans-serif;
+  font: 600 var(--text-small) Manrope, 'Manrope Fallback', sans-serif;
   cursor: pointer;
 }
 

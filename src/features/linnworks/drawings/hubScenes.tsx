@@ -185,19 +185,38 @@ export function OwnAppScene() {
   )
 }
 
-/** Three connected sites under one dashboard, for the width of the page. */
+/** Three connected sites under one dashboard, for the width of the page. On phones they stand closer together, with larger letters. */
 export function SitesScene() {
-  const sites = [
-    { icon: Store, name: 'Shop', part: 0.4, x: 130 },
-    { icon: Boxes, name: 'Warehouse', part: 0.86, x: 450 },
-    { icon: Truck, name: 'Second site', part: 0.62, x: 770 },
-  ]
   return (
-    <Scene w={900} h={350}>
+    <>
+      <div className={styles.onlyWide}>
+        <Sites w={900} gap={320} card={220} tile={56} letters={18} />
+      </div>
+      <div className={styles.onlyPhone}>
+        <Sites w={640} gap={212} card={202} tile={38} letters={17} />
+      </div>
+    </>
+  )
+}
+
+function Sites({ w, gap, card, tile, letters }: { w: number; gap: number; card: number; tile: number; letters: number }) {
+  const middle = w / 2
+  const sites = [
+    { icon: Store, name: 'Shop', part: 0.4, x: middle - gap },
+    { icon: Boxes, name: 'Warehouse', part: 0.86, x: middle },
+    { icon: Truck, name: 'Second site', part: 0.62, x: middle + gap },
+  ]
+  const line = (x: number) => {
+    if (x === middle) return `M${x} 206V84`
+    const side = Math.sign(x - middle)
+    return `M${x} 206C${x} 96 ${middle + side * (gap - 120)} 72 ${middle + side * 130} 72`
+  }
+  return (
+    <Scene w={w} h={350}>
       {sites.map(({ x }, i) => (
-        <Flow key={x} d={x === 450 ? 'M450 206V84' : `M${x} 206C${x} 96 ${x < 450 ? 250 : 650} 72 ${x < 450 ? 320 : 580} 72`} at={0.1 + i * 0.1} wait={i * 0.8} blue={i === 1} />
+        <Flow key={x} d={line(x)} at={0.1 + i * 0.1} wait={i * 0.8} blue={i === 1} />
       ))}
-      <Card x={310} y={26} w={280} h={96} dark rx={20}>
+      <Card x={middle - 140} y={26} w={280} h={96} dark rx={20}>
         <Glyph icon={ChartColumn} x={48} y={48} size={40} tone="iconLight" />
         <Words x={84} y={44} size={19} tone="light" head>
           One dashboard
@@ -206,13 +225,13 @@ export function SitesScene() {
       </Card>
       {sites.map(({ icon, name, part, x }, i) => (
         <Pop key={name} x={x} y={256} at={0.2 + i * 0.14}>
-          <Card x={-110} y={-56} w={220} h={118}>
-            <Tile icon={icon} x={46} y={46} at={0.25 + i * 0.14} size={56} blue={i === 1} />
-            <Words x={86} y={52} size={18} head>
+          <Card x={-card / 2} y={-56} w={card} h={118}>
+            <Tile icon={icon} x={tile / 2 + 14} y={46} at={0.25 + i * 0.14} size={tile} blue={i === 1} />
+            <Words x={tile + 26} y={52} size={letters} head>
               {name}
             </Words>
-            <rect className={flat.violetSoft} x="18" y="90" width="184" height="11" rx="5.500" />
-            <rect className={i === 1 ? flat.blue : flat.violet} x="18" y="90" width={184 * part} height="11" rx="5.500" data-build="fill" data-at={0.5 + i * 0.12} />
+            <rect className={flat.violetSoft} x="18" y="90" width={card - 36} height="11" rx="5.500" />
+            <rect className={i === 1 ? flat.blue : flat.violet} x="18" y="90" width={(card - 36) * part} height="11" rx="5.500" data-build="fill" data-at={0.5 + i * 0.12} />
           </Card>
         </Pop>
       ))}

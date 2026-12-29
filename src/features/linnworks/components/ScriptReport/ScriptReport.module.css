@@ -37,8 +37,7 @@
   background: var(--navy);
   color: #fff;
   font:
-    600 0.95rem Sora,
-    sans-serif;
+    600 0.95rem Sora, 'Sora Fallback', sans-serif;
 }
 
 .table thead th:first-child {

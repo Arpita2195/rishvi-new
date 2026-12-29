@@ -69,6 +69,7 @@
 .breadcrumb a {
   color: var(--violet-dark);
   text-underline-offset: 4px;
+  padding-block: 5px;
 }
 
 .breadcrumb a:hover {
@@ -241,7 +242,7 @@
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 3;
   color: var(--navy);
-  font-family: Sora, sans-serif;
+  font-family: Sora, 'Sora Fallback', sans-serif;
   font-size: var(--title-small);
   font-weight: 700;
   line-height: var(--title-line);

@@ -74,8 +74,7 @@
   background-clip: text;
   color: transparent;
   font:
-    700 1.6rem Sora,
-    sans-serif;
+    700 1.6rem Sora, 'Sora Fallback', sans-serif;
 }
 
 .card p,

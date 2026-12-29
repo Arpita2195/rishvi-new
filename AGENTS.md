@@ -83,7 +83,10 @@ A feature with types that several files use keeps them in `[feature].types.ts`. 
 - **Long text is justified:** put the global class `prose` on the block, the paragraph or the list item. From 768px on its text has two straight edges and words may be split. Only for left-aligned text in a column of at least about 50 letters. `EvenText` finds the line breaks with the most even spaces, and gives a paragraph the ragged edge when its words would still stand too far apart. Paragraphs side by side or in one small block all have the same edge. Cards, short lists, tables and phones keep the ragged edge. Centred words are never justified; `SectionIntro` balances their lines.
 - **Large areas are light purple** (`--lilac-grad`, edge `--lilac-line`) with navy text and violet icons: tiles behind awards, big cards. Strong purple or navy is for the band with numbers, the footer, the product cards of the homepage, a panel that must stand out, buttons and small accents. Do not add another large strong area.
 - Show text from `data/` with `keepWhole(text)`, so words like e-commerce stay on one line. In a flex or grid row, put it in a `<span>`.
-- The theme is navy, violet, blue and a light tint, plus white. Do not add another theme colour.
+- The theme is navy, violet, blue and a light tint, plus white. Do not add another theme colour. Drawings follow this too; only skin, brand logos and red warning marks have other colours.
+- White words on a gradient need 4.5:1 at its lightest point; measure every colour of it. `--btn-grad`, the footer and `Stats` just pass, so do not make them lighter. Small violet words on a tint use `--violet-dark`.
+- Name the stand-in with the font: `Sora, 'Sora Fallback', sans-serif`. It has the same widths (`base.css`), so the page does not jump when the font arrives.
+- An element with a sentence in it is never `flex` or `grid`: a link or bold word inside would become a column of its own.
 - Never style bare elements such as `section` or `h2` in a component file. `base.css` does that for the whole site.
 - `base.css` already gives every section its space above and below. Do not add your own.
 - CSS Modules rename ids as well as classes. For an id of another component write `[id='name']`, not `#name`.

@@ -32,7 +32,7 @@
   border-radius: 50%;
   background: linear-gradient(135deg, var(--blue-dark), var(--violet));
   color: #fff;
-  font: 700 0.95rem/1 Sora, sans-serif;
+  font: 700 0.95rem/1 Sora, 'Sora Fallback', sans-serif;
 }
 
 .card p {

@@ -7,109 +7,184 @@
 
 .nav {
   display: flex;
-  gap: 20px;
+  gap: clamp(12px, 1.35vw, 22px);
   align-items: center;
   font-size: 0.9rem;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .item {
   position: relative;
 }
 
-.drop {
-  display: none;
-  position: absolute;
-  left: 0;
-  top: 100%;
-  width: 290px;
-  background: #fff;
-  box-shadow: 0 16px 40px rgba(32, 34, 61, 0.13);
-  border-top: 3px solid var(--violet);
-}
-
-.item:hover .drop,
-.item:focus-within .drop {
-  display: block;
-}
-
-/* The list scrolls, not the dropdown, so that a panel beside the dropdown is not cut off */
-.list {
-  max-height: 70vh;
-  overflow: auto;
-  padding: 10px 16px;
-}
-
-.item:last-of-type .drop {
-  left: auto;
-  right: 0;
+/* A panel with rows. Under the mouse, and while its own pages show, a row turns violet from edge to edge. */
+.drop a,
+.subRow {
+  color: var(--navy);
+  font-weight: 600;
+  /* The words change in one quick step while the violet comes in, so they can be read all the time */
+  transition:
+    background-color 0.24s ease,
+    color 0.06s linear 0.07s;
 }
 
 .drop a {
   display: block;
-  padding: 6px 0;
-  font-weight: 400;
+  padding: 10px 22px;
+  line-height: 1.5;
 }
 
-/* A link with pages under it, and the arrow that shows them */
 .subRow {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
+  align-items: stretch;
 }
 
 .subRow a {
   flex: 1;
+  padding-right: 8px;
+  color: inherit;
 }
 
 .subToggle {
   display: grid;
   place-items: center;
-  width: 30px;
-  height: 30px;
+  width: 44px;
   border: 0;
-  border-radius: 8px;
-  background: var(--light);
-  color: var(--violet);
+  background: none;
+  color: inherit;
   cursor: pointer;
 }
 
 .subToggle svg {
-  transition: rotate 0.2s ease;
+  transition: rotate 0.24s ease;
 }
 
-.subToggle[aria-expanded='true'] svg {
-  rotate: 180deg;
+.drop a[aria-current='page'],
+.subRow.here {
+  background: var(--lilac);
+  color: var(--violet-dark);
+}
+
+.subRow.here a {
+  background: none;
 }
 
 .sub {
-  margin: 2px 0 6px;
-  padding-left: 12px;
-  border-left: 2px solid var(--violet-soft);
-  font-size: 0.85rem;
+  display: none;
 }
 
-/* With room for it, the pages under a link open in a panel to the right of the dropdown */
+.subShown {
+  display: block;
+}
+
+.drop :is(.list, .sub) > a:is(:active, :focus-visible),
+.subRow:is(.subOpen, :active, :has(:focus-visible)),
+.subRow:is(.subOpen, :active, :has(:focus-visible)) a {
+  background: var(--violet);
+  color: #fff;
+}
+
+@media (hover: hover) {
+  .drop :is(.list, .sub) > a:hover,
+  .subRow:hover,
+  .subRow:hover a {
+    background: var(--violet);
+    color: #fff;
+  }
+}
+
+.drop a:focus-visible,
+.subToggle:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -5px;
+  border-radius: 9px;
+}
+
 @media (min-width: 1101px) {
+  .item > a {
+    padding-block: 11px;
+  }
+
+  .drop,
   .sub {
+    display: none;
     position: absolute;
-    top: -3px;
-    left: 100%;
+    top: 100%;
+    left: 0;
     width: max-content;
     min-width: 200px;
-    max-width: 320px;
-    max-height: 70vh;
-    overflow: auto;
-    margin: 0;
-    padding: 10px 16px;
-    border-left: 1px solid var(--line);
-    border-top: 3px solid var(--violet);
+    border-radius: 12px;
     background: #fff;
-    box-shadow: 16px 16px 40px rgba(32, 34, 61, 0.13);
+    box-shadow:
+      0 0 0 1px rgba(107, 63, 214, 0.08),
+      0 12px 36px rgba(76, 48, 168, 0.2);
+    opacity: 0;
+    /* While a panel fades out, the mouse must not open it again */
+    pointer-events: none;
+    transition:
+      opacity 0.2s ease,
+      display 0.2s allow-discrete;
   }
-  .subToggle svg,
-  .subToggle[aria-expanded='true'] svg {
+
+  .drop {
+    left: -22px;
+  }
+
+  .item:hover .drop,
+  .item:focus-within .drop,
+  .subShown {
+    z-index: 1;
+    display: block;
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  @starting-style {
+    .item:hover .drop,
+    .item:focus-within .drop,
+    .subShown {
+      opacity: 0;
+    }
+  }
+
+  .item.dismissed .drop {
+    display: none;
+  }
+
+  .item:last-of-type .drop {
+    left: auto;
+    right: 0;
+  }
+
+  /* The list scrolls, not the dropdown, so that a panel beside the dropdown is not cut off */
+  .list,
+  .sub {
+    max-height: calc(100vh - 110px);
+    overflow: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--lilac-line) transparent;
+  }
+
+  .list {
+    border-radius: 12px;
+  }
+
+  .drop a {
+    white-space: nowrap;
+  }
+
+  /* The pages under a row open in a panel beside the dropdown */
+  .sub {
+    top: 0;
+    left: 100%;
+  }
+
+  .sub.flip {
+    right: 100%;
+    left: auto;
+  }
+
+  .subToggle svg {
     rotate: -90deg;
   }
 }
@@ -145,19 +220,23 @@
   .nav.open {
     display: flex;
   }
-  .drop,
-  .item:hover .drop,
-  .item:focus-within .drop {
-    display: block;
-    position: static;
-    width: auto;
-    box-shadow: none;
-    border: 0;
-  }
   .list {
-    max-height: none;
-    overflow: visible;
-    padding: 4px 16px 10px;
+    padding: 6px 0 10px;
+  }
+  .drop a {
+    padding-inline: 14px;
+  }
+  .drop a,
+  .subRow {
+    border-radius: 10px;
+  }
+  .sub {
+    margin: 2px 0 6px 14px;
+    padding-left: 8px;
+    border-left: 2px solid var(--violet-soft);
+  }
+  .subToggle[aria-expanded='true'] svg {
+    rotate: 180deg;
   }
 }
 
@@ -195,30 +274,32 @@
 .header .item > a {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 7px;
   color: var(--navy);
-  font-weight: 600;
   transition: color 0.2s ease;
 }
 
-.header .item > a:hover,
-.header .item > a:focus-visible {
+.header .current > a,
+.header .item:has(:focus-visible) > a {
   color: var(--violet);
 }
 
-.header .navCaret {
-  opacity: 0.75;
+.navCaret {
   flex-shrink: 0;
-  transition: transform 0.2s ease;
+  transition: rotate 0.24s ease;
 }
 
-.header .item:hover .navCaret {
-  transform: translateY(1px);
+@media (hover: hover) {
+  .header .item:hover > a {
+    color: var(--violet);
+  }
 }
 
-.header .drop a,
-.header .nav.open .item > a {
-  color: var(--navy);
+@media (min-width: 1101px) {
+  .item:hover .navCaret,
+  .item:focus-within .navCaret {
+    rotate: 180deg;
+  }
 }
 
 .header .toggle {
@@ -319,7 +400,8 @@
     transform: translateY(0);
   }
   .header .nav .item > a {
-    padding: 10px 4px;
+    width: 100%;
+    padding: 10px 14px 10px 4px;
     justify-content: space-between;
     border-bottom: 1px solid var(--line);
   }
@@ -426,7 +508,8 @@
     transform: translateY(0);
   }
   .header .nav .item > a {
-    padding: 10px 4px;
+    width: 100%;
+    padding: 10px 14px 10px 4px;
     justify-content: space-between;
     border-bottom: 1px solid var(--line);
   }
@@ -434,5 +517,17 @@
     margin-top: 10px;
     text-align: center;
     justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drop,
+  .sub,
+  .drop a,
+  .subRow,
+  .subToggle svg,
+  .navCaret,
+  .header .item > a {
+    transition: none;
   }
 }

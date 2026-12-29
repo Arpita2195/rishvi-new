@@ -32,13 +32,6 @@ const website = (slug: string, name: string, href: `https://${string}`, descript
   screens: SCREENS,
 })
 
-/** A website without screenshots yet shows its picture from the live Portfolio page. */
-const pictured = (slug: string, name: string, href: `https://${string}`): Project => ({
-  ...website(slug, name, href),
-  screens: undefined,
-  image: { alt: `The website of ${name} on a desktop, a laptop, a tablet and a phone` },
-})
-
 const app = (slug: string, name: string, id: string): Project => ({
   slug,
   name: `${name} for Linnworks`,
@@ -103,8 +96,18 @@ export const projects: readonly Project[] = [
     'Vasudha Techno Services provides managed IT support, cloud solutions, network security, server support, and IT infrastructure services to help businesses run securely and efficiently.',
   ),
   website('alchemy-parts', 'Alchemy Parts', 'https://www.alchemyparts.co.uk/', 'Motorcycle Luggage & Accessories'),
-  pictured('effective-accountancy', 'Effective Accountancy', 'https://www.effectiveaccountancy.com/'),
-  pictured('aum-reiki', 'Aum Reiki', 'https://aumreiki.co.uk/'),
+  website(
+    'effective-accountancy',
+    'Effective Accountancy',
+    'https://www.effectiveaccountancy.com/',
+    'Effective Accountancy KPO Services Pvt Ltd offers professional outsourced accounting, tax preparation, and bookkeeping solutions for businesses worldwide.',
+  ),
+  website(
+    'aum-reiki',
+    'AUM Reiki',
+    'https://aumreiki.co.uk/',
+    'Discover AUM Reiki in London: Expert Reiki healing, meditation classes, and professional Reiki training. Embrace holistic wellness and spiritual balance today!',
+  ),
   app('hyperstock-app', 'HyperStock', 'com.hyperstock'),
   app('hyperlook-app', 'HyperLook', 'com.hyperlook'),
   odoo('odoo-crm', 'Odoo CRM'),

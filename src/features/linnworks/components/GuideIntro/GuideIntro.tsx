@@ -39,7 +39,7 @@ export function GuideIntro({ kicker, heading, intro, images, visual, wide, listL
       <div className={cx('wrap', styles.grid, wide && styles.wide)}>
         <div>
           <SectionIntro id="macro-heading" kicker={kicker} heading={heading} />
-          <div className={cx('prose', styles.text)} data-motion="reveal-left" data-delay="0.08">
+          <div className={styles.text} data-motion="reveal-left" data-delay="0.08">
             {intro.map((text, i) => (
               <p key={i}>{text}</p>
             ))}

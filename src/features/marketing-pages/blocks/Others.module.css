@@ -33,6 +33,7 @@
   gap: 10px;
   padding: 13px 16px;
   color: var(--navy);
+  text-align: start;
   font: 700 1rem/1.35 Sora, 'Sora Fallback', sans-serif;
 }
 

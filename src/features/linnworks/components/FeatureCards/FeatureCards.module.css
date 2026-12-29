@@ -22,6 +22,7 @@
 
 .action {
   margin-top: 34px;
+  --edges: center;
   text-align: center;
 }
 

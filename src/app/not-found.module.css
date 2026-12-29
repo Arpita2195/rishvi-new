@@ -1,5 +1,6 @@
 .section {
   background: var(--light);
+  --edges: center;
   text-align: center;
 }
 

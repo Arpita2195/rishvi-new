@@ -23,12 +23,6 @@
   grid-area: intro;
 }
 
-/* Too narrow to justify */
-.grid:not(.short) .intro p {
-  text-align: start;
-  hyphens: manual;
-}
-
 .scene {
   display: flex;
   flex-direction: column;

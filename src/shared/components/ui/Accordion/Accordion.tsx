@@ -56,7 +56,7 @@ export function Accordion({ id, items, open, onOpen, className, contentClassName
             </h3>
             <div id={panelId} className={cx(styles.panel, !number && styles.plain)}>
               <div className={styles.clip}>
-                <div className={cx('prose', styles.content, contentClassName)}>{content}</div>
+                <div className={cx(styles.content, contentClassName)}>{content}</div>
               </div>
             </div>
           </div>

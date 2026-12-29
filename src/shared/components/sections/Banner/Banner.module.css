@@ -6,6 +6,7 @@
   align-items: center;
   min-height: 280px;
   padding: 56px 0;
+  --edges: center;
   text-align: center;
   background:
     radial-gradient(
@@ -73,6 +74,7 @@
   grid-template-columns: minmax(0, 1fr) minmax(0, 460px);
   align-items: center;
   gap: 56px;
+  --edges: justify;
   text-align: left;
 }
 

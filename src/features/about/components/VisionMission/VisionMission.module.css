@@ -93,14 +93,6 @@
   line-height: var(--text-body-line);
 }
 
-/* Two narrow columns: too narrow to justify */
-@media (max-width: 1100px) {
-  .column p {
-    text-align: start;
-    hyphens: manual;
-  }
-}
-
 /* Under the mouse a side lights up, its title fills with the gradient and its icon moves once */
 @media (hover: hover) and (pointer: fine) {
   .column {
@@ -190,7 +182,7 @@
     grid-template-columns: 1fr;
   }
   .column {
-    padding: 32px 28px;
+    padding: 32px 22px;
   }
   .column + .column {
     position: relative;
@@ -202,7 +194,7 @@
   .column + .column::before {
     content: '';
     position: absolute;
-    inset: 0 28px auto;
+    inset: 0 22px auto;
     height: 1px;
     background: var(--line);
   }

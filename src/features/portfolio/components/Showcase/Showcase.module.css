@@ -6,6 +6,7 @@
   margin-bottom: 26px;
   font-size: var(--text-small);
   line-height: var(--text-small-line);
+  --edges: center;
   text-align: center;
 }
 

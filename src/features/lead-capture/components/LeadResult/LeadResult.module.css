@@ -2,6 +2,7 @@
   display: grid;
   justify-items: center;
   gap: 22px;
+  --edges: center;
   text-align: center;
 }
 

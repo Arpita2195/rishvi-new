@@ -4,6 +4,7 @@
 
 .install {
   margin-top: 36px;
+  --edges: center;
   text-align: center;
 }
 

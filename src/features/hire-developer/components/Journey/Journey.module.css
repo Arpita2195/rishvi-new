@@ -26,6 +26,7 @@
 
 /* The station stands on the road, the words are below it */
 .step {
+  --edges: center;
   text-align: center;
 }
 
@@ -115,6 +116,7 @@
     gap: 28px;
     align-items: center;
     padding-left: 76px;
+    --edges: justify;
     text-align: left;
   }
 

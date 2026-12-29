@@ -1,6 +1,7 @@
 .section {
   background: linear-gradient(100deg, #914be6 0%, #9f4fd6 26%, #8455e4 52%, #4f68e8 76%, #266ce4 100%);
   color: #fff;
+  --edges: center;
   text-align: center;
 }
 

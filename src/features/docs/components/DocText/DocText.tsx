@@ -3,7 +3,6 @@ import { Button } from '@/shared/components/ui/Button'
 import { ContentLink, ContentText } from '@/shared/components/ui/ContentLink'
 import { pageHref, routes } from '@/shared/config/routes'
 import { readSections, type Block, type ContentSection, type Doc } from '@/shared/lib/content'
-import { cx } from '@/shared/lib/cx'
 import { Steps } from '../Steps'
 import styles from './DocText.module.css'
 import { BenefitList, PointList } from './lists'
@@ -62,7 +61,7 @@ export function readDocText({ Content }: Doc) {
 
 export function DocText({ intro, sections }: ReturnType<typeof readDocText>) {
   return (
-    <article className={cx('prose', styles.text)}>
+    <article className={styles.text}>
       <div className={styles.intro}>{intro}</div>
       {sections.map(section => (
         <Section key={section.id} section={section} />

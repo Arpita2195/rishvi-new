@@ -23,6 +23,7 @@
 .alone {
   grid-template-columns: minmax(0, 760px);
   justify-content: center;
+  --edges: center;
   text-align: center;
 }
 

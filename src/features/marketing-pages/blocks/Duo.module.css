@@ -32,12 +32,6 @@
   padding: 26px 38px 34px;
 }
 
-/* Too narrow to justify */
-.copy p {
-  text-align: start;
-  hyphens: manual;
-}
-
 .half + .half .copy {
   border-left: 1px solid var(--line);
 }

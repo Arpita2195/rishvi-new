@@ -60,6 +60,7 @@
 }
 
 .address {
+  text-align: start;
   font-size: var(--text-card);
   line-height: var(--text-card-line);
 }

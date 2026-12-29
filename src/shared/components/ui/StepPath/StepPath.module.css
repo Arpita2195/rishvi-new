@@ -170,6 +170,7 @@
   .row .words {
     grid-area: 3 / 1;
     padding-top: 0;
+    --edges: center;
     text-align: center;
   }
 

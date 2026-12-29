@@ -8,6 +8,7 @@
 .centered {
   max-width: 840px;
   margin: 0 auto 36px;
+  --edges: center;
   text-align: center;
 }
 

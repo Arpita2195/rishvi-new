@@ -2,7 +2,6 @@ import { Banner } from '@/shared/components/sections/Banner'
 import { BuildOnLoad } from '@/shared/components/ui/BuildOnScroll'
 import { RevealSection } from '@/shared/components/ui/RevealSection'
 import { SectionIntro } from '@/shared/components/ui/SectionIntro'
-import { cx } from '@/shared/lib/cx'
 import { externalLinkProps } from '@/shared/lib/externalLink'
 import styles from './BookingPage.module.css'
 import { BookingScene } from './BookingScene'
@@ -18,7 +17,7 @@ export function BookingPage() {
           <div className={styles.intro}>
             <div>
               <SectionIntro id="booking-heading" kicker={booking.kicker} heading={booking.heading} />
-              <p className={cx('prose', styles.text)}>{booking.text}</p>
+              <p className={styles.text}>{booking.text}</p>
               <p className={styles.hint}>
                 {calendarText.hint}{' '}
                 <a href={calendarUrl} {...externalLinkProps(calendarUrl)}>

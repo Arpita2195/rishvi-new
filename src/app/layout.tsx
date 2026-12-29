@@ -26,10 +26,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html lang="en-GB" data-scroll-behavior="smooth">
       <head>
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        {/* Same font request as the original site, so weights and line breaks match */}
+        {/* A range of weights is one file for all of them, so bold words do not change later than the rest */}
         <link
           rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Sora:wght@600;700&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..700&family=Sora:wght@600..700&display=swap"
         />
       </head>
       <body>

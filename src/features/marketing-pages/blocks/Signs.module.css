@@ -81,7 +81,7 @@
 }
 
 .withButton p {
-  text-align: left;
+  text-align: justify;
 }
 
 .withButton a {
@@ -126,7 +126,7 @@
   }
 
   .result p {
-    text-align: left;
+    text-align: justify;
   }
 
   .withButton {

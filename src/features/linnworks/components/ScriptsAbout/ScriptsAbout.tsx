@@ -1,6 +1,5 @@
 import { RevealSection } from '@/shared/components/ui/RevealSection'
 import { SectionIntro } from '@/shared/components/ui/SectionIntro'
-import { cx } from '@/shared/lib/cx'
 import type { ReactNode } from 'react'
 import { Strengths } from '../Strengths'
 import styles from './ScriptsAbout.module.css'
@@ -22,7 +21,7 @@ export function ScriptsAbout({ about, drawing, strengths }: Props) {
             {about.heading && (
               <SectionIntro id="about-scripts-heading" kicker={about.kicker} heading={about.heading} />
             )}
-            <div className={cx('prose', styles.text)} data-motion="reveal-right" data-delay="0.1">
+            <div className={styles.text} data-motion="reveal-right" data-delay="0.1">
               {about.paragraphs.map(text => (
                 <p key={text}>{text}</p>
               ))}

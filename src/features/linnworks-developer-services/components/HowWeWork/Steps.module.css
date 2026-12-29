@@ -37,12 +37,6 @@
   min-height: calc(var(--lines) * 1.6em + 12px);
 }
 
-/* Two short lines are not justified */
-.text p {
-  text-align: start;
-  hyphens: manual;
-}
-
 @media (max-width: 900px) {
   .panel {
     height: 280px;

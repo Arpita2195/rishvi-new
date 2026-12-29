@@ -1,8 +1,8 @@
 .text,
 .text p {
   color: var(--navy);
-  font-size: var(--text-card);
-  line-height: var(--text-card-line);
+  font-size: var(--text-body);
+  line-height: var(--text-body-line);
 }
 
 .text {
@@ -42,7 +42,7 @@
 .text h2 {
   scroll-margin-top: calc(var(--header-h) + 24px);
   margin-bottom: 16px;
-  font-size: clamp(1.35rem, 2vw, 1.65rem);
+  font-size: var(--heading-text);
   line-height: 1.3;
 }
 

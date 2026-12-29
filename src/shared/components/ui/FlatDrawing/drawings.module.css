@@ -374,6 +374,14 @@
   .tallOnly .words { font-size: 14.4px; }
 }
 
+/* For a drawing between two lists, which stands above them on narrow screens (Spotlight.module.css) */
+.aboveOnly { display: none; }
+
+@media (max-width: 1100px) {
+  .besideOnly { display: none; }
+  .aboveOnly { display: block; }
+}
+
 /* The arcs in the banner of the UK E-Invoicing page */
 .cut { overflow: hidden; }
 

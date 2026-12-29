@@ -19,7 +19,6 @@
   color: var(--navy);
   font-size: var(--text-body);
   line-height: var(--text-body-line);
-  text-wrap: pretty;
 }
 
 .points {

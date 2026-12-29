@@ -70,6 +70,71 @@ import {
   UpgradeScene,
 } from './wordpress'
 import { WordPressScene } from './WordPressScene'
+import { CampusScene } from './CampusScene'
+import { CodeToAppScene } from './CodeToAppScene'
+import { FlowScene } from './FlowScene'
+import {
+  AbTestScene,
+  AnalyticsScene,
+  CustomizeScene,
+  JourneyScene,
+  ReportsScene,
+  TrialScene,
+} from './services'
+import {
+  AiInsightsScene,
+  AiReaderScene,
+  AuditingScene,
+  BuilderScene,
+  GovernScene,
+  MigrationScene,
+  RoadmapScene,
+  SwitchesScene,
+} from './powers'
+import {
+  MiniAiScene,
+  MiniBuildScene,
+  MiniGovernScene,
+  MiniMigrateScene,
+  MiniSetupScene,
+} from './powerMinis'
+import {
+  ClientTalkScene,
+  CodingScene,
+  ContentScene,
+  DesignToolScene,
+  GoalsScene,
+  GraphicsScene,
+  HostingScene,
+  PhasesScene,
+  PrototypeScene,
+  UxCheckScene,
+  UxStudioScene,
+} from './software'
+import {
+  CampaignScene,
+  DisplayAdsScene,
+  KeywordsScene,
+  LocalAdsScene,
+  NewsletterScene,
+  PayPerClickScene,
+  RemarketingScene,
+  SocialScene,
+} from './marketing'
+import {
+  AssistantScene,
+  RemoteTeamScene,
+  RoutineScene,
+} from './virtual'
+import {
+  AppraisalScene,
+  ChangeScene,
+  NonProfitScene,
+  StockScene,
+  StrategyScene,
+  TrainingScene,
+  WorkforceScene,
+} from './multichannel'
 
 /** Every drawing by the name that the page data uses. */
 export const drawings = {
@@ -141,6 +206,57 @@ export const drawings = {
   consultation: ConsultationScene,
   rollout: RolloutScene,
   gauge: GaugeScene,
+  campus: CampusScene,
+  flow: FlowScene,
+  codeToApp: CodeToAppScene,
+  abTest: AbTestScene,
+  analytics: AnalyticsScene,
+  customize: CustomizeScene,
+  journey: JourneyScene,
+  reports: ReportsScene,
+  trial: TrialScene,
+  aiInsights: AiInsightsScene,
+  aiReader: AiReaderScene,
+  auditing: AuditingScene,
+  builder: BuilderScene,
+  govern: GovernScene,
+  migration: MigrationScene,
+  roadmap: RoadmapScene,
+  switches: SwitchesScene,
+  miniAi: MiniAiScene,
+  miniBuild: MiniBuildScene,
+  miniGovern: MiniGovernScene,
+  miniMigrate: MiniMigrateScene,
+  miniSetup: MiniSetupScene,
+  clientTalk: ClientTalkScene,
+  coding: CodingScene,
+  content: ContentScene,
+  designTool: DesignToolScene,
+  goals: GoalsScene,
+  graphics: GraphicsScene,
+  hosting: HostingScene,
+  phases: PhasesScene,
+  prototype: PrototypeScene,
+  uxCheck: UxCheckScene,
+  uxStudio: UxStudioScene,
+  campaign: CampaignScene,
+  displayAds: DisplayAdsScene,
+  keywords: KeywordsScene,
+  localAds: LocalAdsScene,
+  newsletter: NewsletterScene,
+  payPerClick: PayPerClickScene,
+  remarketing: RemarketingScene,
+  social: SocialScene,
+  assistant: AssistantScene,
+  remoteTeam: RemoteTeamScene,
+  routine: RoutineScene,
+  appraisal: AppraisalScene,
+  change: ChangeScene,
+  nonProfit: NonProfitScene,
+  stock: StockScene,
+  strategy: StrategyScene,
+  training: TrainingScene,
+  workforce: WorkforceScene,
 }
 
 export type DrawingName = keyof typeof drawings

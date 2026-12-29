@@ -6,14 +6,14 @@
 .face { fill: #f0bf9c; }
 .neck { fill: #dba27d; }
 
-/* Integrations (on navy) */
-.orbit { fill: none; stroke: #fff; stroke-opacity: 0.09; stroke-dasharray: 2 7; stroke-linecap: round; }
-.port { fill: #fff; fill-opacity: 0.09; stroke: #fff; stroke-opacity: 0.22; }
-.portIcon { fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
-.cableBed { fill: none; stroke: #fff; stroke-opacity: 0.12; stroke-width: 3; }
-.cable { fill: none; stroke: var(--blue-tint); stroke-width: 3; stroke-dasharray: 1 2; }
-.plug { fill: var(--blue-tint); }
-.hubGlow { fill: #fff; fill-opacity: 0.1; }
+/* Integrations */
+.orbit { fill: none; stroke: var(--violet); stroke-opacity: 0.28; stroke-dasharray: 2 7; stroke-linecap: round; }
+.port { fill: #fff; stroke: var(--lilac-line); }
+.portIcon { fill: none; stroke: var(--violet); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.cableBed { fill: none; stroke: var(--lilac-line); stroke-width: 3; }
+.cable { fill: none; stroke: var(--blue); stroke-width: 3; stroke-dasharray: 1 2; }
+.plug { fill: var(--blue); }
+.hubGlow { fill: var(--violet); fill-opacity: 0.12; }
 .socket { fill: #fff; stroke: var(--violet); stroke-width: 3; }
 
 /* Automation */
@@ -51,18 +51,18 @@
 .meterA { fill: var(--blue); }
 .meterB { fill: var(--violet); }
 
-/* Channels (on the gradient) */
+/* Channels */
 .roadBed,
-.road { fill: none; stroke: #fff; stroke-width: 3; }
-.roadBed { stroke-opacity: 0.25; }
+.road { fill: none; stroke: var(--violet); stroke-width: 3; }
+.roadBed { stroke: var(--lilac-line); }
 .road { stroke-dasharray: 1 2; }
-.stock { fill: #fff; fill-opacity: 0.16; stroke: #fff; stroke-opacity: 0.4; }
-.shelf { stroke: #fff; stroke-width: 4; stroke-linecap: round; }
+.stock { fill: #fff; stroke: var(--lilac-line); }
+.shelf { stroke: var(--violet-tint); stroke-width: 4; stroke-linecap: round; }
 .boxTop { fill: #ffe0b8; }
 .boxLeft { fill: #f2b066; }
 .boxRight { fill: #dc9244; }
 .boxTape { fill: none; stroke: #fff; stroke-width: 3; stroke-opacity: 0.8; }
-.shop { fill: #fff; }
+.shop { fill: #fff; stroke: var(--lilac-line); }
 .awning { fill: var(--navy); }
 .awningA { fill: var(--navy); }
 .awningB { fill: var(--blue-tint); }

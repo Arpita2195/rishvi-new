@@ -4,10 +4,19 @@ import type { RoutePath } from '@/shared/config/routes'
 import type { Testimonial } from '@/shared/config/testimonials'
 import type { FaqItem } from '@/shared/types/common'
 import type { TextItem } from '@/shared/types/content'
+import type { GroupName } from './data/groups'
 import type { DrawingName } from './drawings'
 
 /** Text in which **these words** are bold, so a long paragraph can be skimmed, and [these](/about-us/) are a link. */
 type RichString = string
+
+/** A photo or a screen from public/, in place of a drawing. */
+export interface Picture {
+  src: string
+  alt: string
+  width: number
+  height: number
+}
 
 /** A text without a title, with its drawing. */
 interface PictureItem {
@@ -24,6 +33,8 @@ export interface ButtonLink {
 }
 
 interface Intro {
+  /** On white, also where a tint would be next: beside a section that has its own. */
+  plain?: boolean
   /** The small label above the heading. */
   kicker?: string
   heading: string
@@ -42,7 +53,7 @@ export interface SplitBlock extends Intro {
   note?: string
   /** Points with a title and a text, in place of short ones. */
   items?: readonly TextItem[]
-  drawing: DrawingName
+  drawing: DrawingName | Picture
   /** For screen readers, when the drawing shows words or logos. */
   drawingText?: string
   /** More room for a drawing with words in it. */
@@ -101,11 +112,11 @@ export interface StoreMapBlock extends Intro {
   items: readonly TextItem[]
 }
 
-/** Services with a drawing each, in tiles of different sizes. Made for six or seven. */
-export interface MosaicBlock extends Intro {
+/** Services with a drawing each, in tiles of different sizes. Made for two, four, six or seven. */
+export interface MosaicBlock extends Partial<Intro> {
   type: 'mosaic'
   lead?: string
-  items: readonly (TextItem & { drawing: DrawingName })[]
+  items: readonly (TextItem & { drawing: DrawingName | Picture })[]
 }
 
 /** The cards of the five shop and website platforms. */
@@ -113,9 +124,51 @@ export interface PlatformsBlock extends Intro {
   type: 'platforms'
 }
 
-/** The other platforms, at the end of a platform page. */
+/** The way to the other pages of a group, at the end of a page. */
 export interface OthersBlock {
   type: 'others'
+  group: GroupName
+}
+
+/** A longer text in two parts: the first beside its drawing, the second in a light panel with its own. */
+export interface StoryBlock extends Intro {
+  type: 'story'
+  parts: readonly [StoryPart, StoryPart]
+  /** The first drawing on the left, the second on the right. */
+  flip?: boolean
+}
+
+interface StoryPart {
+  paragraphs: readonly RichString[]
+  drawing: DrawingName | Picture
+}
+
+/** Two texts of the same length, each under its drawing. */
+export interface DuoBlock extends Intro {
+  type: 'duo'
+  items: readonly [PictureItem, PictureItem]
+}
+
+/** A wide drawing on a stage; under it a short text and a longer one. */
+export interface StageBlock extends Intro {
+  type: 'stage'
+  drawing: DrawingName
+  texts: readonly [RichString, RichString]
+}
+
+/** An intro beside a drawing, one large feature with its points, and four small ones. */
+export interface FeaturedBlock extends Intro {
+  type: 'featured'
+  lead: string
+  drawing: DrawingName
+  main: TextItem & { more: string; drawing: DrawingName; listTitle: string; points: readonly string[] }
+  items: readonly (TextItem & { drawing: DrawingName })[]
+}
+
+/** The pages of a group as stations on one line, each with a text and a link. Made for five. */
+export interface LineBlock extends Intro {
+  type: 'line'
+  group: Exclude<GroupName, 'services'>
 }
 
 /** Signs of a problem beside a drawing that has one part for each of them. */
@@ -248,6 +301,11 @@ export type Block =
   | MosaicBlock
   | PlatformsBlock
   | OthersBlock
+  | StoryBlock
+  | DuoBlock
+  | StageBlock
+  | FeaturedBlock
+  | LineBlock
   | SignsBlock
   | ReportBlock
   | ServicesBlock
@@ -269,6 +327,8 @@ export interface MarketingPage {
   seoTitle: string
   description: string
   title: string
+  /** A drawing under the title, on the lower edge of the banner. */
+  bannerDrawing?: DrawingName
   /** For a page that opens with its message and a drawing instead of only its title. */
   hero?: { label: string; heading: string; lead: string; buttons: readonly ButtonLink[]; drawing: DrawingName; drawingText?: string }
   /** The original of this text, if that is on another website. */

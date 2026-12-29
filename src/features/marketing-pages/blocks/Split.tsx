@@ -18,7 +18,7 @@ export function Split({ kicker, heading, paragraphs = [], points, button, facts,
       <div className={cx(styles.grid, flip && styles.flip, wideDrawing && styles.wideDrawing, place.first && styles.first)}>
         <div>
           <SectionIntro id={place.id} kicker={kicker} heading={heading} />
-          <div className={styles.text}>
+          <div className={cx('prose', styles.text)}>
             {paragraphs.map(text => (
               <p key={text} data-motion="reveal">
                 <RichText>{text}</RichText>

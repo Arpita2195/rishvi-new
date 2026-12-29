@@ -73,7 +73,7 @@ export const magentoServices: MarketingPage = {
       ],
     },
     {
-      type: 'others',
+      type: 'others', group: 'platforms',
     },
   ],
 }

@@ -90,7 +90,7 @@ export const bigcommerce: MarketingPage = {
       row: true,
     },
     {
-      type: 'others',
+      type: 'others', group: 'platforms',
     },
   ],
 }

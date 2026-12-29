@@ -1,8 +1,7 @@
 'use client'
 
-import { ChevronDown } from 'lucide-react'
 import { usePathname } from 'next/navigation'
-import { useEffect, useId, useRef, useState } from 'react'
+import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
 import { Button } from '@/shared/components/ui/Button'
 import { headerMenu, type NavItem, type NavSubItem } from '@/shared/config/navigation'
 import { linkHref, pageHref, routes } from '@/shared/config/routes'
@@ -10,23 +9,26 @@ import { cx } from '@/shared/lib/cx'
 import { externalLinkProps } from '@/shared/lib/externalLink'
 import styles from './Header.module.css'
 
-/** Whether the page being read is this entry or one under it. */
-const holds = ({ href, children }: NavItem, path: string): boolean =>
-  href === path || Boolean(children?.some(child => holds(child, path)))
-
-/** aria-current marks the page itself; data-active also marks the entries that lead to it. */
-const activeProps = (item: NavItem, path: string) => ({
-  'aria-current': item.href === path ? ('page' as const) : undefined,
-  'data-active': holds(item, path) || undefined,
-})
-
-function Link({ item, path }: { item: NavItem; path: string }) {
+/** The small filled arrow of an entry with pages under it. */
+function Caret({ className }: { className?: string }) {
   return (
-    <a href={linkHref(item.href)} {...externalLinkProps(item.href)} {...activeProps(item, path)}>
-      {item.label}
+    <svg className={className} viewBox="0 0 10 6" width="9" height="6" aria-hidden="true" focusable="false">
+      <path d="M1 1h8L5 5z" fill="currentColor" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round" />
+    </svg>
+  )
+}
+
+function Link({ label, href, path }: NavSubItem & { path: string }) {
+  return (
+    <a href={linkHref(href)} aria-current={href === path ? 'page' : undefined} {...externalLinkProps(href)}>
+      {label}
     </a>
   )
 }
+
+/** Whether the page with this path is the entry itself or one of the pages under it. */
+const holds = ({ href, children }: NavItem | NavSubItem, path: string): boolean =>
+  href === path || Boolean(children?.some(child => holds(child, path)))
 
 /** Where there is a mouse and room for a panel beside the menu; the same width as in the CSS. */
 const SIDE_PANEL = '(hover: hover) and (min-width: 1101px)'
@@ -37,6 +39,7 @@ const SIDE_PANEL = '(hover: hover) and (min-width: 1101px)'
  */
 interface SubMenuProps {
   item: NavSubItem
+  /** The page that is open now. */
   path: string
   open: boolean
   onShow: () => void
@@ -46,7 +49,7 @@ interface SubMenuProps {
 }
 
 function SubMenu({ item, path, open, onShow, onScheduleClose, onClose, onToggle }: SubMenuProps) {
-  const [panelTop, setPanelTop] = useState<number>()
+  const [panel, setPanel] = useState<{ top: number; flip: boolean }>()
   const id = useId()
   const rowRef = useRef<HTMLDivElement>(null)
   const panelRef = useRef<HTMLDivElement>(null)
@@ -59,11 +62,16 @@ function SubMenu({ item, path, open, onShow, onScheduleClose, onClose, onToggle 
     const dropRect = drop.getBoundingClientRect()
     const rowTop = row.getBoundingClientRect().top - dropRect.top
     const panelHeight = panelRef.current?.offsetHeight ?? 0
-    const maxTop = Math.max(-3, window.innerHeight - dropRect.top - panelHeight - 16)
-    setPanelTop(Math.max(-3, Math.min(rowTop - 10, maxTop)))
+    const maxTop = Math.max(0, window.innerHeight - dropRect.top - panelHeight - 16)
+    setPanel({
+      top: Math.max(0, Math.min(rowTop, maxTop)),
+      // On the other side when the window has no room for it
+      flip: dropRect.right + (panelRef.current?.offsetWidth ?? 0) > window.innerWidth - 8,
+    })
   }
 
-  useEffect(() => {
+  // Before the panel is painted, so that it never shows in its old place
+  useLayoutEffect(() => {
     if (!open || !hasPanel()) return
     placePanel()
     const list = rowRef.current?.closest(`.${styles.list}`)
@@ -84,10 +92,15 @@ function SubMenu({ item, path, open, onShow, onScheduleClose, onClose, onToggle 
       onBlur={event => {
         if (hasPanel() && !event.currentTarget.contains(event.relatedTarget)) onClose()
       }}
-      onKeyDown={event => event.key === 'Escape' && onClose()}
+      onKeyDown={event => {
+        if (event.key !== 'Escape' || !open) return
+        // Back to the arrow, as the page in focus disappears with its panel
+        rowRef.current?.querySelector('button')?.focus()
+        onClose()
+      }}
     >
-      <div className={styles.subRow}>
-        <Link item={item} path={path} />
+      <div className={cx(styles.subRow, open && styles.subOpen, holds(item, path) && styles.here)}>
+        <Link {...item} path={path} />
         <button
           type="button"
           className={styles.subToggle}
@@ -97,18 +110,17 @@ function SubMenu({ item, path, open, onShow, onScheduleClose, onClose, onToggle 
           aria-controls={id}
           aria-label={`${item.label} pages`}
         >
-          <ChevronDown size={16} strokeWidth={2.4} aria-hidden="true" />
+          <Caret />
         </button>
       </div>
       <div
         ref={panelRef}
         id={id}
-        className={styles.sub}
-        hidden={!open}
-        style={panelTop !== undefined ? { top: `${panelTop}px` } : undefined}
+        className={cx(styles.sub, open && styles.subShown, panel?.flip && styles.flip)}
+        style={panel && { top: `${panel.top}px` }}
         data-lenis-prevent
       >
-        {item.children?.map(child => <Link key={child.label} item={child} path={path} />)}
+        {item.children?.map(child => <Link key={child.label} {...child} path={path} />)}
       </div>
     </div>
   )
@@ -117,27 +129,32 @@ function SubMenu({ item, path, open, onShow, onScheduleClose, onClose, onToggle 
 export function Header() {
   const [open, setOpen] = useState(false)
   const [activeSub, setActiveSub] = useState<string | null>(null)
+  /** The entry whose dropdown was closed with Escape; it opens again after the mouse or the focus has left. */
+  const [dismissed, setDismissed] = useState<string | null>(null)
   const [stuck, setStuck] = useState(false)
-  const closingSub = useRef<ReturnType<typeof setTimeout>>(undefined)
-  const path = usePathname()
+  const subTimer = useRef<ReturnType<typeof setTimeout>>(undefined)
+  const pathname = usePathname()
+  const path = pathname.endsWith('/') ? pathname : `${pathname}/`
   const isHome = path === routes.home
 
   const showSub = (key: string) => {
-    clearTimeout(closingSub.current)
-    setActiveSub(key)
+    clearTimeout(subTimer.current)
+    // The mouse may only be crossing this row on its way to the open panel
+    if (activeSub && activeSub !== key) subTimer.current = setTimeout(() => setActiveSub(key), 120)
+    else setActiveSub(key)
   }
 
   const scheduleCloseSub = () => {
-    clearTimeout(closingSub.current)
-    closingSub.current = setTimeout(() => setActiveSub(null), 250)
+    clearTimeout(subTimer.current)
+    subTimer.current = setTimeout(() => setActiveSub(null), 250)
   }
 
   const closeSub = () => {
-    clearTimeout(closingSub.current)
+    clearTimeout(subTimer.current)
     setActiveSub(null)
   }
 
-  useEffect(() => () => clearTimeout(closingSub.current), [])
+  useEffect(() => () => clearTimeout(subTimer.current), [])
 
   // The menu on small screens opens with the group of the current page already unfolded
   const toggleMenu = () => {
@@ -177,15 +194,25 @@ export function Header() {
           </span>
         </button>
         <nav className={cx(styles.nav, open && styles.open)} data-lenis-prevent={open || undefined}>
-          {headerMenu.map(item => {
-            const { label, href, children } = item
-            return (
-            <div className={styles.item} key={label}>
-              <a href={linkHref(href)} {...externalLinkProps(href)} {...activeProps(item, path)}>
+          {headerMenu.map(({ label, href, children }) => (
+            <div
+              className={cx(
+                styles.item,
+                holds({ label, href, children }, path) && styles.current,
+                dismissed === label && styles.dismissed,
+              )}
+              key={label}
+              onKeyDown={event => {
+                if (event.key !== 'Escape' || activeSub) return
+                event.currentTarget.querySelector('a')?.focus()
+                setDismissed(label)
+              }}
+              onMouseLeave={() => setDismissed(null)}
+              onBlur={event => !event.currentTarget.contains(event.relatedTarget) && setDismissed(null)}
+            >
+              <a href={linkHref(href)} aria-current={href === path ? 'page' : undefined} {...externalLinkProps(href)}>
                 {label}
-                {children && (
-                  <ChevronDown size={13} strokeWidth={2.5} className={styles.navCaret} aria-hidden="true" />
-                )}
+                {children && <Caret className={styles.navCaret} />}
               </a>
               {children && (
                 <div className={styles.drop} data-lenis-prevent>
@@ -204,15 +231,14 @@ export function Header() {
                           onToggle={() => setActiveSub(current => (current === key ? null : key))}
                         />
                       ) : (
-                        <Link key={key} item={child} path={path} />
+                        <Link key={key} {...child} path={path} />
                       )
                     })}
                   </div>
                 </div>
               )}
             </div>
-            )
-          })}
+          ))}
           <Button
             arrow={false}
             className={cx(styles.button, styles.headerSupportBtn)}

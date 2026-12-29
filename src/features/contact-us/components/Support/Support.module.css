@@ -26,7 +26,6 @@
   font-size: var(--text-size);
   font-weight: 500;
   line-height: 1.55;
-  text-wrap: pretty;
 }
 
 .section p:global(.pill) {

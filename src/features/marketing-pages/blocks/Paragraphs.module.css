@@ -1,0 +1,17 @@
+.text {
+  display: grid;
+  gap: 18px;
+}
+
+.text p {
+  color: var(--navy);
+  font-size: var(--text-body);
+  line-height: var(--text-body-line);
+}
+
+.text a {
+  color: var(--violet);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}

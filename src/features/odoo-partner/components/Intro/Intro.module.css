@@ -4,16 +4,15 @@
 
 .grid {
   display: grid;
-  grid-template-columns: minmax(0, 0.94fr) minmax(0, 1fr);
-  gap: clamp(36px, 5vw, 84px);
-  align-items: start;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
+  gap: clamp(28px, 3vw, 52px);
+  align-items: center;
 }
 
 .text {
   margin-bottom: 14px;
   font-size: var(--text-body);
   line-height: var(--text-body-line);
-  text-wrap: pretty;
 }
 
 .quote {
@@ -40,6 +39,15 @@
 .scene {
   width: min(100%, 600px);
   margin-inline: auto;
+}
+
+/* The drawing is larger than its column and uses the free space at the edge of the page */
+@media (min-width: 961px) {
+  .scene {
+    width: calc(100% + clamp(0px, (100vw - 1180px) / 2.6, 130px));
+    margin-right: 0;
+    margin-left: 0;
+  }
 }
 
 @media (max-width: 960px) {

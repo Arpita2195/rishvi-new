@@ -61,7 +61,7 @@ export function FaqStack() {
               </h3>
 
               <div id={answerId} className={styles.answerWrap} hidden={!isOpen}>
-                <p className={styles.answer}>{keepWhole(answer)}</p>
+                <p className={cx('prose', styles.answer)}>{keepWhole(answer)}</p>
               </div>
             </article>
           </div>

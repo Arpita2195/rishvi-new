@@ -29,7 +29,7 @@ export function PointList({ id, kicker, heading, lead, points = [], after, image
         <div>
           <SectionIntro id={id} kicker={kicker} heading={heading} />
           {lead?.map((text, i) => (
-            <p key={i} className={styles.text} data-motion="reveal-left">
+            <p key={i} className={cx('prose', styles.text)} data-motion="reveal-left">
               {text}
             </p>
           ))}
@@ -44,7 +44,7 @@ export function PointList({ id, kicker, heading, lead, points = [], after, image
           </ul>
           )}
           {after && (
-            <p className={styles.text} data-motion="reveal">
+            <p className={cx('prose', styles.text)} data-motion="reveal">
               {after}
             </p>
           )}

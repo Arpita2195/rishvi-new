@@ -42,10 +42,10 @@ A feature-based modular monolith with three layers. Imports go in one direction 
 | Change the numbers in the `Stats` band | `src/shared/config/stats.ts` |
 | Change company details or social links | `src/shared/config/site.ts` |
 
-These parts are planned but do not exist yet. When one is needed, create it in this place and nowhere else:
+All forms belong in `src/features/lead-capture/`: one Zod schema per form, and the server-only code that checks and sends the email (`server/`). The contact form is there; the forms for Career and the Linnworks audit are still to come. The route file passes a form to the page, because features never import each other.
 
-- `src/features/lead-capture/`: all forms, one Zod schema per form, and the server-only code that sends the email.
-- `src/features/legal/`: privacy, terms, cookies and other legal pages.
+This part is planned but does not exist yet. When it is needed, create it in this place and nowhere else:
+
 - `src/shared/config/redirects.ts`: redirects for old URLs.
 
 ## 3. What a feature looks like
@@ -71,7 +71,7 @@ A feature with types that several files use keeps them in `[feature].types.ts`. 
 - **Keep the WordPress URLs.** Slugs match the live site and end with a slash.
 - **SEO text** (title and description) lives only in the `metadata` of the route file, or in the header of an article or documentation page.
 - **Articles and documentation pages** are read through `@/shared/lib/content`. Their title, date and other details are written only in their own file.
-- **Forms** are validated on the server with a Zod schema (planned; there are no forms here yet). Never trust only the browser.
+- **Forms** are validated on the server with a Zod schema. Never trust only the browser, never log what a visitor wrote, and only say "sent" when the mail service has accepted the message.
 - **Not in this project:** Tailwind, Redux, a database, a separate backend. Ask before you add any package.
 - **Secrets** and private details never go in the code. The repository is public.
 - **Comments** are short and say why, not what. Leave no unused code or files behind.
@@ -80,6 +80,8 @@ A feature with types that several files use keeps them in `[feature].types.ts`. 
 
 - One CSS Module per component, with values from `tokens.css`. No new colours or sizes when a token fits; only drawings have some colours of their own.
 - **Text has three sizes**, the same on every page: `--text-body` for paragraphs and leads, `--text-card` for text in cards, lists and answers, `--text-small` for dates, notes and tight places. Each has its own `-line` height. Text is `--text` or `--navy`, never grey, and never below 15px; only labels, the menu and the bar above it are smaller. Card titles use `--title-small`, or `--title-large` for large cards.
+- **Long text is justified:** put the global class `prose` on the block, the paragraph or the list item. From 768px on its text has two straight edges and words may be split. Only for left-aligned text in a column of at least about 50 letters. `EvenText` gives a paragraph the ragged edge when its words would stand too far apart. Cards, short lists, tables, centred text and phones keep the ragged edge.
+- **Large areas are light purple** (`--lilac-grad`, edge `--lilac-line`) with navy text and violet icons: tiles behind awards, big cards. Strong purple or navy is for the band with numbers, the footer, the product cards of the homepage, a panel that must stand out, buttons and small accents. Do not add another large strong area.
 - Show text from `data/` with `keepWhole(text)`, so words like e-commerce stay on one line. In a flex or grid row, put it in a `<span>`.
 - The theme is navy, violet, blue and a light tint, plus white. Do not add another theme colour.
 - Never style bare elements such as `section` or `h2` in a component file. `base.css` does that for the whole site.
@@ -92,7 +94,7 @@ The site must look the same on every page, so use the shared parts:
 | For | Use |
 | --- | --- |
 | Label, heading and lead text of a section | `SectionIntro` |
-| The main button | `Button` (it brings its own arrow) |
+| The main button | `Button` (it brings its own arrow; with `type="submit"` it sends a form) |
 | The title area of an inner page | `Banner` |
 | The closing banner, if the live page has one | `Cta` |
 | Slider arrows and lines | `SliderControls` |
@@ -136,6 +138,7 @@ When you change one of these, check every page that uses it.
 
 - `npx tsc --noEmit` and `npm run build` pass.
 - The page works at 1510, 820 and 390 pixels wide: no sideways scrolling, no console errors.
+- Columns next to each other end at about the same height: no more than about 120px apart at 1907, 1510, 1280 and 1024 pixels wide. In a list that opens and closes, check it with every item open. Make the drawing larger or change the layout; never fill the gap with words or empty space.
 - It has one `h1`, headings in order, alt text on pictures, a visible keyboard focus and readable contrast (4.5:1).
 - It is still complete with reduced motion and without JavaScript.
 - No feature imports another feature, and `shared/` imports nothing from `features/` or `app/`. There is no linter yet, so check this yourself.
@@ -156,7 +159,7 @@ The code does not follow the plan here yet. Do not fix these in passing; they ar
 - There is no linter for the import direction, and there are no automated tests.
 - `sitemap.ts` and `robots.ts` do not exist yet.
 - Two drawings still use a CSS blur: `WhyUsScene` (About Us) and `PlatformScene` (Linnworks Developer Services).
-- The Career and Contact Us buttons open the forms on the current live site. See "Before WordPress is switched off" in `README.md`.
+- The Career and Linnworks audit buttons open the forms on the current live site. See "Before WordPress is switched off" in `README.md`.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

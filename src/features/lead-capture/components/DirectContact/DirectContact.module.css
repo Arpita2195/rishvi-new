@@ -1,0 +1,19 @@
+.ways {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+}
+
+.ways a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--violet-dark);
+  font-size: var(--text-card);
+  font-weight: 700;
+}
+
+.ways a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

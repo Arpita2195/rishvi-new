@@ -3,6 +3,7 @@ import type { ComponentPropsWithoutRef } from 'react'
 import { ContentLink, ContentText } from '@/shared/components/ui/ContentLink'
 import { readSections } from '@/shared/lib/content'
 import { keepWhole } from '@/shared/lib/keepWhole'
+import { cx } from '@/shared/lib/cx'
 import styles from './LegalText.module.css'
 
 /** A wide table scrolls sideways inside its frame on small screens. */
@@ -15,7 +16,7 @@ function Table({ children }: ComponentPropsWithoutRef<'table'>) {
 }
 
 function ListItem({ children }: ComponentPropsWithoutRef<'li'>) {
-  return <li>{keepWhole(children)}</li>
+  return <li className="prose">{keepWhole(children)}</li>
 }
 
 /** The parts of an MDX file, read from its headings. */
@@ -26,7 +27,7 @@ export function readLegalText(Content: MDXContent) {
 
 export function LegalText({ intro, sections }: ReturnType<typeof readLegalText>) {
   return (
-    <article className={styles.text}>
+    <article className={cx('prose', styles.text)}>
       {intro}
       {sections.map(({ id, text, blocks }) => (
         <div key={id} className={styles.part}>

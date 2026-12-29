@@ -1,0 +1,45 @@
+.stage {
+  padding: 34px 44px;
+  border-radius: var(--radius-card);
+  background: linear-gradient(100deg, #e0ecfd, var(--lilac) 48%, #e1d7fa);
+}
+
+.stage svg {
+  max-width: 1160px;
+  margin-inline: auto;
+}
+
+.texts {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 52px;
+  margin-top: 32px;
+}
+
+.texts > :first-child {
+  padding-left: 22px;
+  border-left: 4px solid var(--violet-tint);
+  align-self: start;
+}
+
+@media (max-width: 960px) {
+  .stage {
+    padding: 24px 20px;
+  }
+
+  .texts {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    margin-top: 24px;
+  }
+}
+
+@media (max-width: 600px) {
+  .stage {
+    padding: 16px 12px;
+  }
+
+  .texts > :first-child {
+    padding-left: 16px;
+  }
+}

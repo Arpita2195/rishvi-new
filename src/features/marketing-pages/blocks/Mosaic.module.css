@@ -24,7 +24,7 @@
 
 /* Two, three and two in a row */
 @media (min-width: 961px) {
-  .mosaic:not(.six) .tile:nth-child(n + 3):nth-child(-n + 5) {
+  .mosaic:not(.six, .pairs) .tile:nth-child(n + 3):nth-child(-n + 5) {
     grid-column: span 2;
   }
 }
@@ -67,7 +67,7 @@
 }
 
 @media (max-width: 960px) {
-  .mosaic:not(.six) .tile:last-child {
+  .mosaic:not(.six, .pairs) .tile:last-child {
     grid-column: 1 / -1;
   }
 }

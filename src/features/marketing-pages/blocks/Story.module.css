@@ -1,0 +1,73 @@
+.story {
+  display: grid;
+  gap: 44px;
+}
+
+.first,
+.second {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 56px;
+}
+
+.second {
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1fr);
+  padding: 34px 44px 34px 34px;
+  border: 1px solid var(--lilac-line);
+  border-radius: var(--radius-card);
+  background: linear-gradient(110deg, #e4effd, var(--lilac) 70%);
+}
+
+.flip .second {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.82fr);
+  padding: 34px 34px 34px 44px;
+  background: linear-gradient(250deg, #e4effd, var(--lilac) 70%);
+}
+
+.flip .first > .drawing {
+  order: -1;
+}
+
+.flip .second > .drawing {
+  order: 1;
+}
+
+.drawing {
+  width: min(100%, 640px);
+  margin-inline: auto;
+}
+
+@media (max-width: 960px) {
+  .story {
+    gap: 32px;
+  }
+
+  .first,
+  .second,
+  .flip .second {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 26px;
+  }
+
+  .second,
+  .flip .second {
+    padding: 28px;
+  }
+
+  .flip .first > .drawing,
+  .flip .second > .drawing {
+    order: 0;
+  }
+
+  .drawing {
+    width: min(100%, 480px);
+  }
+}
+
+@media (max-width: 600px) {
+  .second,
+  .flip .second {
+    padding: 20px 18px 22px;
+  }
+}

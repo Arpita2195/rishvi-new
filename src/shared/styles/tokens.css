@@ -9,6 +9,10 @@
   --violet-mid: #9b83e8;
   --violet-tint: #b9a5ee;
   --violet-soft: #e9e2fb;
+  --lilac: #f3eefd;
+  --lilac-line: #d6c9f5;
+  /* Large areas such as big tiles and cards. Their text is navy, never white */
+  --lilac-grad: linear-gradient(110deg, #e1d7fa, var(--lilac));
   /* The other end of the logo */
   --magenta: #c749eb;
   --blue-dark: #2f6fc4;
@@ -34,6 +38,8 @@
   --text-card-line: 1.6;
   --text-small: 0.95rem;
   --text-small-line: 1.55;
+  /* Headings inside a long text: articles, documentation, legal pages */
+  --heading-text: clamp(1.4rem, 2vw, 1.65rem);
   /* Card titles come in two sizes */
   --title-large: clamp(1.3rem, 1.7vw, 1.5rem);
   --title-small: 1.2rem;

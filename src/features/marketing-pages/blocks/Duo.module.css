@@ -1,0 +1,61 @@
+/* One card with two halves: the first drawing leads over to the second */
+.duo {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: #fff;
+  box-shadow: var(--shadow-card);
+}
+
+.half {
+  display: grid;
+  grid-template-rows: auto 1fr;
+}
+
+.scene {
+  padding: 26px 30px 20px;
+  background: linear-gradient(90deg, #e0ecfd, #eee7fd);
+}
+
+.half + .half .scene {
+  background: linear-gradient(90deg, #eee7fd, #e0d6fa);
+}
+
+.scene svg {
+  width: min(100%, 520px);
+  margin-inline: auto;
+}
+
+.copy {
+  padding: 26px 38px 34px;
+}
+
+/* Too narrow to justify */
+.copy p {
+  text-align: start;
+  hyphens: manual;
+}
+
+.half + .half .copy {
+  border-left: 1px solid var(--line);
+}
+
+@media (max-width: 860px) {
+  .duo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .half + .half .copy {
+    border-left: 0;
+  }
+
+  .scene {
+    padding: 20px;
+  }
+
+  .copy {
+    padding: 20px 22px 26px;
+  }
+}

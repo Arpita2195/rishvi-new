@@ -1,5 +1,6 @@
 import type { Ref } from 'react'
 import { keepWhole } from '@/shared/lib/keepWhole'
+import { cx } from '@/shared/lib/cx'
 import styles from './SectionIntro.module.css'
 
 interface SectionIntroProps {
@@ -26,7 +27,7 @@ export function SectionIntro({ id, heading, kicker, lead, centered, ref }: Secti
         {keepWhole(heading)}
       </h2>
       {lead && (
-        <p className={styles.lead} data-motion="reveal" data-delay="0.1">
+        <p className={cx(!centered && 'prose', styles.lead)} data-motion="reveal" data-delay="0.1">
           {keepWhole(lead)}
         </p>
       )}

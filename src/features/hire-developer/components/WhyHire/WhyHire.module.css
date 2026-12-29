@@ -14,7 +14,6 @@
   font-size: var(--text-body);
   line-height: var(--text-body-line);
   margin-bottom: 28px;
-  text-wrap: pretty;
 }
 
 .scene {

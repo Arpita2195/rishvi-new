@@ -1,6 +1,7 @@
 import { CalendarClock, Workflow } from 'lucide-react'
 import { RevealSection } from '@/shared/components/ui/RevealSection'
 import { SectionIntro } from '@/shared/components/ui/SectionIntro'
+import { cx } from '@/shared/lib/cx'
 import { macroTypes, strengths } from '../../data/content'
 import { GlowList, glowStyles } from '@/shared/components/ui/GlowList'
 import { Strengths } from '../Strengths'
@@ -16,7 +17,7 @@ export function MacroTypes() {
         <div className={styles.grid}>
           <div>
             <SectionIntro id="types-heading" kicker={macroTypes.kicker} heading={macroTypes.heading} />
-            <p className={styles.text} data-motion="reveal-left" data-delay="0.1">
+            <p className={cx('prose', styles.text)} data-motion="reveal-left" data-delay="0.1">
               {macroTypes.text}
             </p>
           </div>

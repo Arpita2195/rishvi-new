@@ -7,10 +7,10 @@ import styles from './WhyMosaic.module.css'
 
 /** One drawing per reason, in the order of the texts. */
 const tiles = [
-  { Scene: Integrations, look: cx(styles.wide, styles.dark) },
+  { Scene: Integrations, look: cx(styles.wide, styles.soft) },
   { Scene: Automation, look: styles.narrow },
   { Scene: Reporting, look: styles.narrow },
-  { Scene: Channels, look: cx(styles.wide, styles.bright) },
+  { Scene: Channels, look: cx(styles.wide, styles.soft) },
   { Scene: TrackRecord, look: cx(styles.wide, styles.soft) },
   { Scene: Support, look: styles.narrow },
 ] as const

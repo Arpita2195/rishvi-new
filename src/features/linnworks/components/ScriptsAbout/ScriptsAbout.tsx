@@ -1,5 +1,6 @@
 import { RevealSection } from '@/shared/components/ui/RevealSection'
 import { SectionIntro } from '@/shared/components/ui/SectionIntro'
+import { cx } from '@/shared/lib/cx'
 import type { Picture } from '../../linnworks.types'
 import { Drift } from '@/shared/components/ui/Drift'
 import { Unveil } from '../FeatureCards/Unveil'
@@ -28,7 +29,7 @@ export function ScriptsAbout({ about, strengths }: Props) {
             {about.heading && (
               <SectionIntro id="about-scripts-heading" kicker={about.kicker} heading={about.heading} />
             )}
-            <div className={styles.text} data-motion="reveal-right" data-delay="0.1">
+            <div className={cx('prose', styles.text)} data-motion="reveal-right" data-delay="0.1">
               {about.paragraphs.map(text => (
                 <p key={text}>{text}</p>
               ))}

@@ -1,9 +1,20 @@
 import { bigcommerce } from './data/bigcommerce'
+import { digitalMarketing } from './data/digital-marketing'
 import { linnworksEfficiencyAudit } from './data/linnworks-efficiency-audit'
 import { magentoServices } from './data/magento-services'
+import { multichannelSolutions } from './data/multichannel-solutions'
+import { powerAi } from './data/power-ai'
+import { powerAutomate } from './data/power-automate'
+import { powerBuild } from './data/power-build'
+import { powerGovern } from './data/power-govern'
+import { powerMigrate } from './data/power-migrate'
+import { powerSetup } from './data/power-setup'
+import { services } from './data/services'
 import { shopifyDevelopment } from './data/shopify-development'
+import { softwareDevelopment } from './data/software-development'
 import { uaeEInvoicing } from './data/uae-e-invoicing'
 import { ukEInvoicing } from './data/uk-e-invoicing'
+import { virtualServices } from './data/virtual-services'
 import { websiteDevelopment } from './data/website-development'
 import { woocommerceDevelopment } from './data/woocommerce-development'
 import { wordpressDevelopment } from './data/wordpress-development'
@@ -19,6 +30,17 @@ const pages: readonly MarketingPage[] = [
   linnworksEfficiencyAudit,
   uaeEInvoicing,
   ukEInvoicing,
+  services,
+  powerAutomate,
+  powerAi,
+  powerBuild,
+  powerGovern,
+  powerMigrate,
+  powerSetup,
+  softwareDevelopment,
+  digitalMarketing,
+  virtualServices,
+  multichannelSolutions,
 ]
 
 /** /shopify-development/ as "shopify-development". */

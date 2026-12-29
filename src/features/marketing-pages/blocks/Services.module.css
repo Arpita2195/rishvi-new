@@ -54,7 +54,7 @@
     grid-column: span 4;
   }
 
-  .tile:nth-child(n + 5):nth-child(-n + 7) .copy {
+  .grid:not(.six) .tile:nth-child(n + 5):nth-child(-n + 7) .copy {
     padding-inline: 26px;
   }
 }

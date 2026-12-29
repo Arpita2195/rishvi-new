@@ -104,16 +104,9 @@
   width: min(100%, 700px);
 }
 
-/* Under the banner the drawing begins level with the heading and stays beside a long text */
-.first {
-  align-items: start;
-}
-
-@media (min-width: 961px) {
-  .first .drawing {
-    position: sticky;
-    top: 96px;
-  }
+/* Under the banner the drawing is as large as its column, so a long text leaves no empty corner */
+.first .drawing {
+  width: min(100%, 640px);
 }
 
 @media (max-width: 960px) {

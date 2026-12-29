@@ -13,13 +13,17 @@ interface FaqProps {
   who: keyof typeof people
 }
 
+/** Up to this many questions are too short a list to stand beside both the intro and the drawing. */
+const SHORT_LIST = 8
+
 /** The questions of an inner page, next to someone who asks them. */
 export function Faq({ intro, items, who }: FaqProps) {
+  const short = items.length <= SHORT_LIST
   return (
     <RevealSection className={styles.section} aria-labelledby="faq-heading">
-      <div className={cx('wrap', styles.grid)}>
+      <div className={cx('wrap', styles.grid, short && styles.short)}>
         <div className={styles.intro}>
-          <SectionIntro id="faq-heading" {...intro} />
+          <SectionIntro id="faq-heading" {...intro} centered={short} />
         </div>
         <Questions items={items} who={who} />
       </div>

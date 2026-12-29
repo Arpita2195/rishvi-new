@@ -1,0 +1,1 @@
+export { ContactResult } from './ContactResult'

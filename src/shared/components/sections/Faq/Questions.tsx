@@ -15,6 +15,7 @@ export function Questions({ items, who }: { items: readonly AccordionItem[]; who
     <>
       <div className={styles.scene} aria-hidden="true">
         <AskScene who={who} answers={answers} />
+        <div className={styles.desk} />
       </div>
       <Accordion
         id="faq"

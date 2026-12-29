@@ -434,3 +434,59 @@
     justify-content: center;
   }
 }
+
+/* The current page and the entries that lead to it */
+.header .nav .item > a[data-active],
+.header .nav .drop a[data-active] {
+  color: var(--violet-dark);
+  font-weight: 700;
+}
+
+/* Room for the tint in every entry, so nothing moves when one appears */
+.header .nav .drop a {
+  margin-inline: -8px;
+  padding-inline: 8px;
+  border-radius: 8px;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+/* Under the mouse or the keyboard, and the entry whose pages are unfolded */
+.header .nav .drop a:hover,
+.header .nav .drop a:focus-visible,
+.header .nav .subRow:has([aria-expanded='true']) a {
+  color: var(--violet-dark);
+  background: color-mix(in srgb, var(--violet-soft) 65%, #fff);
+}
+
+/* The page itself keeps a stronger tint */
+.header .nav .drop a[aria-current='page'] {
+  background: var(--violet-soft);
+}
+
+@media (min-width: 1101px) {
+  .header .item > a {
+    position: relative;
+  }
+  /* A line under the menu entry; placed outside it, so nothing moves */
+  .header .item:hover > a::after,
+  .header .item:focus-within > a::after,
+  .header .item > a[data-active]::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -6px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--violet);
+  }
+}
+
+@media (max-width: 1100px) {
+  .header .nav .item > a:hover,
+  .header .nav .item > a[data-active] {
+    padding-inline: 10px;
+    border-radius: 8px;
+    background: var(--light);
+  }
+}

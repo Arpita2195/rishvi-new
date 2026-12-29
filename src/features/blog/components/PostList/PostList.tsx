@@ -86,7 +86,7 @@ export function PostList({ posts, categories }: PostListProps) {
       {categories.map(({ id }) => (
         <span key={id} id={topicId(id)} className={styles.topic} />
       ))}
-      <FilterTabs label={'Categories'} idBase="posts" tabs={tabs} active={category} onChange={choose} />
+      <FilterTabs label={'Categories'} idBase="posts" tabs={tabs} active={category} onChange={choose} scroll />
 
       {/* Without JavaScript every article is in the list */}
       <noscript>

@@ -1,4 +1,5 @@
 import { ChevronRight } from 'lucide-react'
+import { FlowLines } from '@/shared/components/ui/FlowLines'
 import { Photo } from '@/shared/components/ui/Photo'
 import { pageHref, routes } from '@/shared/config/routes'
 import { externalLinkProps } from '@/shared/lib/externalLink'
@@ -20,6 +21,7 @@ export function BlogHero({ posts, categories }: BlogHeroProps) {
 
   return (
     <section className={styles.section} aria-labelledby="page-heading">
+      <FlowLines className={styles.waves} />
       <div className={`wrap ${styles.split}`}>
         <div>
           <nav className={styles.breadcrumb} aria-label="Breadcrumb">

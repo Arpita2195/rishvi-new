@@ -4,16 +4,26 @@ import { ChevronDown } from 'lucide-react'
 import { usePathname } from 'next/navigation'
 import { useEffect, useId, useRef, useState } from 'react'
 import { Button } from '@/shared/components/ui/Button'
-import { headerMenu, type NavSubItem } from '@/shared/config/navigation'
+import { headerMenu, type NavItem, type NavSubItem } from '@/shared/config/navigation'
 import { linkHref, pageHref, routes } from '@/shared/config/routes'
 import { cx } from '@/shared/lib/cx'
 import { externalLinkProps } from '@/shared/lib/externalLink'
 import styles from './Header.module.css'
 
-function Link({ label, href }: NavSubItem) {
+/** Whether the page being read is this entry or one under it. */
+const holds = ({ href, children }: NavItem, path: string): boolean =>
+  href === path || Boolean(children?.some(child => holds(child, path)))
+
+/** aria-current marks the page itself; data-active also marks the entries that lead to it. */
+const activeProps = (item: NavItem, path: string) => ({
+  'aria-current': item.href === path ? ('page' as const) : undefined,
+  'data-active': holds(item, path) || undefined,
+})
+
+function Link({ item, path }: { item: NavItem; path: string }) {
   return (
-    <a href={linkHref(href)} {...externalLinkProps(href)}>
-      {label}
+    <a href={linkHref(item.href)} {...externalLinkProps(item.href)} {...activeProps(item, path)}>
+      {item.label}
     </a>
   )
 }
@@ -27,6 +37,7 @@ const SIDE_PANEL = '(hover: hover) and (min-width: 1101px)'
  */
 interface SubMenuProps {
   item: NavSubItem
+  path: string
   open: boolean
   onShow: () => void
   onScheduleClose: () => void
@@ -34,7 +45,7 @@ interface SubMenuProps {
   onToggle: () => void
 }
 
-function SubMenu({ item, open, onShow, onScheduleClose, onClose, onToggle }: SubMenuProps) {
+function SubMenu({ item, path, open, onShow, onScheduleClose, onClose, onToggle }: SubMenuProps) {
   const [panelTop, setPanelTop] = useState<number>()
   const id = useId()
   const rowRef = useRef<HTMLDivElement>(null)
@@ -76,7 +87,7 @@ function SubMenu({ item, open, onShow, onScheduleClose, onClose, onToggle }: Sub
       onKeyDown={event => event.key === 'Escape' && onClose()}
     >
       <div className={styles.subRow}>
-        <Link {...item} />
+        <Link item={item} path={path} />
         <button
           type="button"
           className={styles.subToggle}
@@ -97,7 +108,7 @@ function SubMenu({ item, open, onShow, onScheduleClose, onClose, onToggle }: Sub
         style={panelTop !== undefined ? { top: `${panelTop}px` } : undefined}
         data-lenis-prevent
       >
-        {item.children?.map(child => <Link key={child.label} {...child} />)}
+        {item.children?.map(child => <Link key={child.label} item={child} path={path} />)}
       </div>
     </div>
   )
@@ -108,7 +119,8 @@ export function Header() {
   const [activeSub, setActiveSub] = useState<string | null>(null)
   const [stuck, setStuck] = useState(false)
   const closingSub = useRef<ReturnType<typeof setTimeout>>(undefined)
-  const isHome = usePathname() === routes.home
+  const path = usePathname()
+  const isHome = path === routes.home
 
   const showSub = (key: string) => {
     clearTimeout(closingSub.current)
@@ -127,6 +139,17 @@ export function Header() {
 
   useEffect(() => () => clearTimeout(closingSub.current), [])
 
+  // The menu on small screens opens with the group of the current page already unfolded
+  const toggleMenu = () => {
+    if (!open) {
+      const current = headerMenu
+        .flatMap(({ label, children = [] }) => children.map(child => ({ key: `${label}:${child.label}`, child })))
+        .find(({ child }) => child.children && holds(child, path))
+      if (current) showSub(current.key)
+    }
+    setOpen(!open)
+  }
+
   useEffect(() => {
     const updateHeader = () => setStuck(window.scrollY > 12)
     updateHeader()
@@ -143,7 +166,7 @@ export function Header() {
         <button
           type="button"
           className={cx(styles.toggle, open && styles.isOpen)}
-          onClick={() => setOpen(!open)}
+          onClick={toggleMenu}
           aria-expanded={open}
           aria-label={open ? 'Close menu' : 'Menu'}
         >
@@ -154,9 +177,11 @@ export function Header() {
           </span>
         </button>
         <nav className={cx(styles.nav, open && styles.open)} data-lenis-prevent={open || undefined}>
-          {headerMenu.map(({ label, href, children }) => (
+          {headerMenu.map(item => {
+            const { label, href, children } = item
+            return (
             <div className={styles.item} key={label}>
-              <a href={linkHref(href)} {...externalLinkProps(href)}>
+              <a href={linkHref(href)} {...externalLinkProps(href)} {...activeProps(item, path)}>
                 {label}
                 {children && (
                   <ChevronDown size={13} strokeWidth={2.5} className={styles.navCaret} aria-hidden="true" />
@@ -171,6 +196,7 @@ export function Header() {
                         <SubMenu
                           key={key}
                           item={child}
+                          path={path}
                           open={activeSub === key}
                           onShow={() => showSub(key)}
                           onScheduleClose={scheduleCloseSub}
@@ -178,14 +204,15 @@ export function Header() {
                           onToggle={() => setActiveSub(current => (current === key ? null : key))}
                         />
                       ) : (
-                        <Link key={key} {...child} />
+                        <Link key={key} item={child} path={path} />
                       )
                     })}
                   </div>
                 </div>
               )}
             </div>
-          ))}
+            )
+          })}
           <Button
             arrow={false}
             className={cx(styles.button, styles.headerSupportBtn)}

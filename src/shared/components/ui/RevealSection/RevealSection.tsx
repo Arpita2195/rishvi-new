@@ -8,6 +8,8 @@ import { motionTargets } from '@/shared/animation/targets'
 import { cx } from '@/shared/lib/cx'
 import styles from './RevealSection.module.css'
 
+type RevealSectionProps = ComponentPropsWithoutRef<'section'> & { upWhenNarrow?: boolean }
+
 /**
  * A page section with the site's entrance animations:
  * - data-motion="heading" slides up line by line
@@ -15,9 +17,9 @@ import styles from './RevealSection.module.css'
  * - data-motion="reveal-left" slides in from the left
  * - data-motion="reveal-right" slides in from the right
  * - data-motion="pop" scales gently in
- * (data-delay in seconds).
+ * (data-delay in seconds). With upWhenNarrow, the sideways ones fade up where columns are stacked.
  */
-export function RevealSection({ className, children, ...props }: ComponentPropsWithoutRef<'section'>) {
+export function RevealSection({ className, children, upWhenNarrow, ...props }: RevealSectionProps) {
   const root = useRef<HTMLElement>(null)
 
   useGSAP(
@@ -26,6 +28,8 @@ export function RevealSection({ className, children, ...props }: ComponentPropsW
       const mm = gsap.matchMedia()
 
       mm.add(media.motion, () => {
+        const narrow = upWhenNarrow && window.matchMedia('(max-width: 960px)').matches
+
         all('heading').forEach(heading => revealLines(heading))
 
         const directional = [
@@ -38,7 +42,7 @@ export function RevealSection({ className, children, ...props }: ComponentPropsW
         directional.forEach(([target, preset]) => {
           all(target).forEach(el => {
             gsap.from(el, {
-              ...preset,
+              ...(narrow && target.startsWith('reveal-') ? FADE_UP : preset),
               delay: Number(el.dataset.delay ?? 0),
               scrollTrigger: { trigger: el, start: ENTER, once: true },
             })

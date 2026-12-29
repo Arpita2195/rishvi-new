@@ -44,12 +44,8 @@ export function SmoothScroll() {
         lerp: 0.12,
         // Links to a place on this page; the target's scroll-margin-top leaves room for the header
         anchors: true,
-        // The page stays where it is while a dialog is open
-        virtualScroll: ({ event }) => {
-          if (!document.querySelector('dialog[open]')) return true
-          if (event.cancelable && event.type === 'wheel' && !event.ctrlKey) event.preventDefault()
-          return false
-        },
+        // While a dialog is open the browser scrolls it itself; base.css holds the page behind still
+        virtualScroll: () => !document.querySelector('dialog[open]'),
       })
       const run = (seconds: number) => lenis.raf(seconds * 1000)
 

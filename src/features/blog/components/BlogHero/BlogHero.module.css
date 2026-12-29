@@ -1,20 +1,55 @@
 .section {
   position: relative;
+  overflow: hidden;
   isolation: isolate;
-  padding: 24px 0 28px;
-  background: linear-gradient(110deg, color-mix(in srgb, var(--blue) 14%, #fff), var(--violet-soft));
+  display: flex;
+  align-items: center;
+  min-height: 280px;
+  padding: 40px 0 44px;
+  background:
+    radial-gradient(
+      ellipse 60% 150% at 0% 50%,
+      rgba(64, 142, 227, 0.44),
+      rgba(64, 142, 227, 0.14) 55%,
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 60% 150% at 100% 50%,
+      rgba(107, 63, 214, 0.4),
+      rgba(107, 63, 214, 0.13) 55%,
+      transparent 100%
+    ),
+    linear-gradient(90deg, #d9e4fa, #e4dbfa 50%, #dccffa);
 }
 
-/* A dot grid behind the cards that fades out before it reaches the words */
-.section::before {
-  content: '';
+/* Matches the shared Banner waves: faded out behind the words */
+.waves {
   position: absolute;
-  inset: 0;
+  inset: 0 -5%;
   z-index: -1;
-  background: radial-gradient(var(--violet-mid) 1.2px, transparent 1.6px) 0 0 / 22px 22px;
-  opacity: 0.45;
-  -webkit-mask-image: linear-gradient(90deg, transparent 45%, #000);
-  mask-image: linear-gradient(90deg, transparent 45%, #000);
+  width: 110%;
+  height: 100%;
+  fill: none;
+  stroke-width: 1.2;
+  opacity: 0.7;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(90deg, #000 4%, transparent 14%, transparent 86%, #000 96%);
+  mask-image: linear-gradient(90deg, #000 4%, transparent 14%, transparent 86%, #000 96%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .waves {
+    animation: drift 18s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes drift {
+  from {
+    transform: translateX(-3%);
+  }
+  to {
+    transform: translateX(3%);
+  }
 }
 
 .split {
@@ -242,6 +277,14 @@
 }
 
 @media (max-width: 700px) {
+  .section {
+    padding: 36px 0 40px;
+  }
+
+  .waves path:nth-child(even) {
+    display: none;
+  }
+
   .split {
     grid-template-columns: minmax(0, 1fr);
     gap: 32px;

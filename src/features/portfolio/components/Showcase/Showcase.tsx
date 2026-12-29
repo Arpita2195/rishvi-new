@@ -1,7 +1,7 @@
 'use client'
 
 import { ArrowUpRight } from 'lucide-react'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { ScrollTrigger } from '@/shared/animation/gsap'
 import { FilterTabs } from '@/shared/components/ui/FilterTabs'
 import { GlowList, glowStyles } from '@/shared/components/ui/GlowList'
@@ -22,6 +22,7 @@ const [spotlight, ...others] = projects
 
 /** The filter, the large first project and the grid of the rest; each opens in a drawer. */
 export function Showcase() {
+  const panelRef = useRef<HTMLDivElement>(null)
   const [filter, setFilter] = useState<Filter>('all')
   const [open, setOpen] = useState<number>()
 
@@ -37,8 +38,29 @@ export function Showcase() {
   // The page has a new height, so the entrances start at new places
   useEffect(() => ScrollTrigger.refresh(), [filter])
 
+  // Touch screens have no hover: the card crossing the middle of the screen does what a hovered one does
+  useEffect(() => {
+    const panel = panelRef.current
+    if (!panel || !window.matchMedia('(hover: none)').matches) return
+
+    const cards = Array.from(panel.querySelectorAll<HTMLElement>('[data-motion="card"]'))
+    const observer = new IntersectionObserver(
+      entries => {
+        entries.forEach(({ target, isIntersecting }) => target.toggleAttribute('data-active', isIntersecting))
+      },
+      // A line across the middle of the screen
+      { rootMargin: '-50% 0px -50% 0px' },
+    )
+
+    cards.forEach(card => observer.observe(card))
+    return () => {
+      observer.disconnect()
+      cards.forEach(card => card.removeAttribute('data-active'))
+    }
+  }, [filter])
+
   return (
-    <RevealSection className={styles.section} aria-label={title}>
+    <RevealSection className={styles.section} aria-label={title} upWhenNarrow>
       <div className="wrap">
         {/* Without JavaScript every project is shown, with its link and nothing to click that cannot work */}
         <noscript>
@@ -49,7 +71,7 @@ export function Showcase() {
           Showing {shown.length} {shown.length === 1 ? 'project' : 'projects'}
         </p>
 
-        <div id="work-panel" role="tabpanel" aria-labelledby={`work-tab-${filter}`}>
+        <div ref={panelRef} id="work-panel" role="tabpanel" aria-labelledby={`work-tab-${filter}`}>
           <h2 className={styles.hidden}>{title}</h2>
           <div hidden={!shown.includes(spotlight)}>
             <Spotlight project={spotlight} onOpen={() => show(spotlight)} />

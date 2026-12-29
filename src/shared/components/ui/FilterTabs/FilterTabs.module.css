@@ -8,19 +8,26 @@
 }
 
 /* The padding leaves room for the focus outline and the shadow */
-.scroll {
-  flex-wrap: nowrap;
-  justify-content: safe center;
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  scrollbar-width: thin;
-  padding: 6px 6px 16px;
-  margin-bottom: 14px;
-}
+@media (max-width: 768px) {
+  .scroll {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    padding: 6px 2px 10px;
+    margin-bottom: 10px;
+    -webkit-overflow-scrolling: touch;
+  }
 
-.scroll .tab {
-  flex: none;
-  white-space: nowrap;
+  .scroll::-webkit-scrollbar {
+    display: none;
+  }
+
+  .scroll .tab {
+    flex: none;
+    white-space: nowrap;
+  }
 }
 
 .tab {

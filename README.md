@@ -17,6 +17,7 @@ The Vite homepage in Next.js (App Router) and TypeScript, with the same design a
 - `src/features/hire-developer/` holds the Hire Developer page.
 - `src/features/odoo-partner/` holds the Odoo Partner page.
 - `src/features/contact-us/` holds the Contact Us page.
+- `src/features/lead-capture/` holds the contact form: its rules in `contact.schema.ts`, which the browser and the server both use, and in `server/` the code that checks and sends a message. `src/app/api/contact/` receives it.
 - `src/features/blog/` holds the look of an article. The articles themselves are in `content/posts/`.
 - `src/features/docs/` holds the look of a documentation page. The pages themselves are in `content/docs/`.
 - `src/features/marketing-pages/` holds the service pages made from standard blocks: Website Development with its five platform pages, Services, Power Automate with its five Power pages, Software Development, Digital Marketing, Virtual Services, Multichannel Solutions, the Linnworks Efficiency Audit, and UAE E-Invoicing and UK E-Invoicing. Pages that link to each other in a row (`others`) are listed in `data/groups.ts`.
@@ -73,12 +74,33 @@ The table of contents, the reading time, the cards on the homepage (the three ne
 - The people in drawings come from `src/shared/components/ui/People`. `BuildOnScroll` builds a drawing with the scroll, `BuildOnLoad` when the page opens.
 - Links come from `src/shared/config/routes.ts`. Pages that are not built yet open on the live site. When you build one, add it to `builtRoutes`.
 
+## Contact form: what to set in Vercel
+
+The form on the Contact Us page sends each message as an email through Resend (resend.com). Without the three settings below it cannot do that, so the website shows a button to the form on rishvi.co.uk instead.
+
+1. In Resend, add the domain `mail.rishvi.co.uk`. Use this subdomain and not `rishvi.co.uk` itself, so the records of the company's own mail stay as they are.
+2. Copy the DNS records that Resend shows to where the DNS of rishvi.co.uk is managed, and wait until Resend shows the domain as verified.
+3. In Resend, create an API key with sending access only.
+4. In Vercel, open the project's Settings, then Environment Variables, and add for Production:
+
+| Name | Value |
+| --- | --- |
+| `RESEND_API_KEY` | the key from step 3; mark it as sensitive |
+| `CONTACT_FROM_EMAIL` | the sender, for example `website@mail.rishvi.co.uk` |
+| `CONTACT_TO_EMAIL` | who receives the messages: `info@rishvi.co.uk` |
+
+5. Redeploy: the form only appears after a new build. Then send one test message, check that it arrives and that "Reply" goes to the address typed in the form.
+
+On your own computer the form always shows, and says that the message was not sent until the same three settings are in `.env.local` (copy `.env.example`). Never commit a real key: the repository is public.
+
+Hidden field, shortest filling time and a limit per visitor keep simple spam out. If more gets through, add a limit in Vercel's firewall.
+
 ## UK E-Invoicing
 
 The text of `/uk-e-invoicing/` comes from the separate website ukeinvoice.co.uk. While both are online, `canonical` in `src/features/marketing-pages/data/uk-e-invoicing.ts` names that website as the original for search engines, and its three article cards open there. Before that website is switched off, remove `canonical` and bring the articles over.
 
 ## Before WordPress is switched off
 
-The Career page's Send Message button opens the application form on rishvi.co.uk (`applicationFormUrl` in `src/shared/config/routes.ts`). The Contact Us page does the same for messages (`contactFormUrl`), and the Linnworks Efficiency Audit page for its request (`auditFormUrl`). Give all three a new way in first, or those links will point back to their own pages.
+The Career page's Send Message button opens the application form on rishvi.co.uk (`applicationFormUrl` in `src/shared/config/routes.ts`). The Linnworks Efficiency Audit page does the same for its request (`auditFormUrl`). Give both a new way in first, or those links will point back to their own pages. The Contact Us page has its own form, but falls back to `contactFormUrl` while its settings are missing (see above).
 
 Three client logos in `src/features/home/data/clients.ts` still load from rishvi.co.uk: `OrangeLogo_y.svg`, `amrita-logo.svg` and `logo-1.svg`. Copy them to `public/uploads` and update the paths.

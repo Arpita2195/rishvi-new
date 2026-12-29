@@ -1,0 +1,12 @@
+.box {
+  display: grid;
+  justify-items: center;
+  gap: 22px;
+  text-align: center;
+}
+
+.text {
+  max-width: 640px;
+  font-size: var(--text-body);
+  line-height: var(--text-body-line);
+}

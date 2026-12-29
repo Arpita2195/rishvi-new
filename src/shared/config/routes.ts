@@ -239,7 +239,8 @@ export const applicationFormUrl =
   `${site.url}${routes.career}#form-field-name:~:text=Please%20fill%20out%20the%20form%20below` as const
 
 /**
- * Messages also still go through the form on the current WordPress site. The part after # brings the
+ * The form on the current WordPress site, for as long as our own cannot deliver messages yet
+ * (README.md, "Contact form: what to set in Vercel"). The part after # brings the
  * middle of the form into view: its heading cannot be used, it is still invisible when the browser looks for it.
  * Change this before rishvi.co.uk moves to this project: the link would then point to its own page.
  */

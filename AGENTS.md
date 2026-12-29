@@ -42,9 +42,10 @@ A feature-based modular monolith with three layers. Imports go in one direction 
 | Change the numbers in the `Stats` band | `src/shared/config/stats.ts` |
 | Change company details or social links | `src/shared/config/site.ts` |
 
-These parts are planned but do not exist yet. When one is needed, create it in this place and nowhere else:
+All forms belong in `src/features/lead-capture/`: one Zod schema per form, and the server-only code that checks and sends the email (`server/`). The contact form is there; the forms for Career and the Linnworks audit are still to come. The route file passes a form to the page, because features never import each other.
 
-- `src/features/lead-capture/`: all forms, one Zod schema per form, and the server-only code that sends the email.
+This part is planned but does not exist yet. When it is needed, create it in this place and nowhere else:
+
 - `src/shared/config/redirects.ts`: redirects for old URLs.
 
 ## 3. What a feature looks like
@@ -70,7 +71,7 @@ A feature with types that several files use keeps them in `[feature].types.ts`. 
 - **Keep the WordPress URLs.** Slugs match the live site and end with a slash.
 - **SEO text** (title and description) lives only in the `metadata` of the route file, or in the header of an article or documentation page.
 - **Articles and documentation pages** are read through `@/shared/lib/content`. Their title, date and other details are written only in their own file.
-- **Forms** are validated on the server with a Zod schema (planned; there are no forms here yet). Never trust only the browser.
+- **Forms** are validated on the server with a Zod schema. Never trust only the browser, never log what a visitor wrote, and only say "sent" when the mail service has accepted the message.
 - **Not in this project:** Tailwind, Redux, a database, a separate backend. Ask before you add any package.
 - **Secrets** and private details never go in the code. The repository is public.
 - **Comments** are short and say why, not what. Leave no unused code or files behind.
@@ -93,7 +94,7 @@ The site must look the same on every page, so use the shared parts:
 | For | Use |
 | --- | --- |
 | Label, heading and lead text of a section | `SectionIntro` |
-| The main button | `Button` (it brings its own arrow) |
+| The main button | `Button` (it brings its own arrow; with `type="submit"` it sends a form) |
 | The title area of an inner page | `Banner` |
 | The closing banner, if the live page has one | `Cta` |
 | Slider arrows and lines | `SliderControls` |
@@ -158,7 +159,7 @@ The code does not follow the plan here yet. Do not fix these in passing; they ar
 - There is no linter for the import direction, and there are no automated tests.
 - `sitemap.ts` and `robots.ts` do not exist yet.
 - Two drawings still use a CSS blur: `WhyUsScene` (About Us) and `PlatformScene` (Linnworks Developer Services).
-- The Career and Contact Us buttons open the forms on the current live site. See "Before WordPress is switched off" in `README.md`.
+- The Career and Linnworks audit buttons open the forms on the current live site. See "Before WordPress is switched off" in `README.md`.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

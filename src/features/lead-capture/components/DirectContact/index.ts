@@ -1,0 +1,1 @@
+export { DirectContact } from './DirectContact'

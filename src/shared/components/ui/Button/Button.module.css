@@ -4,11 +4,15 @@
   justify-content: center;
   gap: 10px;
   padding: 14px 28px;
+  border: 0;
   border-radius: var(--btn-radius);
   background: var(--btn-grad) 0 50% / 200% 100%;
   color: #fff;
+  font-family: inherit;
   font-size: 0.98rem;
   font-weight: 600;
+  line-height: inherit;
+  cursor: pointer;
   box-shadow: var(--btn-shadow);
   /* `translate`, because the entrance animations own `transform` */
   transition:

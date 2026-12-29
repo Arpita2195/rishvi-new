@@ -61,6 +61,13 @@ li {
     hyphens: auto;
     hyphenate-limit-chars: 8 3 4;
   }
+
+  /* Set by EvenText when the words would stand too far apart */
+  .prose p[data-ragged],
+  p.prose[data-ragged],
+  li.prose[data-ragged] {
+    text-align: start;
+  }
 }
 
 strong {

@@ -110,6 +110,14 @@
   gap: 14px;
 }
 
+/* Too narrow to justify */
+.text .features p,
+.text .benefits p,
+.text .action {
+  text-align: start;
+  hyphens: manual;
+}
+
 .tick {
   display: grid;
   flex-shrink: 0;

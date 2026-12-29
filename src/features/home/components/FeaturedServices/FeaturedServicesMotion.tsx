@@ -43,7 +43,7 @@ export function FeaturedServicesMotion({ children, ...props }: ComponentPropsWit
             cards,
             {
               y: 60,
-              autoAlpha: 0,
+              opacity: 0,
               scale: 0.96,
               duration: 0.6,
               stagger: { each: 0.12, from: 'center' },

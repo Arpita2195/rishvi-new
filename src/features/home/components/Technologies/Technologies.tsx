@@ -39,13 +39,13 @@ export function Technologies() {
       gsap.matchMedia().add(media.motion, () => {
         gsap.fromTo(
           marqueeRef.current,
-          { autoAlpha: 0.35, y: 6 },
+          { opacity: 0.35, y: 6 },
           {
-            autoAlpha: 1,
+            opacity: 1,
             y: 0,
             duration: 0.35,
             ease: 'power2.out',
-            clearProps: 'opacity,visibility,transform',
+            clearProps: 'opacity,transform',
           },
         )
 

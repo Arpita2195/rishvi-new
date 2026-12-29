@@ -2,8 +2,13 @@ import { gsap, ScrollTrigger, SplitText } from './gsap'
 
 type Target = gsap.TweenTarget
 
+/**
+ * Entrances hide with opacity and not autoAlpha: that also sets visibility, and the Tab key
+ * would then skip every link and field further down the page.
+ */
+
 /** Clears what a finished reveal leaves behind, so CSS hover effects keep working. */
-export const CLEAR_REVEAL = 'transform,opacity,visibility'
+export const CLEAR_REVEAL = 'transform,opacity'
 
 /** Entrances start as soon as the element comes in at the bottom, so nothing is seen waiting. */
 export const ENTER = 'top 96%'
@@ -11,7 +16,7 @@ export const ENTER = 'top 96%'
 /** The site's entrance: a short, small fade up. Always spread it: GSAP writes into the object it gets. */
 export const FADE_UP = {
   y: 14,
-  autoAlpha: 0,
+  opacity: 0,
   duration: 0.45,
   ease: 'power3.out',
   clearProps: CLEAR_REVEAL,
@@ -20,7 +25,7 @@ export const FADE_UP = {
 /** Slide gently in from the left. Always spread it. */
 export const SLIDE_LEFT = {
   x: -24,
-  autoAlpha: 0,
+  opacity: 0,
   duration: 0.5,
   ease: 'power3.out',
   clearProps: CLEAR_REVEAL,
@@ -29,7 +34,7 @@ export const SLIDE_LEFT = {
 /** Slide gently in from the right. Always spread it. */
 export const SLIDE_RIGHT = {
   x: 24,
-  autoAlpha: 0,
+  opacity: 0,
   duration: 0.5,
   ease: 'power3.out',
   clearProps: CLEAR_REVEAL,
@@ -38,7 +43,7 @@ export const SLIDE_RIGHT = {
 /** Crisp pop-in scale reveal. Always spread it. */
 export const POP_IN = {
   scale: 0.9,
-  autoAlpha: 0,
+  opacity: 0,
   duration: 0.42,
   ease: 'back.out(1.6)',
   clearProps: CLEAR_REVEAL,
@@ -49,7 +54,7 @@ export const POP_IN = {
  * earlier: with the web font still loading they would break in other places.
  */
 export function revealLines(heading: Element, trigger = heading) {
-  gsap.set(heading, { autoAlpha: 0 })
+  gsap.set(heading, { opacity: 0 })
   ScrollTrigger.create({
     trigger,
     start: ENTER,
@@ -57,7 +62,7 @@ export function revealLines(heading: Element, trigger = heading) {
     onEnter: () => {
       requestAnimationFrame(() => {
         if (!heading.isConnected) return
-        gsap.set(heading, { clearProps: 'opacity,visibility' })
+        gsap.set(heading, { clearProps: 'opacity' })
         const split = SplitText.create(heading, { type: 'lines', mask: 'lines' })
         gsap.from(split.lines, {
           yPercent: 105,

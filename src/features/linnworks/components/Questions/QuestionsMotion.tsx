@@ -15,7 +15,7 @@ export function QuestionsMotion({ children }: { children: ReactNode }) {
         const items = root.current?.firstElementChild?.children
         if (!items?.length) return
         gsap.from(items, {
-          autoAlpha: 0,
+          opacity: 0,
           x: -16,
           duration: 0.45,
           ease: 'power2.out',

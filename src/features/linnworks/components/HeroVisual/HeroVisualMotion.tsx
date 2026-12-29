@@ -10,7 +10,7 @@ const entrance = (name: string | undefined): gsap.TweenVars => {
   const line = { duration: 0.25, ease: 'power1.inOut', clearProps: CLEAR_REVEAL }
   if (name === 'line') return { ...line, scaleY: 0, transformOrigin: '50% 0' }
   if (name === 'line-up') return { ...line, scaleY: 0, transformOrigin: '50% 100%' }
-  if (name === 'row') return { x: -10, autoAlpha: 0, duration: 0.3, ease: 'power2.out', clearProps: CLEAR_REVEAL }
+  if (name === 'row') return { x: -10, opacity: 0, duration: 0.3, ease: 'power2.out', clearProps: CLEAR_REVEAL }
   if (name === 'mark') return { ...POP_IN }
   return { ...FADE_UP }
 }

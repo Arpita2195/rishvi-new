@@ -2,7 +2,7 @@ import { RevealSection } from '@/shared/components/ui/RevealSection'
 import { SectionIntro } from '@/shared/components/ui/SectionIntro'
 import { cx } from '@/shared/lib/cx'
 import type { ScriptPageData } from '../../linnworks.types'
-import { GlowList, glowStyles } from '../GlowList'
+import { GlowList, glowStyles } from '@/shared/components/ui/GlowList'
 import { RowsMotion } from './RowsMotion'
 import styles from './ScriptReport.module.css'
 

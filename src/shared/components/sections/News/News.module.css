@@ -45,6 +45,14 @@
   display: block;
   width: 100%;
   height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.noPicture {
+  display: block;
+  aspect-ratio: 16 / 9;
+  background: linear-gradient(120deg, var(--violet-soft), var(--blue-tint));
 }
 
 .body {

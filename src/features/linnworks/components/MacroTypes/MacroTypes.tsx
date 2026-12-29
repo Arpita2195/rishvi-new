@@ -2,7 +2,7 @@ import { CalendarClock, Workflow } from 'lucide-react'
 import { RevealSection } from '@/shared/components/ui/RevealSection'
 import { SectionIntro } from '@/shared/components/ui/SectionIntro'
 import { macroTypes, strengths } from '../../data/content'
-import { GlowList, glowStyles } from '../GlowList'
+import { GlowList, glowStyles } from '@/shared/components/ui/GlowList'
 import { Strengths } from '../Strengths'
 import styles from './MacroTypes.module.css'
 

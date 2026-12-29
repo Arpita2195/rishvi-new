@@ -202,6 +202,8 @@ const builtRoutes: readonly RoutePath[] = [
   routes.cookiePolicy,
   routes.dataProcessingAgreement,
   routes.ukEInvoicing,
+  routes.portfolio,
+  routes.blog,
 ]
 
 /** Link to a page: inside this app once it is built, on the live site until then. */

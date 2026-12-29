@@ -16,8 +16,8 @@ const detailsSchema = z.strictObject({
   category: z.string().min(1),
   /** The text on the card. */
   excerpt: z.string().min(1),
-  /** Path in public/ without the extension: a .webp and a .jpg of 1200 by 675 pixels. */
-  image: z.string().startsWith('/posts/'),
+  /** Path in public/ without the extension: a .webp and a .jpg of 1200 by 675 pixels. A few old articles have none. */
+  image: z.string().startsWith('/posts/').optional(),
 })
 
 export interface Post extends z.infer<typeof detailsSchema> {
@@ -53,17 +53,23 @@ async function loadPost(section: string, slug: string): Promise<Post> {
   }
 }
 
-/** All articles, or those of one section, newest first. */
-export async function getPosts(section?: string): Promise<Post[]> {
+async function loadPosts(): Promise<Post[]> {
   const entries = await readdir(folder, { recursive: true, withFileTypes: true })
   const posts = await Promise.all(
     entries
       .filter(entry => entry.isFile() && entry.name.endsWith('.mdx'))
       .map(entry => loadPost(path.basename(entry.parentPath), entry.name.slice(0, -'.mdx'.length))),
   )
-  return posts
-    .filter(post => !section || post.section === section)
-    .sort((a, b) => b.date.localeCompare(a.date))
+  return posts.sort((a, b) => b.date.localeCompare(a.date))
+}
+
+let built: Promise<Post[]> | undefined
+
+/** All articles, or those of one section, newest first. */
+export async function getPosts(section?: string): Promise<Post[]> {
+  // A build reads the files once, not again for every page; while developing they are read fresh
+  const posts = await (process.env.NODE_ENV === 'production' ? (built ??= loadPosts()) : loadPosts())
+  return posts.filter(post => !section || post.section === section)
 }
 
 export async function getPost(section: string, slug: string): Promise<Post | undefined> {
@@ -78,5 +84,5 @@ export function isPost(href: string): boolean {
 
 /** An article as a card for the News section. */
 export function postCard({ title, excerpt, href, image, dateLabel }: Post): NewsItem {
-  return { title, excerpt, href, picture: { src: image, alt: title }, date: dateLabel }
+  return { title, excerpt, href, picture: image ? { src: image, alt: title } : undefined, date: dateLabel }
 }

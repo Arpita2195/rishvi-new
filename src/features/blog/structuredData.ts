@@ -10,7 +10,7 @@ export function structuredData({ title, description, image, date, href, category
     '@type': 'BlogPosting',
     headline: title,
     description,
-    image: `${site.url}${image}.jpg`,
+    image: image && `${site.url}${image}.jpg`,
     datePublished: date,
     articleSection: category,
     mainEntityOfPage: site.url + href,

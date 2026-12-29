@@ -61,9 +61,16 @@ export function ArticleList({ children }: { children?: ReactNode }) {
 }
 
 /** Steps that all start with bold words are a path from step to step; others a numbered list. */
-export function ArticleSteps({ children }: { children?: ReactNode }) {
+export function ArticleSteps({ children, start = 1 }: { children?: ReactNode; start?: number }) {
   const items = readItems(children)
-  if (!items.every(({ title }) => title)) return <ol className={styles.numbers}>{children}</ol>
+  // A list that goes on from an earlier one keeps its numbers, which the path cannot show
+  if (start !== 1 || !items.every(({ title }) => title)) {
+    return (
+      <ol className={styles.numbers} start={start} style={{ counterReset: `step ${start - 1}` }}>
+        {children}
+      </ol>
+    )
+  }
 
   const steps = items.map(({ key, title, mark, text }) => ({
     key,

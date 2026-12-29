@@ -1,7 +1,7 @@
 import { RevealSection } from '@/shared/components/ui/RevealSection'
 import { SectionIntro } from '@/shared/components/ui/SectionIntro'
 import type { Picture } from '../../linnworks.types'
-import { Drift } from '../Drift'
+import { Drift } from '@/shared/components/ui/Drift'
 import { Unveil } from '../FeatureCards/Unveil'
 import { Strengths } from '../Strengths'
 import styles from './ScriptsAbout.module.css'

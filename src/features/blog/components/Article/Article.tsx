@@ -27,9 +27,9 @@ export function Article({ post: { Content } }: { post: Post }) {
     Content({ components: { a: ContentLink, p: ContentText, ul: ArticleList, ol: ArticleSteps, CornerModel: Model, Video } }),
   )
   // The questions open and close, so only their heading is in the table of contents
-  const faq = sections.findIndex(({ text, level }) => level === 2 && text.startsWith('FAQ'))
+  const faq = sections.findIndex(({ text, level }) => level === 2 && /FAQ|asked questions/i.test(text))
   const headings = sections
-    .filter(({ level }, i) => level === 2 || faq === -1 || i < faq)
+    .filter(({ level }, i) => level === 2 || faq === -1 || i < faq || sections.slice(faq + 1, i).some(part => part.level === 2))
     .map(({ id, text, level }) => ({ id, text, level }))
 
   return (

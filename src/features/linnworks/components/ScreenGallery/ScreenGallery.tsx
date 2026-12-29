@@ -3,7 +3,7 @@ import { SectionIntro } from '@/shared/components/ui/SectionIntro'
 import { cx } from '@/shared/lib/cx'
 import type { Picture } from '../../linnworks.types'
 import { ScreenshotButton } from '../ConfigureSteps/ScreenshotButton'
-import { GlowList, glowStyles } from '../GlowList'
+import { GlowList, glowStyles } from '@/shared/components/ui/GlowList'
 import styles from './ScreenGallery.module.css'
 
 interface Props {

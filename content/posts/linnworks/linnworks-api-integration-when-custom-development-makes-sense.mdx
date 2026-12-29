@@ -1,0 +1,97 @@
+---
+title: "Linnworks API Integration: When Custom Development Makes Sense"
+seoTitle: "Linnworks API Integration: When Custom Development Makes Sense"
+description: "Moving data between Linnworks and other systems by hand? Learn when a custom Linnworks API integration makes sense and when a connector is enough."
+date: 2026-10-30
+category: Linnworks
+excerpt: "Moving data between Linnworks and other systems by hand? When a custom Linnworks API integration makes sense, and when a connector is enough."
+image: /posts/linnworks/linnworks-api-integration-when-custom-development-makes-sense
+---
+
+Most Linnworks users connect their channels, couriers and other systems with off-the-shelf integrations. For the big marketplaces and carriers, that is usually the right choice: the connector is tested, supported and quick to set up.
+
+But not every business fits a standard connector. A niche sales channel, a third-party warehouse, an ERP or a courier with no Linnworks integration can leave a gap that someone fills by hand. Over time, those gaps turn into CSV files, copy-and-paste routines and late-night checks.
+
+This post explains when a custom Linnworks API integration is worth the investment, when an off-the-shelf connector is still the better option, and how to tell the difference.
+
+## Signs a custom Linnworks integration makes sense
+
+**1. There is no connector for a system you rely on**
+
+Smaller marketplaces, regional couriers, 3PL warehouses and in-house systems often have no ready-made Linnworks integration. If orders, stock or tracking move between that system and Linnworks by hand, a custom integration through the Linnworks API can usually replace the manual step.
+
+**2. The connector exists, but it doesn’t fit your data**
+
+Bundles, kits, custom fields, extended properties or unusual SKU structures are common reasons a standard connector falls short. The workaround is often a spreadsheet or a person correcting orders after import, which is exactly the work an integration should remove.
+
+**3. Data is being re-keyed between systems**
+
+If orders, invoices or purchase orders are typed into an ERP, accounting package or supplier portal, every entry is a chance for a mistake. Re-keying also makes reconciliation harder, because the two systems never quite agree.
+
+**4. Updates arrive too late to be useful**
+
+A stock file that syncs twice a day can be fine at low volume. At higher volume, or during a promotion, it leads to overselling and cancelled orders. Tracking that reaches a channel late can hurt your seller metrics.
+
+**5. The current setup is a chain of workarounds**
+
+Scheduled exports, FTP folders, automation tools and scripts stitched together can work for a while. When one link fails silently, nobody notices until orders are missing. A single integration with proper error handling is usually easier to trust and maintain.
+
+## When an off-the-shelf connector is still the better choice
+
+Custom development isn’t always the answer. An existing connector is usually better when:
+
+- it already covers what you need, with only minor gaps that rules or a small macro can handle;
+- the system is a major marketplace or carrier with a well-supported integration;
+- volumes are low enough that the occasional manual step costs less than building and maintaining software; or
+- the other system’s API is limited, unreliable or likely to change soon.
+
+The honest question is whether the time and errors you remove are worth more than the cost of building and supporting the integration over its life.
+
+## What the gap costs
+
+- **Time:** staff exporting, uploading, copying tracking numbers and checking that files arrived, often several times a day.
+- **Cost:** oversold stock, cancelled orders, delayed despatch, and the hours spent fixing mismatches between systems.
+- **Risk:** a failed file or forgotten upload can stop orders reaching a warehouse, and the problem may only show up when customers chase their parcels.
+
+## A practical example
+
+Imagine a seller who uses a third-party warehouse for part of their range. Twice a day, a team member exports the relevant orders from Linnworks as a CSV, uploads it to the warehouse portal, then later downloads tracking numbers and pastes them back. Stock levels from the warehouse are updated once a day. This is an illustration, but the pattern is common.
+
+On busy days, orders placed after the second export wait until the next morning. When the stock file is late, items that have sold out at the warehouse keep selling on marketplaces.
+
+A custom integration changes this so that:
+
+- orders for the warehouse are sent automatically as they arrive in Linnworks;
+- tracking numbers come back and orders are marked as processed without anyone copying them;
+- stock levels sync on a schedule that matches order volume; and
+- failures trigger an alert, so a problem is spotted in minutes rather than days.
+
+The team stops moving files and starts handling only the exceptions. The exact benefit depends on your volumes and the systems involved.
+
+## What a good custom integration includes
+
+1. **A clear scope.** Which data moves, in which direction, how often, and what happens when something doesn’t match.
+2. **Error handling and alerts.** Failed calls are retried, logged and reported to someone who can act on them.
+3. **Testing before go-live.** Real order scenarios are tested, including bundles, cancellations and partial shipments.
+4. **Security.** API keys and tokens are stored securely and use only the permissions the integration needs.
+5. **Documentation.** Your team knows what the integration does and who to contact if it stops.
+6. **Ongoing support.** Linnworks and other platforms change their APIs, so someone needs to keep the integration up to date.
+
+We have built [channel integrations](/linnworks/channel-integrations/) for platforms such as Bandcamp, Ecwid and Shopware, [shipping integrations](/linnworks/shipping-integrations/) for couriers including DHL DE, and warehouse connections such as [Active Ants fulfilment](/linnworks/active-ants-fulfilment/). Our [Linnworks API integration services](/linnworks-api-integration/) page explains how we approach this work.
+
+## Questions to ask before you decide
+
+- How many hours a week go on moving data by hand, and what do mistakes cost?
+- Does an existing connector cover the requirement, and what exactly is missing?
+- Do both systems have a usable API?
+- Who will own and support the integration once it’s live?
+
+Sometimes the answer is a smaller change, such as a rule or a macro, rather than a full integration. Our earlier posts on [Linnworks rules](/linnworks/when-linnworks-rules-become-too-complicated-to-maintain/) and [Linnworks reporting](/linnworks/linnworks-reporting-when-standard-reports-are-not-enough/) cover those options.
+
+## Not sure whether you need a custom integration?
+
+We offer a free, no-obligation 30-minute Linnworks Efficiency Review. We look at how data moves between Linnworks and your other systems today and point out where manual steps are costing you time or creating risk, before any work is discussed.
+
+[Book your free Linnworks Efficiency Review](/linnworks-efficiency-audit/)
+
+To see everything we do for Linnworks users, from integrations and macros to reporting and support, visit our [Linnworks services](/linnworks/) page.

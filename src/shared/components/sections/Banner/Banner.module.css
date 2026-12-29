@@ -112,7 +112,7 @@
 
 .breadcrumb {
   color: var(--navy);
-  font-size: 1rem;
+  font-size: var(--text-control);
   font-weight: 600;
 }
 

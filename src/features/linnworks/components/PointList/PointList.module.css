@@ -26,6 +26,10 @@
   text-align: center;
 }
 
+.alone p {
+  text-wrap: balance;
+}
+
 .list {
   display: grid;
   gap: 10px;

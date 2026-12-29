@@ -1,4 +1,4 @@
-import { Box, Face, moveTo, type Point } from '@/shared/components/ui/Isometric'
+import { Box, Face, Figure, moveTo, type FigureLook, type Point } from '@/shared/components/ui/Isometric'
 import styles from './WhyUsScene.module.css'
 
 interface DiscProps {
@@ -47,14 +47,11 @@ export function Panel({ at: [x, y, z], width, height }: PanelProps) {
   )
 }
 
-/** A simple figure standing at a position. */
-export function Person({ at, tone }: { at: Point; tone: string | undefined }) {
+/** Somebody standing at a position. */
+export function Person({ at, look, coat }: { at: Point; look: FigureLook; coat: 'violet' | 'blue' }) {
   return (
-    <g transform={moveTo(at)} className={tone}>
-      <ellipse cx="0" cy="0" rx="13" ry="6.5" className={styles.contact} />
-      <path className={styles.left} d="M-10 -1 C-10 -20 -9 -33 0 -33 C9 -33 10 -20 10 -1 C6 4 -6 4 -10 -1Z" />
-      <path className={styles.right} d="M2 -33 C9 -32 10 -20 10 -1 C8 2 5 3 2 3 C5 -8 5 -22 2 -33Z" />
-      <circle cx="0" cy="-41" r="8.5" className={styles.head} />
+    <g transform={moveTo(at)}>
+      <Figure look={look} coat={`var(--${coat})`} />
     </g>
   )
 }

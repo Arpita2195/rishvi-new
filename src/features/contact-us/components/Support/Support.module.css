@@ -1,5 +1,4 @@
 .section {
-  --text-size: var(--text-body);
   background: #fff;
 }
 
@@ -23,14 +22,13 @@
 
 .section p {
   color: var(--navy);
-  font-size: var(--text-size);
-  font-weight: 500;
-  line-height: 1.55;
+  font-size: var(--text-body);
+  line-height: var(--text-body-line);
 }
 
 .section p:global(.pill) {
   color: var(--violet);
-  font-size: 0.8rem;
+  font-size: var(--text-label);
   font-weight: 600;
   line-height: 1.65;
 }
@@ -75,11 +73,14 @@
 
 .notes {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  /* As wide as their words need, so the three end together */
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr) minmax(0, 0.7fr);
   gap: clamp(24px, 3vw, 44px);
 }
 
 .notes p {
+  font-size: var(--text-card);
+  line-height: var(--text-card-line);
   padding-top: 14px;
   border-top: 2px solid var(--violet-soft);
 }
@@ -96,9 +97,6 @@
 }
 
 @media (max-width: 600px) {
-  .section {
-    --text-size: 17px;
-  }
   .ticket {
     grid-template-columns: minmax(0, 1fr);
     gap: 12px;

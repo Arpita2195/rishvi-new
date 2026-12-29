@@ -11,7 +11,7 @@
 .table th {
   padding: 16px 28px;
   color: var(--navy);
-  font: 700 var(--title-small) / 1.35 Sora, sans-serif;
+  font: 700 var(--title-small) / var(--title-line) Sora, sans-serif;
 }
 
 .table td {
@@ -19,7 +19,7 @@
   border-top: 1px solid var(--line);
   color: var(--text);
   font-size: var(--text-card);
-  line-height: 1.5;
+  line-height: var(--text-card-line);
 }
 
 .table th:first-child,
@@ -82,7 +82,7 @@
 @media (max-width: 700px) {
   .table th {
     padding: 14px 12px;
-    font-size: 1rem;
+    font-size: var(--text-control);
   }
 
   .table td {

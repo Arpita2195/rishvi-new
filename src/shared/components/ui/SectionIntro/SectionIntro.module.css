@@ -9,6 +9,9 @@
   max-width: 840px;
   margin: 0 auto 36px;
   text-align: center;
+}
+
+.centered > * {
   text-wrap: balance;
 }
 

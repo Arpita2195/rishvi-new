@@ -64,7 +64,6 @@
 
 .body h3 {
   color: var(--navy);
-  line-height: 1.36;
   margin-bottom: 14px;
   transition: color 0.25s ease;
 }

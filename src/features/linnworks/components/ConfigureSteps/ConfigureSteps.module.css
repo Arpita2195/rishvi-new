@@ -70,7 +70,7 @@
 
 .label {
   color: var(--violet);
-  font-size: 0.8rem;
+  font-size: var(--text-label);
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;

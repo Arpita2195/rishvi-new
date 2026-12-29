@@ -43,7 +43,6 @@
   margin: 0 0 12px;
   color: var(--navy);
   font-size: var(--title-large);
-  line-height: 1.25;
   text-wrap: balance;
 }
 

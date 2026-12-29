@@ -30,7 +30,7 @@ h2,
 h3,
 h4 {
   font-family: Sora, sans-serif;
-  line-height: 1.2;
+  line-height: var(--title-line);
 }
 
 h3 {
@@ -59,7 +59,7 @@ li {
     text-align: justify;
     text-wrap: wrap;
     hyphens: auto;
-    hyphenate-limit-chars: 8 3 4;
+    hyphenate-limit-chars: 7 3 3;
   }
 
   /* Set by EvenText when the words would stand too far apart */
@@ -105,7 +105,7 @@ button:focus-visible {
   background: rgba(107, 63, 214, 0.09);
   border: 1px solid rgba(107, 63, 214, 0.18);
   color: var(--violet);
-  font-size: 0.8rem;
+  font-size: var(--text-label);
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -145,6 +145,7 @@ section {
 h1,
 h2 {
   overflow-wrap: anywhere;
+  text-wrap: balance;
 }
 
 section {

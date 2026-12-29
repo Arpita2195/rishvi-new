@@ -74,10 +74,9 @@
 }
 
 .card h3 {
-  min-height: 2.7em;
+  min-height: 2.6em;
   color: var(--navy);
   font-size: var(--title-small);
-  line-height: 1.35;
   margin-bottom: 14px;
 }
 
@@ -142,7 +141,7 @@
   color: var(--navy);
   font-size: var(--text-body);
   font-weight: 600;
-  line-height: 1.55;
+  line-height: var(--text-body-line);
 }
 
 .end a {

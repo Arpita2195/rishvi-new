@@ -1,5 +1,5 @@
 import type { RefObject } from 'react'
-import { addParts, playWhenSeen } from './build'
+import { addParts, HEAD_START, playWhenSeen } from './build'
 import { gsap, useGSAP } from './gsap'
 import { media } from './media'
 import { motionTargets } from './targets'
@@ -36,8 +36,9 @@ export function usePoints(
       })
       addParts(timeline, scene)
       addMore?.(timeline, one)
-      playWhenSeen(timeline, scene)
-      light(0)
+      // Starts with the first parts in place, so nobody sees an empty drawing
+      playWhenSeen(timeline, scene, { from: HEAD_START })
+      light(timeline.time())
       return () => points.forEach(point => point.removeAttribute('data-waiting'))
     })
 

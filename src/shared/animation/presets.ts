@@ -49,6 +49,23 @@ export const POP_IN = {
   clearProps: CLEAR_REVEAL,
 } satisfies gsap.TweenVars
 
+/** The words of each line, as the browser breaks them. */
+function readLines(heading: Element) {
+  const lines = new Map<number, string>()
+  const range = document.createRange()
+  const nodes = document.createTreeWalker(heading, NodeFilter.SHOW_TEXT)
+  while (nodes.nextNode()) {
+    const node = nodes.currentNode as Text
+    for (const { 0: word, index } of node.data.matchAll(/\S+/g)) {
+      range.setStart(node, index)
+      range.setEnd(node, index + 1)
+      const top = Math.round(range.getBoundingClientRect().top)
+      lines.set(top, (lines.get(top) ?? '') + word)
+    }
+  }
+  return [...lines.values()].join('|')
+}
+
 /**
  * Heading lines slide up out of their masks. The lines are split at that moment and not
  * earlier: with the web font still loading they would break in other places.
@@ -63,7 +80,14 @@ export function revealLines(heading: Element, trigger = heading) {
       requestAnimationFrame(() => {
         if (!heading.isConnected) return
         gsap.set(heading, { clearProps: 'opacity' })
+        const before = readLines(heading)
         const split = SplitText.create(heading, { type: 'lines', mask: 'lines' })
+        // Split lines can break at other words. The heading would then change when the entrance is over
+        if (split.lines.map(line => (line.textContent ?? '').replace(/\s/g, '')).join('|') !== before) {
+          split.revert()
+          gsap.from(heading, { ...FADE_UP })
+          return
+        }
         gsap.from(split.lines, {
           yPercent: 105,
           duration: 0.45,

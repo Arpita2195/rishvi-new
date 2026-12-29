@@ -79,8 +79,8 @@ A feature with types that several files use keeps them in `[feature].types.ts`. 
 ## 5. Styles
 
 - One CSS Module per component, with values from `tokens.css`. No new colours or sizes when a token fits; only drawings have some colours of their own.
-- **Text has three sizes**, the same on every page: `--text-body` for paragraphs and leads, `--text-card` for text in cards, lists and answers, `--text-small` for dates, notes and tight places. Each has its own `-line` height. Text is `--text` or `--navy`, never grey, and never below 15px; only labels, the menu and the bar above it are smaller. Card titles use `--title-small`, or `--title-large` for large cards.
-- **Long text is justified:** put the global class `prose` on the block, the paragraph or the list item. From 768px on its text has two straight edges and words may be split. Only for left-aligned text in a column of at least about 50 letters. `EvenText` gives a paragraph the ragged edge when its words would stand too far apart. Cards, short lists, tables, centred text and phones keep the ragged edge.
+- **Text has three sizes**, the same on every page: `--text-body` for paragraphs and leads, `--text-card` for text in cards, lists and answers, `--text-small` for dates, notes and tight places. Each has its own `-line` height. Text is `--text` or `--navy`, never grey, and never below 15px; only labels, the menu and the bar above it are smaller. Card titles use `--title-small`, or `--title-large` for large cards, both with `--title-line`. Tables use `--text-card`. Breadcrumbs, tabs and similar controls use `--text-control`, the label above a heading `--text-label`. Do not write a size or line height of your own for these.
+- **Long text is justified:** put the global class `prose` on the block, the paragraph or the list item. From 768px on its text has two straight edges and words may be split. Only for left-aligned text in a column of at least about 50 letters. `EvenText` finds the line breaks with the most even spaces, and gives a paragraph the ragged edge when its words would still stand too far apart. Paragraphs side by side or in one small block all have the same edge. Cards, short lists, tables and phones keep the ragged edge. Centred words are never justified; `SectionIntro` balances their lines.
 - **Large areas are light purple** (`--lilac-grad`, edge `--lilac-line`) with navy text and violet icons: tiles behind awards, big cards. Strong purple or navy is for the band with numbers, the footer, the product cards of the homepage, a panel that must stand out, buttons and small accents. Do not add another large strong area.
 - Show text from `data/` with `keepWhole(text)`, so words like e-commerce stay on one line. In a flex or grid row, put it in a `<span>`.
 - The theme is navy, violet, blue and a light tint, plus white. Do not add another theme colour.
@@ -95,11 +95,11 @@ The site must look the same on every page, so use the shared parts:
 | --- | --- |
 | Label, heading and lead text of a section | `SectionIntro` |
 | The main button | `Button` (it brings its own arrow; with `type="submit"` it sends a form) |
-| The title area of an inner page | `Banner` |
+| The title area of an inner page | `Banner`: the words are in the middle, or on the left when a picture stands beside them |
 | The closing banner, if the live page has one | `Cta` |
 | Slider arrows and lines | `SliderControls` |
 | Numbered steps or questions that open and close | `Accordion` (the homepage FAQ and the job list have their own) |
-| Illustrated people | `People` |
+| Illustrated people | `People`; small ones in an isometric drawing: `Figure` from `Isometric` |
 | The drawings of the Odoo services | `OdooScenes` |
 | Parts for flat drawings: tiles, bars, windows, boxes | `FlatDrawing` |
 | A drawing on a Linnworks page | `LiveDrawing` with a scene from `features/linnworks/drawings/`; build it from `parts.tsx` and add it to the page's map (`servicePages`, `appPages`, `results`) |

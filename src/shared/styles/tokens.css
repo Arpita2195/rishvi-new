@@ -43,6 +43,10 @@
   /* Card titles come in two sizes */
   --title-large: clamp(1.3rem, 1.7vw, 1.5rem);
   --title-small: 1.2rem;
+  --title-line: 1.3;
+  /* Breadcrumbs, tabs and other controls; the small label above a heading */
+  --text-control: 1rem;
+  --text-label: 0.8rem;
   /* Cards and panels; small cards and tiles; the tile behind an icon */
   --radius-card: 24px;
   --radius-small: 16px;

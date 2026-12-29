@@ -13,8 +13,6 @@
 .navy { --box-top: #3b3e66; --box-left: #2b2d50; --box-right: var(--navy); }
 
 .floor { fill: var(--light); }
-.contact { fill: var(--navy); opacity: 0.12; }
-.head { fill: #f3c9ab; }
 
 /* What is shown on the screens */
 .screen,

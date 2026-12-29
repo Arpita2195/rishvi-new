@@ -251,7 +251,7 @@
   font-family: Sora, sans-serif;
   font-size: var(--title-small);
   font-weight: 700;
-  line-height: 1.25;
+  line-height: var(--title-line);
   margin: 0;
 }
 

@@ -15,7 +15,7 @@
   color: var(--navy);
   font-size: var(--text-body);
   font-weight: 700;
-  line-height: 1.5;
+  line-height: var(--text-body-line);
   margin-bottom: 8px;
 }
 
@@ -69,7 +69,7 @@
   color: #fff;
   font-size: var(--text-body);
   font-weight: 600;
-  line-height: 1.55;
+  line-height: var(--text-body-line);
   text-align: center;
 }
 
@@ -117,7 +117,7 @@
   .signs li {
     gap: 12px;
     padding: 8px 6px;
-    line-height: 1.5;
+    line-height: var(--text-card-line);
   }
 
   .result {

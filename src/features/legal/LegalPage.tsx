@@ -17,7 +17,7 @@ export function LegalPage({ page }: { page: LegalSlug }) {
   return (
     <>
       <Banner title={title} heading={heading} />
-      <RevealSection className={styles.section} aria-label={title}>
+      <RevealSection aria-label={title}>
         <div className={cx('wrap', styles.grid)}>
           <FoldBox className={styles.smallContents} title={contentsTitle}>
             <Contents headings={headings} />

@@ -15,7 +15,7 @@ export function MacrosPage() {
     <>
       <Banner title="Macros" trail={[{ label: 'Linnworks', href: routes.linnworks }]} />
       <CategoryHero content={macrosIntro} drawing={<MacrosScene />} />
-      <CardGrid content={apps} cards={macroCards} liveIcons />
+      <CardGrid content={apps} cards={macroCards} />
       <MacroTypes />
       <CategoryFaq content={faq} questions={questions} />
       <WatchVideo />

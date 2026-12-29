@@ -237,7 +237,7 @@
   font-family: Sora, sans-serif;
   font-size: var(--title-large);
   font-weight: 700;
-  line-height: 1.32;
+  line-height: var(--title-line);
   color: var(--navy);
 }
 

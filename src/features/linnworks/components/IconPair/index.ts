@@ -1,1 +1,0 @@
-export { IconPair } from './IconPair'

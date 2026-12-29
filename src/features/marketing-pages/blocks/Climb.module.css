@@ -74,13 +74,12 @@
 .steps h3 {
   color: #fff;
   font-size: var(--title-small);
-  line-height: 1.35;
   margin-bottom: 8px;
 }
 
 .panel .text {
   font-size: var(--text-card);
-  line-height: 1.55;
+  line-height: var(--text-card-line);
 }
 
 .panel li:last-child .date {

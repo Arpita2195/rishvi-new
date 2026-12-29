@@ -4,25 +4,12 @@ import { usePathname } from 'next/navigation'
 import { useEffect } from 'react'
 
 /** The widest space between two words and the narrowest column of justified text, in font sizes. */
-const WIDEST_SPACE = 0.62
-/** The same for text that keeps its lines. */
-const WIDEST_SPACE_KEPT = 0.85
+const WIDEST_SPACE = 0.5
 const NARROWEST_COLUMN = 25
-/** Changes nobody sees, of the spaces and the letters. Each one breaks the lines at other words. */
-const FITS = [
-  ['-0.02em', ''],
-  ['-0.04em', ''],
-  ['-0.06em', ''],
-  ['0.02em', ''],
-  ['0.04em', ''],
-  ['', '-0.004em'],
-  ['', '-0.008em'],
-  ['', '0.004em'],
-  ['', '0.008em'],
-  ['-0.04em', '-0.006em'],
-  ['-0.03em', '0.005em'],
-  ['-0.06em', '-0.01em'],
-]
+/** Changes nobody sees, of the spaces and the letters, smallest first. Each one breaks the lines at other words. */
+const FITS = [0, -0.004, 0.004, -0.008, 0.008, -0.01].flatMap(letters =>
+  [0, -0.02, 0.02, -0.04, 0.04, -0.06].map(words => [`${words}em`, `${letters}em`]),
+)
 /** So many paragraphs in one block look alike: all with two straight edges or none. */
 const SMALL_BLOCK = 4
 
@@ -55,16 +42,17 @@ function makeEven(text: HTMLElement) {
   const { top, bottom } = text.getBoundingClientRect()
   // Somebody may be reading it already, so its words stay where they are. Text with an entrance is not visible yet
   if (top < innerHeight && bottom > 0 && !text.closest('[data-motion]')) {
-    return widestSpace(text, size) <= WIDEST_SPACE_KEPT
+    return widestSpace(text, size) <= WIDEST_SPACE
   }
   let best = ['', '']
   let widest = widestSpace(text, size)
-  if (widest > 0.5) {
+  if (widest > WIDEST_SPACE) {
     for (const change of FITS) {
       fit(text, change)
       if (text.offsetHeight !== height) continue
       const space = widestSpace(text, size)
       if (space < widest) [best, widest] = [change, space]
+      if (widest <= WIDEST_SPACE) break
     }
     fit(text, best)
   }

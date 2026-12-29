@@ -122,6 +122,15 @@
   }
 }
 
+/* A last card alone in its row stands in the middle */
+@media (min-width: 641px) and (max-width: 1024px) {
+  .cardSlot:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc(50% - 12px);
+  }
+}
+
 @media (max-width: 640px) {
   .grid,
   .pair {

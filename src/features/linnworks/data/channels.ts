@@ -546,7 +546,7 @@ export const channelPages: AppPageData[] = [
                 "image": {
                   "src": "/linnworks/channel-integrations/shopware-channel-integration/step-4.webp",
                   "width": 1552,
-                  "height": 1586,
+                  "height": 878,
                   "alt": "Step 4: Review the on-screen information and permissions, then proceed"
                 }
               }
@@ -559,7 +559,7 @@ export const channelPages: AppPageData[] = [
                 "image": {
                   "src": "/linnworks/channel-integrations/shopware-channel-integration/step-5.webp",
                   "width": 1566,
-                  "height": 1602,
+                  "height": 1041,
                   "alt": "Step 5: Enter the API credentials provided by Shopware or Rishvi Ltd (e.g., Client ID, Client Secret, Base URL)."
                 }
               }
@@ -572,7 +572,7 @@ export const channelPages: AppPageData[] = [
                 "image": {
                   "src": "/linnworks/channel-integrations/shopware-channel-integration/step-6.webp",
                   "width": 1552,
-                  "height": 1587,
+                  "height": 856,
                   "alt": "Step 6: Configure options according to your requirements (order download rules, stock update settings, price sync, tax handling, locations, etc.)."
                 }
               }
@@ -755,7 +755,7 @@ export const channelPages: AppPageData[] = [
                 "image": {
                   "src": "/linnworks/channel-integrations/webflow-integration/step-2.webp",
                   "width": 1585,
-                  "height": 1172,
+                  "height": 824,
                   "alt": "Step 2: Add New Integration"
                 }
               },
@@ -774,7 +774,7 @@ export const channelPages: AppPageData[] = [
                 "image": {
                   "src": "/linnworks/channel-integrations/webflow-integration/step-3.webp",
                   "width": 1588,
-                  "height": 1366,
+                  "height": 825,
                   "alt": "Step 3: Enter a Name for Your Webflow Account"
                 }
               }
@@ -790,7 +790,7 @@ export const channelPages: AppPageData[] = [
                 "image": {
                   "src": "/linnworks/channel-integrations/webflow-integration/step-4.webp",
                   "width": 1572,
-                  "height": 1351,
+                  "height": 886,
                   "alt": "Step 4: Read and Accept the Terms"
                 }
               }
@@ -816,7 +816,7 @@ export const channelPages: AppPageData[] = [
                 "image": {
                   "src": "/linnworks/channel-integrations/webflow-integration/step-5.webp",
                   "width": 1592,
-                  "height": 1370,
+                  "height": 827,
                   "alt": "Step 5: Enter Webflow Account Details"
                 }
               }
@@ -832,7 +832,7 @@ export const channelPages: AppPageData[] = [
                 "image": {
                   "src": "/linnworks/channel-integrations/webflow-integration/step-6.webp",
                   "width": 1588,
-                  "height": 1368,
+                  "height": 825,
                   "alt": "Step 6: Choose Integration Options"
                 }
               }
@@ -848,7 +848,7 @@ export const channelPages: AppPageData[] = [
                 "image": {
                   "src": "/linnworks/channel-integrations/webflow-integration/step-7.webp",
                   "width": 1587,
-                  "height": 1364,
+                  "height": 825,
                   "alt": "Step 7: Setup Complete"
                 }
               }

@@ -22,30 +22,37 @@ const entrance = (name: string | undefined): gsap.TweenVars => {
 export function HeroVisualMotion({ className, children }: { className?: string; children: ReactNode }) {
   const root = useRef<HTMLDivElement>(null)
 
-  useGSAP(
-    () => {
-      const mm = gsap.matchMedia()
+  useGSAP(() => {
+    const mm = gsap.matchMedia()
 
-      mm.add(media.motion, () => {
-        const card = root.current
-        if (!card) return
+    mm.add(media.motion, () => {
+      const card = root.current
+      if (!card) return
 
-        // The endless movement rests while the card is off screen
-        const live = () => card.toggleAttribute('data-built', timeline.progress() === 1 && watch.isActive)
-        const watch = ScrollTrigger.create({ trigger: card, start: 'top bottom', end: 'bottom top', onToggle: () => live() })
-        const timeline = gsap.timeline({ paused: true, onComplete: live })
-        card.querySelectorAll<HTMLElement>('[data-motion]').forEach((part, i) => {
-          timeline.from(part, entrance(part.dataset.motion), i * 0.05)
-        })
-        ScrollTrigger.create({ trigger: card, start: ENTER, once: true, onEnter: () => timeline.play() })
-
-        return () => card.removeAttribute('data-built')
+      // The endless movement rests while the card is off screen
+      let seen = false
+      const live = () => card.toggleAttribute('data-built', seen && timeline.progress() === 1)
+      const timeline = gsap.timeline({ paused: true, onComplete: live })
+      card.querySelectorAll<HTMLElement>('[data-motion]').forEach((part, i) => {
+        timeline.from(part, entrance(part.dataset.motion), i * 0.05)
       })
+      ScrollTrigger.create({
+        trigger: card,
+        start: 'top bottom',
+        end: 'bottom top',
+        // Called at once when the card is on screen from the start, so the timeline has to exist already
+        onToggle: ({ isActive }) => {
+          seen = isActive
+          live()
+        },
+      })
+      ScrollTrigger.create({ trigger: card, start: ENTER, once: true, onEnter: () => timeline.play() })
 
-      return () => mm.revert()
-    },
-    { scope: root },
-  )
+      return () => card.removeAttribute('data-built')
+    })
+
+    return () => mm.revert()
+  })
 
   // The cards only picture what the words beside them already say
   return (

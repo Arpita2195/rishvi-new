@@ -9,14 +9,6 @@
   align-items: center;
 }
 
-.image {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: var(--radius-card);
-  box-shadow: var(--shadow-raised);
-}
-
 .text p + p {
   margin-top: 16px;
 }

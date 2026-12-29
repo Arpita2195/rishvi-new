@@ -54,6 +54,17 @@
 .dotBlue { stroke: var(--blue); }
 .dotLight { stroke: #fff; }
 
+/* A real photo in the place of a drawing */
+.photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 5 / 4;
+  object-fit: cover;
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-raised);
+}
+
 .cursor { fill: var(--violet); }
 
 @media (prefers-reduced-motion: no-preference) {

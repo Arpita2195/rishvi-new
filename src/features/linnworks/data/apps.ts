@@ -10,8 +10,6 @@ const stock = (name: string, width: number, height: number, alt: string) =>
   picture(`hyperstock-inventory-management/${name}`, width, height, alt)
 const look = (name: string, width: number, height: number, alt: string) =>
   picture(`hyperlook-for-linnworks/${name}`, width, height, alt)
-const revolution = (name: string, width: number, height: number, alt: string) =>
-  picture(`revolutionizing-inventory-management/${name}`, width, height, alt)
 
 const whyUs = {
   kicker: 'Why Us',
@@ -40,7 +38,7 @@ export const hyperStock = {
       'Stock in',
       'Sub user and their Permission management',
     ],
-    images: [stock('app', 1600, 1298, 'Hyperstock App')],
+    app: stock('app', 1600, 1298, 'Hyperstock App'),
   },
   video: {
     kicker: 'Watch Now',
@@ -88,7 +86,6 @@ export const hyperLook = {
     paragraphs: [
       'Hyperlook, an app that allows you to view analytical data on a mobile device, is a valuable tool for individuals and businesses looking to access and make informed decisions based on data while on the go. We don’t cost the earth; we charge very minimal based on the criteria for your fixes you want. We are open to face any challenge and give you the best.',
     ],
-    images: [look('app', 1584, 1188, 'HyperLook For Linnworks')],
   },
   whyUs: {
     ...whyUs,
@@ -146,16 +143,11 @@ export const revolutionizing = {
       'Hyperstock, which helps you maximize your warehouse efficiency through an app where you can track entire inventory in a single dashboard and can see real time analytics which helps you manage inventory levels and make concrete decisions out of it.',
       'Streamline Your Operations: Managing inventory across multiple online sales channels can quickly become a complex and challenging task. Each e-commerce platform, marketplace, or physical store may have different inventory levels and requirements. This is where a single inventory dashboard comes into play.',
     ],
-    images: [
-      revolution('photo-1', 1600, 914, 'Warehouse workers using handheld devices to track inventory'),
-      revolution('photo-2', 1286, 720, 'Warehouse full of stock'),
-    ],
   },
   efficient: {
     kicker: 'Our App',
     heading: 'Efficient Inventory Management:',
     lead: 'As businesses expand and grow, tracking inventory across multiple locations becomes increasingly challenging yet crucial.',
-    image: revolution('items', 1024, 576, 'Revolutionizing Inventory Management'),
     items: [
       { title: 'Optimized Supply Chain', points: ['When your business operates from multiple locations, understanding the inventory at each site allows you to optimize your supply chain, reduce lead times, and efficiently meet customer demands.'] },
       { title: 'Reduced Stockouts', points: ['By having real-time visibility into stock levels across all locations, you can minimize the risk of running out of popular products, which can result in lost sales and frustrated customers.'] },
@@ -176,11 +168,9 @@ export const revolutionizing = {
       'We understand brand, currently we are working with multiple brands into different categories, and we are delivering our best. So far, none of our clients are disappointed with the type of services we provide.',
       'We’re extremely easy to work with, we believe in Trustability, Efficiency & Transparency.',
     ],
-    image: revolution('tablet', 1358, 720, 'Checking inventory data on a tablet'),
   },
   whyUs: {
     ...whyUs,
-    image: revolution('forklift', 1200, 698, 'Forklift moving stock in a warehouse'),
     items: titles(
       'Preparing for your success',
       'We provide truly notable solutions.',

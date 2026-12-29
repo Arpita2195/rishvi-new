@@ -8,20 +8,6 @@ export const customScripts = {
     "paragraphs": [
       "At Rishvi Ltd, our certified Linnworks customization expertise spans over a decade, during which we’ve developed over 850 custom scripts / Query Data tailored to empower Linnworks users with actionable insights.",
       "Whether you’re looking to automate order processing, streamline inventory management, or enhance reporting capabilities, Rishvi Ltd is your trusted partner for macro automation solutions. With our proven track record and commitment to delivering high-quality solutions, we’re dedicated to helping you unlock the full potential of automation within Linnworks and achieve your business objectives with ease."
-    ],
-    "images": [
-      {
-        "src": "/linnworks/custom-scripts/index/photo-1.webp",
-        "width": 1200,
-        "height": 600,
-        "alt": "Laptop showing script code beside a coffee mug"
-      },
-      {
-        "src": "/linnworks/custom-scripts/index/photo-2.webp",
-        "width": 1200,
-        "height": 900,
-        "alt": "Lines of code on a screen"
-      }
     ]
   },
   "apps": {
@@ -32,13 +18,7 @@ export const customScripts = {
   "about": {
     "kicker": "Custom Scripts",
     "heading": "Tailored automation with custom scripts",
-    "text": "Rishvi Ltd specializes in custom SQL scripts for Linnworks, extracting vital data for sales, inventory, and orders. Our scripts are finely tuned to deliver actionable insights, aiding strategic decision-making. Collaborating closely with clients, we tailor solutions for precise reporting needs. Trust our expertise to unlock your Linnworks data’s full potential, driving growth in the e-commerce landscape. Partner with Rishvi Ltd for high-quality, impactful solutions that fuel success.",
-    "image": {
-      "src": "/linnworks/custom-scripts/index/tailored.webp",
-      "width": 900,
-      "height": 609,
-      "alt": "Custom script code on a computer screen"
-    }
+    "text": "Rishvi Ltd specializes in custom SQL scripts for Linnworks, extracting vital data for sales, inventory, and orders. Our scripts are finely tuned to deliver actionable insights, aiding strategic decision-making. Collaborating closely with clients, we tailor solutions for precise reporting needs. Trust our expertise to unlock your Linnworks data’s full potential, driving growth in the e-commerce landscape. Partner with Rishvi Ltd for high-quality, impactful solutions that fuel success."
   },
   "faq": {
     "kicker": "FAQ’s",

@@ -12,14 +12,6 @@ export const channelHub = {
     "heading": "Customizing Channel Integrations with Linnworks: Enhancing Multichannel Selling",
     "paragraphs": [
       "Linnworks, renowned for its robust customization capabilities, extends its prowess to channel integrations, offering businesses unparalleled flexibility and control over their multichannel selling strategies. Let’s explore how Linnworks enables customizations tailored to the unique needs of each channel integration."
-    ],
-    "images": [
-      {
-        "src": "/linnworks/channel-integrations/index/photo-1.webp",
-        "width": 1200,
-        "height": 801,
-        "alt": "Developer laptop open on a desk"
-      }
     ]
   },
   "apps": {
@@ -31,13 +23,7 @@ export const channelHub = {
     "paragraphs": [
       "Linnworks allows businesses to create custom workflows for each channel integration, accommodating specific requirements and optimizing processes. Whether it’s automating order processing, synchronizing inventory updates, or managing product listings, Linnworks empowers users to design workflows that align with their business objectives and operational preferences.",
       "Partner with Rishvi Ltd today to unlock new opportunities, streamline operations, and drive growth in the competitive e-commerce landscape."
-    ],
-    "image": {
-      "src": "/linnworks/channel-integrations/index/channel-data.webp",
-      "width": 1200,
-      "height": 636,
-      "alt": "Channel data on a computer screen"
-    }
+    ]
   },
   "faq": {
     "kicker": "FAQ’s",

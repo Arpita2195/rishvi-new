@@ -6,6 +6,7 @@ import { CategoryHero } from './components/CategoryHero'
 import { ScreenScene } from './components/CategoryHero/ScreenScene'
 import { CategoryFaq } from './components/Questions'
 import { ScriptsAbout } from './components/ScriptsAbout'
+import { ButtonScene } from './drawings/hubScenes'
 import { onScreenCards, onScreenHub } from './data/onScreen'
 
 /** The On Screen Automation sections, in page order. */
@@ -15,7 +16,7 @@ export function OnScreenPage() {
       <Banner title="On Screen Automation" trail={[{ label: 'Linnworks', href: routes.linnworks }]} />
       <CategoryHero content={onScreenHub.intro} drawing={<ScreenScene />} />
       <CardGrid content={onScreenHub.apps} cards={onScreenCards} />
-      <ScriptsAbout about={onScreenHub.about} strengths={onScreenHub.strengths} />
+      <ScriptsAbout drawing={<ButtonScene />} about={onScreenHub.about} strengths={onScreenHub.strengths} />
       <CategoryFaq content={onScreenHub.faq} questions={onScreenHub.questions} />
       <Cta />
     </>

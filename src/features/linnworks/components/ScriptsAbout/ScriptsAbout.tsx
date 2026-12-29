@@ -1,30 +1,23 @@
 import { RevealSection } from '@/shared/components/ui/RevealSection'
 import { SectionIntro } from '@/shared/components/ui/SectionIntro'
 import { cx } from '@/shared/lib/cx'
-import type { Picture } from '../../linnworks.types'
-import { Drift } from '@/shared/components/ui/Drift'
-import { Unveil } from '../FeatureCards/Unveil'
+import type { ReactNode } from 'react'
 import { Strengths } from '../Strengths'
 import styles from './ScriptsAbout.module.css'
 
 interface Props {
-  about: { kicker?: string; heading?: string; paragraphs: string[]; image: Picture }
+  about: { kicker?: string; heading?: string; paragraphs: string[] }
+  drawing: ReactNode
   strengths: { title: string; text: string }[]
 }
 
 /** How Rishvi helps in a category, with three highlights. */
-export function ScriptsAbout({ about, strengths }: Props) {
-  const { alt, ...image } = about.image
-
+export function ScriptsAbout({ about, drawing, strengths }: Props) {
   return (
     <RevealSection className={styles.section} aria-labelledby={about.heading ? 'about-scripts-heading' : undefined}>
       <div className="wrap">
         <div className={styles.grid}>
-          <Drift distance={26}>
-            <Unveil>
-              <img {...image} alt={alt} className={styles.image} loading="lazy" />
-            </Unveil>
-          </Drift>
+          {drawing}
           <div>
             {about.heading && (
               <SectionIntro id="about-scripts-heading" kicker={about.kicker} heading={about.heading} />

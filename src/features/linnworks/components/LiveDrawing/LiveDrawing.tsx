@@ -5,11 +5,18 @@ import { addParts, HEAD_START, playWhenSeen } from '@/shared/animation/build'
 import { gsap, ScrollTrigger, useGSAP } from '@/shared/animation/gsap'
 import { media } from '@/shared/animation/media'
 
+interface Props {
+  className?: string
+  /** For real pictures, whose texts are read out. */
+  shown?: boolean
+  children: ReactNode
+}
+
 /**
  * Builds the drawing inside it once, when it comes on screen. data-live then starts the quiet, endless
  * movement of the stylesheets, and is taken away again while the drawing is off screen.
  */
-export function LiveDrawing({ className, children }: { className?: string; children: ReactNode }) {
+export function LiveDrawing({ className, shown, children }: Props) {
   const root = useRef<HTMLDivElement>(null)
 
   useGSAP(() => {
@@ -30,7 +37,7 @@ export function LiveDrawing({ className, children }: { className?: string; child
   })
 
   return (
-    <div ref={root} className={className} aria-hidden="true">
+    <div ref={root} className={className} aria-hidden={!shown}>
       {children}
     </div>
   )

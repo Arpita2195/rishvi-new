@@ -24,25 +24,24 @@ const isPhone = ({ height, width }: Picture) => height > width
 
 const pictures = ({ image, blocks = [] }: Step) => [...(image ? [image] : []), ...blocks.flatMap(block => ('image' in block ? [block.image] : []))]
 
-/** The setup, step by step, with the screenshots. Pictures of a phone stand beside the words, two or three steps in a row. */
+/** The setup, step by step, with the screenshots. Pictures of a phone stand beside the words, three steps in a row and then two. */
 export function ConfigureSteps({ kicker, heading, lead, steps, installUrl, plain }: Props) {
   const shown = steps.flatMap(pictures)
   // The narrow cards hold a heading, a sentence and pictures; steps with lists or longer text need the full width
   const brief = steps.every(({ blocks = [] }) => blocks.every(block => 'image' in block))
   const phones = brief && shown.length > 0 && shown.every(isPhone)
-  const single = steps.every(step => pictures(step).length < 2)
 
   return (
     <RevealSection className={cx(!plain && styles.section)} aria-labelledby="configure-heading">
       <div className="wrap">
         <SectionIntro id="configure-heading" kicker={kicker} heading={heading} lead={lead} centered />
-        <ConfigureStepsMotion className={cx(styles.track, phones && styles.phones, phones && single && styles.three)}>
+        <ConfigureStepsMotion className={cx(styles.track, phones && styles.phones, phones && shown.length > 4 && styles.rows)}>
           <span className={styles.rail} aria-hidden="true">
             <span className={styles.fill} data-motion="fill" />
           </span>
           <ol className={styles.list}>
             {steps.map(({ title, text, image, blocks }, i) => (
-              <li key={`${i}-${title}`} className={styles.step} data-motion="step">
+              <li key={`${i}-${title}`} className={cx(styles.step, !image && !blocks && styles.words)} data-motion="step">
                 <span className={styles.number} aria-hidden="true">
                   {i + 1}
                 </span>

@@ -12,20 +12,6 @@ export const shippingHub = {
     "heading": "Seamless Shipping Integrations by Rishvi Ltd: Over 13 Years of Expertise",
     "paragraphs": [
       "Shipping integration allows Linnworks to connect directly to a shippingservice provider to exchange shipment data with the courier This enables printing shipping labels and submitting consignment data to the courier via Linnworks. Below is a list of shipping integrations available in Linnworks. Each provider has its specifics, and the available features may differ by integration."
-    ],
-    "images": [
-      {
-        "src": "/linnworks/shipping-integrations/index/photo-1.webp",
-        "width": 1200,
-        "height": 713,
-        "alt": "Parcel delivered to a customer's door"
-      },
-      {
-        "src": "/linnworks/shipping-integrations/index/photo-2.webp",
-        "width": 1200,
-        "height": 800,
-        "alt": "Managing an online store on a laptop"
-      }
     ]
   },
   "apps": {
@@ -39,13 +25,7 @@ export const shippingHub = {
     "paragraphs": [
       "At Rishvi Ltd, our experience as a certified Linnworks customization partner spans more than a decade. We specialize in developing streamlined shipping integrations, with over 5 successful implementations aimed at simplifying the shipping process for Linnworks users.",
       "Whether you’re looking to streamline shipping label generation, automate tracking updates, or enhance overall shipping efficiency, Rishvi Ltd is your trusted partner. With our extensive experience and expertise in Linnworks customization, we’re here to help you harness the power of shipping integrations and achieve your business goals with ease."
-    ],
-    "image": {
-      "src": "/linnworks/shipping-integrations/index/code.webp",
-      "width": 900,
-      "height": 609,
-      "alt": "Custom script code on a computer screen"
-    }
+    ]
   },
   "faq": {
     "kicker": "FAQ’s",
@@ -124,14 +104,6 @@ export const integrationPages: AppPageData[] = [
       "The Stream integration connects the Linnworks Order Management System with the Stream logistics platform to automate shipment processing, route planning, shipping label generation, and delivery tracking.",
       "This integration enables orders created in Linnworks to be automatically sent to Stream for shipment processing. Once shipments are created, Stream synchronizes shipment details, tracking numbers, and delivery updates back to Linnworks.",
       "By connecting these systems, businesses can streamline their fulfillment workflow, reduce manual operations, and gain full visibility of shipment processing."
-    ],
-    "images": [
-      {
-        "src": "/linnworks/shipping-integrations/stream-shipping-integration/logo.webp",
-        "width": 1112,
-        "height": 1047,
-        "alt": "Stream Shipping Integration"
-      }
     ],
     "sections": [
       {
@@ -703,14 +675,6 @@ export const integrationPages: AppPageData[] = [
     "intro": [
       "The Stream - Linnworks integration is designed to automate and simplify order dispatch, delivery route planning, and tracking, all directly within Linnworks.",
       "Once Stream is selected as the shipping vendor for an order, The integration automatically transfers the order to Stream, manages route planning, and syncs all key updates back to Linnworks."
-    ],
-    "images": [
-      {
-        "src": "/linnworks/shipping-integrations/stream-shipping-and-planning/logo.webp",
-        "width": 1112,
-        "height": 1047,
-        "alt": "Stream Shipping Integration"
-      }
     ],
     "sections": [
       {

@@ -5,6 +5,7 @@ import { ConfigureSteps } from './components/ConfigureSteps'
 import { FeatureCards } from './components/FeatureCards'
 import { GuideIntro } from './components/GuideIntro'
 import { HelpCards } from './components/HelpCards'
+import { PhoneStage } from './components/PhoneStage'
 import { ScreenGallery } from './components/ScreenGallery'
 import { hyperLook } from './data/apps'
 
@@ -14,7 +15,7 @@ export function HyperLookPage() {
   return (
     <>
       <Banner title={hyperLook.name} trail={[{ label: 'Linnworks', href: routes.linnworks }]} />
-      <GuideIntro kicker={intro.kicker} heading={intro.heading} intro={intro.paragraphs} images={intro.images} />
+      <GuideIntro kicker={intro.kicker} heading={intro.heading} intro={intro.paragraphs} visual={<PhoneStage images={[0, 1, 4].flatMap(i => screens.items[i]?.image ?? [])} />} />
       <FeatureCards id="why-heading" {...whyUs} icons />
       <ScreenGallery kicker={screens.kicker} heading={screens.heading} screens={screens.items} />
       <ConfigureSteps kicker="Our App" heading={install.heading} lead={install.lead} steps={install.steps} plain />

@@ -29,7 +29,7 @@ export function CardGrid({ content, cards, liveIcons, drawings, more = 'Read Mor
       <div className="wrap">
         <SectionIntro id="apps-heading" kicker={content.kicker} heading={content.heading} lead={content.lead} centered />
         <FeatureCardsMotion>
-        <GlowList className={cx(styles.grid, cards.length === 4 && styles.pair)}>
+        <GlowList className={cx(styles.grid, cards.length === 4 && styles.pair, cards.length === 1 && styles.alone)}>
           {cards.map(({ name, text, href }, i) => {
             const Scene = drawings?.[href]
             return (

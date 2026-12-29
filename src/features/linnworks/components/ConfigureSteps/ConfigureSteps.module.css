@@ -218,7 +218,7 @@
   }
 }
 
-/* Pictures of a phone: small, beside the words, two steps in a row, or three when each has one picture */
+/* Pictures of a phone: small, beside the words, two or three steps in a row */
 .phones {
   max-width: none;
 }
@@ -255,7 +255,10 @@
   flex: 0 0 auto;
   align-self: start;
   width: auto;
-  padding: 8px 8px 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
 }
 
 .phones .dots {
@@ -263,9 +266,10 @@
 }
 
 .phones .shot img[data-tall] {
-  width: 132px;
+  width: 142px;
   max-height: none;
-  border-radius: 8px;
+  border: 5px solid var(--navy);
+  border-radius: 18px;
 }
 
 .phones .enlarge {
@@ -273,21 +277,49 @@
 }
 
 @media (min-width: 1101px) {
-  .three .list {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+  /* Three narrow steps, then two wide ones */
+  .rows .list {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
   }
-
-  /* The number stands above the words, so they keep enough room */
-  .three .step {
+  .rows .step {
+    grid-column: span 2;
+    /* The number stands above the words, so they keep enough room */
     grid-template-columns: minmax(0, 1fr);
   }
-  .three .number {
+  .rows .step:nth-child(n + 4) {
+    grid-column: span 3;
+  }
+  .rows .number {
     position: absolute;
     top: 22px;
     left: 22px;
   }
-  .three .body > div {
+  .rows .body > div {
     padding-top: 56px;
+  }
+}
+
+/* A step without a picture closes the list over its full width */
+.phones .list .words {
+  grid-column: 1 / -1;
+  align-items: center;
+}
+
+.phones .words .number {
+  position: static;
+}
+
+.phones .words .body > div {
+  padding-top: 0;
+}
+
+.phones .words h3 {
+  margin-bottom: 0;
+}
+
+@media (min-width: 601px) {
+  .phones .list .words {
+    grid-template-columns: 44px minmax(0, 1fr);
   }
 }
 
@@ -315,6 +347,6 @@
     flex-basis: 150px;
   }
   .phones .shot img[data-tall] {
-    width: 104px;
+    width: 116px;
   }
 }

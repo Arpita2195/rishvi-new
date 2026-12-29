@@ -12,14 +12,6 @@ export const onScreenHub = {
     "heading": "Introducing On-Screen Automation for Linnworks:",
     "paragraphs": [
       "Leverage the power of on-screen automation with the latest automationfor Linnworks. This innovative tool revolutionizes the way you interact with Linnworks, streamlining your workflows and boosting productivity like never before."
-    ],
-    "images": [
-      {
-        "src": "/linnworks/on-screen-automation/index/photo-1.webp",
-        "width": 1200,
-        "height": 721,
-        "alt": "Robotic arm working in a factory"
-      }
     ]
   },
   "apps": {
@@ -30,13 +22,7 @@ export const onScreenHub = {
   "about": {
     "paragraphs": [
       "workflows that seamlessly align with our clients’ business objectives and operational preferences.With our proven track record and Linnworks certification, businesses can trust us to build robust solutions for channel integration. Our solution not only connect businesses to Linnworks but also facilitates collaboration and growth opportunities. By enabling businesses to open their channels for multiple users to join their selling platform, we foster a collaborative ecosystem that enhances reach and boost sales potential."
-    ],
-    "image": {
-      "src": "/linnworks/on-screen-automation/index/robot.webp",
-      "width": 1200,
-      "height": 694,
-      "alt": "Robotic arm on display"
-    }
+    ]
   },
   "faq": {
     "kicker": "FAQ’s",

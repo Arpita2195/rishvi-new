@@ -12,20 +12,66 @@
   column-gap: clamp(36px, 5vw, 84px);
 }
 
+.short {
+  grid-template-columns: minmax(0, 400px) minmax(0, 1fr);
+  grid-template-areas:
+    'intro intro'
+    'scene questions';
+}
+
 .intro {
   grid-area: intro;
 }
 
 /* Too narrow to justify */
-.intro p {
+.grid:not(.short) .intro p {
   text-align: start;
   hyphens: manual;
 }
 
 .scene {
+  display: flex;
+  flex-direction: column;
   grid-area: scene;
-  width: min(100%, 380px);
+  width: min(100%, 350px);
   margin-top: 20px;
+}
+
+.short .scene {
+  width: 100%;
+  margin-top: 0;
+}
+
+/* The front of the desk reaches down to the end of the list, whichever answer is open */
+.desk {
+  position: relative;
+  flex: 1;
+  margin: -4% 8% 0;
+  border: 1px solid var(--lilac-line);
+  border-top: 0;
+  border-radius: 0 0 var(--radius-small) var(--radius-small);
+  background: var(--lilac-grad);
+}
+
+/* Its two doors; a low desk has no room for them */
+.desk::before,
+.desk::after {
+  content: '';
+  position: absolute;
+  inset: 20px 51.5% 16px 5%;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.desk::after {
+  inset-inline: 51.5% 5%;
+}
+
+/* Without JavaScript all answers are open */
+@media (scripting: none) {
+  .desk {
+    max-height: 90px;
+  }
 }
 
 .questions {
@@ -37,8 +83,10 @@
   margin-bottom: 0;
 }
 
-@media (max-width: 900px) {
-  .grid {
+/* Two narrow columns would make the list much longer than the drawing */
+@media (max-width: 1100px) {
+  .grid,
+  .short {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas:
       'intro'
@@ -47,8 +95,13 @@
     grid-template-rows: none;
   }
 
-  .scene {
-    width: 240px;
+  .scene,
+  .short .scene {
+    width: 260px;
     margin: 0 auto 14px;
+  }
+
+  .desk {
+    display: none;
   }
 }

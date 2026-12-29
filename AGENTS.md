@@ -137,6 +137,7 @@ When you change one of these, check every page that uses it.
 
 - `npx tsc --noEmit` and `npm run build` pass.
 - The page works at 1510, 820 and 390 pixels wide: no sideways scrolling, no console errors.
+- Columns next to each other end at about the same height: no more than about 120px apart at 1907, 1510, 1280 and 1024 pixels wide. In a list that opens and closes, check it with every item open. Make the drawing larger or change the layout; never fill the gap with words or empty space.
 - It has one `h1`, headings in order, alt text on pictures, a visible keyboard focus and readable contrast (4.5:1).
 - It is still complete with reduced motion and without JavaScript.
 - No feature imports another feature, and `shared/` imports nothing from `features/` or `app/`. There is no linter yet, so check this yourself.

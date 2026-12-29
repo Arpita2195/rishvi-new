@@ -16,7 +16,7 @@ export function Intro() {
       <div className={cx('wrap', styles.grid)}>
         <div>
           <SectionIntro id="intro-heading" kicker={intro.kicker} heading={intro.heading} />
-          <div className={styles.text} data-motion="reveal" data-delay="0.1">
+          <div className={cx('prose', styles.text)} data-motion="reveal" data-delay="0.1">
             {intro.paragraphs.map(text => (
               <p key={text}>{keepWhole(text)}</p>
             ))}

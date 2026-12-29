@@ -15,7 +15,7 @@ export function WhyHire() {
       <div className={cx('wrap', styles.grid)}>
         <div>
           <SectionIntro id="why-hire-heading" kicker={whyHire.kicker} heading={whyHire.heading} />
-          <div className={styles.text} data-motion="reveal" data-delay="0.1">
+          <div className={cx('prose', styles.text)} data-motion="reveal" data-delay="0.1">
             <p>{keepWhole(whyHire.text)}</p>
             <Button href={pageHref(routes.contactUs)}>
               {whyHire.button}

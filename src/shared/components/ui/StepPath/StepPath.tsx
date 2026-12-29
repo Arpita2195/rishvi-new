@@ -33,7 +33,7 @@ export function StepPath({ steps, layout }: StepPathProps) {
             <span className={styles.number} aria-hidden="true">
               {i + 1}
             </span>
-            <div className={styles.words}>
+            <div className={cx('prose', styles.words)}>
               {title && <h3 className={styles.title}>{keepWhole(title)}</h3>}
               {content}
             </div>

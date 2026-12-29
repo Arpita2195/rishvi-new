@@ -19,7 +19,7 @@ export function WhyChoose() {
           <SectionIntro id="why-choose-heading" kicker={whyChoose.kicker} heading={whyChoose.heading} />
           <div data-motion="reveal" data-delay="0.1">
             {whyChoose.paragraphs.map(text => (
-              <p key={text} className={styles.text}>
+              <p key={text} className={cx('prose', styles.text)}>
                 {keepWhole(text)}
               </p>
             ))}

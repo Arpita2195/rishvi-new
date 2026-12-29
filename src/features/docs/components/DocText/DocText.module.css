@@ -31,7 +31,7 @@
 }
 
 .text h2 {
-  font-size: clamp(1.5rem, 2.2vw, 1.9rem);
+  font-size: var(--heading-text);
   line-height: 1.25;
   margin-bottom: 20px;
 }

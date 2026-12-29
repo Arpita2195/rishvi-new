@@ -1,6 +1,6 @@
 .section {
-  background: linear-gradient(100deg, #9855e8 0%, #a65bd9 26%, #9870e9 52%, #7185ef 76%, #568fef 100%);
-  color: #fff;
+  border-block: 1px solid var(--lilac-line);
+  background: var(--lilac-grad);
   text-align: center;
 }
 
@@ -11,13 +11,8 @@
   align-items: start;
 }
 
-/* On the coloured band the heading is white and its label a white pill */
-.intro [data-motion='heading'] {
-  color: #fff;
-}
-
+/* On the tinted band the label is a white pill */
 .intro [data-motion='reveal'] {
-  border-color: #fff;
   background: #fff;
 }
 
@@ -33,7 +28,7 @@
   height: 52px;
   display: grid;
   place-items: center;
-  color: #fff;
+  color: var(--violet);
   margin-bottom: 14px;
 }
 
@@ -44,15 +39,15 @@
   font-weight: 700;
   line-height: 1.1;
   letter-spacing: -0.02em;
-  color: #fff;
+  color: var(--violet);
   margin-bottom: 8px;
   font-variant-numeric: tabular-nums;
 }
 
 .label {
-  font-size: 1rem;
+  font-size: var(--text-card);
   font-weight: 600;
-  color: rgba(255, 255, 255, 0.88);
+  color: var(--navy);
   line-height: 1.4;
 }
 
@@ -79,8 +74,5 @@
   .icon svg {
     width: 46px;
     height: 46px;
-  }
-  .label {
-    font-size: 0.94rem;
   }
 }

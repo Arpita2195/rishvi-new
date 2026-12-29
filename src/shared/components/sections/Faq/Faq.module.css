@@ -16,6 +16,12 @@
   grid-area: intro;
 }
 
+/* Too narrow to justify */
+.intro p {
+  text-align: start;
+  hyphens: manual;
+}
+
 .scene {
   grid-area: scene;
   width: min(100%, 380px);

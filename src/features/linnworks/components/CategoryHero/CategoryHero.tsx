@@ -29,7 +29,7 @@ export function CategoryHero({ content, drawing }: Props) {
       <div className={cx('wrap', styles.grid)}>
         <div>
           <SectionIntro id="category-heading" kicker={content.kicker} heading={content.heading} />
-          <div className={styles.text} data-motion="reveal-left" data-delay="0.08">
+          <div className={cx('prose', styles.text)} data-motion="reveal-left" data-delay="0.08">
             {content.paragraphs.map(text => (
               <p key={text}>{text}</p>
             ))}

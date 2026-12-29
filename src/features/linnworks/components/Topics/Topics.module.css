@@ -61,7 +61,7 @@
   margin-bottom: 12px;
   padding-left: 20px;
   color: var(--text);
-  font-size: 0.98rem;
+  font-size: var(--text-small);
 }
 
 .list li::marker {

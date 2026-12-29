@@ -37,17 +37,7 @@
 
 .narrow .scene { width: min(100%, 440px); margin-inline: auto; }
 
-.dark {
-  border-color: transparent;
-  background: radial-gradient(90% 120% at 85% 20%, #3f3796, transparent 70%), var(--navy);
-}
-
-.bright {
-  border-color: transparent;
-  background: linear-gradient(120deg, var(--blue-dark), var(--violet) 75%);
-}
-
-.soft { background: linear-gradient(120deg, var(--light), var(--violet-soft)); }
+.soft { background: var(--lilac-grad); }
 
 .title {
   margin: 0 0 12px;
@@ -63,11 +53,6 @@
   font-size: var(--text-card);
   line-height: var(--text-card-line);
 }
-
-.dark .title,
-.bright .title { color: #fff; }
-.dark .text,
-.bright .text { color: rgb(255 255 255 / 0.94); }
 
 @media (hover: hover) {
   .tile:hover {

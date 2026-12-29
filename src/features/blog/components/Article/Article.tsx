@@ -39,7 +39,7 @@ export function Article({ post: { Content } }: { post: Post }) {
           <Contents headings={headings} />
         </FoldBox>
 
-        <article className={styles.text}>
+        <article className={cx('prose', styles.text)}>
           {intro}
           <Sections sections={sections} faq={faq} />
         </article>

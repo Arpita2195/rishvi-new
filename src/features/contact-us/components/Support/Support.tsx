@@ -1,6 +1,7 @@
 import { Mail } from 'lucide-react'
 import { RevealSection } from '@/shared/components/ui/RevealSection'
 import { SectionIntro } from '@/shared/components/ui/SectionIntro'
+import { cx } from '@/shared/lib/cx'
 import { agreementNote, hoursNote, support, supportHours, supportNotes, ticket } from '../../data/content'
 import { Priorities } from './Priorities'
 import styles from './Support.module.css'
@@ -12,7 +13,7 @@ export function Support() {
       <div className="wrap">
         <div className={styles.top}>
           <SectionIntro id="support-heading" kicker={support.kicker} heading={support.heading} />
-          <div className={styles.hours} data-motion="reveal" data-delay="0.1">
+          <div className={cx('prose', styles.hours)} data-motion="reveal" data-delay="0.1">
             {supportHours.map(({ term, text }) => (
               <p key={term}>
                 <strong>{term}</strong> {text}

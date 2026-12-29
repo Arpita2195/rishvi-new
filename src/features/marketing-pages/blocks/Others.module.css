@@ -64,6 +64,6 @@
   .title {
     gap: 4px;
     padding: 11px 10px;
-    font-size: 0.95rem;
+    font-size: var(--text-small);
   }
 }

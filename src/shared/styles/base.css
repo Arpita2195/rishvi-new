@@ -50,6 +50,19 @@ li {
   text-wrap: pretty;
 }
 
+/* Long text in a wide column: both edges straight. Narrow columns and small screens keep the
+   ragged edge, because justified text would have wide gaps there */
+@media (min-width: 768px) {
+  .prose p,
+  p.prose,
+  li.prose {
+    text-align: justify;
+    text-wrap: wrap;
+    hyphens: auto;
+    hyphenate-limit-chars: 8 3 4;
+  }
+}
+
 strong {
   color: var(--navy);
   font-weight: 700;

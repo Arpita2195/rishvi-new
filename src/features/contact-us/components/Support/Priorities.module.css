@@ -83,7 +83,7 @@
   background: var(--tone);
   color: var(--tone-text);
   font-family: Sora, sans-serif;
-  font-size: 0.92rem;
+  font-size: var(--text-small);
   font-weight: 700;
 }
 

@@ -31,7 +31,6 @@
   font-size: var(--text-body);
   line-height: var(--text-body-line);
   margin-bottom: 18px;
-  text-wrap: pretty;
 }
 
 .text a {

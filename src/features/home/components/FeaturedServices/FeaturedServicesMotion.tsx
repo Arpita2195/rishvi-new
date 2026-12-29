@@ -3,7 +3,7 @@
 import { useRef, type ComponentPropsWithoutRef } from 'react'
 import { gsap, useGSAP } from '@/shared/animation/gsap'
 import { media } from '@/shared/animation/media'
-import { ENTER, FADE_UP, introReveal } from '@/shared/animation/presets'
+import { introReveal } from '@/shared/animation/presets'
 import { motionTargets } from '@/shared/animation/targets'
 
 export function FeaturedServicesMotion({ children, ...props }: ComponentPropsWithoutRef<'section'>) {
@@ -67,12 +67,27 @@ export function FeaturedServicesMotion({ children, ...props }: ComponentPropsWit
         })
       })
 
-      // Tablet and mobile: simple staggered reveal per card
+      // Tablet and mobile: the same line and the same rise, card by card because they are below each other
       mm.add('(max-width: 1100px)', () => {
+        const drawn = { strokeDasharray: 1, strokeDashoffset: 1 }
+        gsap.from(one('arcLine'), {
+          ...drawn,
+          ease: 'none',
+          scrollTrigger: { trigger: stage, start: 'top 96%', end: 'top 60%', scrub: 0.3 },
+        })
+        gsap.from(one('arcDown'), {
+          ...drawn,
+          ease: 'none',
+          scrollTrigger: { trigger: stage, start: 'top 80%', end: 'bottom 80%', scrub: 0.3 },
+        })
         cards.forEach(card => {
           gsap.from(card, {
-            ...FADE_UP,
-            scrollTrigger: { trigger: card, start: ENTER, once: true },
+            y: 60,
+            opacity: 0,
+            scale: 0.96,
+            duration: 0.6,
+            ease: 'power3.out',
+            scrollTrigger: { trigger: card, start: 'top 98%', once: true },
           })
         })
       })

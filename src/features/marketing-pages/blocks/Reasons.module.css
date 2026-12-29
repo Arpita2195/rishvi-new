@@ -38,7 +38,7 @@ ul.points li:last-child {
   border-bottom: 0;
 }
 
-@media (max-width: 1200px) {
+@media (min-width: 961px) and (max-width: 1200px) {
   .panel {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -53,6 +53,11 @@ ul.points li:last-child {
     grid-template-columns: minmax(0, 1fr);
     gap: 20px;
     padding: 32px 28px;
+  }
+
+  .drawing {
+    width: min(100%, 250px);
+    margin-inline: auto;
   }
 }
 

@@ -22,8 +22,8 @@ function Flag() {
 }
 
 /**
- * Reasons to join, as a staircase. On wide screens each reason is the front of a step;
- * on narrow screens they follow each other along a path.
+ * Reasons to join, as a staircase. On wide screens each reason is the front of a step; on narrow screens
+ * the reason of the step the person is on stands above the stairs. Without movement, narrow screens get a list.
  */
 export function CareerSteps({ steps }: { steps: readonly CareerStep[] }) {
   return (
@@ -48,14 +48,16 @@ export function CareerSteps({ steps }: { steps: readonly CareerStep[] }) {
             <div className={styles.front}>
               <Icon className={styles.mark} strokeWidth={1} aria-hidden="true" />
               <Icon className={styles.icon} size={30} strokeWidth={1.5} aria-hidden="true" />
-              <h3 className={styles.title}>{keepWhole(title)}</h3>
-              <p className={styles.text}>{keepWhole(text)}</p>
+              <div className={styles.words}>
+                <h3 className={styles.title}>{keepWhole(title)}</h3>
+                <p className={styles.text}>{keepWhole(text)}</p>
+              </div>
             </div>
           </li>
         ))}
       </ol>
       <span className={styles.path} aria-hidden="true">
-        <span className={styles.pathDone} data-motion="path" />
+        <span className={styles.pathDone} />
       </span>
       <Climber className={styles.climber} />
     </CareerStepsMotion>

@@ -98,6 +98,11 @@
   margin-top: 10px;
 }
 
+.card p,
+.points li {
+  text-wrap: wrap;
+}
+
 .points li::marker {
   color: var(--violet);
 }
@@ -113,5 +118,27 @@
 @media (max-width: 960px) {
   .beside {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Two in a row, then one, always as wide as the page */
+@media (min-width: 701px) and (max-width: 1000px) {
+  .grid .item {
+    flex-basis: calc((100% - 22px) / 2);
+  }
+}
+
+/* One card in a row uses all of the row */
+@media (max-width: 700px) {
+  .grid {
+    gap: 16px;
+  }
+
+  .grid .item {
+    flex: 1 1 100%;
+  }
+
+  .card {
+    padding: 22px;
   }
 }

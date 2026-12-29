@@ -121,3 +121,32 @@
     margin-top: 0;
   }
 }
+
+/* Two in a row, then one, always as wide as the page */
+@media (min-width: 761px) and (max-width: 1100px) {
+  .grid > li {
+    flex-basis: calc((100% - 22px) / 2);
+  }
+
+  .alone > li {
+    flex-basis: 100%;
+  }
+}
+
+@media (max-width: 760px) {
+  .grid {
+    gap: 16px;
+  }
+
+  .grid > li {
+    flex: 1 1 100%;
+  }
+
+  .card {
+    padding: 22px;
+  }
+
+  .scene {
+    margin: -22px -22px 18px;
+  }
+}

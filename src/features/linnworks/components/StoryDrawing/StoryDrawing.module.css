@@ -6,6 +6,7 @@
 }
 
 .phone {
+  --letters: 1.2;
   display: none;
 }
 
@@ -16,6 +17,8 @@
 
   .phone {
     display: block;
+    /* Almost to the edges of the screen */
+    margin-inline: -10px;
   }
 }
 

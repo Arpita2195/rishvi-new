@@ -10,14 +10,14 @@ const done = [
   ['Order synced', 7],
 ] as const
 
-const Order = () => (
-  <Page x={0} y={0} w={250} h={196}>
+const Order = ({ w }: { w: number }) => (
+  <Page x={0} y={0} w={w} h={196}>
     <Words x={16} y={47} size={15.5} head>
       Linnworks order
     </Words>
-    <OrderRow y={60} w={226} order="#1048" on>
+    <OrderRow y={60} w={w - 24} order="#1048" on>
       <Status
-        x={220}
+        x={w - 30}
         steps={[
           { name: 'New', tone: 'blue', at: 0.7 },
           { name: 'Shipped', tone: 'strong', at: 7 },
@@ -82,50 +82,29 @@ const Route = () => (
 /** An order gets its label, rides along the belt to the van and can be followed from then on. */
 export function ShippingScene() {
   return (
-    <Stage wide={[600, 420]} phone={[360, 560]}>
-      {narrow =>
-        narrow ? (
-          <>
-            <At x={55} y={8}>
-              <Order />
-            </At>
-            <Way d="M116 204V222" at={1.2} />
-            <At x={14} y={222}>
-              <Label />
-            </At>
-            <At x={226} y={262}>
-              <Route />
-            </At>
-            <At x={6} y={486}>
-              <Belt w={190} from={6} to={88} />
-            </At>
-            <At x={186} y={424}>
-              <Van />
-            </At>
-          </>
-        ) : (
-          <>
-            <Way d="M376 82H402" at={1.2} />
-            <Way d="M430 150V186C430 222 300 204 258 236" at={1.8} />
-            <At x={130} y={10}>
-              <Order />
-            </At>
-            <At x={402} y={22}>
-              <Label />
-            </At>
-            <At x={470} y={214}>
-              <Route />
-            </At>
-            <AtDesk who="lena" x={76} y={334} scale={1.12} />
-            <At x={14} y={332}>
-              <Belt w={402} from={182} to={290} />
-            </At>
-            <At x={420} y={280}>
-              <Van />
-            </At>
-          </>
-        )
-      }
+    <Stage wide={[600, 420]} phone={[520, 420]}>
+      {narrow => (
+        <>
+          <Way d={narrow ? 'M326 82H346' : 'M376 82H402'} at={1.2} />
+          <Way d={narrow ? 'M370 140V186C370 222 260 204 214 236' : 'M430 150V186C430 222 300 204 258 236'} at={1.8} />
+          <At x={narrow ? 92 : 130} y={10}>
+            <Order w={narrow ? 238 : 250} />
+          </At>
+          <At x={narrow ? 340 : 402} y={22} scale={narrow ? 0.94 : undefined}>
+            <Label />
+          </At>
+          <At x={narrow ? 398 : 470} y={214}>
+            <Route />
+          </At>
+          <AtDesk who="lena" x={narrow ? 62 : 76} y={334} scale={narrow ? 1.04 : 1.12} />
+          <At x={narrow ? 0 : 14} y={332}>
+            <Belt w={narrow ? 352 : 402} from={narrow ? 156 : 182} to={narrow ? 246 : 290} />
+          </At>
+          <At x={narrow ? 346 : 420} y={280}>
+            <Van />
+          </At>
+        </>
+      )}
     </Stage>
   )
 }

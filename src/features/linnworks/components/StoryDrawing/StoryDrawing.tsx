@@ -8,7 +8,7 @@ import styles from './StoryDrawing.module.css'
 
 interface Props {
   wide: ReactNode
-  /** The same story for a narrow screen, with fewer things beside each other so its words stay readable. */
+  /** The same picture and story for a narrow screen, set closer so its words stay readable. */
   phone: ReactNode
 }
 

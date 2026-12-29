@@ -89,6 +89,10 @@
   pointer-events: none;
 }
 
+.arcDown {
+  display: none;
+}
+
 .arcLine {
   fill: none;
   stroke: var(--violet-tint);
@@ -260,9 +264,6 @@
   .head {
     margin-bottom: 40px;
   }
-  .arc {
-    display: none;
-  }
   .cards {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 16px;
@@ -291,8 +292,20 @@
 }
 
 @media (max-width: 560px) {
+  .arc {
+    display: none;
+  }
+  .arcDown {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
   .cards {
     grid-template-columns: 1fr;
+    gap: 28px;
   }
   .card:nth-child(n) {
     margin-top: 0;

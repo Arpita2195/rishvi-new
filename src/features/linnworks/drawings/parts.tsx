@@ -1,5 +1,5 @@
 import type { LucideIcon } from 'lucide-react'
-import type { ReactNode } from 'react'
+import type { CSSProperties, ReactNode } from 'react'
 import { Canvas, drawingStyles as flat, Somebody } from '@/shared/components/ui/FlatDrawing'
 import type { people } from '@/shared/components/ui/People'
 import { cx } from '@/shared/lib/cx'
@@ -41,7 +41,7 @@ interface WordsProps {
 
 export function Words({ x, y, size = 16, tone, head, anchor, children }: WordsProps) {
   return (
-    <text className={cx(styles.text, head && styles.head, tone && styles[tone])} x={x} y={y} fontSize={size} textAnchor={anchor}>
+    <text className={cx(styles.text, head && styles.head, tone && styles[tone])} x={x} y={y} style={{ '--size': `${size}px` } as CSSProperties} textAnchor={anchor}>
       {children}
     </text>
   )

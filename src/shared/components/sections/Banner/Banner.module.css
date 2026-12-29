@@ -166,7 +166,4 @@
     -webkit-mask-image: linear-gradient(90deg, #000 6%, transparent 30%, transparent 70%, #000 94%);
     mask-image: linear-gradient(90deg, #000 6%, transparent 30%, transparent 70%, #000 94%);
   }
-  .waves path:nth-child(even) {
-    display: none;
-  }
 }

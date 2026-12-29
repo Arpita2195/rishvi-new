@@ -81,7 +81,7 @@ const results = [
 const Result = ({ x, y, w, i }: { x: number; y: number; w: number; i: 0 | 1 | 2 }) => {
   const { label, at } = results[i]
   return (
-    <Station x={x} y={y} w={w} h={74} label={label} turn={[at, at + 0.8]}>
+    <Station x={x} y={y} w={w} h={74} label={label} size={w < 130 ? 13 : 15} turn={[at, at + 0.8]}>
       <circle className={flat.violetSoft} cx={w / 2} cy="27" r="14" />
       <Act does="show" at={at}>
         <Tick x={w / 2} y={27} at={0} />
@@ -93,31 +93,24 @@ const Result = ({ x, y, w, i }: { x: number; y: number; w: number; i: 0 | 1 | 2 
 /** Three buttons on the Linnworks screen, and the work that each one does at once. */
 export function OnScreenScene() {
   return (
-    <Stage wide={[600, 440]} phone={[360, 460]}>
-      {narrow =>
-        narrow ? (
+    <Stage wide={[600, 440]} phone={[520, 440]}>
+      {narrow => {
+        const first = narrow ? 138 : 184
+        const step = narrow ? 128 : 140
+        return (
           <>
-            <At x={12} y={12}>
-              <Orders w={336} />
+            <At x={narrow ? 120 : 150} y={14}>
+              <Orders w={narrow ? 398 : 434} />
             </At>
-            <Result x={12} y={268} w={162} i={0} />
-            <Result x={186} y={268} w={162} i={1} />
-            <Result x={99} y={356} w={162} i={2} />
-          </>
-        ) : (
-          <>
-            <At x={150} y={14}>
-              <Orders w={434} />
-            </At>
-            <AtDesk who="maya" x={92} y={416} scale={1.3} />
-            <Desk x={6} y={414} w={588} />
-            <Laptop x={92} y={416} w={112} />
-            <Result x={184} y={292} w={130} i={0} />
-            <Result x={324} y={292} w={130} i={1} />
-            <Result x={464} y={292} w={130} i={2} />
+            <AtDesk who="maya" x={narrow ? 72 : 92} y={416} scale={narrow ? 1.14 : 1.3} />
+            <Desk x={narrow ? 0 : 6} y={414} w={narrow ? 520 : 588} />
+            <Laptop x={narrow ? 72 : 92} y={416} w={narrow ? 100 : 112} />
+            <Result x={first} y={292} w={step - 8} i={0} />
+            <Result x={first + step} y={292} w={step - 8} i={1} />
+            <Result x={first + 2 * step} y={292} w={step - 8} i={2} />
           </>
         )
-      }
+      }}
     </Stage>
   )
 }

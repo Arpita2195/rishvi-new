@@ -1,5 +1,5 @@
 import { Package } from 'lucide-react'
-import type { ReactNode } from 'react'
+import type { CSSProperties, ReactNode } from 'react'
 import { Canvas, drawingStyles as flat } from '@/shared/components/ui/FlatDrawing'
 import { Act, StoryDrawing } from '../../components/StoryDrawing'
 import { Glyph, partStyles, Pill, Words } from '../parts'
@@ -13,11 +13,11 @@ interface StageProps {
   /** Width and height of the drawing. */
   wide: [w: number, h: number]
   phone: [w: number, h: number]
-  /** Draws the scene; `narrow` puts its parts below each other. */
+  /** Draws the scene. When `narrow`, the same parts stand closer together, so everything is larger on a phone. */
   children: (narrow: boolean) => ReactNode
 }
 
-/** A story on a soft lavender and blue ground, arranged once for wide and once for narrow screens. */
+/** A story on a soft lavender and blue ground. Phones get the same picture, with less space between its parts and larger letters. */
 export function Stage({ wide, phone, children }: StageProps) {
   const drawn = ([w, h]: [number, number], narrow: boolean) => (
     <Canvas w={w} h={h}>
@@ -56,18 +56,20 @@ interface StationProps {
   w: number
   h: number
   label: string
+  /** Size of the name, when it is long for its card. */
+  size?: number
   /** When it is its turn in the story. */
   turn?: [at: number, until: number]
   children: ReactNode
 }
 
 /** A white card with a small picture and its name below it. It is lifted a little when it is its turn. */
-export function Station({ x, y, w, h, label, turn, children }: StationProps) {
+export function Station({ x, y, w, h, label, size = 15, turn, children }: StationProps) {
   const card = (
     <>
       <rect className={styles.sheet} width={w} height={h} rx="16" />
       {children}
-      <Words x={w / 2} y={h - 14} size={15} anchor="middle" head>
+      <Words x={w / 2} y={h - 14} size={size} anchor="middle" head>
         {label}
       </Words>
     </>
@@ -129,7 +131,7 @@ export function Status({ x, y = 4, steps }: { x: number; y?: number; steps: Step
 /** Lines of code. A word in [brackets] is a keyword, one in {braces} a value. */
 export function CodeLines({ x, y, lines, size = 14, gap = 23 }: { x: number; y: number; lines: string[]; size?: number; gap?: number }) {
   return lines.map((line, i) => (
-    <text key={line} className={styles.codeText} x={x} y={y + i * gap} fontSize={size} xmlSpace="preserve">
+    <text key={line} className={styles.codeText} x={x} y={y + i * gap} style={{ '--size': `${size}px` } as CSSProperties} xmlSpace="preserve">
       {line.split(/(\[[^\]]+\]|\{[^}]+\})/).map((part, k) => (
         <tspan key={k} className={part.startsWith('[') ? styles.codeWord : part.startsWith('{') ? styles.codeValue : styles.codePlain}>
           {part.replace(/^[[{]|[\]}]$/g, '')}

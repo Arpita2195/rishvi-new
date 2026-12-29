@@ -329,9 +329,6 @@
     width: 100%;
     perspective: 1050px;
   }
-  .productsCorner {
-    display: none;
-  }
   .productCard {
     width: 228px;
     height: 386px;

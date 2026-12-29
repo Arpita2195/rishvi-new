@@ -281,21 +281,13 @@
     padding: 36px 0 40px;
   }
 
-  .waves path:nth-child(even) {
-    display: none;
-  }
-
   .split {
     grid-template-columns: minmax(0, 1fr);
     gap: 32px;
   }
 
   .stack {
-    margin: 0;
-  }
-
-  .back {
-    display: none;
+    margin: 14px 12px 0;
   }
 
   .badge {

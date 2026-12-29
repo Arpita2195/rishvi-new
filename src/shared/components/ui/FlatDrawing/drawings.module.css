@@ -371,7 +371,7 @@
 @media (max-width: 600px) {
   .wideOnly { display: none; }
   .tallOnly { display: block; }
-  .tallOnly .words { font-size: 14.4px; }
+  .tallOnly .words { font-size: 19px; }
 }
 
 /* For a drawing between two lists, which stands above them on narrow screens (Spotlight.module.css) */

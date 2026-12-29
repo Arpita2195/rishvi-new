@@ -25,6 +25,7 @@
 .codeText {
   font-family: ui-monospace, Consolas, monospace;
   font-weight: 600;
+  font-size: calc(var(--size) * var(--letters, 1));
   white-space: pre;
 }
 

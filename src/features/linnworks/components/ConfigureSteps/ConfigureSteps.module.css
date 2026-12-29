@@ -329,11 +329,15 @@
 
 @media (max-width: 600px) {
   .rail {
-    display: none;
+    left: 14px;
   }
   .step {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 10px;
+    grid-template-columns: 32px minmax(0, 1fr);
+    gap: 12px;
+  }
+  .number {
+    width: 32px;
+    height: 32px;
   }
   .phones .step {
     padding: 18px;

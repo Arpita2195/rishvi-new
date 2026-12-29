@@ -2,6 +2,8 @@
   fill: var(--navy);
   font-family: Manrope, sans-serif;
   font-weight: 700;
+  /* A drawing can ask for larger letters on phones */
+  font-size: calc(var(--size) * var(--letters, 1));
 }
 
 .head {

@@ -1,6 +1,15 @@
 .stairs {
   --rise: 38px;
+  /* Depth of a level, and where on it the person walks */
   --depth: 36px;
+  --ground: 16px;
+  /* Room above the highest level for the person */
+  --head: 96px;
+  /* The right side of the last step */
+  --side: 26px;
+  --climber: 80px;
+  /* Footsteps on each level; read in CareerStepsMotion */
+  --strides: 6;
   position: relative;
 }
 
@@ -46,16 +55,18 @@
   pointer-events: none;
 }
 
-/* Wide screens: a staircase. Every step reaches down to the floor. */
 @media (min-width: 1200px) {
   .track {
     /* The first levels are low, so the heading can sit in the empty space above them */
     margin-top: -56px;
   }
+}
 
+/* A staircase. Every step reaches down to the floor. */
+@media (min-width: 1200px), (prefers-reduced-motion: no-preference) {
   .stairs {
-    padding-top: 96px;
-    padding-right: 26px;
+    padding-top: var(--head);
+    padding-right: var(--side);
     /* Steps wait below the floor before they rise */
     overflow: clip;
     overflow-clip-margin: 0;
@@ -95,7 +106,7 @@
     top: var(--depth);
     bottom: 0;
     left: 100%;
-    width: 26px;
+    width: var(--side);
     background: linear-gradient(var(--violet-tint), var(--violet-soft));
     transform: skewY(-54deg);
     transform-origin: 0 0;
@@ -143,9 +154,9 @@
   /* Two small stairs up to the next level. They rise together with it. */
   .stairway {
     position: absolute;
-    top: calc(26px - var(--rise));
-    left: calc(100% + 7px - 200% / 6);
-    width: calc(200% / 6);
+    top: calc(var(--depth) * 0.72 - var(--rise));
+    left: calc(100% + var(--depth) * 0.2 - 200% / var(--strides));
+    width: calc(200% / var(--strides));
     height: var(--rise);
     clip-path: inset(-20px -20px 0 0);
   }
@@ -173,7 +184,7 @@
     content: '';
     position: absolute;
     inset: auto 0 100%;
-    height: 20px;
+    height: calc(var(--depth) * 0.55);
     background: color-mix(in srgb, var(--step-colour) 82%, var(--violet-dark));
     transform: skewX(-36deg);
     transform-origin: 0 100%;
@@ -181,9 +192,9 @@
 
   /* 80 x 120 units; the ground under the person is 112 units from the top */
   .climber {
-    width: 80px;
-    top: calc(96px + 16px - 112px);
-    left: calc((100% - 26px) * (1 - 0.5 / var(--steps)) - 40px);
+    width: var(--climber);
+    top: calc(var(--head) + var(--ground) - var(--climber) * 1.4);
+    left: calc((100% - var(--side)) * (1 - 0.5 / var(--steps)) - var(--climber) / 2);
   }
 
   .flag {
@@ -200,8 +211,127 @@
   }
 }
 
-/* Narrow screens: a path down the left, with one reason after the other */
-@media (max-width: 1199.98px) {
+/*
+ * Narrow screens: the same staircase, with an icon on each step. The steps are too narrow for their words,
+ * so these stand above the stairs, for the step the person is on (data-current).
+ */
+@media (max-width: 1199.98px) and (prefers-reduced-motion: no-preference) {
+  .stairs {
+    --words: 212px;
+    --rise: 28px;
+    --depth: 30px;
+    --ground: 13px;
+    --head: calc(var(--words) + 118px);
+    --side: 22px;
+  }
+
+  .front {
+    position: static;
+    overflow: visible;
+    padding: 18px 0 calc(40px + var(--i) * var(--rise));
+  }
+
+  .icon {
+    width: 28px;
+    margin-inline: auto;
+  }
+
+  .mark {
+    display: none;
+  }
+
+  .words {
+    position: absolute;
+    top: calc((var(--steps) - 1 - var(--i)) * var(--rise) * -1 - var(--head));
+    left: calc(var(--i) * -100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: calc(var(--steps) * 100% + var(--side));
+    height: var(--words);
+    padding: 16px 20px;
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--violet);
+    border-radius: var(--radius-small);
+    background: #fff;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .step[data-current] .words {
+    opacity: 1;
+  }
+
+  .title {
+    margin: 0 0 8px;
+  }
+}
+
+@media (min-width: 701px) and (max-width: 1199.98px) and (prefers-reduced-motion: no-preference) {
+  .stairs {
+    --words: 150px;
+  }
+}
+
+@media (max-width: 700px) and (prefers-reduced-motion: no-preference) {
+  .stairs {
+    --strides: 3;
+    --climber: 60px;
+    --rise: 26px;
+    --depth: 24px;
+    --ground: 11px;
+    --head: calc(var(--words) + 88px);
+    --side: 16px;
+  }
+
+  .flag {
+    width: 42px;
+  }
+}
+
+@media (max-width: 380px) and (prefers-reduced-motion: no-preference) {
+  .stairs {
+    --words: 236px;
+  }
+}
+
+/* Without JavaScript nobody walks: the reasons below each other */
+@media (max-width: 1199.98px) and (scripting: none) {
+  .stairs {
+    padding: 0;
+  }
+
+  .list {
+    display: block;
+  }
+
+  .step {
+    margin: 0 0 16px;
+  }
+
+  .words {
+    position: static;
+    width: auto;
+    height: auto;
+    opacity: 1;
+  }
+
+  .step::after,
+  .front .icon,
+  .tread,
+  .stairway,
+  .flag,
+  .climber {
+    display: none;
+  }
+
+  .front {
+    padding: 0;
+  }
+}
+
+/* Narrow screens without movement: a path down the left, with one reason after the other */
+@media (max-width: 1199.98px) and (prefers-reduced-motion: reduce) {
   .list {
     display: grid;
     gap: 18px;
@@ -271,8 +401,8 @@
 }
 
 /*
- * Wide screens with movement: the stairs are held in place while the visitor scrolls the person up.
- * The empty block is the length of that scroll, HOLD in CareerStepsMotion, which also sets --hold-at.
+ * With movement: the stairs are held in place while the visitor scrolls the person up.
+ * The empty block is the length of that scroll; CareerStepsMotion reads it, and sets --hold-at.
  */
 @media (min-width: 1200px) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
   .track::after {
@@ -284,5 +414,28 @@
   .stairs {
     position: sticky;
     top: var(--hold-at, 88px);
+  }
+}
+
+@media (max-width: 1199.98px) and (prefers-reduced-motion: no-preference) {
+  .track::after {
+    content: '';
+    display: block;
+    height: 1700px;
+  }
+
+  .stairs {
+    position: sticky;
+    top: var(--hold-at, 88px);
+  }
+}
+
+@media (scripting: none) {
+  .track::after {
+    content: none;
+  }
+
+  .stairs {
+    position: relative;
   }
 }

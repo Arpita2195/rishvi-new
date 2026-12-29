@@ -132,86 +132,53 @@ const turns = { channels: [0.9, 2], macros: [2.7, 4], automation: [4.8, 6.4], sc
  */
 export function HubScene() {
   return (
-    <Stage wide={[600, 470]} phone={[360, 664]}>
-      {narrow =>
-        narrow ? (
+    <Stage wide={[600, 470]} phone={[520, 470]}>
+      {narrow => {
+        const right = narrow ? 370 : 440
+        const middle = narrow ? 260 : 300
+        return (
           <>
-            <Workspace x={34} y={8} w={292} />
-            <Way d="M88 306V270" at={1.2} />
-            <Way d="M270 306V270" at={3.4} />
-            <Station x={6} y={288} w={168} h={104} label="Channels" turn={[...turns.channels]}>
-              <At x={14} y={14}>
+            <Way d={narrow ? 'M148 76H166' : 'M156 76H190'} at={1.2} />
+            <Way d={narrow ? 'M144 218H166' : 'M152 218H190'} at={3.4} />
+            <Way d={narrow ? 'M356 70H374' : 'M410 70H446'} at={5.8} />
+            <Way d={narrow ? 'M356 214H374' : 'M410 214H442'} at={8.7} />
+            <Way d={narrow ? 'M182 268C182 300 112 288 92 318' : 'M206 268C206 300 150 288 128 318'} at={6} />
+            <Way d={narrow ? 'M338 268C338 300 412 286 436 306' : 'M394 268C394 300 470 286 492 306'} at={10.1} />
+            <Workspace x={narrow ? 162 : 186} y={12} w={narrow ? 196 : 228} />
+            <Station x={0} y={22} w={narrow ? 150 : 160} h={112} label="Channels" turn={[...turns.channels]}>
+              <At x={narrow ? 6 : 11} y={15}>
                 <Shops />
               </At>
             </Station>
-            <Station x={186} y={288} w={168} h={104} label="Macros" turn={[...turns.macros]}>
-              <At x={22} y={18}>
-                <Rule />
-              </At>
-            </Station>
-            <Station x={6} y={402} w={168} h={122} label="Automation" turn={[...turns.automation]}>
-              <At x={17} y={24}>
-                <RowButton />
-              </At>
-            </Station>
-            <Station x={186} y={402} w={168} h={122} label="Custom Scripts" turn={[...turns.scripts]}>
-              <At x={14} y={9} scale={0.92}>
-                <Script />
-              </At>
-            </Station>
-            <At x={30} y={528}>
-              <LabelPrinter at={6.5} name="Shipping" />
-            </At>
-            <At x={152} y={604}>
-              <Parcel x={0} y={0} scale={0.96} />
-            </At>
-            <At x={246} y={532} scale={0.86}>
-              <Phone />
-            </At>
-          </>
-        ) : (
-          <>
-            <Way d="M156 76H190" at={1.2} />
-            <Way d="M152 218H190" at={3.4} />
-            <Way d="M410 70H446" at={5.8} />
-            <Way d="M410 214H442" at={8.7} />
-            <Way d="M206 268C206 300 150 288 128 318" at={6} />
-            <Way d="M394 268C394 300 470 286 492 306" at={10.1} />
-            <Workspace x={186} y={12} w={228} />
-            <Station x={0} y={22} w={160} h={112} label="Channels" turn={[...turns.channels]}>
-              <At x={11} y={15}>
-                <Shops />
-              </At>
-            </Station>
-            <Station x={12} y={166} w={146} h={96} label="Macros" turn={[...turns.macros]}>
+            <Station x={narrow ? 2 : 12} y={166} w={146} h={96} label="Macros" turn={[...turns.macros]}>
               <At x={11} y={14}>
                 <Rule />
               </At>
             </Station>
-            <Station x={442} y={16} w={154} h={98} label="Automation" turn={[...turns.automation]}>
-              <At x={10} y={14}>
+            <Station x={right} y={16} w={narrow ? 150 : 154} h={98} label="Automation" turn={[...turns.automation]}>
+              <At x={narrow ? 6 : 10} y={14}>
                 <RowButton />
               </At>
             </Station>
-            <Station x={434} y={140} w={166} h={128} label="Custom Scripts" turn={[...turns.scripts]}>
-              <At x={12} y={12}>
+            <Station x={narrow ? right : 434} y={140} w={narrow ? 150 : 166} h={128} label="Custom Scripts" size={narrow ? 14.5 : 15} turn={[...turns.scripts]}>
+              <At x={narrow ? 4 : 12} y={12}>
                 <Script />
               </At>
             </Station>
-            <AtDesk who="lena" x={300} y={446} scale={0.98} />
-            <Desk x={20} y={444} w={560} />
-            <Laptop x={300} y={446} w={88} />
-            <At x={52} y={320}>
+            <AtDesk who="lena" x={middle} y={446} scale={0.98} />
+            <Desk x={narrow ? 4 : 20} y={444} w={narrow ? 512 : 560} />
+            <Laptop x={middle} y={446} w={88} />
+            <At x={narrow ? 16 : 52} y={320}>
               <LabelPrinter at={6.5} name="Shipping" />
             </At>
-            <Parcel x={176} y={400} scale={0.86} blue />
-            <At x={466} y={304}>
+            <Parcel x={narrow ? 138 : 176} y={400} scale={0.86} blue />
+            <At x={narrow ? 416 : 466} y={304}>
               <Phone />
             </At>
-            <Parcel x={402} y={406} scale={0.74} />
+            <Parcel x={narrow ? 358 : 402} y={406} scale={0.74} />
           </>
         )
-      }
+      }}
     </Stage>
   )
 }

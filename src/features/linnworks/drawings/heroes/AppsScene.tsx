@@ -73,11 +73,13 @@ const apps: { label: string; at: number; picture: ReactNode }[] = [
   },
 ]
 
-const App = ({ x, y, i }: { x: number; y: number; i: number }) => {
+const App = ({ x, y, w, i }: { x: number; y: number; w: number; i: number }) => {
   const { label, at, picture } = apps[i]
   return (
-    <Station x={x} y={y} w={168} h={124} label={label} turn={[at, at + 1.7]}>
-      {picture}
+    <Station x={x} y={y} w={w} h={124} label={label} size={w < 168 ? 13.8 : 15} turn={[at, at + 1.7]}>
+      <At x={(w - 168) / 2} y={0}>
+        {picture}
+      </At>
     </Station>
   )
 }
@@ -104,41 +106,40 @@ const Core = () => (
 /** Four custom apps, connected to Linnworks one after the other, each with its own job. */
 export function AppsScene() {
   return (
-    <Stage wide={[600, 470]} phone={[360, 520]}>
-      {narrow =>
-        narrow ? (
+    <Stage wide={[600, 470]} phone={[520, 470]}>
+      {narrow => {
+        const card = narrow ? 160 : 168
+        const right = narrow ? 360 : 428
+        const middle = narrow ? 260 : 300
+        return (
           <>
-            <At x={102} y={10}>
+            <path
+              className={stageStyles.line}
+              d={
+                narrow
+                  ? 'M158 88H184M336 88H362M158 224C174 224 168 172 184 172M362 224C346 224 352 172 336 172'
+                  : 'M170 88H222M378 88H430M170 224C200 224 196 172 222 172M430 224C400 224 404 172 378 172'
+              }
+            />
+            <App x={narrow ? 0 : 4} y={22} w={card} i={0} />
+            <App x={right} y={22} w={card} i={1} />
+            <App x={narrow ? 0 : 4} y={162} w={card} i={2} />
+            <App x={right} y={162} w={card} i={3} />
+            <At x={middle - 78} y={16}>
               <Core />
             </At>
-            <path className={stageStyles.line} d="M118 218V244M242 218V244" />
-            <App x={6} y={244} i={0} />
-            <App x={186} y={244} i={1} />
-            <App x={6} y={382} i={2} />
-            <App x={186} y={382} i={3} />
-          </>
-        ) : (
-          <>
-            <path className={stageStyles.line} d="M170 88H222M378 88H430M170 224C200 224 196 172 222 172M430 224C400 224 404 172 378 172" />
-            <App x={4} y={22} i={0} />
-            <App x={428} y={22} i={1} />
-            <App x={4} y={162} i={2} />
-            <App x={428} y={162} i={3} />
-            <At x={222} y={16}>
-              <Core />
-            </At>
-            <AtDesk who="noah" x={300} y={446} scale={1.12} />
-            <Desk x={20} y={444} w={560} />
-            <Laptop x={300} y={446} w={96} />
-            <At x={70} y={300}>
+            <AtDesk who="noah" x={middle} y={446} scale={1.12} />
+            <Desk x={narrow ? 4 : 20} y={444} w={narrow ? 512 : 560} />
+            <Laptop x={middle} y={446} w={96} />
+            <At x={narrow ? 34 : 70} y={300}>
               <Shelf />
             </At>
-            <At x={420} y={300}>
+            <At x={narrow ? 376 : 420} y={300}>
               <Shelf turned />
             </At>
           </>
         )
-      }
+      }}
     </Stage>
   )
 }

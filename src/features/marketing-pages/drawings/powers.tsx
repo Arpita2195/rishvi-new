@@ -222,11 +222,16 @@ export function BuilderScene() {
         <Tick x={1146} y={22} at={0.8} />
       </svg>
       <svg className={`${styles.drawing} ${styles.tallOnly}`} viewBox="0 0 552 580" focusable="false">
+        <path className={styles.dashes} d="M262 140H290M420 274V306M290 440H262M131 274V306" />
         {parts.map((Part, i) => (
           <g key={i} transform={`translate(${(i % 2) * 288 + 1} ${Math.floor(i / 2) * 300 + 4})`}>
             <Part />
           </g>
         ))}
+        <Tile icon={AppWindow} x={262} y={40} at={0.6} size={52} />
+        <Tile icon={Workflow} x={300} y={262} at={0.66} size={52} blue />
+        <Tile icon={MessageCircle} x={236} y={548} at={0.72} size={52} blue />
+        <Tick x={544} y={310} at={0.8} />
       </svg>
     </>
   )
@@ -368,47 +373,51 @@ const Cargo = ({ x, y, dx, dy = 0, at, blue }: { x: number; y: number; dx: numbe
 
 /** Everything from the old systems goes through one check and arrives in the new platform. */
 export function MigrationScene() {
-  const ways = [40, 116, 192, 268].map((y, i) => `M${i % 2 ? 254 : 228} ${y}C360 ${y} 350 160 430 160`)
   return (
     <>
-      <svg className={cx(styles.drawing, styles.wideOnly)} viewBox="0 0 1160 326" focusable="false">
-        <g transform="translate(2 12)">
-          {ways.map((d, i) => (
-            <g key={d}>
-              <path className={styles.route} d={d} />
-              <path className={i % 2 ? styles.curveBlue : styles.curve} d={d} pathLength={1} data-build="draw" data-at={i * 0.06} data-span="0.35" />
-            </g>
-          ))}
-          <path className={styles.track} d="M560 160H730" />
-          <path className={styles.curve} d="M560 160H730" pathLength={1} data-build="draw" data-at="0.35" data-span="0.25" />
-          <OldPart />
-          {/* The check in the middle */}
+      <Migration />
+      <Migration narrow />
+    </>
+  )
+}
+
+/** On phones the same parts stand closer together. */
+function Migration({ narrow }: { narrow?: boolean }) {
+  const middle = narrow ? 366 : 496
+  const platform = narrow ? 468 : 740
+  const ways = [40, 116, 192, 268].map((y, i) => {
+    const from = i % 2 ? 254 : 228
+    return narrow ? `M${from} ${y}C300 ${y} 262 160 302 160` : `M${from} ${y}C360 ${y} 350 160 430 160`
+  })
+  const out = `M${middle + 64} 160H${platform - 10}`
+  return (
+    <svg className={cx(styles.drawing, narrow ? styles.tallOnly : styles.wideOnly)} viewBox={narrow ? '0 0 884 326' : '0 0 1160 326'} focusable="false">
+      <g transform="translate(2 12)">
+        {ways.map((d, i) => (
+          <g key={d}>
+            <path className={styles.route} d={d} />
+            <path className={i % 2 ? styles.curveBlue : styles.curve} d={d} pathLength={1} data-build="draw" data-at={i * 0.06} data-span="0.35" />
+          </g>
+        ))}
+        <path className={styles.track} d={out} />
+        <path className={styles.curve} d={out} pathLength={1} data-build="draw" data-at="0.35" data-span="0.25" />
+        <OldPart />
+        {/* The check in the middle */}
+        <g transform={`translate(${middle - 496} 0)`}>
           <circle className={styles.white} cx="496" cy="160" r="86" />
           <circle className={styles.circuit} cx="496" cy="160" r="74" />
           <path className={styles.shieldEdge} d="M496 108C512 119 531 124 546 125V166C546 196 524 212 496 224C468 212 446 196 446 166V125C461 124 480 119 496 108Z" />
           <path className={styles.markTickLarge} d="M474 164L490 180L520 148" pathLength={1} data-build="draw" data-at="0.3" data-span="0.2" />
-          <Cargo x={322} y={76} dx={-60} dy={-34} at={0.05} />
-          <Cargo x={326} y={236} dx={-60} dy={28} at={0.15} blue />
-          <Cargo x={612} y={160} dx={-40} at={0.3} />
-          <Cargo x={668} y={160} dx={-80} at={0.38} blue />
-          <g transform="translate(740 0)">
-            <NewPart />
-          </g>
         </g>
-      </svg>
-      <svg className={cx(styles.drawing, styles.tallOnly)} viewBox="0 0 430 760" focusable="false">
-        <g transform="translate(88 4)">
-          <OldPart />
-        </g>
-        <path className={styles.track} d="M214 306V450" />
-        <circle className={styles.white} cx="214" cy="376" r="54" />
-        <path className={styles.shieldEdge} d="M214 338C226 346 240 350 252 351V381C252 403 236 415 214 424C192 415 176 403 176 381V351C188 350 202 346 214 338Z" />
-        <path className={styles.markTickSmall} d="M198 380L210 392L232 368" />
-        <g transform="translate(4 452)">
+        <Cargo x={narrow ? 280 : 322} y={76} dx={narrow ? -36 : -60} dy={-34} at={0.05} />
+        <Cargo x={narrow ? 280 : 326} y={236} dx={narrow ? -36 : -60} dy={28} at={0.15} blue />
+        {!narrow && <Cargo x={612} y={160} dx={-40} at={0.3} />}
+        <Cargo x={narrow ? 452 : 668} y={160} dx={narrow ? -30 : -80} at={0.38} blue />
+        <g transform={`translate(${platform} 0)`}>
           <NewPart />
         </g>
-      </svg>
-    </>
+      </g>
+    </svg>
   )
 }
 

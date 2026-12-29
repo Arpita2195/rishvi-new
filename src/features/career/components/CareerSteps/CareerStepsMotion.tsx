@@ -6,21 +6,17 @@ import { media } from '@/shared/animation/media'
 import { motionTargets } from '@/shared/animation/targets'
 import { walkingPose, type Pose, type Spot } from './walk'
 
-/** The same width at which the CSS turns the list into a staircase. */
-const WIDE = '(min-width: 1200px)'
-const NARROW = '(max-width: 1199.98px)'
+/** The widths at which the sizes in the CSS change. */
+const SIZES = { wide: '(min-width: 1200px)', phone: '(max-width: 700px)' }
 
 /** Where the stairs' top is on the screen when the walk starts. */
 const START = 0.62
 /** Room for the sticky header, in pixels. */
 const HEADER = 88
-/** Footsteps on each level; the small stairs in the CSS are one footstep wide. */
-const STRIDES = 6
-/** The levels lean to the right: at walking depth their edge is this much further right. */
-const EDGE = 14
-/** Scrolling, in pixels, while the stairs are held in place. Equal to the height of .track::after in the CSS. */
-const HOLD = 2200
-/** The part of it left at the end, to stand at the top. */
+/** Where on a level the person walks, as a part of its depth: from its back, and how far its edge is to the right there. */
+const GROUND = 16 / 36
+const EDGE = 14 / 36
+/** The part of the held scroll left at the end, to stand at the top. */
 const REST = 160
 
 interface Props {
@@ -34,9 +30,12 @@ interface Props {
 const clamp01 = gsap.utils.clamp(0, 1)
 const smooth = (t: number) => t * t * (3 - 2 * t)
 
-/** Marks the steps the person has not reached yet (data-waiting). */
-function markWaiting(steps: readonly HTMLElement[], reached: number) {
-  steps.forEach((step, i) => step.toggleAttribute('data-waiting', i > reached))
+/** Marks the step the person is on (data-current) and those not reached yet (data-waiting). */
+function markSteps(steps: readonly HTMLElement[], reached: number) {
+  steps.forEach((step, i) => {
+    step.toggleAttribute('data-waiting', i > reached)
+    step.toggleAttribute('data-current', i === reached)
+  })
 }
 
 /** Returns a function that puts the parts of the drawn person into a pose. */
@@ -125,7 +124,9 @@ export function CareerStepsMotion({ trackClassName, className, style, children }
     () => {
       const mm = gsap.matchMedia()
 
-      mm.add(`${media.motion} and ${WIDE}`, () => {
+      // The widths rebuild the walk when the sizes change
+      mm.add({ motion: media.motion, ...SIZES }, ({ conditions }) => {
+        if (!conditions?.motion) return
         const { all, one } = motionTargets(root)
         const container = root.current
         const steps = all('step')
@@ -136,26 +137,33 @@ export function CareerStepsMotion({ trackClassName, className, style, children }
         const topStep = steps.length - 1
         if (!container || topStep < 1) return
 
+        const strides = Number(getComputedStyle(container).getPropertyValue('--strides'))
         // Footsteps are numbered from the first level; level i starts at its edge.
         const firstBeat = -0.5
-        const startStride = 1
-        const lastBeat = topStep * STRIDES + 1
+        const startStride = strides > 3 ? 1 : 0
+        // The next level is up when the person comes to its small stairs, the last three footsteps of a level
+        const rising = strides > 3 ? { from: 0.05, time: 0.38 } : { from: -0.15, time: 0.4 }
+        const lastBeat = topStep * strides + 1
         const finalBeat = lastBeat + 0.5
 
         const render = (beat: number) => {
-          const width = steps[0]!.offsetWidth
-          const rise = parseFloat(getComputedStyle(steps[0]!).marginTop) / topStep
-          const stride = width / STRIDES
+          // The walk is worked out in units of the drawing, in which the person is 80 wide
+          const unit = climber.clientWidth / 80
+          const riseOnScreen = parseFloat(getComputedStyle(steps[0]!).marginTop) / topStep
+          const rise = riseOnScreen / unit
+          const stride = steps[0]!.offsetWidth / strides / unit
+          const depth = (steps[0]!.firstElementChild as HTMLElement).offsetHeight
+          const edge = (depth * EDGE) / unit
 
           /** Height above the first level at a footstep, small stairs included. */
           const footstep = (index: number): Spot => {
             // Stand with the feet together before the first and after the last footstep.
-            if (index < 0) return { x: EDGE + (startStride + 0.5) * stride + 9, y: 0 }
-            if (index > lastBeat) return { x: EDGE + (startStride + lastBeat + 0.5) * stride - 9, y: -topStep * rise }
+            if (index < 0) return { x: edge + (startStride + 0.5) * stride + 9, y: 0 }
+            if (index > lastBeat) return { x: edge + (startStride + lastBeat + 0.5) * stride - 9, y: -topStep * rise }
             const slot = index + startStride
-            const level = Math.floor(slot / STRIDES)
-            const small = level < topStep ? Math.max(0, (slot % STRIDES) - (STRIDES - 3)) : 0
-            return { x: EDGE + (slot + 0.5) * stride, y: -(level + small / 3) * rise }
+            const level = Math.floor(slot / strides)
+            const small = level < topStep ? Math.max(0, (slot % strides) - (strides - 3)) : 0
+            return { x: edge + (slot + 0.5) * stride, y: -(level + small / 3) * rise }
           }
 
           const index = Math.floor(beat)
@@ -167,29 +175,34 @@ export function CareerStepsMotion({ trackClassName, className, style, children }
           }
 
           // Level i is up before the person reaches the small stairs in front of it.
-          const place = (beat + startStride) / STRIDES
+          const place = (beat + startStride) / strides
           steps.forEach((step, i) => {
             if (i === 0) return
-            const up = smooth(clamp01((place - (i - 1) - 0.05) / 0.38))
-            step.style.transform = up < 1 ? `translateY(${(1 - up) * i * rise}px)` : ''
+            const up = smooth(clamp01((place - (i - 1) - rising.from) / rising.time))
+            step.style.transform = up < 1 ? `translateY(${(1 - up) * i * riseOnScreen}px)` : ''
             const stairway = stairways[i - 1]
             if (stairway) stairway.style.transform = up < 1 ? `translateY(calc(${1 - up} * (100% + 20px)))` : ''
           })
           const open = smooth(clamp01((beat - lastBeat + 1.5) / 1.8))
           flag.style.transform = `scaleY(${open})`
-          markWaiting(steps, Math.floor((beat + startStride + 0.6) / STRIDES))
+          markSteps(steps, Math.floor((beat + startStride + 0.6) / strides))
 
-          const groundTop = steps[topStep]!.offsetTop + topStep * rise + 16
+          const groundTop = steps[topStep]!.offsetTop + topStep * riseOnScreen + depth * GROUND
           gsap.set(climber, {
-            x: body.x - climber.clientWidth / 2 - parseFloat(getComputedStyle(climber).left),
-            y: groundTop + body.y - 112 - parseFloat(getComputedStyle(climber).top),
+            x: body.x * unit - climber.clientWidth / 2 - parseFloat(getComputedStyle(climber).left),
+            y: groundTop + (body.y - 112) * unit - parseFloat(getComputedStyle(climber).top),
           })
           draw(walkingPose(beat, body, footstep))
         }
 
         // Hold the stairs with the floor just above the screen's edge, but never with the flag under the header.
-        const holdAt = () => Math.max(HEADER, window.innerHeight * 0.97 - container.offsetHeight)
+        // On narrow screens, where nothing stands beside them, in the middle.
+        const holdAt = () => {
+          const room = window.innerHeight - container.offsetHeight
+          return Math.max(HEADER, conditions.wide ? room - window.innerHeight * 0.03 : (room + HEADER) / 2)
+        }
         const hold = () => container.style.setProperty('--hold-at', `${holdAt()}px`)
+        const held = () => parseFloat(getComputedStyle(container.parentElement!, '::after').height) || 0
         hold()
         ScrollTrigger.addEventListener('refreshInit', hold)
         walkWithScroll(
@@ -197,7 +210,7 @@ export function CareerStepsMotion({ trackClassName, className, style, children }
           {
             trigger: container.parentElement,
             start: `top ${START * 100}%`,
-            end: () => `+=${window.innerHeight * START - holdAt() + HOLD - REST}`,
+            end: () => `+=${window.innerHeight * START - holdAt() + held() - REST}`,
           },
           { first: firstBeat, last: finalBeat },
           render,
@@ -208,41 +221,12 @@ export function CareerStepsMotion({ trackClassName, className, style, children }
           container.style.removeProperty('--hold-at')
           steps.forEach((step) => {
             step.removeAttribute('data-waiting')
+            step.removeAttribute('data-current')
             step.style.transform = ''
           })
           stairways.forEach((stairway) => (stairway.style.transform = ''))
           flag.style.transform = ''
         }
-      })
-
-      mm.add(`${media.motion} and ${NARROW}`, () => {
-        const { all, one } = motionTargets(root)
-        const container = root.current
-        const steps = all('step')
-        const climber = one('climber')
-        const path = one('path')
-        const draw = figure(climber)
-        if (!container) return
-
-        const beats = steps.length * 6 + 0.5
-        const footstep = (index: number): Spot => ({ x: index * 24, y: 0 })
-        const render = (beat: number) => {
-          const progress = clamp01(beat / beats)
-          const distance = container.offsetHeight - climber.clientHeight - 12
-          gsap.set(climber, { y: (progress - 1) * distance })
-          gsap.set(path, { scaleY: progress })
-          draw(walkingPose(beat, { x: beat * 24, y: 0 }, footstep))
-          const reached = progress * container.offsetHeight
-          markWaiting(steps, steps.findLastIndex((step) => step.offsetTop <= reached))
-        }
-        walkWithScroll(
-          climber,
-          { trigger: container, start: 'top 55%', end: 'bottom 60%' },
-          { first: 0.5, last: beats },
-          render,
-        )
-
-        return () => steps.forEach((step) => step.removeAttribute('data-waiting'))
       })
     },
     { scope: root },

@@ -97,6 +97,11 @@
   transition: var(--lift-transition);
 }
 
+/* Words that go on after a screenshot */
+.shot + p {
+  margin-top: 16px;
+}
+
 /* The three dots of a window */
 .dots {
   display: block;

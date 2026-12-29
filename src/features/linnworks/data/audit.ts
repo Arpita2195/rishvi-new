@@ -11,15 +11,5 @@ export const audit = {
   note: 'No obligation. This audit is designed to identify practical Linnworks improvement opportunities before any paid work is discussed.',
   request: {
     heading: 'Request Your Free Linnworks Efficiency Audit',
-    topics: [
-      'Order processing / workflow',
-      'Inventory management',
-      'Custom scripts / reporting',
-      'Shipping integration',
-      'Channel integration',
-      'Macros / on-screen automation',
-      'AI workflow integration',
-      'Not sure yet',
-    ],
   },
 }

@@ -1,4 +1,5 @@
 import { BadgeCheck } from 'lucide-react'
+import type { ReactNode } from 'react'
 import { CheckList } from '@/shared/components/ui/CheckList'
 import { SectionIntro } from '@/shared/components/ui/SectionIntro'
 import { cx } from '@/shared/lib/cx'
@@ -12,10 +13,10 @@ import { Section } from './Section'
 import styles from './Split.module.css'
 import { Ticks } from './Ticks'
 
-export function Split({ kicker, heading, paragraphs = [], points, button, facts, note, items, drawing, drawingText, wideDrawing, flip, anchor, ...place }: SplitBlock & Placement) {
+export function Split({ kicker, heading, paragraphs = [], points, button, facts, note, items, form, drawing, drawingText, wideDrawing, flip, anchor, ...place }: Omit<SplitBlock, 'form'> & Placement & { form?: ReactNode }) {
   return (
     <Section anchor={anchor} {...place}>
-      <div className={cx(styles.grid, flip && styles.flip, wideDrawing && styles.wideDrawing, place.first && styles.first)}>
+      <div className={cx(styles.grid, flip && styles.flip, wideDrawing && styles.wideDrawing, place.first && styles.first, Boolean(form) && styles.withForm)}>
         <div>
           <SectionIntro id={place.id} kicker={kicker} heading={heading} />
           <div className={cx('prose', styles.text)}>
@@ -32,7 +33,8 @@ export function Split({ kicker, heading, paragraphs = [], points, button, facts,
               {keepWhole(note)}
             </p>
           )}
-          {button && (
+          {form && <div data-motion="reveal">{form}</div>}
+          {button && !form && (
             <div className={styles.action} data-motion="reveal" data-delay="0.1">
               <ActionButton {...button} />
             </div>

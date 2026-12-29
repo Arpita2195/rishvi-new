@@ -47,6 +47,8 @@ export interface SplitBlock extends Intro {
   /** Points with a tick, after the paragraphs. */
   points?: readonly RichString[]
   button?: ButtonLink
+  /** The form that the route passes in takes the place of the button, with this higher drawing beside it. */
+  form?: DrawingName
   /** Short facts in one line under the text and the drawing. */
   facts?: readonly string[]
   /** A sentence after the points. */

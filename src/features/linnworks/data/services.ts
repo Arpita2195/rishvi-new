@@ -1,4 +1,4 @@
-import { pageHref, routes, type RoutePath } from '@/shared/config/routes'
+import { routes, type RoutePath } from '@/shared/config/routes'
 import type { Feature } from '../linnworks.types'
 
 const card = (title: string, text: string): Feature => ({ title, points: [text] })
@@ -13,7 +13,6 @@ export interface ServicePageData {
   examplesLead: string
   examples: Feature[]
   /** Where "Request My Free Audit" under the examples leads. */
-  examplesHref: string
   outcomesHeading: string
   outcomes: Feature[]
   unsure: { heading: string; text: string }
@@ -25,7 +24,6 @@ const steps = (review: string, diagnose: string, fix: string, confirm: string) =
   { title: 'Fix:', text: fix },
   { title: 'Confirm:', text: confirm },
 ]
-const auditPage = pageHref(routes.linnworksEfficiencyAudit)
 
 /** As on rishvi.co.uk/linnworks-optimisation-services/ */
 export const optimisation: ServicePageData = {
@@ -57,7 +55,6 @@ export const optimisation: ServicePageData = {
     card('No visibility across channels', 'A fragmented setup hid what was happening per channel. A consistent configuration gives a single view.'),
     card('Workflows that made sense', "Setups that suited low volumes now restrict growth. They're reworked to scale with current and future volume."),
   ],
-  examplesHref: '#request-audit',
   outcomesHeading: 'What Optimised Setups Look Like',
   outcomes: [
     card('Less Manual Work', 'Reduced manual workload for staff'),
@@ -100,7 +97,6 @@ export const automation: ServicePageData = {
     card('Repetitive on-screen actions', 'Despatch dates and package splits were done manually replaced with one-click on-screen automations.'),
     card('Wrong shipping service picked', 'Service was chosen manually per order, rules now assign it by channel, weight or value.'),
   ],
-  examplesHref: auditPage,
   outcomesHeading: 'What Better Automation Looks Like',
   outcomes: [
     card('Less Manual Processing', 'Hours handed back to your team every week'),
@@ -143,7 +139,6 @@ export const apiIntegration: ServicePageData = {
     card('Stock out of sync', 'Stock figures differed between Linnworks and the ERP. A scheduled stock sync keeps them aligned.'),
     card('Failed syncs unnoticed', 'Errors were found when customers complained. Alerts and monitoring now flag failures straight away.'),
   ],
-  examplesHref: auditPage,
   outcomesHeading: 'What Better Automation Looks Like',
   outcomes: [
     card('No Re-Keying', 'Data moves between systems automatically'),

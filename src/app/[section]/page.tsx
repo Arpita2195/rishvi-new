@@ -1,6 +1,8 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
+import { AuditForm, formsReady } from '@/features/lead-capture'
 import { getMarketingPage, marketingPageSlugs, PageRenderer } from '@/features/marketing-pages'
+import { routes } from '@/shared/config/routes'
 
 interface PageProps {
   params: Promise<{ section: string }>
@@ -23,5 +25,6 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 export default async function Page({ params }: PageProps) {
   const page = getMarketingPage((await params).section)
   if (!page) notFound()
-  return <PageRenderer page={page} />
+  const form = page.path === routes.linnworksEfficiencyAudit && formsReady() ? <AuditForm /> : undefined
+  return <PageRenderer page={page} form={form} />
 }

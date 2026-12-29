@@ -29,13 +29,22 @@
   list-style: none;
 }
 
-.topics li {
+.topics a {
+  display: block;
   padding: 7px 14px;
   border-radius: 999px;
   background: var(--violet-soft);
   color: var(--violet);
   font-size: var(--text-small);
   font-weight: 600;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.topics a:hover {
+  background: var(--violet);
+  color: #fff;
 }
 
 .note {

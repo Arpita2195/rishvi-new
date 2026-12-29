@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { ContactUsPage } from '@/features/contact-us'
-import { ContactForm, contactFormReady } from '@/features/lead-capture'
+import { ContactForm, formsReady } from '@/features/lead-capture'
 
 export const metadata: Metadata = {
   title: 'Contact Rishvi Ltd | Linnworks Experts & Support',
@@ -9,5 +9,5 @@ export const metadata: Metadata = {
 }
 
 export default function Page() {
-  return <ContactUsPage form={contactFormReady() ? <ContactForm /> : undefined} />
+  return <ContactUsPage form={formsReady() ? <ContactForm /> : undefined} />
 }

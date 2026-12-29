@@ -96,3 +96,45 @@ export function CallScene() {
     </Canvas>
   )
 }
+
+/** From the request to the call: the form is ticked, two people talk about it, and a plan comes out. As high as the form beside it. */
+export function AuditRequestScene() {
+  return (
+    <Canvas w={540} h={690}>
+      <path className={styles.backdrop} d="M24 330C10 130 96 20 278 22C450 24 528 140 520 348C512 560 430 672 262 668C98 664 36 524 24 330Z" />
+      <rect className={styles.paper} x="70" y="42" width="250" height="172" rx="16" />
+      <Bar x={92} y={66} w={104} h={11} tone="navy" />
+      {[94, 134, 174].map((y, i) => (
+        <g key={y}>
+          <rect className={styles.violetSoft} x="92" y={y} width="206" height="28" rx="9" />
+          <Bar x={104} y={y + 10} w={[92, 126, 74][i] ?? 0} h={8} tone={i === 1 ? 'blue' : 'violet'} at={0.05 + i * 0.12} />
+          <Tick x={282} y={y + 14} at={0.15 + i * 0.12} />
+        </g>
+      ))}
+      <path className={styles.track} d="M320 128H392A26 26 0 0 1 418 154V232" />
+      <path className={styles.curve} d="M320 128H392A26 26 0 0 1 418 154V232" pathLength={1} data-build="draw" data-at="0.3" data-span="0.25" />
+      <Tile icon={CalendarClock} x={418} y={128} at={0.4} size={66} blue />
+      <Page x={112} y={240} w={376} h={222}>
+        <rect className={styles.blueSoft} x="14" y="34" width="168" height="134" rx="10" />
+        <rect className={styles.violetSoft} x="194" y="34" width="168" height="134" rx="10" />
+        <Portrait id="audit-request-expert" who="lena" x={98} y={101} r={54} />
+        <Portrait id="audit-request-visitor" who="sam" x={278} y={101} r={54} />
+        <Tile icon={Video} x={188} y={193} at={0.5} size={36} />
+        <circle className={styles.violetTint} cx="142" cy="193" r="11" />
+        <circle className={styles.violetTint} cx="234" cy="193" r="11" />
+      </Page>
+      <path className={styles.track} d="M168 462V552H196" />
+      <path className={styles.curve} d="M168 462V552H196" pathLength={1} data-build="draw" data-at="0.58" data-span="0.2" />
+      <Tile icon={ClipboardList} x={132} y={552} at={0.65} size={66} />
+      <rect className={styles.paper} x="196" y="490" width="270" height="138" rx="16" />
+      <Bar x={218} y={512} w={92} h={11} tone="navy" />
+      {[30, 46, 40, 62, 78].map((bar, i) => (
+        <rect key={bar} className={i % 2 ? styles.blue : styles.violet} x={220 + i * 30} y={610 - bar} width="20" height={bar} rx="5" data-build="grow" data-at={0.68 + i * 0.05} />
+      ))}
+      <Bar x={384} y={552} w={62} h={9} />
+      <Bar x={384} y={574} w={46} h={9} tone="blueTint" />
+      <Bar x={384} y={596} w={56} h={9} />
+      <Tick x={462} y={494} at={0.92} />
+    </Canvas>
+  )
+}

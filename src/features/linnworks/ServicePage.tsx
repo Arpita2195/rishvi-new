@@ -1,7 +1,7 @@
 import { Banner } from '@/shared/components/sections/Banner'
 import { Cta } from '@/shared/components/sections/Cta'
 import { Stats } from '@/shared/components/sections/Stats'
-import { pageHref, routes } from '@/shared/config/routes'
+import { auditRequestHref } from '@/shared/config/auditTopics'
 import { AuditRequest } from './components/AuditRequest'
 import { ConfigureSteps } from './components/ConfigureSteps'
 import { FeatureCards } from './components/FeatureCards'
@@ -33,7 +33,7 @@ export function ServicePage({ page }: { page: ServicePageData }) {
         heading="Practical Examples"
         lead={page.examplesLead}
         items={page.examples}
-        action={{ label: 'Request My Free Audit', href: page.examplesHref }}
+        action={{ label: 'Request My Free Audit', href: auditRequestHref }}
         tinted
       />
       <Stats />
@@ -50,13 +50,11 @@ export function ServicePage({ page }: { page: ServicePageData }) {
         kicker="Why Us"
         heading={unsure.heading}
         lead={[unsure.text]}
-        action={{ label: 'Book Your Free Efficiency Review', href: pageHref(routes.linnworksEfficiencyAudit) }}
+        action={{ label: 'Book Your Free Efficiency Review', href: auditRequestHref }}
         drawing={drawings?.unsure}
       />
       <AuditRequest
-        page={page.path}
         heading={request.heading}
-        topics={request.topics}
         drawing={drawings?.team}
         note={note}
       />

@@ -35,6 +35,7 @@ import { Stage } from './blocks/Stage'
 import { StoreMap } from './blocks/StoreMap'
 import { Story } from './blocks/Story'
 import { Ticks } from './blocks/Ticks'
+import type { ReactNode } from 'react'
 import type { Block, MarketingPage } from './marketing-pages.types'
 import styles from './PageRenderer.module.css'
 
@@ -48,10 +49,16 @@ export interface Placement {
   first: boolean
 }
 
-function PageBlock({ block, place, page }: { block: Block; place: Placement; page: MarketingPage }) {
+interface PageProps {
+  page: MarketingPage
+  /** For the block with `form`. The route passes it in, as forms belong to another feature. */
+  form?: ReactNode
+}
+
+function PageBlock({ block, place, page, form }: PageProps & { block: Block; place: Placement }) {
   switch (block.type) {
     case 'split':
-      return <Split {...block} {...place} />
+      return <Split {...block} {...(block.form && form ? { form, drawing: block.form } : { form: undefined })} {...place} />
     case 'spotlight':
       return <Spotlight {...block} {...place} />
     case 'steps':
@@ -128,7 +135,7 @@ function PageBlock({ block, place, page }: { block: Block; place: Placement; pag
 }
 
 /** A service page made from standard blocks. White and tinted sections take turns. */
-export function PageRenderer({ page }: { page: MarketingPage }) {
+export function PageRenderer({ page, form }: PageProps) {
   const { title, parent, hero, bannerDrawing, blocks, noCta } = page
   return (
     <>
@@ -142,7 +149,7 @@ export function PageRenderer({ page }: { page: MarketingPage }) {
         />
       )}
       {blocks.map((block, i) => (
-        <PageBlock key={i} block={block} page={page} place={{ id: `section-${i + 1}`, tint: i % 2 === 1 && !('plain' in block && block.plain), first: !i && !hero }} />
+        <PageBlock key={i} block={block} page={page} form={form} place={{ id: `section-${i + 1}`, tint: i % 2 === 1 && !('plain' in block && block.plain), first: !i && !hero }} />
       ))}
       {!noCta && <Cta />}
     </>

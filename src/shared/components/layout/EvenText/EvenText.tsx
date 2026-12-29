@@ -5,6 +5,8 @@ import { useEffect } from 'react'
 
 /** The widest space between two words and the narrowest column of justified text, in font sizes. */
 const WIDEST_SPACE = 0.62
+/** The same for text that keeps its lines. */
+const WIDEST_SPACE_KEPT = 0.85
 const NARROWEST_COLUMN = 25
 /** Changes nobody sees, of the spaces and the letters. Each one breaks the lines at other words. */
 const FITS = [
@@ -50,6 +52,11 @@ function makeEven(text: HTMLElement) {
   const size = parseFloat(getComputedStyle(text).fontSize)
   if (text.offsetWidth < NARROWEST_COLUMN * size) return false
   const height = text.offsetHeight
+  const { top, bottom } = text.getBoundingClientRect()
+  // Somebody may be reading it already, so its words stay where they are. Text with an entrance is not visible yet
+  if (top < innerHeight && bottom > 0 && !text.closest('[data-motion]')) {
+    return widestSpace(text, size) <= WIDEST_SPACE_KEPT
+  }
   let best = ['', '']
   let widest = widestSpace(text, size)
   if (widest > 0.5) {

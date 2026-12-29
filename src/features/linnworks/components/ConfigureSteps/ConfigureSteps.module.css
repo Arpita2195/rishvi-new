@@ -118,10 +118,10 @@
 .shot img {
   display: block;
   /* Never larger than the picture itself, and a tall window never fills the screen */
-  width: auto;
-  max-width: 100%;
+  --tallest: 460px;
+  /* A width of its own keeps the place free until the picture is there */
+  width: min(100%, var(--width) * 1px, var(--tallest) * var(--width) / var(--height));
   height: auto;
-  max-height: 460px;
   margin-inline: auto;
   border-radius: 6px;
 }

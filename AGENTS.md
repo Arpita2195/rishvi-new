@@ -102,6 +102,7 @@ The site must look the same on every page, so use the shared parts:
 | Illustrated people | `People`; small ones in an isometric drawing: `Figure` from `Isometric` |
 | The drawings of the Odoo services | `OdooScenes` |
 | Parts for flat drawings: tiles, bars, windows, boxes | `FlatDrawing` |
+| An app's real screens in phones | `PhoneStage` in `features/linnworks/components/`. Small text in a picture stays sharp only with a file of the shown width in `srcSet` and without endless movement |
 | A drawing on a Linnworks page | `LiveDrawing` with a scene from `features/linnworks/drawings/`; build it from `parts.tsx` and add it to the page's map (`servicePages`, `appPages`, `results`) |
 | The icon of a card on the Linnworks pages | `CardIcon` in `features/linnworks`; add the title to its `icons.ts` |
 | Links in an MDX file; a list of links that opens on small screens | `ContentLink`; `FoldBox` |

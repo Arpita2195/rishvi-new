@@ -41,6 +41,13 @@
   align-items: center;
 }
 
+@media (min-width: 961px) {
+  .wide {
+    grid-template-columns: minmax(0, 0.78fr) minmax(0, 1fr);
+    gap: clamp(36px, 4.5vw, 72px);
+  }
+}
+
 .text p {
   font-size: var(--text-body);
   line-height: var(--text-body-line);

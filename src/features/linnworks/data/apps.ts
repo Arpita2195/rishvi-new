@@ -6,6 +6,15 @@ const picture = (path: string, width: number, height: number, alt: string): Pict
   height,
   alt,
 })
+/** One file for each width a picture is shown in: a browser that shrinks a large picture blurs its small text. */
+const inWidths = (path: string, widths: number[], ratio: number, alt: string, sizes: string): Picture => {
+  const largest = Math.max(...widths)
+  return {
+    ...picture(`${path}-${largest}`, largest, Math.round(largest * ratio), alt),
+    srcSet: widths.map(width => `/linnworks/${path}-${width}.webp ${width}w`).join(', '),
+    sizes,
+  }
+}
 const stock = (name: string, width: number, height: number, alt: string) =>
   picture(`hyperstock-inventory-management/${name}`, width, height, alt)
 const look = (name: string, width: number, height: number, alt: string) =>
@@ -38,7 +47,13 @@ export const hyperStock = {
       'Stock in',
       'Sub user and their Permission management',
     ],
-    app: stock('app', 1600, 1298, 'Hyperstock App'),
+    app: inWidths(
+      'hyperstock-inventory-management/app',
+      [620, 720, 775, 900, 1240, 1440],
+      1662 / 2020,
+      'Hyperstock App',
+      '(min-width: 1700px) 720px, (min-width: 700px) 620px, calc(100vw - 40px)',
+    ),
   },
   video: {
     kicker: 'Watch Now',
@@ -72,6 +87,9 @@ export const hyperStock = {
 
 const phone = (name: string, alt: string) => look(name, 375, 812, alt)
 const screen = (name: string, alt: string) => look(name, 900, 1452, alt)
+/** The width of a phone on wide screens and laptops in pixels, and below that in parts of the screen. */
+const phoneSizes = (wide: number, laptop: number, part: number) =>
+  `(min-width: 1700px) ${wide}px, (min-width: 1200px) ${laptop}px, ${part}vw`
 
 /** As on rishvi.co.uk/linnworks/hyperlook-for-linnworks/ */
 export const hyperLook = {
@@ -95,6 +113,12 @@ export const hyperLook = {
       '13+ years of experience in Ecommerce',
     ),
   },
+  /** The phones at the top, the one in front first. */
+  phones: [
+    inWidths('hyperlook-for-linnworks/top/start', [240, 292, 300, 480, 584, 900], 1452 / 900, 'HyperLook start screen', phoneSizes(292, 240, 45)),
+    inWidths('hyperlook-for-linnworks/top/open-order', [200, 245, 250, 400, 490, 900], 1452 / 900, 'Open Order', phoneSizes(245, 200, 38)),
+    inWidths('hyperlook-for-linnworks/top/total-sales', [200, 245, 250, 400, 490, 900], 1452 / 900, 'Total Sales', phoneSizes(245, 200, 38)),
+  ],
   screens: {
     kicker: 'Explore HyperLook features',
     heading: 'Let’s see what Hyperlook has to offer!',

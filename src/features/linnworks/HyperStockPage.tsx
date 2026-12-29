@@ -14,7 +14,7 @@ export function HyperStockPage() {
   return (
     <>
       <Banner title={hyperStock.name} trail={[{ label: 'Linnworks', href: routes.linnworks }]} />
-      <GuideIntro kicker={intro.kicker} heading={intro.heading} intro={[]} list={intro.list} visual={<PhoneStage images={[intro.app]} />} />
+      <GuideIntro kicker={intro.kicker} heading={intro.heading} intro={[]} list={intro.list} wide visual={<PhoneStage images={[intro.app]} />} />
       {/* The video's own section is light; white keeps it apart from the top of the page */}
       <div style={{ background: '#fff' }}>
         <WatchVideo {...video} />

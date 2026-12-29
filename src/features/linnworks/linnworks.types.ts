@@ -3,6 +3,9 @@ export interface Picture {
   width: number
   height: number
   alt: string
+  /** The same picture in other widths, for a place where small text has to stay sharp. */
+  srcSet?: string
+  sizes?: string
 }
 
 /** A heading with one sentence, or several that are shown as a list. */

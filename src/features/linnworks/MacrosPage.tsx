@@ -3,7 +3,7 @@ import { Cta } from '@/shared/components/sections/Cta'
 import { routes } from '@/shared/config/routes'
 import { CardGrid } from './components/CardGrid'
 import { CategoryHero } from './components/CategoryHero'
-import { RuleScene } from './components/CategoryHero/RuleScene'
+import { MacrosScene } from './drawings/heroes/MacrosScene'
 import { MacroTypes } from './components/MacroTypes'
 import { CategoryFaq } from './components/Questions'
 import { WatchVideo } from './components/WatchVideo'
@@ -14,7 +14,7 @@ export function MacrosPage() {
   return (
     <>
       <Banner title="Macros" trail={[{ label: 'Linnworks', href: routes.linnworks }]} />
-      <CategoryHero content={macrosIntro} drawing={<RuleScene />} />
+      <CategoryHero content={macrosIntro} drawing={<MacrosScene />} />
       <CardGrid content={apps} cards={macroCards} liveIcons />
       <MacroTypes />
       <CategoryFaq content={faq} questions={questions} />

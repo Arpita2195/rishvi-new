@@ -1,0 +1,32 @@
+.drawing svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.phone {
+  display: none;
+}
+
+@media (max-width: 600px) {
+  .wide {
+    display: none;
+  }
+
+  .phone {
+    display: block;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .drawing {
+    animation: appear 0.5s ease both;
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}

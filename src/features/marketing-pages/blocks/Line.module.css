@@ -1,0 +1,154 @@
+/* Five stations; the line runs through their marks */
+.line {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.station {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr;
+}
+
+.scene {
+  position: relative;
+  padding: 0 4px 34px;
+}
+
+/* From the middle of this mark to the middle of the next one, across the gap */
+.station:not(:last-child) .scene::before {
+  content: '';
+  position: absolute;
+  bottom: 15px;
+  left: 50%;
+  width: calc(100% + 16px);
+  height: 3px;
+  background: linear-gradient(90deg, var(--violet), var(--blue));
+}
+
+.scene::after {
+  content: '';
+  box-sizing: border-box;
+  position: absolute;
+  bottom: 6px;
+  left: calc(50% - 10px);
+  width: 20px;
+  height: 20px;
+  border: 5px solid var(--violet);
+  border-radius: 50%;
+  background: #fff;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 20px 20px 22px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-small);
+  background: #fff;
+  box-shadow: var(--shadow-card);
+  transition: var(--lift-transition);
+}
+
+.title {
+  color: var(--navy);
+  font-size: var(--title-small);
+  margin-bottom: 8px;
+}
+
+.body p {
+  margin-bottom: 14px;
+  color: var(--text);
+  font-size: var(--text-card);
+  line-height: var(--text-card-line);
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: auto;
+  color: var(--violet);
+  font-weight: 600;
+}
+
+.link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-small);
+}
+
+.link:focus-visible {
+  outline: none;
+}
+
+.link:focus-visible::after {
+  outline: var(--focus-ring);
+}
+
+.arrow {
+  transition: translate 0.3s ease;
+}
+
+@media (hover: hover) {
+  .station:hover .body {
+    border-color: var(--violet-tint);
+    box-shadow: var(--shadow-raised);
+  }
+
+  .station:hover .arrow {
+    translate: 4px 0;
+  }
+}
+
+/* Down the page: the line on the left */
+@media (max-width: 1024px) {
+  .line {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .station {
+    grid-template-columns: 210px minmax(0, 1fr);
+    grid-template-rows: none;
+    align-items: center;
+  }
+
+  .scene {
+    padding: 0 38px 0 0;
+  }
+
+  .station:not(:last-child) .scene::before {
+    top: 50%;
+    right: 15px;
+    bottom: auto;
+    left: auto;
+    width: 3px;
+    height: calc(100% + 16px);
+    background: linear-gradient(180deg, var(--violet), var(--blue));
+  }
+
+  .scene::after {
+    top: calc(50% - 10px);
+    right: 7px;
+    bottom: auto;
+    left: auto;
+  }
+}
+
+@media (max-width: 600px) {
+  .station {
+    grid-template-columns: 122px minmax(0, 1fr);
+  }
+
+  .scene {
+    padding-right: 34px;
+  }
+
+  .body {
+    padding: 16px 16px 18px;
+  }
+}

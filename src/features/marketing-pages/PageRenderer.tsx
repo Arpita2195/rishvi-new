@@ -13,8 +13,12 @@ import { Checklist } from './blocks/Checklist'
 import { Climb } from './blocks/Climb'
 import { Compare } from './blocks/Compare'
 import { Corners } from './blocks/Corners'
+import { Drawing } from './blocks/Drawing'
+import { Duo } from './blocks/Duo'
+import { Featured } from './blocks/Featured'
 import { Hero } from './blocks/Hero'
 import { LatestNews } from './blocks/LatestNews'
+import { Line } from './blocks/Line'
 import { Mosaic } from './blocks/Mosaic'
 import { Others } from './blocks/Others'
 import { Pictures } from './blocks/Pictures'
@@ -27,7 +31,9 @@ import { Signs } from './blocks/Signs'
 import { Split } from './blocks/Split'
 import { Spotlight } from './blocks/Spotlight'
 import { Steps } from './blocks/Steps'
+import { Stage } from './blocks/Stage'
 import { StoreMap } from './blocks/StoreMap'
+import { Story } from './blocks/Story'
 import { Ticks } from './blocks/Ticks'
 import type { Block, MarketingPage } from './marketing-pages.types'
 import styles from './PageRenderer.module.css'
@@ -65,7 +71,17 @@ function PageBlock({ block, place, page }: { block: Block; place: Placement; pag
     case 'platforms':
       return <Platforms {...block} {...place} />
     case 'others':
-      return <Others current={page.path} {...place} />
+      return <Others {...block} current={page.path} {...place} />
+    case 'story':
+      return <Story {...block} {...place} />
+    case 'duo':
+      return <Duo {...block} {...place} />
+    case 'stage':
+      return <Stage {...block} {...place} />
+    case 'featured':
+      return <Featured {...block} {...place} />
+    case 'line':
+      return <Line {...block} {...place} />
     case 'signs':
       return <Signs {...block} {...place} />
     case 'report':
@@ -113,16 +129,20 @@ function PageBlock({ block, place, page }: { block: Block; place: Placement; pag
 
 /** A service page made from standard blocks. White and tinted sections take turns. */
 export function PageRenderer({ page }: { page: MarketingPage }) {
-  const { title, parent, hero, blocks, noCta } = page
+  const { title, parent, hero, bannerDrawing, blocks, noCta } = page
   return (
     <>
       {hero ? (
         <Hero title={title} {...hero} />
       ) : (
-        <Banner title={title} trail={parent && [{ label: parent.label, href: pageHref(parent.path) }]} />
+        <Banner
+          title={title}
+          trail={parent && [{ label: parent.label, href: pageHref(parent.path) }]}
+          foot={bannerDrawing && <Drawing name={bannerDrawing} className={styles.bannerDrawing} atOnce />}
+        />
       )}
       {blocks.map((block, i) => (
-        <PageBlock key={i} block={block} page={page} place={{ id: `section-${i + 1}`, tint: i % 2 === 1, first: !i && !hero }} />
+        <PageBlock key={i} block={block} page={page} place={{ id: `section-${i + 1}`, tint: i % 2 === 1 && !('plain' in block && block.plain), first: !i && !hero }} />
       ))}
       {!noCta && <Cta />}
     </>

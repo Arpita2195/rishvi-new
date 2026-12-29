@@ -9,9 +9,9 @@ import { Section } from './Section'
 
 export function Mosaic({ kicker, heading, lead, items, ...place }: MosaicBlock & Placement) {
   return (
-    <Section {...place}>
-      <SectionIntro id={place.id} kicker={kicker} heading={heading} lead={lead} centered />
-      <ul className={cx(styles.mosaic, items.length === 6 && styles.six)}>
+    <Section {...place} id={heading ? place.id : 'page-heading'}>
+      {heading && <SectionIntro id={place.id} kicker={kicker} heading={heading} lead={lead} centered />}
+      <ul className={cx(styles.mosaic, items.length === 6 && styles.six, items.length <= 4 && styles.pairs)}>
         {items.map(({ title, text, drawing }) => (
           <li key={title} className={styles.tile} data-motion="reveal">
             <Drawing name={drawing} className={styles.scene} />

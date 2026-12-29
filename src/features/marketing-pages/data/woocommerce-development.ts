@@ -92,7 +92,7 @@ export const woocommerceDevelopment: MarketingPage = {
       ],
     },
     {
-      type: 'others',
+      type: 'others', group: 'platforms',
     },
   ],
 }

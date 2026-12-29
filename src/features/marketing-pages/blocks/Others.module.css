@@ -41,6 +41,13 @@
   color: var(--violet);
 }
 
+@media (min-width: 961px) {
+  .five {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 16px;
+  }
+}
+
 @media (hover: hover) {
   .card:hover {
     translate: var(--lift);
@@ -50,6 +57,10 @@
 }
 
 @media (max-width: 960px) {
+  .five li:last-child {
+    grid-column: 1 / -1;
+  }
+
   .row {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 14px;

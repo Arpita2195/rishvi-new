@@ -108,7 +108,7 @@ export const shopifyDevelopment: MarketingPage = {
       ],
     },
     {
-      type: 'others',
+      type: 'others', group: 'platforms',
     },
   ],
 }

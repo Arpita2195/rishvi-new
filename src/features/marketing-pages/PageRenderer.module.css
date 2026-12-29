@@ -1,3 +1,8 @@
 ul.answerPoints {
   margin-top: 10px;
 }
+
+.bannerDrawing {
+  width: min(100%, 860px);
+  margin: 18px auto 0;
+}

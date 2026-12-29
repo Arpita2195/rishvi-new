@@ -141,7 +141,17 @@ export const headerMenu: NavItem[] = [
     label: 'Services',
     href: routes.services,
     children: [
-      { label: 'Power Automate', href: routes.powerAutomate },
+      {
+        label: 'Power Automate',
+        href: routes.powerAutomate,
+        children: [
+          { label: 'Power AI', href: routes.powerAi },
+          { label: 'Power Build', href: routes.powerBuild },
+          { label: 'Power Govern', href: routes.powerGovern },
+          { label: 'Power Migrate', href: routes.powerMigrate },
+          { label: 'Power Setup', href: routes.powerSetup },
+        ],
+      },
       { label: 'Software Development', href: routes.softwareDevelopment },
       { label: 'Digital Marketing', href: routes.digitalMarketing },
       { label: 'Virtual Services', href: routes.virtualServices },

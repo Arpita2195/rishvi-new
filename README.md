@@ -19,7 +19,7 @@ The Vite homepage in Next.js (App Router) and TypeScript, with the same design a
 - `src/features/contact-us/` holds the Contact Us page.
 - `src/features/blog/` holds the look of an article. The articles themselves are in `content/posts/`.
 - `src/features/docs/` holds the look of a documentation page. The pages themselves are in `content/docs/`.
-- `src/features/marketing-pages/` holds the service pages made from standard blocks: Website Development with its five platform pages, the Linnworks Efficiency Audit, and UAE E-Invoicing and UK E-Invoicing.
+- `src/features/marketing-pages/` holds the service pages made from standard blocks: Website Development with its five platform pages, Services, Power Automate with its five Power pages, Software Development, Digital Marketing, Virtual Services, Multichannel Solutions, the Linnworks Efficiency Audit, and UAE E-Invoicing and UK E-Invoicing. Pages that link to each other in a row (`others`) are listed in `data/groups.ts`.
 - `src/features/linnworks/` holds the Macros page and the page of each macro (`/linnworks/<slug>/`). The macro pages' words and picture paths are in `data/pages.ts`; their pictures are in `public/linnworks/macros/`.
 - The Custom Scripts page and its 18 script pages are in the same feature: the words are in `data/customScripts.ts` and `data/scripts.ts`, the pictures in `public/linnworks/custom-scripts/`.
 - The Shipping Integration page and its 3 integration pages are there too: the words are in `data/shipping.ts`, the pictures in `public/linnworks/shipping-integrations/`.

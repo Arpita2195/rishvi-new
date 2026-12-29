@@ -63,7 +63,7 @@ export const wordpressDevelopment: MarketingPage = {
       ],
     },
     {
-      type: 'others',
+      type: 'others', group: 'platforms',
     },
   ],
 }

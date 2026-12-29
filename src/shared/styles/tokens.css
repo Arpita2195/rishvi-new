@@ -11,7 +11,7 @@
   --violet-soft: #e9e2fb;
   --lilac: #f3eefd;
   --lilac-line: #d6c9f5;
-  /* Large areas such as the number bands and big tiles. Their text is navy, never white */
+  /* Large areas such as big tiles and cards. Their text is navy, never white */
   --lilac-grad: linear-gradient(110deg, #e1d7fa, var(--lilac));
   /* The other end of the logo */
   --magenta: #c749eb;

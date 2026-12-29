@@ -55,7 +55,7 @@ The table of contents, the reading time, the cards on the homepage (the three ne
 
 1. Add `content/docs/[slug].mdx`. It opens at `/docs/[slug]/`.
 2. Copy the header from another page there and fill it in. Pages with the same `category` are listed beside each other in their `order`; `scene` (a drawing beside the title) can be left out.
-3. Write the text in Markdown. Points written as `- **Title**, text` become a table of features, or a panel with check marks under a heading that starts with "Benefits". A numbered list becomes a path of steps. `## Get Started` becomes the closing box, where a paragraph that starts with a link to `/contact-us/` shows it as the button.
+3. Write the text in Markdown. Points written as `- **Title**, text` become a table of features, or a panel with check marks under a heading that starts with "Benefits". A numbered list becomes a path of steps. `## Get Started` becomes the closing box, where a paragraph that starts with a link to `/contact-us/` shows it as the button. A page with eight or more `##` and `###` headings gets a table of contents by itself.
 4. If other pages link to it, add its address to `routes` and `builtRoutes` in `src/shared/config/routes.ts`. If its category has a page of its own, add that to `categoryPages` in `src/features/docs/data/content.ts`.
 
 ## Adding a service page

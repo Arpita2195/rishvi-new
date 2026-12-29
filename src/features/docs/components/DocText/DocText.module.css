@@ -30,6 +30,11 @@
   margin-top: 40px;
 }
 
+.text h2,
+.text h3 {
+  scroll-margin-top: calc(var(--header-h) + 24px);
+}
+
 .text h2 {
   font-size: var(--heading-text);
   line-height: 1.25;

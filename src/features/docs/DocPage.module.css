@@ -33,6 +33,36 @@
   margin-bottom: 12px;
 }
 
+/* A long table of contents scrolls inside the box, under the pages of the category */
+.long {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - var(--header-h) - 48px);
+}
+
+.contents {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 160px;
+  margin-top: 16px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
+.scroll {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+
+.smallScroll {
+  max-height: 60vh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
 .smallNav {
   display: none;
 }

@@ -8,6 +8,9 @@ export const categoryPages: Partial<Record<string, RoutePath>> = {
 }
 
 export const updatedLabel = 'Updated on'
+export const contentsTitle = 'Table of Contents'
+/** A page with fewer headings than this needs no table of contents. */
+export const contentsFrom = 8
 export const shareLabel = 'Share This Article :'
 export const help = { question: 'Still stuck?', link: 'How can we help?' }
 

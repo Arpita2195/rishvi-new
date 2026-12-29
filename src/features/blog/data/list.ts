@@ -9,6 +9,12 @@ export const intro = {
   lead: 'Stay updated with the latest news and insights from our industry and beyond.',
 }
 
+export const hero = {
+  kicker: 'Insights & Guides',
+  lead: 'Practical guides on Linnworks, Odoo, e-invoicing and connecting the systems behind your e-commerce business.',
+  topicsLabel: 'Topics',
+}
+
 /** One tab each; the id is the folder in content/posts/. */
 const categories = [
   { id: 'odoo', label: 'Odoo' },
@@ -22,11 +28,13 @@ const categories = [
 
 export interface ListedPost extends NewsItem {
   section: string
+  category: string
 }
 
-/** Every article as a card, newest first, and the categories: the one with the newest article comes first. */
+/** Every article as a card, newest first, and the categories that have one: the one with the newest article comes first. */
 export async function getBlogList() {
-  const posts: ListedPost[] = (await getPosts()).map(post => ({ ...postCard(post), section: post.section }))
+  const posts: ListedPost[] = (await getPosts()).map(post => ({ ...postCard(post), section: post.section, category: post.category }))
   const newest = (id: string) => posts.findIndex(post => post.section === id)
-  return { posts, categories: [...categories].sort((a, b) => newest(a.id) - newest(b.id)) }
+  const used = categories.filter(category => newest(category.id) >= 0)
+  return { posts, categories: used.sort((a, b) => newest(a.id) - newest(b.id)) }
 }

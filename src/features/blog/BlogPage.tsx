@@ -1,16 +1,15 @@
-import { Banner } from '@/shared/components/sections/Banner'
 import { Cta } from '@/shared/components/sections/Cta'
 import { RevealSection } from '@/shared/components/ui/RevealSection'
 import { SectionIntro } from '@/shared/components/ui/SectionIntro'
-import { PagesScene } from './components/PagesScene'
+import { BlogHero } from './components/BlogHero'
 import { PostList } from './components/PostList'
-import { getBlogList, intro, title } from './data/list'
+import { getBlogList, intro } from './data/list'
 
 export async function BlogPage() {
   const { posts, categories } = await getBlogList()
   return (
     <>
-      <Banner title={title} drawing={<PagesScene />} />
+      <BlogHero posts={posts} categories={categories} />
       <RevealSection aria-labelledby="posts-heading">
         <div className="wrap">
           <SectionIntro id="posts-heading" {...intro} centered />

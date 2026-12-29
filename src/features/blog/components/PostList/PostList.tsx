@@ -1,7 +1,7 @@
 'use client'
 
-import { ChevronLeft, ChevronRight, ChevronsRight } from 'lucide-react'
-import { useRef, useState } from 'react'
+import { ChevronLeft, ChevronRight } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
 import { gsap, ScrollTrigger, useGSAP } from '@/shared/animation/gsap'
 import { media } from '@/shared/animation/media'
 import { ENTER, FADE_UP } from '@/shared/animation/presets'
@@ -9,9 +9,8 @@ import { motionTargets } from '@/shared/animation/targets'
 import { NewsCard } from '@/shared/components/sections/News'
 import { FilterTabs } from '@/shared/components/ui/FilterTabs'
 import { cx } from '@/shared/lib/cx'
-import { externalLinkProps } from '@/shared/lib/externalLink'
-import { keepWhole } from '@/shared/lib/keepWhole'
 import type { ListedPost } from '../../data/list'
+import { topicId } from '../../data/topicId'
 import styles from './PostList.module.css'
 
 const PER_PAGE = 12
@@ -22,15 +21,15 @@ interface PostListProps {
   categories: readonly { id: string; label: string }[]
 }
 
-/** The newest article large, then all articles by category, a page at a time. */
+/** All articles by category, a page at a time. */
 export function PostList({ posts, categories }: PostListProps) {
   const root = useRef<HTMLDivElement>(null)
   const [category, setCategory] = useState(ALL)
   const [page, setPage] = useState(1)
 
   const inCategory = (post: ListedPost, id: string) => id === ALL || post.section === id
-  const [latest, ...older] = posts
-  // The newest article is already shown large above the tabs
+  const [, ...older] = posts
+  // The newest article is already shown at the top of the page
   const found = category === ALL ? older : posts.filter(post => inCategory(post, category))
   const pages = Math.ceil(found.length / PER_PAGE)
   const shown = new Set(found.slice((page - 1) * PER_PAGE, page * PER_PAGE).map(post => post.href))
@@ -43,7 +42,22 @@ export function PostList({ posts, categories }: PostListProps) {
   const choose = (id: string) => {
     setCategory(id)
     setPage(1)
+    // Otherwise the same topic link above the list would do nothing the next time
+    if (window.location.hash.startsWith(`#${topicId('')}`)) history.replaceState(null, '', window.location.pathname)
   }
+
+  // The topic links at the top of the page choose a category through the address
+  useEffect(() => {
+    const open = () => {
+      const topic = categories.find(({ id }) => window.location.hash === `#${topicId(id)}`)
+      if (!topic) return
+      setCategory(topic.id)
+      setPage(1)
+    }
+    open()
+    window.addEventListener('hashchange', open)
+    return () => window.removeEventListener('hashchange', open)
+  }, [categories])
 
   const turn = (next: number) => {
     setPage(next)
@@ -69,24 +83,9 @@ export function PostList({ posts, categories }: PostListProps) {
 
   return (
     <div ref={root}>
-      {latest && (
-        <a className={styles.latest} href={latest.href} {...externalLinkProps(latest.href)} data-motion="reveal">
-          <span className={styles.latestPicture}>
-            {latest.picture && (
-              <img src={`${latest.picture.src}.webp`} alt="" width={1200} height={675} />
-            )}
-          </span>
-          <span className={styles.latestBody}>
-            <span className={styles.date}>{latest.date}</span>
-            <h3>{keepWhole(latest.title)}</h3>
-            <p>{keepWhole(latest.excerpt)}</p>
-            <span className={styles.readmore}>
-              READ MORE <ChevronsRight size={15} strokeWidth={2.4} aria-hidden="true" />
-            </span>
-          </span>
-        </a>
-      )}
-
+      {categories.map(({ id }) => (
+        <span key={id} id={topicId(id)} className={styles.topic} />
+      ))}
       <FilterTabs label={'Categories'} idBase="posts" tabs={tabs} active={category} onChange={choose} />
 
       {/* Without JavaScript every article is in the list */}

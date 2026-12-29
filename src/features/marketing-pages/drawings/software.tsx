@@ -12,12 +12,10 @@ import {
   Palette,
   PenLine,
   PenTool,
-  RefreshCw,
   Rocket,
   ShieldCheck,
   Smile,
   Users,
-  Wifi,
 } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { Portrait } from '@/shared/components/ui/People'
@@ -27,58 +25,6 @@ import { drawingStyles as styles, Bar, Canvas, Page, Product, Somebody, Tick, Ti
 
 const Small = (props: { children: ReactNode }) => <Canvas w={300} h={150} {...props} />
 const Medium = (props: { children: ReactNode }) => <Canvas w={420} h={190} {...props} />
-
-/** One web app on a computer, a tablet, a phone and a watch. */
-export function WebAppsScene() {
-  return (
-    <Canvas w={560} h={424}>
-      <path className={styles.backdrop} d="M18 218C10 88 124 14 288 16C452 18 550 104 544 228C538 346 432 410 272 408C114 406 26 340 18 218Z" />
-      {/* The computer */}
-      <rect className={styles.frame} x="92" y="30" width="370" height="240" rx="16" />
-      <rect className={styles.white} x="104" y="42" width="346" height="216" rx="8" />
-      <rect className={styles.violet} x="118" y="56" width="318" height="70" rx="10" />
-      <Bar x={136} y={74} w={118} h={12} tone="white" />
-      <Bar x={136} y={96} w={78} h={8} tone="tint" />
-      <Bar x={360} y={78} w={58} h={24} tone="white" />
-      {[118, 200, 282, 364].map((x, i) => (
-        <Product key={x} x={x} y={140} w={72} h={76} blue={i % 2 === 1} at={0.05 + i * 0.05} />
-      ))}
-      <Bar x={118} y={232} w={180} h={8} tone="soft" />
-      <path className={styles.navy} d="M244 270H310L320 306H234Z" />
-      <rect className={styles.navy} x="206" y="302" width="142" height="12" rx="6" />
-      {/* The tablet */}
-      <g data-build="move" data-x="-40" data-at="0.15" data-span="0.35">
-        <rect className={styles.frame} x="30" y="176" width="150" height="198" rx="16" />
-        <rect className={styles.white} x="40" y="186" width="130" height="178" rx="9" />
-        <Bar x={50} y={198} w={110} h={34} tone="violet" />
-        {[0, 1, 2, 3].map(i => (
-          <Product key={i} x={50 + (i % 2) * 58} y={242 + Math.floor(i / 2) * 58} w={52} h={50} blue={i === 1 || i === 2} />
-        ))}
-      </g>
-      {/* The phone */}
-      <g data-build="move" data-x="40" data-at="0.28" data-span="0.35">
-        <rect className={styles.frame} x="388" y="196" width="96" height="184" rx="18" />
-        <rect className={styles.white} x="396" y="204" width="80" height="168" rx="11" />
-        <Bar x={404} y={216} w={64} h={30} tone="violet" />
-        <Product x={404} y={254} w={64} h={52} blue />
-        <Bar x={404} y={316} w={64} />
-        <Bar x={404} y={332} w={64} h={26} tone="blue" />
-      </g>
-      {/* The watch */}
-      <g data-build="move" data-x="40" data-at="0.4" data-span="0.35">
-        <path className={styles.violetTint} d="M504 258H536L532 290H508ZM504 382H536L532 350H508Z" />
-        <rect className={styles.frame} x="492" y="286" width="56" height="68" rx="16" />
-        <rect className={styles.white} x="499" y="293" width="42" height="54" rx="10" />
-        <Bar x={505} y={301} w={30} h={14} tone="violet" />
-        <Bar x={505} y={322} w={30} />
-        <Bar x={505} y={334} w={20} tone="blueTint" />
-      </g>
-      <Tile icon={Wifi} x={468} y={48} at={0.6} size={60} blue />
-      <Tick x={176} y={182} at={0.68} />
-      <Tick x={480} y={202} at={0.76} />
-    </Canvas>
-  )
-}
 
 /** Text that somebody writes with care. */
 export function ContentScene() {
@@ -342,60 +288,6 @@ export function GoalsScene() {
       </g>
       <Portrait id="software-goal" who="noah" x={104} y={62} r={48} />
       <Tile icon={Flag} x={380} y={36} at={0.7} size={48} blue />
-    </Medium>
-  )
-}
-
-/** A new website takes shape. */
-export function WebDesignScene() {
-  return (
-    <Medium>
-      <Page x={74} y={10} w={272} h={170}>
-        <rect className={styles.slot} x="16" y="34" width="150" height="66" rx="9" />
-        <g data-build="move" data-x="-44" data-y="-22" data-at="0" data-span="0.35">
-          <rect className={styles.violet} x="16" y="34" width="150" height="66" rx="9" />
-          <Bar x={30} y={52} w={76} h={9} tone="white" />
-          <Bar x={30} y={70} w={48} />
-        </g>
-        <g data-build="move" data-x="50" data-y="-18" data-at="0.15" data-span="0.35">
-          <rect className={styles.blueTint} x="176" y="34" width="80" height="66" rx="9" />
-          <circle className={styles.white} cx="200" cy="56" r="8" />
-          <path className={styles.blue} d="M176 92L204 66L222 82L234 72L256 90V91A9 9 0 0 1 247 100H185A9 9 0 0 1 176 92Z" />
-        </g>
-        {[16, 98, 180].map((x, i) => (
-          <Product key={x} x={x} y={108} w={76} h={50} blue={i === 1} at={0.35 + i * 0.1} />
-        ))}
-      </Page>
-      <Tile icon={Palette} x={350} y={48} at={0.55} size={54} blue />
-      <Tile icon={PenTool} x={72} y={140} at={0.65} size={54} />
-    </Medium>
-  )
-}
-
-/** The old website becomes a new one. */
-export function RedesignScene() {
-  return (
-    <Medium>
-      <g transform="translate(24 34)">
-        <rect className={styles.slot} width="150" height="122" rx="11" />
-        <Bar x={14} y={14} w={122} h={18} tone="white" />
-        {[42, 56, 70, 84, 98].map((y, i) => (
-          <Bar key={y} x={14} y={y} w={[122, 110, 122, 96, 70][i] ?? 0} tone="white" />
-        ))}
-      </g>
-      <path className={styles.track} d="M174 95H226" />
-      <path className={styles.curve} d="M174 95H226" pathLength={1} data-build="draw" data-at="0.05" data-span="0.3" />
-      <Page x={226} y={10} w={176} h={170}>
-        <rect className={styles.violet} x="12" y="32" width="152" height="54" rx="9" data-build="fill" data-at="0.2" data-span="0.25" />
-        <Bar x={26} y={48} w={70} h={9} tone="white" />
-        <Bar x={26} y={64} w={44} />
-        {[12, 66, 120].map((x, i) => (
-          <Product key={x} x={x} y={96} w={44} h={48} blue={i === 1} at={0.35 + i * 0.08} />
-        ))}
-        <Bar x={12} y={152} w={92} />
-      </Page>
-      <Tile icon={RefreshCw} x={200} y={95} at={0.2} size={50} blue />
-      <Tick x={400} y={16} at={0.7} />
     </Medium>
   )
 }

@@ -126,7 +126,12 @@ export const virtualServices: MarketingPage = {
         'How often do online stores run out of stock? But do you run out of time and often avoid repetitive tasks? Ecommerce virtual assistants are useful for tasks such as **listing, creating product descriptions, solving customer problems, managing inventory**, and above all, they will help you. Once you’ve decided what you need to do to start a online store, it’s time to choose a task that isn’t worth the time and effort. Decide and delegate tasks that don’t need to be done. That’s what the first rule of management says.',
         'You can contact us for expert personal assistant services to handle all the repetitive manual tasks of your Ecommerce store.',
       ],
-      drawing: 'delegation',
+      drawing: {
+        src: '/services/assistant-at-desk.webp',
+        alt: 'A smiling woman with headphones works on a laptop at a desk with plants.',
+        width: 1500,
+        height: 1364,
+      },
     },
   ],
 }

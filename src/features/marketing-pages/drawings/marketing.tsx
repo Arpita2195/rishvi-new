@@ -3,7 +3,6 @@ import {
   CirclePoundSterling,
   Heart,
   Image as Picture,
-  Link2,
   Mail,
   MapPin,
   Megaphone,
@@ -13,7 +12,6 @@ import {
   RotateCcw,
   Search,
   ShoppingBag,
-  Star,
   ThumbsUp,
   UserPlus,
 } from 'lucide-react'
@@ -67,41 +65,6 @@ export function CampaignScene() {
       </Page>
       <Tile icon={ShoppingBag} x={580} y={128} at={0.75} size={52} blue />
       <Tick x={572} y={324} at={0.85} />
-    </Canvas>
-  )
-}
-
-/** The website climbs to the first place in the search. */
-export function RankingScene() {
-  return (
-    <Canvas w={480} h={400}>
-      <rect className={styles.paper} x="24" y="14" width="336" height="48" rx="24" />
-      <Search className={styles.icon} x="42" y="26" size={24} strokeWidth={2.4} />
-      <Bar x={78} y={33} w={150} h={10} tone="navy" at={0} />
-      {[156, 236].map((y, i) => (
-        <g key={y}>
-          <rect className={styles.paper} x="24" y={y} width="336" height="68" rx="14" />
-          <Bar x={44} y={y + 18} w={[150, 126][i] ?? 0} h={10} />
-          <Bar x={44} y={y + 36} w={270} tone="soft" />
-          <Bar x={44} y={y + 49} w={210} tone="soft" />
-        </g>
-      ))}
-      <g data-build="move" data-y="160" data-at="0.1" data-span="0.5">
-        <rect className={styles.violet} x="12" y="76" width="360" height="70" rx="16" />
-        <Bar x={36} y={95} w={170} h={11} tone="white" />
-        <Bar x={36} y={114} w={250} />
-        <Bar x={36} y={127} w={180} />
-        <Star x="318" y="93" size={34} fill="#fff" stroke="#fff" />
-      </g>
-      <path className={styles.connection} d="M408 220V92M394 108L408 92L422 108" />
-      <Tile icon={Link2} x={408} y={250} at={0.35} size={54} blue />
-      <rect className={styles.desk} x="8" y="380" width="464" height="12" rx="6" />
-      <Somebody who="lena" x={330} y={280} scale={0.9} />
-      <rect className={styles.paper} x="48" y="298" width="186" height="82" rx="12" />
-      {[24, 34, 30, 46, 58].map((h, i) => (
-        <rect key={h} className={i % 2 ? styles.blue : styles.violet} x={66 + i * 32} y={368 - h} width="20" height={h} rx="5" data-build="grow" data-at={0.4 + i * 0.07} data-span="0.2" />
-      ))}
-      <Tick x={372} y={80} at={0.7} />
     </Canvas>
   )
 }

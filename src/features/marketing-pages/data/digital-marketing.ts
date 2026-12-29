@@ -26,7 +26,12 @@ export const digitalMarketing: MarketingPage = {
             'By staying ahead of the curve with the latest SEO trends and algorithms, we ensure that your website not only ranks higher but also maintains its position in the long run.',
             'Let us help you unlock the full potential of your online business with our comprehensive and results-driven SEO solutions tailored to your needs.',
           ],
-          drawing: 'ranking',
+          drawing: {
+            src: '/services/search-results.webp',
+            alt: 'Example of a search page: an online shop moves up to the first place, and a line shows more visitors over time.',
+            width: 1440,
+            height: 1190,
+          },
         },
       ],
     },

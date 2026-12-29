@@ -16,7 +16,12 @@ export const powerAutomate: MarketingPage = {
       paragraphs: [
         'Power Automate enables you to streamline workflows by **automating repetitive tasks and integrating various applications**. With its intuitive interface and powerful automation capabilities, you can improve efficiency and reduce manual effort. Set up automated processes across different platforms to save time and enhance productivity.',
       ],
-      drawing: 'flow',
+      drawing: {
+        src: '/services/automated-flow.webp',
+        alt: 'Example of an automated flow: a new order is read and checked, a large one waits for approval, and for the others the stock is updated and the customer gets a confirmation. A list shows the latest runs.',
+        width: 1600,
+        height: 1209,
+      },
     },
     {
       type: 'line',

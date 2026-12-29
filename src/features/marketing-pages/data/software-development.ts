@@ -35,7 +35,12 @@ export const softwareDevelopment: MarketingPage = {
         'The process of creating a large website is complex and time consuming. Web technologies are becoming more complex and website users are increasingly demanding.',
         'It is difficult to provide good software that will work well for years to come without a trusted partner with years of experience.',
       ],
-      drawing: 'webApps',
+      drawing: {
+        src: '/services/website-hyperstock.webp',
+        alt: 'The HyperStock website on a computer, a laptop, a tablet and a phone.',
+        width: 1434,
+        height: 859,
+      },
     },
     {
       type: 'services',
@@ -134,12 +139,22 @@ export const softwareDevelopment: MarketingPage = {
         {
           title: 'Website Design',
           text: 'Craft compelling content strategies that engage your audience and drive results.',
-          drawing: 'webDesign',
+          drawing: {
+            src: '/services/website-uk-e-invoicing.webp',
+            alt: 'The Rishvi website about UK e-invoicing on a computer, a laptop, a tablet and a phone.',
+            width: 1434,
+            height: 657,
+          },
         },
         {
           title: 'Websites Redesign',
           text: 'Visualize and refine your ideas with rapid and effective prototyping.',
-          drawing: 'redesign',
+          drawing: {
+            src: '/services/website-it-managed-service.webp',
+            alt: 'The IT Managed Service website on a computer, a laptop, a tablet and a phone.',
+            width: 1434,
+            height: 659,
+          },
         },
       ],
     },

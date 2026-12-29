@@ -1,0 +1,6 @@
+*{box-sizing:border-box;margin:0}body{font-family:Manrope,'Segoe UI',sans-serif;color:#20223d;background:#fff;overflow:hidden;-webkit-font-smoothing:antialiased}
+.bar{height:52px;display:flex;align-items:center;gap:12px;padding:0 18px;border-bottom:1px solid #e4e2f1;background:#fff}
+.logo{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,#3f8ae0,#6a3fd6);display:grid;place-items:center;color:#fff}
+b{font-weight:700}.sp{flex:1}.pill{font-size:12.5px;font-weight:700;padding:5px 11px;border-radius:20px;background:#ede6fc;color:#5a31c4}
+.btn{font-size:13px;font-weight:700;padding:8px 14px;border-radius:9px;background:#6a3fd6;color:#fff}.gh{background:#fff;color:#20223d;border:1px solid #d9d5ec}
+svg{display:block}.i{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}

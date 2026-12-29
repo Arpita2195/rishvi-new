@@ -10,6 +10,14 @@ import type { DrawingName } from './drawings'
 /** Text in which **these words** are bold, so a long paragraph can be skimmed, and [these](/about-us/) are a link. */
 type RichString = string
 
+/** A photo or a screen from public/, in place of a drawing. */
+export interface Picture {
+  src: string
+  alt: string
+  width: number
+  height: number
+}
+
 /** A text without a title, with its drawing. */
 interface PictureItem {
   text: RichString
@@ -45,7 +53,7 @@ export interface SplitBlock extends Intro {
   note?: string
   /** Points with a title and a text, in place of short ones. */
   items?: readonly TextItem[]
-  drawing: DrawingName
+  drawing: DrawingName | Picture
   /** For screen readers, when the drawing shows words or logos. */
   drawingText?: string
   /** More room for a drawing with words in it. */
@@ -108,7 +116,7 @@ export interface StoreMapBlock extends Intro {
 export interface MosaicBlock extends Partial<Intro> {
   type: 'mosaic'
   lead?: string
-  items: readonly (TextItem & { drawing: DrawingName })[]
+  items: readonly (TextItem & { drawing: DrawingName | Picture })[]
 }
 
 /** The cards of the five shop and website platforms. */
@@ -132,7 +140,7 @@ export interface StoryBlock extends Intro {
 
 interface StoryPart {
   paragraphs: readonly RichString[]
-  drawing: DrawingName
+  drawing: DrawingName | Picture
 }
 
 /** Two texts of the same length, each under its drawing. */

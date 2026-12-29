@@ -14,7 +14,7 @@ export function Mosaic({ kicker, heading, lead, items, ...place }: MosaicBlock &
       <ul className={cx(styles.mosaic, items.length === 6 && styles.six, items.length <= 4 && styles.pairs)}>
         {items.map(({ title, text, drawing }) => (
           <li key={title} className={styles.tile} data-motion="reveal">
-            <Drawing name={drawing} className={styles.scene} />
+            <Drawing name={drawing} className={styles.scene} still />
             <div className={styles.copy}>
               <h3 className={styles.title}>{keepWhole(title)}</h3>
               <p>{keepWhole(text)}</p>

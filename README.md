@@ -30,6 +30,14 @@ The Vite homepage in Next.js (App Router) and TypeScript, with the same design a
 
 Imports go one way: `app` uses `features`, and `features` uses `shared`. Other code imports a feature only through its `index.ts`.
 
+## Pictures of the service pages
+
+These are in `public/services/`:
+
+- `website-*.webp`: websites from the portfolio page of rishvi.co.uk, on a background in our colours.
+- `assistant-at-desk.webp`: photo by Vitaly Gariev on Unsplash (https://unsplash.com/photos/RoGw9buwZBg), free under the Unsplash License. It is a stock photo, not our team.
+- `automated-flow.webp` and `search-results.webp`: our own example screens. Their sources are in `design/screens/`; open one in the browser, take a picture at twice its size and save it as WebP.
+
 ## Adding an article
 
 1. Add `content/posts/[section]/[slug].mdx`. The folder and the file name become the address: `content/posts/odoo/my-article.mdx` opens at `/odoo/my-article/`.

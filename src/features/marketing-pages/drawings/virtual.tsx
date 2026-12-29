@@ -3,11 +3,9 @@ import {
   Eraser,
   Headset,
   Inbox,
-  ListChecks,
   MessageCircle,
   PackageCheck,
   Palette,
-  PenLine,
   Search,
   ShoppingCart,
   SpellCheck2,
@@ -180,47 +178,5 @@ export function RemoteTeamScene() {
       <RemoteTeam className={styles.besideOnly} id="team" row={172} />
       <RemoteTeam className={styles.aboveOnly} id="team-small" row={104} />
     </>
-  )
-}
-
-/** The owner hands over the list and has time for the business. */
-export function DelegationScene() {
-  return (
-    <Canvas w={600} h={560}>
-      <path className={styles.backdrop} d="M16 288C8 112 136 14 306 16C478 18 592 130 584 300C576 462 454 548 292 546C130 544 24 452 16 288Z" />
-      <Page x={50} y={34} w={500} h={336}>
-        <rect className={styles.violetSoft} x="14" y="34" width="230" height="286" rx="12" />
-        <rect className={styles.blueSoft} x="256" y="34" width="230" height="286" rx="12" />
-      </Page>
-      <svg x="64" y="68" width="230" height="286" viewBox="64 68 230 286">
-        <Somebody who="noah" x={179} y={216} scale={1.52} />
-      </svg>
-      <svg x="306" y="68" width="230" height="286" viewBox="306 68 230 286">
-        <Somebody who="maya" x={421} y={216} scale={1.52} />
-      </svg>
-      <Tile icon={Video} x={300} y={342} at={0} size={52} />
-
-      <path className={styles.track} d="M170 458H430" />
-      <path className={styles.curve} d="M170 458H430" pathLength={1} data-build="draw" data-at="0.1" data-span="0.5" />
-      <rect className={styles.paper} x="58" y="406" width="142" height="104" rx="15" />
-      {[424, 452, 480].map((y, i) => (
-        <g key={y}>
-          <rect className={styles.violetTint} x="74" y={y} width="16" height="16" rx="5" />
-          <Bar x={102} y={y + 4} w={[78, 62, 70][i] ?? 0} h={8} tone="soft" />
-        </g>
-      ))}
-      {[ListChecks, PenLine, Boxes].map((icon, i) => (
-        <g key={i} data-build="move" data-x="-60" data-at={0.12 + i * 0.1} data-span="0.35">
-          <Tile icon={icon} x={244 + i * 56} y={458} at={0} size={44} blue={i === 1} />
-        </g>
-      ))}
-      <rect className={styles.paper} x="400" y="406" width="142" height="104" rx="15" />
-      {[424, 452, 480].map((y, i) => (
-        <g key={y}>
-          <Tick x={424} y={y + 8} at={0.45 + i * 0.13} />
-          <Bar x={446} y={y + 4} w={[78, 62, 70][i] ?? 0} h={8} tone="navy" at={0.45 + i * 0.13} />
-        </g>
-      ))}
-    </Canvas>
   )
 }

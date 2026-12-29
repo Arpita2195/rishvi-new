@@ -1,6 +1,9 @@
 import { bigcommerce } from './data/bigcommerce'
+import { businessConsultation } from './data/business-consultation'
 import { digitalMarketing } from './data/digital-marketing'
+import { linnacademy2025 } from './data/linnacademy-2025'
 import { linnworksEfficiencyAudit } from './data/linnworks-efficiency-audit'
+import { linnworksReportingSql } from './data/linnworks-reporting-sql'
 import { magentoServices } from './data/magento-services'
 import { multichannelSolutions } from './data/multichannel-solutions'
 import { powerAi } from './data/power-ai'
@@ -41,6 +44,9 @@ const pages: readonly MarketingPage[] = [
   digitalMarketing,
   virtualServices,
   multichannelSolutions,
+  linnworksReportingSql,
+  businessConsultation,
+  linnacademy2025,
 ]
 
 /** /shopify-development/ as "shopify-development". */

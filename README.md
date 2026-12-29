@@ -21,7 +21,7 @@ The Vite homepage in Next.js (App Router) and TypeScript, with the same design a
 - `src/features/blog/` holds the Blogs page and the look of an article. The articles themselves are in `content/posts/`.
 - `src/features/portfolio/` holds the Portfolio page. The work is listed in `data/content.ts`, full-page screenshots of the websites are in `public/portfolio/sites/` (take them again with `node scripts/capture-portfolio.mjs`; it also writes their heights to `data/screens.json`), other pictures in `public/portfolio/`.
 - `src/features/docs/` holds the Docs page at `/docs/` and the look of a documentation page. The pages themselves are in `content/docs/`; the categories of the Docs page are in `data/hub.ts`.
-- `src/features/marketing-pages/` holds the service pages made from standard blocks: Website Development with its five platform pages, Services, Power Automate with its five Power pages, Software Development, Digital Marketing, Virtual Services, Multichannel Solutions, the Linnworks Efficiency Audit, and UAE E-Invoicing and UK E-Invoicing. Pages that link to each other in a row (`others`) are listed in `data/groups.ts`.
+- `src/features/marketing-pages/` holds the service pages made from standard blocks: Website Development with its five platform pages, Services, Power Automate with its five Power pages, Software Development, Digital Marketing, Virtual Services, Multichannel Solutions, the Linnworks Efficiency Audit, Linnworks Reporting & SQL, Business Consultation, Linnacademy 2025, and UAE E-Invoicing and UK E-Invoicing. Pages that link to each other in a row (`others`) are listed in `data/groups.ts`.
 - `src/features/booking/` holds the Booking page with the company's Microsoft Bookings calendar. Microsoft only shows it on pages with https, so on localhost a button opens it instead.
 - `src/features/linnworks/` holds the Macros page and the page of each macro (`/linnworks/<slug>/`). The macro pages' words and picture paths are in `data/pages.ts`; their pictures are in `public/linnworks/macros/`.
 - The Custom Scripts page and its 18 script pages are in the same feature: the words are in `data/customScripts.ts` and `data/scripts.ts`; the sample values in the drawings come from `data/sampleValues.ts`.
@@ -30,7 +30,7 @@ The Vite homepage in Next.js (App Router) and TypeScript, with the same design a
 - The Linnworks Technical Support page (`/linnworks-technical-support/`) as well: `data/support.tsx` and `public/linnworks/technical-support/`.
 - The Channel Integrations page and its 4 channel pages too: `data/channels.ts` and `public/linnworks/channel-integrations/`.
 - The drawings of all Linnworks pages are in `src/features/linnworks/drawings/`; `results.tsx` holds the small result of each macro, script and integration.
-- `src/features/legal/` holds the Privacy Policy, Terms & Conditions, Cookie Policy and Data Processing Agreement pages. Their words are in `data/*.mdx`.
+- `src/features/legal/` holds the Privacy Policy, Terms & Conditions, Cookie Policy and Data Processing Agreement pages, and the policy and terms pages of the HabitFlow, Expense Tracker and Tracblu apps. Their words are in `data/*.mdx`.
 - `src/shared/` holds what every page can use: header, footer, button, site settings, routes, animation helpers and design tokens.
 
 Imports go one way: `app` uses `features`, and `features` uses `shared`. Other code imports a feature only through its `index.ts`.

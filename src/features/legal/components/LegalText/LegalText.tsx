@@ -28,14 +28,17 @@ export function LegalText({ intro, sections }: ReturnType<typeof readLegalText>)
   return (
     <article className={styles.text}>
       {intro}
-      {sections.map(({ id, text, blocks }) => (
-        <div key={id} className={styles.part}>
-          <h2 id={id} data-motion="heading">
-            {text}
-          </h2>
-          {blocks}
-        </div>
-      ))}
+      {sections.map(({ id, text, level, blocks }) => {
+        const Tag = level === 2 ? 'h2' : 'h3'
+        return (
+          <div key={id} className={styles.part}>
+            <Tag id={id} data-motion="heading">
+              {text}
+            </Tag>
+            {blocks}
+          </div>
+        )
+      })}
     </article>
   )
 }

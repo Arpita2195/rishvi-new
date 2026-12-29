@@ -1003,8 +1003,8 @@ export const integrationPages: AppPageData[] = [
               {
                 "image": {
                   "src": "/linnworks/shipping-integrations/stream-shipping-and-planning/step-4.webp",
-                  "width": 888,
-                  "height": 255,
+                  "width": 881,
+                  "height": 251,
                   "alt": "Step 4: In the Add Stream Shipping Integration pop-up, enter a unique Account Name for reference, then click Next."
                 }
               }
@@ -1113,8 +1113,8 @@ export const integrationPages: AppPageData[] = [
               {
                 "image": {
                   "src": "/linnworks/shipping-integrations/stream-shipping-and-planning/step-10.webp",
-                  "width": 903,
-                  "height": 531,
+                  "width": 874,
+                  "height": 509,
                   "alt": "Step 10: Click on Add Service to create a new shipping service."
                 }
               },

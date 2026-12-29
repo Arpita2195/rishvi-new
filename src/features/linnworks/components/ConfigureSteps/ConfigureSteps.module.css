@@ -117,15 +117,13 @@
 
 .shot img {
   display: block;
+  /* Never larger than the picture itself, and a tall window never fills the screen */
+  width: auto;
   max-width: 100%;
   height: auto;
-  margin-inline: auto;
-}
-
-/* A phone's screen would fill the whole window at its own size */
-.shot img[data-tall] {
-  width: auto;
   max-height: 460px;
+  margin-inline: auto;
+  border-radius: 6px;
 }
 
 .enlarge {

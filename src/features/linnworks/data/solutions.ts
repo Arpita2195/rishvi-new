@@ -171,7 +171,7 @@ export const convertNotes: MacroPageData = {
     },
     {
       title: 'In the Macro Configuration screen, specify the below details and click Save:',
-      image: note('step-3', 1126, 754, 'Convert-Channel-step3'),
+      image: note('step-3', 1120, 745, 'Convert-Channel-step3'),
     },
     {
       title: 'Make sure to enable the macro to continue with the Rules Engine configuration.',

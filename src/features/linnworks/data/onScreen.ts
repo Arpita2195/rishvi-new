@@ -122,8 +122,8 @@ export const onScreenPages: AppPageData[] = [
               {
                 "image": {
                   "src": "/linnworks/on-screen-automation/change-despatch-date/step-2.webp",
-                  "width": 961,
-                  "height": 285,
+                  "width": 954,
+                  "height": 281,
                   "alt": "Changedate-step2"
                 }
               }
@@ -135,8 +135,8 @@ export const onScreenPages: AppPageData[] = [
               {
                 "image": {
                   "src": "/linnworks/on-screen-automation/change-despatch-date/step-3.avif",
-                  "width": 800,
-                  "height": 250,
+                  "width": 782,
+                  "height": 239,
                   "alt": "Changedate-step3"
                 }
               }
@@ -225,8 +225,8 @@ export const onScreenPages: AppPageData[] = [
               {
                 "image": {
                   "src": "/linnworks/on-screen-automation/package-splitter/step-2.webp",
-                  "width": 1116,
-                  "height": 851,
+                  "width": 1103,
+                  "height": 843,
                   "alt": "Package-Splitter-step2"
                 }
               }
@@ -241,8 +241,8 @@ export const onScreenPages: AppPageData[] = [
               {
                 "image": {
                   "src": "/linnworks/on-screen-automation/package-splitter/step-3.webp",
-                  "width": 429,
-                  "height": 339,
+                  "width": 425,
+                  "height": 332,
                   "alt": "Package-Splitter-step3"
                 }
               }
@@ -254,8 +254,8 @@ export const onScreenPages: AppPageData[] = [
               {
                 "image": {
                   "src": "/linnworks/on-screen-automation/package-splitter/step-4.webp",
-                  "width": 1107,
-                  "height": 827,
+                  "width": 1096,
+                  "height": 823,
                   "alt": "Package-Splitter-step4"
                 }
               }
@@ -283,8 +283,8 @@ export const onScreenPages: AppPageData[] = [
               {
                 "image": {
                   "src": "/linnworks/on-screen-automation/package-splitter/step-6.avif",
-                  "width": 800,
-                  "height": 612,
+                  "width": 776,
+                  "height": 595,
                   "alt": "Package-Splitter-step6"
                 }
               }
@@ -296,7 +296,7 @@ export const onScreenPages: AppPageData[] = [
               {
                 "image": {
                   "src": "/linnworks/on-screen-automation/package-splitter/step-7.avif",
-                  "width": 800,
+                  "width": 787,
                   "height": 549,
                   "alt": "Package-Splitter-step7"
                 }

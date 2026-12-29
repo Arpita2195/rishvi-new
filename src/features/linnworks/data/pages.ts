@@ -64,8 +64,8 @@ export const macroPages: MacroPageData[] = [
         "title": "Select the MissingPhonenumberandEmail macro and click Create Configuration.",
         "image": {
           "src": "/linnworks/macros/missing-phone-number-and-email/step-2.webp",
-          "width": 1444,
-          "height": 673,
+          "width": 1436,
+          "height": 669,
           "alt": "Missingnumber-step2"
         }
       },
@@ -282,8 +282,8 @@ export const macroPages: MacroPageData[] = [
         "title": "Select the Assign Payment Method macro and click Create Configuration.",
         "image": {
           "src": "/linnworks/macros/assign-payment-method-by-source-and-sub-source/step-2.webp",
-          "width": 1435,
-          "height": 543,
+          "width": 1431,
+          "height": 534,
           "alt": "Assign-Payment-step2"
         }
       },
@@ -384,8 +384,8 @@ export const macroPages: MacroPageData[] = [
         "title": "Select the UpdateDeliveryNote macro and click Create Configuration.",
         "image": {
           "src": "/linnworks/macros/shipping-delivery-note/step-2.avif",
-          "width": 800,
-          "height": 303,
+          "width": 790,
+          "height": 296,
           "alt": "Shipping-notes-step2"
         }
       },
@@ -393,8 +393,8 @@ export const macroPages: MacroPageData[] = [
         "title": "In the Macro Configuration screen, specify the below details and click Save:",
         "image": {
           "src": "/linnworks/macros/shipping-delivery-note/step-3.avif",
-          "width": 800,
-          "height": 564,
+          "width": 783,
+          "height": 546,
           "alt": "Shipping-notes-step3"
         }
       },
@@ -498,8 +498,8 @@ export const macroPages: MacroPageData[] = [
         "title": "Select the Mark Order Process Shipping Label macro and click Create Configuration.",
         "image": {
           "src": "/linnworks/macros/mark-order-process-shipping-label-printed/step-2.webp",
-          "width": 1024,
-          "height": 337,
+          "width": 1017,
+          "height": 333,
           "alt": "Mark-Order-step2"
         }
       },
@@ -507,8 +507,8 @@ export const macroPages: MacroPageData[] = [
         "title": "In the Macro Configuration screen, specify the below details and click Save:",
         "image": {
           "src": "/linnworks/macros/mark-order-process-shipping-label-printed/step-3.webp",
-          "width": 1024,
-          "height": 541,
+          "width": 1018,
+          "height": 533,
           "alt": "Mark-Order-step3"
         }
       },
@@ -606,8 +606,8 @@ export const macroPages: MacroPageData[] = [
         "title": "Select the AutoArchiveInventory macro and click Create Configuration.",
         "image": {
           "src": "/linnworks/macros/auto-archive-inventory/step-2.avif",
-          "width": 800,
-          "height": 391,
+          "width": 792,
+          "height": 378,
           "alt": "Auto-Inventory-step2"
         }
       },
@@ -615,8 +615,8 @@ export const macroPages: MacroPageData[] = [
         "title": "In the Macro Configuration screen, specify the below details and click Save:",
         "image": {
           "src": "/linnworks/macros/auto-archive-inventory/step-3.webp",
-          "width": 1235,
-          "height": 787,
+          "width": 1230,
+          "height": 779,
           "alt": "Auto-Inventory-step3"
         }
       },
@@ -717,8 +717,8 @@ export const macroPages: MacroPageData[] = [
         "title": "In the Macro Configuration screen, specify the below details and click Save:",
         "image": {
           "src": "/linnworks/macros/reduce-items-discount/step-3.webp",
-          "width": 1242,
-          "height": 791,
+          "width": 1234,
+          "height": 782,
           "alt": "Reduce-Discount-step3"
         }
       },
@@ -821,8 +821,8 @@ export const macroPages: MacroPageData[] = [
         "title": "Select the IOSS Note macro and click Create Configuration.",
         "image": {
           "src": "/linnworks/macros/ioss-note/step-2.webp",
-          "width": 1024,
-          "height": 413,
+          "width": 1007,
+          "height": 397,
           "alt": "IOSS-Notes-step2"
         }
       },
@@ -830,8 +830,8 @@ export const macroPages: MacroPageData[] = [
         "title": "In the Macro Configuration screen, specify the below details and click Save:",
         "image": {
           "src": "/linnworks/macros/ioss-note/step-3.webp",
-          "width": 1024,
-          "height": 647,
+          "width": 1007,
+          "height": 638,
           "alt": "IOSS-Notes-step3"
         }
       },
@@ -921,8 +921,8 @@ export const macroPages: MacroPageData[] = [
         "title": "Select the AutoFileManifest macro and click Create Configuration.",
         "image": {
           "src": "/linnworks/macros/auto-file-manifest/step-2.webp",
-          "width": 1437,
-          "height": 653,
+          "width": 1431,
+          "height": 649,
           "alt": "Auto-Manifest-step2"
         }
       },
@@ -1186,7 +1186,7 @@ export const macroPages: MacroPageData[] = [
         "text": "Click “Add New Configuration” and select HyperShip AI from the available applications.",
         "image": {
           "src": "/linnworks/macros/hypership-ai/step-2.webp",
-          "width": 1021,
+          "width": 1016,
           "height": 171,
           "alt": "HyperShip AI step 2"
         }

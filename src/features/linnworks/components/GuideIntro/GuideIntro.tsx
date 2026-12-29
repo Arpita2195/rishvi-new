@@ -17,6 +17,8 @@ interface Props {
   images?: Picture[]
   /** A drawn card in place of the pictures. */
   visual?: ReactNode
+  /** Gives the visual the larger half. */
+  wide?: boolean
   /** Numbered points under the words, with the line that introduces them. */
   listLead?: string
   list?: ListItem[]
@@ -28,13 +30,13 @@ interface Props {
 }
 
 /** The top of a guide page: what it is, how to start, and its pictures. */
-export function GuideIntro({ kicker, heading, intro, images, visual, listLead, list, installUrl, action, badges }: Props) {
+export function GuideIntro({ kicker, heading, intro, images, visual, wide, listLead, list, installUrl, action, badges }: Props) {
   const button = action ?? (installUrl ? { label: 'Install Now', href: installUrl } : undefined)
 
   return (
     <RevealSection className={styles.section} aria-labelledby="macro-heading">
       <FlowLines className={styles.lines} />
-      <div className={cx('wrap', styles.grid)}>
+      <div className={cx('wrap', styles.grid, wide && styles.wide)}>
         <div>
           <SectionIntro id="macro-heading" kicker={kicker} heading={heading} />
           <div className={cx('prose', styles.text)} data-motion="reveal-left" data-delay="0.08">

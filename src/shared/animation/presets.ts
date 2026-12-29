@@ -2,8 +2,13 @@ import { gsap, ScrollTrigger, SplitText } from './gsap'
 
 type Target = gsap.TweenTarget
 
+/**
+ * Entrances hide with opacity and not autoAlpha: that also sets visibility, and the Tab key
+ * would then skip every link and field further down the page.
+ */
+
 /** Clears what a finished reveal leaves behind, so CSS hover effects keep working. */
-export const CLEAR_REVEAL = 'transform,opacity,visibility'
+export const CLEAR_REVEAL = 'transform,opacity'
 
 /** Entrances start as soon as the element comes in at the bottom, so nothing is seen waiting. */
 export const ENTER = 'top 96%'
@@ -11,7 +16,7 @@ export const ENTER = 'top 96%'
 /** The site's entrance: a short, small fade up. Always spread it: GSAP writes into the object it gets. */
 export const FADE_UP = {
   y: 14,
-  autoAlpha: 0,
+  opacity: 0,
   duration: 0.45,
   ease: 'power3.out',
   clearProps: CLEAR_REVEAL,
@@ -20,7 +25,7 @@ export const FADE_UP = {
 /** Slide gently in from the left. Always spread it. */
 export const SLIDE_LEFT = {
   x: -24,
-  autoAlpha: 0,
+  opacity: 0,
   duration: 0.5,
   ease: 'power3.out',
   clearProps: CLEAR_REVEAL,
@@ -29,7 +34,7 @@ export const SLIDE_LEFT = {
 /** Slide gently in from the right. Always spread it. */
 export const SLIDE_RIGHT = {
   x: 24,
-  autoAlpha: 0,
+  opacity: 0,
   duration: 0.5,
   ease: 'power3.out',
   clearProps: CLEAR_REVEAL,
@@ -38,18 +43,35 @@ export const SLIDE_RIGHT = {
 /** Crisp pop-in scale reveal. Always spread it. */
 export const POP_IN = {
   scale: 0.9,
-  autoAlpha: 0,
+  opacity: 0,
   duration: 0.42,
   ease: 'back.out(1.6)',
   clearProps: CLEAR_REVEAL,
 } satisfies gsap.TweenVars
+
+/** The words of each line, as the browser breaks them. */
+function readLines(heading: Element) {
+  const lines = new Map<number, string>()
+  const range = document.createRange()
+  const nodes = document.createTreeWalker(heading, NodeFilter.SHOW_TEXT)
+  while (nodes.nextNode()) {
+    const node = nodes.currentNode as Text
+    for (const { 0: word, index } of node.data.matchAll(/\S+/g)) {
+      range.setStart(node, index)
+      range.setEnd(node, index + 1)
+      const top = Math.round(range.getBoundingClientRect().top)
+      lines.set(top, (lines.get(top) ?? '') + word)
+    }
+  }
+  return [...lines.values()].join('|')
+}
 
 /**
  * Heading lines slide up out of their masks. The lines are split at that moment and not
  * earlier: with the web font still loading they would break in other places.
  */
 export function revealLines(heading: Element, trigger = heading) {
-  gsap.set(heading, { autoAlpha: 0 })
+  gsap.set(heading, { opacity: 0 })
   ScrollTrigger.create({
     trigger,
     start: ENTER,
@@ -57,8 +79,15 @@ export function revealLines(heading: Element, trigger = heading) {
     onEnter: () => {
       requestAnimationFrame(() => {
         if (!heading.isConnected) return
-        gsap.set(heading, { clearProps: 'opacity,visibility' })
+        gsap.set(heading, { clearProps: 'opacity' })
+        const before = readLines(heading)
         const split = SplitText.create(heading, { type: 'lines', mask: 'lines' })
+        // Split lines can break at other words. The heading would then change when the entrance is over
+        if (split.lines.map(line => (line.textContent ?? '').replace(/\s/g, '')).join('|') !== before) {
+          split.revert()
+          gsap.from(heading, { ...FADE_UP })
+          return
+        }
         gsap.from(split.lines, {
           yPercent: 105,
           duration: 0.45,

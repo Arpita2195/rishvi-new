@@ -109,7 +109,13 @@
   width: min(100%, 640px);
 }
 
+/* A form is higher than wide, so its drawing is too */
+.withForm {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr);
+}
+
 @media (max-width: 960px) {
+  .withForm,
   .grid,
   .flip,
   .wideDrawing,

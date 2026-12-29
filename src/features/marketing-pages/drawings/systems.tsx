@@ -58,7 +58,9 @@ function Letter({ x, y, dx = 0, dy = 0, at, span = 0.3, blue }: { x: number; y: 
   )
 }
 
-function WideHub() {
+/** On phones the same picture with larger words. */
+function Hub({ narrow }: { narrow?: boolean }) {
+  const box = narrow ? { x: 388, w: 254, dot: 411, words: 432 } : { x: 402, w: 237, dot: 430, words: 454 }
   const hub = { x: 232, y: 216 }
   // From just right of the top, over the left side, to just right of the foot
   const places = software.map((_, i) => {
@@ -67,7 +69,7 @@ function WideHub() {
     return { logo: on(168), start: on(136), end: on(94), letter: on(114) }
   })
   return (
-    <svg className={`${styles.drawing} ${styles.wideOnly}`} viewBox="0 0 640 432" focusable="false">
+    <svg className={`${styles.drawing} ${narrow ? styles.tallOnly : styles.wideOnly}`} viewBox={narrow ? '26 0 618 432' : '0 0 640 432'} focusable="false">
       <circle className={styles.backdrop} cx={hub.x} cy={hub.y} r="150" />
       {places.map(({ start, end }, i) => (
         <path key={i} className={styles.dashes} d={`M${start.x} ${start.y}L${end.x} ${end.y}`} />
@@ -88,19 +90,19 @@ function WideHub() {
           <g key={label}>
             <path
               className={styles.curve}
-              d={`M324 216H346Q370 216 370 ${216 - bend}V${y + bend}Q370 ${y} 394 ${y}H402`}
+              d={`M324 216H346Q370 216 370 ${216 - bend}V${y + bend}Q370 ${y} 394 ${y}H${box.x}`}
               pathLength={1}
               data-build="draw"
               data-at="0.36"
               data-span="0.3"
             />
             <g data-build="move" data-x="16" data-at={0.5 + i * 0.09} data-span="0.2">
-              <rect className={styles.paper} x="402" y={y - 29} width="237" height="58" rx="15" />
+              <rect className={styles.paper} x={box.x} y={y - 29} width={box.w} height="58" rx="15" />
             </g>
-            <text className={styles.words} x="454" y={y + 6}>
+            <text className={styles.words} x={box.words} y={y + 6}>
               {label}
             </text>
-            <g transform={`translate(430 ${y})`}>
+            <g transform={`translate(${box.dot} ${y})`}>
               <circle className={styles.violetSoft} r="13" />
               <g data-build="pop" data-at={0.58 + i * 0.1} data-span="0.14">
                 <circle className={i % 2 ? styles.blueDark : styles.violet} r="13" />
@@ -114,57 +116,12 @@ function WideHub() {
   )
 }
 
-/** For phones: the logos above the ring, the results below it. */
-function TallHub() {
-  const places = software.map((_, i) => ({ x: [46, 135, 225, 314][i % 4] ?? 0, y: (i < 4 ? 40 : 118) + (i % 4 === 0 || i % 4 === 3 ? 12 : 0) }))
-  return (
-    <svg className={`${styles.drawing} ${styles.tallOnly}`} viewBox="0 0 360 520" focusable="false">
-      <circle className={styles.backdrop} cx="180" cy="264" r="128" />
-      {[
-        [79, 163, 116, 198],
-        [144, 151, 152, 174],
-        [216, 151, 208, 174],
-        [281, 163, 244, 198],
-      ].map(([x1, y1, x2, y2]) => (
-        <path key={x1} className={styles.dashes} d={`M${x1} ${y1}L${x2} ${y2}`} />
-      ))}
-      <Ring x={180} y={264} />
-      <Letter x={98} y={181} dx={-18} dy={-18} at={0.24} />
-      <Letter x={262} y={181} dx={18} dy={-18} at={0.3} blue />
-      {places.map((place, i) => (
-        <Logo key={i} index={i} {...place} />
-      ))}
-      {results.map((label, i) => {
-        const left = i % 2 === 0
-        const y = i < 2 ? 418 : 484
-        const edge = left ? 169 : 191
-        return (
-          <g key={label}>
-            <path
-              className={styles.curve}
-              d={`M180 356V${y - 10}Q180 ${y} ${edge} ${y}`}
-              pathLength={1}
-              data-build="draw"
-              data-at="0.36"
-              data-span="0.3"
-            />
-            <rect className={styles.paper} x={left ? 1 : 191} y={y - 25} width="168" height="50" rx="13" />
-            <text className={styles.words} x={left ? 85 : 275} y={y + 5.5} textAnchor="middle">
-              {label}
-            </text>
-          </g>
-        )
-      })}
-    </svg>
-  )
-}
-
 /** Both E-Invoicing pages: the software that Rishvi joins, and what happens with the invoices. */
 export function SoftwareHubScene() {
   return (
     <>
-      <WideHub />
-      <TallHub />
+      <Hub />
+      <Hub narrow />
     </>
   )
 }

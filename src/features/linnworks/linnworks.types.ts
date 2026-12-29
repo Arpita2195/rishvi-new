@@ -3,6 +3,9 @@ export interface Picture {
   width: number
   height: number
   alt: string
+  /** The same picture in other widths, for a place where small text has to stay sharp. */
+  srcSet?: string
+  sizes?: string
 }
 
 /** A heading with one sentence, or several that are shown as a list. */
@@ -46,7 +49,6 @@ export interface FeaturePage extends BasePage {
   featuresHeading: string
   benefitsHeading: string
   benefits: Feature[]
-  benefitsImage: Picture
 }
 
 export type MacroPageData = GuidePage | FeaturePage
@@ -98,7 +100,7 @@ interface SectionWords {
 export type GuideSection =
   | (SectionWords & { kind: 'summary' })
   | (SectionWords & { kind: 'topics'; topics: Topic[] })
-  | (SectionWords & { kind: 'cards'; items: Feature[]; image?: Picture })
+  | (SectionWords & { kind: 'cards'; items: Feature[]; illustrated?: boolean })
   | (SectionWords & { kind: 'steps'; steps: Step[]; installUrl?: string })
 
 /** A point under the words at the top of a page, which may lead on to other pages. */

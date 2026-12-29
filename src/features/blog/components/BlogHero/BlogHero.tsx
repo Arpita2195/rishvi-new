@@ -1,4 +1,3 @@
-import { ChevronRight } from 'lucide-react'
 import { FlowLines } from '@/shared/components/ui/FlowLines'
 import { Photo } from '@/shared/components/ui/Photo'
 import { pageHref, routes } from '@/shared/config/routes'
@@ -24,15 +23,13 @@ export function BlogHero({ posts, categories }: BlogHeroProps) {
       <FlowLines className={styles.waves} />
       <div className={`wrap ${styles.split}`}>
         <div>
-          <nav className={styles.breadcrumb} aria-label="Breadcrumb">
-            <a href={pageHref(routes.home)}>Home</a>
-            <ChevronRight size={15} aria-hidden="true" />
-            <span aria-current="page">{title}</span>
-          </nav>
           <p className={`pill ${styles.kicker}`}>{keepWhole(hero.kicker)}</p>
           <h1 id="page-heading" className={styles.heading}>
             {title}
           </h1>
+          <nav className={styles.breadcrumb} aria-label="Breadcrumb">
+            <a href={pageHref(routes.home)}>Home</a> || <span aria-current="page">{title}</span>
+          </nav>
           <p className={styles.lead}>{keepWhole(hero.lead)}</p>
           <ul className={styles.topics} aria-label={hero.topicsLabel}>
             {categories.map(({ id, label }) => (

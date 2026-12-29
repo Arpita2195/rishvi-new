@@ -7,6 +7,7 @@ import { GuideIntro } from './components/GuideIntro'
 import { SupportDesk } from './components/SupportDesk'
 import { SupportPlans } from './components/SupportPlans'
 import { support } from './data/support'
+import styles from './data/support.module.css'
 
 /** Linnworks technical support: what it is, the two plans, why Rishvi and the questions. */
 export function SupportPage() {
@@ -30,7 +31,14 @@ export function SupportPage() {
         images={intro.images}
       />
       <SupportPlans {...plans} />
-      <FeatureCards id="why-heading" heading={why.heading} items={why.items} image={why.image} icons tinted />
+      <FeatureCards
+        id="why-heading"
+        heading={why.heading}
+        items={why.items}
+        wideDrawing={<img {...why.image} alt={why.image.alt} className={styles.team} loading="lazy" />}
+        icons
+        tinted
+      />
       <Faq intro={faq.intro} items={faq.items} who="lena" plain />
       <Cta />
     </>

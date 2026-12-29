@@ -64,7 +64,6 @@
 
 .body h3 {
   color: var(--navy);
-  line-height: 1.36;
   margin-bottom: 14px;
   transition: color 0.25s ease;
 }
@@ -120,6 +119,15 @@
   .grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 24px;
+  }
+}
+
+/* A last card alone in its row stands in the middle */
+@media (min-width: 641px) and (max-width: 1024px) {
+  .cardSlot:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc(50% - 12px);
   }
 }
 

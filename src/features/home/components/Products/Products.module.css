@@ -251,7 +251,7 @@
   font-family: Sora, sans-serif;
   font-size: var(--title-small);
   font-weight: 700;
-  line-height: 1.25;
+  line-height: var(--title-line);
   margin: 0;
 }
 
@@ -328,9 +328,6 @@
     height: 424px;
     width: 100%;
     perspective: 1050px;
-  }
-  .productsCorner {
-    display: none;
   }
   .productCard {
     width: 228px;

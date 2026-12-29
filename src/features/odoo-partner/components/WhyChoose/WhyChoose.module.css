@@ -35,7 +35,7 @@
   color: var(--navy);
   font-size: var(--text-card);
   font-weight: 600;
-  line-height: 1.5;
+  line-height: var(--text-card-line);
 }
 
 .tick {

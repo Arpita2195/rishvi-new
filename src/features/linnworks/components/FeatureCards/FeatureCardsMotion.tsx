@@ -31,7 +31,7 @@ export function FeatureCardsMotion({ children }: { children: ReactNode }) {
           if (marker) {
             tl.from(
               marker,
-              { scale: 0.85, autoAlpha: 0, duration: 0.35, ease: 'back.out(1.4)', clearProps: CLEAR_REVEAL },
+              { scale: 0.85, opacity: 0, duration: 0.35, ease: 'back.out(1.4)', clearProps: CLEAR_REVEAL },
               0.08,
             )
           }
@@ -40,7 +40,7 @@ export function FeatureCardsMotion({ children }: { children: ReactNode }) {
               points,
               {
                 x: -8,
-                autoAlpha: 0,
+                opacity: 0,
                 duration: 0.3,
                 stagger: { amount: Math.min(0.35, points.length * 0.05) },
                 clearProps: CLEAR_REVEAL,

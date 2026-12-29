@@ -1,8 +1,10 @@
 import { canDeliver } from './server/deliver'
 
+export { AuditForm } from './components/AuditForm'
 export { ContactForm } from './components/ContactForm'
-export { ContactResult } from './components/ContactResult'
+export { LeadResult } from './components/LeadResult'
+export { receiveAudit } from './server/receiveAudit'
 export { receiveContact } from './server/receiveContact'
 
-/** On the website only once its messages can arrive; while developing always. */
-export const contactFormReady = () => canDeliver() || process.env.NODE_ENV === 'development'
+/** Forms are on the website only once their messages can arrive; while developing always. */
+export const formsReady = () => canDeliver() || process.env.NODE_ENV === 'development'

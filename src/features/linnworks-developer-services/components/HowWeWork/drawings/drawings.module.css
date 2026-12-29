@@ -24,9 +24,6 @@
   color: var(--violet);
 }
 
-.navy {
-  color: var(--navy);
-}
 
 .white {
   color: #fff;
@@ -34,27 +31,23 @@
 
 .link {
   fill: none;
-  stroke: var(--violet-tint);
-  stroke-width: 2.5;
+  stroke: var(--violet-mid);
+  stroke-width: 3;
   stroke-dasharray: 1 2;
 }
 
-.linkLive {
-  stroke: var(--violet);
-}
-
+/* What does not work is red, as in the other drawings */
 .missing {
   fill: none;
-  stroke: var(--violet-tint);
-  stroke-width: 2.5;
+  stroke: #d9526d;
+  stroke-width: 3;
   stroke-dasharray: 3 8;
 }
 
 .gap {
-  fill: var(--violet-soft);
-  stroke: var(--violet);
-  stroke-width: 1.5;
-  stroke-dasharray: 4 4;
+  fill: #d9526d;
+  stroke: #fff;
+  stroke-width: 4;
 }
 
 .fixed {
@@ -63,8 +56,21 @@
   stroke-width: 4;
 }
 
-.halo {
-  fill: rgba(107, 63, 214, 0.06);
+.ground {
+  fill: var(--violet-soft);
+}
+
+.hub {
+  fill: #fff;
+  opacity: 0.7;
+}
+
+.violetTile {
+  fill: var(--violet);
+}
+
+.blueTile {
+  fill: var(--blue);
 }
 
 .track {

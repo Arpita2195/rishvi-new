@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { moveTo } from '@/shared/components/ui/Isometric'
+import { Figure, moveTo, type FigureLook } from '@/shared/components/ui/Isometric'
 import { Awning, Block, Drop, Flat, Front, Side, toPath } from './iso'
 import { drawingStyles as styles } from '@/shared/components/ui/FlatDrawing'
 
@@ -22,16 +22,12 @@ function Plot({ stage, children }: { stage: number; children: ReactNode }) {
   )
 }
 
-/** Somebody from far away: a coat and a head. */
-function Visitor({ x, y, coat, face, hair, at }: { x: number; y: number; coat: string; face: string; hair: string; at: number }) {
+/** Somebody who walks up to the shop. */
+function Visitor({ x, y, coat, look, at }: { x: number; y: number; coat: string; look: FigureLook; at: number }) {
   return (
     <g transform={moveTo([x, y])}>
       <g data-build="move" data-x="-26" data-y="-15" data-at={at} data-span="0.3">
-        <ellipse className={styles.ground} rx="13" ry="6" />
-        <path d="M-6 0V-13H6V0H1.500V-10H-1.500V0Z" fill="#20223d" />
-        <path d="M-9 -12V-27C-9 -35 9 -35 9 -27V-12Z" fill={coat} />
-        <circle cy="-39" r="7.500" fill={face} />
-        <path d="M-7.800 -38C-9 -50 9 -50 7.800 -38C4 -43 -3 -43 -7.800 -38Z" fill={hair} />
+        <Figure look={look} coat={coat} />
       </g>
     </g>
   )
@@ -150,9 +146,9 @@ export function OpenStage() {
         <Block at={[1.1, 2.3, 2.2]} size={[2, 0.2, 0.7]} tone="blue" />
         <Front at={[1.45, 2.51, 2.45]} w={1.3} h={0.18} className={styles.white} />
       </Drop>
-      <Visitor x={1.1} y={3.85} coat="#6b3fd6" face="#e3ab84" hair="#33262b" at={0.36} />
-      <Visitor x={2.5} y={3.8} coat="#2f6fc4" face="#8f5b3e" hair="#3a2a2e" at={0.48} />
-      <Visitor x={3.85} y={3} coat="#408ee3" face="#f0bf9c" hair="#7a4a2c" at={0.6} />
+      <Visitor x={1.1} y={3.85} coat="var(--violet)" look="dark" at={0.36} />
+      <Visitor x={2.5} y={3.8} coat="var(--blue-dark)" look="black" at={0.48} />
+      <Visitor x={3.85} y={3} coat="var(--blue)" look="brown" at={0.6} />
     </Plot>
   )
 }

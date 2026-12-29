@@ -10,9 +10,9 @@
 .table {
   width: 100%;
   border-collapse: collapse;
-  font-size: var(--text-size);
+  font-size: var(--text-card);
   font-weight: 500;
-  line-height: 1.45;
+  line-height: var(--text-card-line);
   text-align: left;
 }
 
@@ -20,7 +20,7 @@
   padding: 12px 14px;
   background: var(--violet-soft);
   color: var(--navy);
-  font-size: var(--text-size);
+  font-size: var(--text-card);
   font-weight: 700;
 }
 
@@ -175,7 +175,7 @@
     content: attr(data-label);
     display: block;
     color: var(--violet);
-    font-size: 1rem;
+    font-size: var(--text-control);
     font-weight: 700;
   }
   .table tbody .response {

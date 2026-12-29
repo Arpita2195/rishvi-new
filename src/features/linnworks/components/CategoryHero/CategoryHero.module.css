@@ -35,8 +35,8 @@
 
 .grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
-  gap: clamp(36px, 5vw, 84px);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(32px, 3vw, 48px);
   align-items: center;
 }
 
@@ -48,28 +48,6 @@
 
 .action {
   margin-bottom: 26px;
-}
-
-.photos {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
-  margin-top: 8px;
-}
-
-/* A single picture takes the whole row */
-.photos > :only-child {
-  grid-column: 1 / -1;
-}
-
-.photos img {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-  border-radius: var(--radius-small);
-  box-shadow: var(--shadow-card);
 }
 
 @media (max-width: 960px) {

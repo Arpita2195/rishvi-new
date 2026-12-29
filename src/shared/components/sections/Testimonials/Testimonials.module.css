@@ -124,7 +124,7 @@
 
 .testimonialName {
   font-family: Sora, sans-serif;
-  font-size: 1rem;
+  font-size: var(--text-control);
   font-weight: 700;
   color: var(--navy);
 }

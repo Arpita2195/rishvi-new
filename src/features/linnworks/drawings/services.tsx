@@ -1,4 +1,4 @@
-import { AppWindow, Boxes, Eye, House, MapPin, MessageSquareText, MousePointer2, Package, PackageCheck, Printer, ScanBarcode, ShoppingCart, SlidersHorizontal, StickyNote, Truck, Zap } from 'lucide-react'
+import { BadgePercent, AppWindow, Boxes, Eye, House, MapPin, MessageSquareText, MousePointer2, Package, PackageCheck, Printer, ScanBarcode, ShoppingCart, SlidersHorizontal, StickyNote, Truck, Zap } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { Bar, Canvas, drawingStyles as styles, Page, ShopFront, Tick, Tile } from '@/shared/components/ui/FlatDrawing'
 
@@ -217,6 +217,23 @@ export function NotesScene() {
       <Tile icon={StickyNote} x={214} y={48} at={0.3} size={36} blue />
       <path className={styles.connection} d="M132 70H164M155 61L165 70L155 79" />
       <Tick x={276} y={22} at={0.6} />
+    </Small>
+  )
+}
+
+/** The old discount goes, and a smaller one is saved with the order. */
+export function DiscountScene() {
+  return (
+    <Small>
+      <path className={styles.track} d="M92 70H204" />
+      <path className={styles.curve} d="M92 70H204" pathLength={1} data-build="draw" data-at="0.1" data-span="0.5" />
+      <Tile icon={BadgePercent} x={64} y={70} at={0} size={78} />
+      <rect className={styles.paper} x="176" y="16" width="104" height="108" rx="14" />
+      <Bar x={192} y={36} w={56} tone="navy" />
+      <Bar x={192} y={60} w={72} h={9} at={0.4} />
+      <Bar x={192} y={80} w={50} h={9} tone="violet" at={0.5} />
+      <Bar x={192} y={100} w={28} h={9} tone="blue" at={0.6} />
+      <Tick x={278} y={18} at={0.75} />
     </Small>
   )
 }

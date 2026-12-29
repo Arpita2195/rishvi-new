@@ -32,14 +32,14 @@ export function FaqMotion({ children, ...props }: ComponentPropsWithoutRef<'sect
         // The end is given as well: the stacking below animates the same card
         gsap.fromTo(
           card,
-          { y: FADE_UP.y, autoAlpha: 0 },
+          { y: FADE_UP.y, opacity: 0 },
           {
             y: 0,
-            autoAlpha: 1,
+            opacity: 1,
             duration: FADE_UP.duration,
             ease: FADE_UP.ease,
             force3D: false,
-            clearProps: 'opacity,visibility',
+            clearProps: 'opacity',
             scrollTrigger: { trigger: slots[i], start: ENTER, once: true },
           },
         )

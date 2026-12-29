@@ -58,9 +58,9 @@
 .road { stroke-dasharray: 1 2; }
 .stock { fill: #fff; stroke: var(--lilac-line); }
 .shelf { stroke: var(--violet-tint); stroke-width: 4; stroke-linecap: round; }
-.boxTop { fill: #ffe0b8; }
-.boxLeft { fill: #f2b066; }
-.boxRight { fill: #dc9244; }
+.boxTop { fill: #ded3f8; }
+.boxLeft { fill: var(--violet-mid); }
+.boxRight { fill: var(--violet); }
 .boxTape { fill: none; stroke: #fff; stroke-width: 3; stroke-opacity: 0.8; }
 .shop { fill: #fff; stroke: var(--lilac-line); }
 .awning { fill: var(--navy); }
@@ -76,7 +76,6 @@
 .years { stroke: var(--violet); stroke-dasharray: 1 2; }
 .year { fill: #fff; stroke: var(--violet); stroke-width: 4; }
 .card { fill: #fff; filter: drop-shadow(0 10px 16px rgb(32 34 61 / 0.1)); }
-.portrait { fill: var(--violet-soft); }
 .lineStrong,
 .lineSoft { stroke-linecap: round; }
 .lineStrong { stroke: var(--navy); stroke-width: 7; }

@@ -1,0 +1,35 @@
+.drawing svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.phone {
+  --letters: 1.2;
+  display: none;
+}
+
+@media (max-width: 600px) {
+  .wide {
+    display: none;
+  }
+
+  .phone {
+    display: block;
+    /* Almost to the edges of the screen */
+    margin-inline: -10px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .drawing {
+    animation: appear 0.5s ease both;
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}

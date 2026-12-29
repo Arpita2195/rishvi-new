@@ -1,0 +1,61 @@
+/* The dot that travels along a line; it is there only while it moves (acts.ts) */
+.dot {
+  fill: none;
+  stroke: var(--violet);
+  stroke-width: 11;
+  stroke-linecap: round;
+  stroke-dasharray: 0.001 2;
+}
+
+.line {
+  fill: none;
+  stroke: var(--violet-tint);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+.off { fill: #c9cbe0; }
+
+.sheet {
+  fill: #fff;
+  stroke: var(--line);
+  filter: drop-shadow(0 10px 14px rgba(32, 34, 61, 0.12));
+}
+
+.codeText {
+  font-family: ui-monospace, Consolas, monospace;
+  font-weight: 600;
+  font-size: calc(var(--size) * var(--letters, 1));
+  white-space: pre;
+}
+
+.codePlain { fill: #e6e7f4; }
+.codeWord { fill: #c3a9ff; }
+.codeValue { fill: #8fc3ff; }
+
+.rule {
+  fill: none;
+  stroke: var(--violet-soft);
+  stroke-width: 1.5;
+}
+
+.leg {
+  fill: none;
+  stroke: var(--navy);
+  stroke-width: 7;
+  stroke-linecap: round;
+}
+
+.street {
+  fill: none;
+  stroke: var(--violet-tint);
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+
+.stand { fill: #a5a8c9; }
+
+.pin {
+  color: #fff;
+  fill: var(--violet);
+}

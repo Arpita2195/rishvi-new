@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { ContactResult } from '@/features/lead-capture'
+import { LeadResult } from '@/features/lead-capture'
 
 export const dynamicParams = false
 
@@ -15,5 +15,5 @@ export function generateStaticParams() {
 
 export default async function Page({ params }: PageProps<'/contact-us/[result]'>) {
   const { result } = await params
-  return <ContactResult sent={result === 'sent'} />
+  return <LeadResult form="contact" sent={result === 'sent'} />
 }

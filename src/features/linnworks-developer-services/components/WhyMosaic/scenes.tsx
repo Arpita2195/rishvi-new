@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { Portrait, type people } from '@/shared/components/ui/People'
 import styles from './scenes.module.css'
 
 /*
@@ -275,15 +276,11 @@ export function Channels() {
   )
 }
 
-function Story({ hair, coat, at }: { hair: string; coat: string; at: number }) {
+function Story({ who, at }: { who: keyof typeof people; at: number }) {
   return (
     <>
       <rect x="-112" y="-42" width="224" height="84" rx="16" className={styles.card} />
-      <circle cx="-72" cy="0" r="24" className={styles.portrait} />
-      <path d="M-88 18 C-86 6 -58 6 -56 18 A24 24 0 0 1 -88 18Z" fill={coat} />
-      <rect x="-76" y="0" width="8" height="10" rx="3" className={styles.neck} />
-      <circle cx="-72" cy="-5" r="9" className={styles.face} />
-      <path d="M-82 -5 C-83 -18 -61 -18 -62 -5 C-65 -9 -70 -11 -74 -10 C-78 -10 -80 -8 -82 -5Z" fill={hair} />
+      <Portrait id={`wm-client-${who}`} who={who} x={-74} y={0} r={28} />
       <path d="M-32 -14 H46" className={styles.lineStrong} data-build="fill" data-at={at} data-span={0.12} />
       <path d="M-32 2 H66" className={styles.lineSoft} data-build="fill" data-at={at + 0.05} data-span={0.12} />
       <path d="M-32 17 H34" className={styles.lineSoft} data-build="fill" data-at={at + 0.1} data-span={0.12} />
@@ -304,16 +301,16 @@ export function TrackRecord() {
       </defs>
       <path d="M64 40 V280" className={styles.yearsBed} />
       <path d="M64 40 V280" pathLength={1} className={styles.years} data-build="draw" data-span={0.85} />
-      {[
-        { y: 64, x: 206, hair: '#3a2a2e', coat: '#408ee3', at: 0.05 },
-        { y: 160, x: 226, hair: '#7a4a2c', coat: '#6b3fd6', at: 0.3 },
-        { y: 256, x: 206, hair: '#23243a', coat: '#2f6fc4', at: 0.55 },
-      ].map(({ x, y, hair, coat, at }) => (
+      {([
+        { y: 64, x: 206, who: 'sam', at: 0.05 },
+        { y: 160, x: 226, who: 'maya', at: 0.3 },
+        { y: 256, x: 206, who: 'lena', at: 0.55 },
+      ] as const).map(({ x, y, who, at }) => (
         <g key={y}>
           <circle cx="64" cy={y} r="8" className={styles.year} data-build="pop" data-at={at} data-span={0.1} />
           <g transform={`translate(${x} ${y})`}>
             <g data-build="move" data-x={260} data-at={at} data-span={0.22}>
-              <Story hair={hair} coat={coat} at={at + 0.14} />
+              <Story who={who} at={at + 0.14} />
             </g>
           </g>
         </g>

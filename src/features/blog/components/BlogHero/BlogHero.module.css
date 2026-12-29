@@ -60,12 +60,9 @@
 }
 
 .breadcrumb {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  margin-bottom: 18px;
+  margin-bottom: 14px;
   color: var(--navy);
-  font-size: var(--text-small);
+  font-size: var(--text-control);
   font-weight: 600;
 }
 
@@ -81,14 +78,13 @@
 .kicker {
   background: rgba(255, 255, 255, 0.72);
   color: var(--violet-dark);
-  margin-bottom: 10px;
 }
 
 .heading {
   color: var(--navy);
   font-size: clamp(2.3rem, 4.4vw, 3.5rem);
   line-height: 1.1;
-  margin-bottom: 10px;
+  margin-bottom: 14px;
 }
 
 .lead {
@@ -248,7 +244,7 @@
   font-family: Sora, sans-serif;
   font-size: var(--title-small);
   font-weight: 700;
-  line-height: 1.35;
+  line-height: var(--title-line);
 }
 
 .date {
@@ -281,21 +277,13 @@
     padding: 36px 0 40px;
   }
 
-  .waves path:nth-child(even) {
-    display: none;
-  }
-
   .split {
     grid-template-columns: minmax(0, 1fr);
     gap: 32px;
   }
 
   .stack {
-    margin: 0;
-  }
-
-  .back {
-    display: none;
+    margin: 14px 12px 0;
   }
 
   .badge {

@@ -12,14 +12,6 @@ export const channelHub = {
     "heading": "Customizing Channel Integrations with Linnworks: Enhancing Multichannel Selling",
     "paragraphs": [
       "Linnworks, renowned for its robust customization capabilities, extends its prowess to channel integrations, offering businesses unparalleled flexibility and control over their multichannel selling strategies. Let’s explore how Linnworks enables customizations tailored to the unique needs of each channel integration."
-    ],
-    "images": [
-      {
-        "src": "/linnworks/channel-integrations/index/photo-1.webp",
-        "width": 1200,
-        "height": 801,
-        "alt": "Developer laptop open on a desk"
-      }
     ]
   },
   "apps": {
@@ -31,13 +23,7 @@ export const channelHub = {
     "paragraphs": [
       "Linnworks allows businesses to create custom workflows for each channel integration, accommodating specific requirements and optimizing processes. Whether it’s automating order processing, synchronizing inventory updates, or managing product listings, Linnworks empowers users to design workflows that align with their business objectives and operational preferences.",
       "Partner with Rishvi Ltd today to unlock new opportunities, streamline operations, and drive growth in the competitive e-commerce landscape."
-    ],
-    "image": {
-      "src": "/linnworks/channel-integrations/index/channel-data.webp",
-      "width": 1200,
-      "height": 636,
-      "alt": "Channel data on a computer screen"
-    }
+    ]
   },
   "faq": {
     "kicker": "FAQ’s",
@@ -113,7 +99,7 @@ export const channelPages: AppPageData[] = [
                 "image": {
                   "src": "/linnworks/channel-integrations/bandcamp-channel-integration/step-1.webp",
                   "width": 1253,
-                  "height": 592,
+                  "height": 578,
                   "alt": "Bandcamp 01"
                 }
               }
@@ -126,7 +112,7 @@ export const channelPages: AppPageData[] = [
                 "image": {
                   "src": "/linnworks/channel-integrations/bandcamp-channel-integration/step-2.webp",
                   "width": 1253,
-                  "height": 588,
+                  "height": 579,
                   "alt": "Step 2: Then click on channel Integration"
                 }
               }
@@ -139,7 +125,7 @@ export const channelPages: AppPageData[] = [
                 "image": {
                   "src": "/linnworks/channel-integrations/bandcamp-channel-integration/step-3.webp",
                   "width": 1253,
-                  "height": 586,
+                  "height": 579,
                   "alt": "Bandcamp 03"
                 }
               }
@@ -151,8 +137,8 @@ export const channelPages: AppPageData[] = [
               {
                 "image": {
                   "src": "/linnworks/channel-integrations/bandcamp-channel-integration/step-4.webp",
-                  "width": 1507,
-                  "height": 781,
+                  "width": 1487,
+                  "height": 749,
                   "alt": "Bandcamp 04"
                 }
               }
@@ -164,8 +150,8 @@ export const channelPages: AppPageData[] = [
               {
                 "image": {
                   "src": "/linnworks/channel-integrations/bandcamp-channel-integration/step-5.webp",
-                  "width": 1276,
-                  "height": 747,
+                  "width": 1258,
+                  "height": 732,
                   "alt": "Bandcamp 05"
                 }
               }
@@ -177,8 +163,8 @@ export const channelPages: AppPageData[] = [
               {
                 "image": {
                   "src": "/linnworks/channel-integrations/bandcamp-channel-integration/step-6.webp",
-                  "width": 1273,
-                  "height": 754,
+                  "width": 1259,
+                  "height": 732,
                   "alt": "Bandcamp 06"
                 }
               }
@@ -190,8 +176,8 @@ export const channelPages: AppPageData[] = [
               {
                 "image": {
                   "src": "/linnworks/channel-integrations/bandcamp-channel-integration/step-7.webp",
-                  "width": 1299,
-                  "height": 754,
+                  "width": 1259,
+                  "height": 732,
                   "alt": "Bandcamp 07"
                 }
               }
@@ -203,8 +189,8 @@ export const channelPages: AppPageData[] = [
               {
                 "image": {
                   "src": "/linnworks/channel-integrations/bandcamp-channel-integration/step-8.webp",
-                  "width": 1276,
-                  "height": 748,
+                  "width": 1258,
+                  "height": 732,
                   "alt": "Bandcamp 08"
                 }
               }
@@ -216,8 +202,8 @@ export const channelPages: AppPageData[] = [
               {
                 "image": {
                   "src": "/linnworks/channel-integrations/bandcamp-channel-integration/step-9.webp",
-                  "width": 1273,
-                  "height": 748,
+                  "width": 1258,
+                  "height": 732,
                   "alt": "Bandcamp 09"
                 }
               }
@@ -230,7 +216,7 @@ export const channelPages: AppPageData[] = [
                 "image": {
                   "src": "/linnworks/channel-integrations/bandcamp-channel-integration/step-10.webp",
                   "width": 1253,
-                  "height": 585,
+                  "height": 579,
                   "alt": "Bandcamp 10"
                 }
               }
@@ -243,7 +229,7 @@ export const channelPages: AppPageData[] = [
                 "image": {
                   "src": "/linnworks/channel-integrations/bandcamp-channel-integration/step-11.webp",
                   "width": 1253,
-                  "height": 586,
+                  "height": 580,
                   "alt": "Bandcamp 11"
                 }
               }
@@ -290,7 +276,7 @@ export const channelPages: AppPageData[] = [
                 "image": {
                   "src": "/linnworks/channel-integrations/ecwid-channel-integration/step-1.webp",
                   "width": 1253,
-                  "height": 592,
+                  "height": 578,
                   "alt": "ECWID 01"
                 }
               }
@@ -303,7 +289,7 @@ export const channelPages: AppPageData[] = [
                 "image": {
                   "src": "/linnworks/channel-integrations/ecwid-channel-integration/step-2.webp",
                   "width": 1253,
-                  "height": 588,
+                  "height": 579,
                   "alt": "ECWID 02"
                 }
               }
@@ -316,7 +302,7 @@ export const channelPages: AppPageData[] = [
                 "image": {
                   "src": "/linnworks/channel-integrations/ecwid-channel-integration/step-3.webp",
                   "width": 1253,
-                  "height": 586,
+                  "height": 579,
                   "alt": "ECWID 03"
                 }
               }
@@ -328,8 +314,8 @@ export const channelPages: AppPageData[] = [
               {
                 "image": {
                   "src": "/linnworks/channel-integrations/ecwid-channel-integration/step-4.webp",
-                  "width": 1516,
-                  "height": 778,
+                  "width": 1488,
+                  "height": 749,
                   "alt": "ECWID 04"
                 }
               }
@@ -341,8 +327,8 @@ export const channelPages: AppPageData[] = [
               {
                 "image": {
                   "src": "/linnworks/channel-integrations/ecwid-channel-integration/step-5.webp",
-                  "width": 1253,
-                  "height": 707,
+                  "width": 1235,
+                  "height": 692,
                   "alt": "Step 5: Here Provide a New Name > Click on Next"
                 }
               }
@@ -354,8 +340,8 @@ export const channelPages: AppPageData[] = [
               {
                 "image": {
                   "src": "/linnworks/channel-integrations/ecwid-channel-integration/step-6.webp",
-                  "width": 1253,
-                  "height": 707,
+                  "width": 1237,
+                  "height": 694,
                   "alt": "Step 6: Accept the Terms and conditions > click on Next"
                 }
               }
@@ -367,8 +353,8 @@ export const channelPages: AppPageData[] = [
               {
                 "image": {
                   "src": "/linnworks/channel-integrations/ecwid-channel-integration/step-7.webp",
-                  "width": 1253,
-                  "height": 705,
+                  "width": 1241,
+                  "height": 701,
                   "alt": "Step 7: Here Provide Store ID , Auth Token and Currency and Check on Is Oauth > click on Next"
                 }
               }
@@ -380,8 +366,8 @@ export const channelPages: AppPageData[] = [
               {
                 "image": {
                   "src": "/linnworks/channel-integrations/ecwid-channel-integration/step-8.webp",
-                  "width": 1253,
-                  "height": 703,
+                  "width": 1246,
+                  "height": 696,
                   "alt": "ECWID 08"
                 }
               }
@@ -393,8 +379,8 @@ export const channelPages: AppPageData[] = [
               {
                 "image": {
                   "src": "/linnworks/channel-integrations/ecwid-channel-integration/step-9.webp",
-                  "width": 1253,
-                  "height": 696,
+                  "width": 1239,
+                  "height": 686,
                   "alt": "ECWID 09"
                 }
               }
@@ -406,8 +392,8 @@ export const channelPages: AppPageData[] = [
               {
                 "image": {
                   "src": "/linnworks/channel-integrations/ecwid-channel-integration/step-10.webp",
-                  "width": 1253,
-                  "height": 593,
+                  "width": 1241,
+                  "height": 582,
                   "alt": "Step 10: Here you can see new channel integration has been added"
                 }
               }
@@ -419,8 +405,8 @@ export const channelPages: AppPageData[] = [
               {
                 "image": {
                   "src": "/linnworks/channel-integrations/ecwid-channel-integration/step-11.webp",
-                  "width": 1253,
-                  "height": 599,
+                  "width": 1242,
+                  "height": 583,
                   "alt": "Step 11: Enable it from here"
                 }
               }
@@ -432,8 +418,8 @@ export const channelPages: AppPageData[] = [
               {
                 "image": {
                   "src": "/linnworks/channel-integrations/ecwid-channel-integration/step-12.webp",
-                  "width": 1253,
-                  "height": 592,
+                  "width": 1242,
+                  "height": 584,
                   "alt": "ECWID 12"
                 }
               }
@@ -520,8 +506,8 @@ export const channelPages: AppPageData[] = [
               {
                 "image": {
                   "src": "/linnworks/channel-integrations/shopware-channel-integration/step-1.webp",
-                  "width": 1600,
-                  "height": 229,
+                  "width": 1563,
+                  "height": 213,
                   "alt": "Step 1: In Linnworks, search for “Shopware v6” in the Apps/Integrations section."
                 }
               }
@@ -533,8 +519,8 @@ export const channelPages: AppPageData[] = [
               {
                 "image": {
                   "src": "/linnworks/channel-integrations/shopware-channel-integration/step-2.webp",
-                  "width": 1600,
-                  "height": 372,
+                  "width": 1559,
+                  "height": 348,
                   "alt": "Step 2: Click Install"
                 }
               }
@@ -546,8 +532,8 @@ export const channelPages: AppPageData[] = [
               {
                 "image": {
                   "src": "/linnworks/channel-integrations/shopware-channel-integration/step-3.webp",
-                  "width": 1600,
-                  "height": 662,
+                  "width": 1518,
+                  "height": 622,
                   "alt": "Step 3: Enter an Account Name (e.g., “Shopware, Main Store”) to identify the channel"
                 }
               }
@@ -559,8 +545,8 @@ export const channelPages: AppPageData[] = [
               {
                 "image": {
                   "src": "/linnworks/channel-integrations/shopware-channel-integration/step-4.webp",
-                  "width": 1600,
-                  "height": 1638,
+                  "width": 1552,
+                  "height": 878,
                   "alt": "Step 4: Review the on-screen information and permissions, then proceed"
                 }
               }
@@ -572,8 +558,8 @@ export const channelPages: AppPageData[] = [
               {
                 "image": {
                   "src": "/linnworks/channel-integrations/shopware-channel-integration/step-5.webp",
-                  "width": 1600,
-                  "height": 1635,
+                  "width": 1566,
+                  "height": 1041,
                   "alt": "Step 5: Enter the API credentials provided by Shopware or Rishvi Ltd (e.g., Client ID, Client Secret, Base URL)."
                 }
               }
@@ -585,8 +571,8 @@ export const channelPages: AppPageData[] = [
               {
                 "image": {
                   "src": "/linnworks/channel-integrations/shopware-channel-integration/step-6.webp",
-                  "width": 1600,
-                  "height": 1638,
+                  "width": 1552,
+                  "height": 856,
                   "alt": "Step 6: Configure options according to your requirements (order download rules, stock update settings, price sync, tax handling, locations, etc.)."
                 }
               }
@@ -752,8 +738,8 @@ export const channelPages: AppPageData[] = [
               {
                 "image": {
                   "src": "/linnworks/channel-integrations/webflow-integration/step-1.webp",
-                  "width": 1600,
-                  "height": 966,
+                  "width": 1597,
+                  "height": 956,
                   "alt": "Step 1: Open Channel Integrations"
                 }
               }
@@ -768,8 +754,8 @@ export const channelPages: AppPageData[] = [
               {
                 "image": {
                   "src": "/linnworks/channel-integrations/webflow-integration/step-2.webp",
-                  "width": 1600,
-                  "height": 1181,
+                  "width": 1585,
+                  "height": 824,
                   "alt": "Step 2: Add New Integration"
                 }
               },
@@ -787,8 +773,8 @@ export const channelPages: AppPageData[] = [
               {
                 "image": {
                   "src": "/linnworks/channel-integrations/webflow-integration/step-3.webp",
-                  "width": 1600,
-                  "height": 1381,
+                  "width": 1588,
+                  "height": 825,
                   "alt": "Step 3: Enter a Name for Your Webflow Account"
                 }
               }
@@ -803,8 +789,8 @@ export const channelPages: AppPageData[] = [
               {
                 "image": {
                   "src": "/linnworks/channel-integrations/webflow-integration/step-4.webp",
-                  "width": 1600,
-                  "height": 1379,
+                  "width": 1572,
+                  "height": 886,
                   "alt": "Step 4: Read and Accept the Terms"
                 }
               }
@@ -829,8 +815,8 @@ export const channelPages: AppPageData[] = [
               {
                 "image": {
                   "src": "/linnworks/channel-integrations/webflow-integration/step-5.webp",
-                  "width": 1600,
-                  "height": 1382,
+                  "width": 1592,
+                  "height": 827,
                   "alt": "Step 5: Enter Webflow Account Details"
                 }
               }
@@ -845,8 +831,8 @@ export const channelPages: AppPageData[] = [
               {
                 "image": {
                   "src": "/linnworks/channel-integrations/webflow-integration/step-6.webp",
-                  "width": 1600,
-                  "height": 1387,
+                  "width": 1588,
+                  "height": 825,
                   "alt": "Step 6: Choose Integration Options"
                 }
               }
@@ -861,8 +847,8 @@ export const channelPages: AppPageData[] = [
               {
                 "image": {
                   "src": "/linnworks/channel-integrations/webflow-integration/step-7.webp",
-                  "width": 1600,
-                  "height": 1379,
+                  "width": 1587,
+                  "height": 825,
                   "alt": "Step 7: Setup Complete"
                 }
               }

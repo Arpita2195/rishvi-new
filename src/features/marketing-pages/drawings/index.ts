@@ -1,5 +1,5 @@
 import { AdminScene } from './AdminScene'
-import { AuditScene, CallScene, TeamScene } from './audit'
+import { AuditRequestScene, AuditScene, CallScene, TeamScene } from './audit'
 import { BigCommerceScene } from './BigCommerceScene'
 import {
   AppsScene,
@@ -177,6 +177,7 @@ export const drawings = {
   open: OpenStage,
   audit: AuditScene,
   team: TeamScene,
+  auditRequest: AuditRequestScene,
   call: CallScene,
   workflow: WorkflowScene,
   sql: SqlScene,

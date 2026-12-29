@@ -12,3 +12,12 @@
   font-weight: 600;
   text-decoration: underline;
 }
+
+/* The team picture over the reasons, as wide as the cards' drawing slot */
+.team {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}

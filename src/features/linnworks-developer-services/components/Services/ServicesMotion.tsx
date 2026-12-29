@@ -1,7 +1,7 @@
 'use client'
 
 import { useRef, type ComponentPropsWithoutRef } from 'react'
-import { playWhenSeen } from '@/shared/animation/build'
+import { HEAD_START, playWhenSeen } from '@/shared/animation/build'
 import { gsap, useGSAP } from '@/shared/animation/gsap'
 import { media } from '@/shared/animation/media'
 import { motionTargets } from '@/shared/animation/targets'
@@ -56,8 +56,8 @@ export function ServicesMotion({ children, ...props }: ComponentPropsWithoutRef<
           .from(leaders[i], { strokeDashoffset: 1.01, duration: 0.6 }, i + 0.45)
           .from(dots[i], { scale: 0, transformOrigin: '50% 50%', duration: 0.25 }, i + 0.95)
       })
-      playWhenSeen(timeline, scene)
-      turn(0)
+      playWhenSeen(timeline, scene, { from: HEAD_START })
+      turn(timeline.time())
       return () => services.forEach(service => service.removeAttribute('data-waiting'))
     })
 

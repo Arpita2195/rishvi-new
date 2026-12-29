@@ -56,6 +56,10 @@ export function FeaturedServices() {
               d="M0 12 Q500 250 1000 12"
             />
           </svg>
+          {/* The same line on phones, from card to card */}
+          <svg className={styles.arcDown} viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+            <path className={styles.arcLine} data-motion="arcDown" pathLength="1" d="M50 4 C20 20 80 34 50 50 S20 80 50 96" />
+          </svg>
 
           <ul className={styles.cards}>
             {services.map(({ title, description, linkLabel, href, icon }) => {

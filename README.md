@@ -22,12 +22,14 @@ The Vite homepage in Next.js (App Router) and TypeScript, with the same design a
 - `src/features/portfolio/` holds the Portfolio page. The work is listed in `data/content.ts`, full-page screenshots of the websites are in `public/portfolio/sites/` (take them again with `node scripts/capture-portfolio.mjs`; it also writes their heights to `data/screens.json`), other pictures in `public/portfolio/`.
 - `src/features/docs/` holds the Docs page at `/docs/` and the look of a documentation page. The pages themselves are in `content/docs/`; the categories of the Docs page are in `data/hub.ts`.
 - `src/features/marketing-pages/` holds the service pages made from standard blocks: Website Development with its five platform pages, Services, Power Automate with its five Power pages, Software Development, Digital Marketing, Virtual Services, Multichannel Solutions, the Linnworks Efficiency Audit, and UAE E-Invoicing and UK E-Invoicing. Pages that link to each other in a row (`others`) are listed in `data/groups.ts`.
+- `src/features/booking/` holds the Booking page with the company's Microsoft Bookings calendar. Microsoft only shows it on pages with https, so on localhost a button opens it instead.
 - `src/features/linnworks/` holds the Macros page and the page of each macro (`/linnworks/<slug>/`). The macro pages' words and picture paths are in `data/pages.ts`; their pictures are in `public/linnworks/macros/`.
-- The Custom Scripts page and its 18 script pages are in the same feature: the words are in `data/customScripts.ts` and `data/scripts.ts`, the pictures in `public/linnworks/custom-scripts/`.
+- The Custom Scripts page and its 18 script pages are in the same feature: the words are in `data/customScripts.ts` and `data/scripts.ts`; the sample values in the drawings come from `data/sampleValues.ts`.
 - The Shipping Integration page and its 3 integration pages are there too: the words are in `data/shipping.ts`, the pictures in `public/linnworks/shipping-integrations/`.
 - The On Screen Automation page and its 4 app pages are there as well: `data/onScreen.ts` and `public/linnworks/on-screen-automation/`.
 - The Linnworks Technical Support page (`/linnworks-technical-support/`) as well: `data/support.tsx` and `public/linnworks/technical-support/`.
 - The Channel Integrations page and its 4 channel pages too: `data/channels.ts` and `public/linnworks/channel-integrations/`.
+- The drawings of all Linnworks pages are in `src/features/linnworks/drawings/`; `results.tsx` holds the small result of each macro, script and integration.
 - `src/features/legal/` holds the Privacy Policy, Terms & Conditions, Cookie Policy and Data Processing Agreement pages. Their words are in `data/*.mdx`.
 - `src/shared/` holds what every page can use: header, footer, button, site settings, routes, animation helpers and design tokens.
 
@@ -78,7 +80,7 @@ The table of contents, the reading time, the cards on the homepage (the three ne
 
 ## Contact form: what to set in Vercel
 
-The form on the Contact Us page sends each message as an email through Resend (resend.com). Without the three settings below it cannot do that, so the website shows a button to the form on rishvi.co.uk instead.
+The forms on the Contact Us page and on the Linnworks Efficiency Audit page send each message as an email through Resend (resend.com). Both use the same three settings. Without them the forms cannot do that, so the website shows a button to the form on rishvi.co.uk instead. The subject of an audit request starts with "Linnworks Efficiency Audit request".
 
 1. In Resend, add the domain `mail.rishvi.co.uk`. Use this subdomain and not `rishvi.co.uk` itself, so the records of the company's own mail stay as they are.
 2. Copy the DNS records that Resend shows to where the DNS of rishvi.co.uk is managed, and wait until Resend shows the domain as verified.
@@ -91,9 +93,9 @@ The form on the Contact Us page sends each message as an email through Resend (r
 | `CONTACT_FROM_EMAIL` | the sender, for example `website@mail.rishvi.co.uk` |
 | `CONTACT_TO_EMAIL` | who receives the messages: `info@rishvi.co.uk` |
 
-5. Redeploy: the form only appears after a new build. Then send one test message, check that it arrives and that "Reply" goes to the address typed in the form.
+5. Redeploy: the forms only appear after a new build. Then send one test message from each, check that it arrives and that "Reply" goes to the address typed in the form.
 
-On your own computer the form always shows, and says that the message was not sent until the same three settings are in `.env.local` (copy `.env.example`). Never commit a real key: the repository is public.
+On your own computer the forms always show, and say that the message was not sent until the same three settings are in `.env.local` (copy `.env.example`). Never commit a real key: the repository is public.
 
 Hidden field, shortest filling time and a limit per visitor keep simple spam out. If more gets through, add a limit in Vercel's firewall.
 
@@ -103,6 +105,6 @@ The text of `/uk-e-invoicing/` comes from the separate website ukeinvoice.co.uk.
 
 ## Before WordPress is switched off
 
-The Career page's Send Message button opens the application form on rishvi.co.uk (`applicationFormUrl` in `src/shared/config/routes.ts`). The Linnworks Efficiency Audit page does the same for its request (`auditFormUrl`). Give both a new way in first, or those links will point back to their own pages. The Contact Us page has its own form, but falls back to `contactFormUrl` while its settings are missing (see above).
+The Career page's Send Message button opens the application form on rishvi.co.uk (`applicationFormUrl` in `src/shared/config/routes.ts`). Give it a new way in first, or that link will point back to its own page. The Contact Us and Linnworks Efficiency Audit pages have their own forms, but fall back to `contactFormUrl` and `auditFormUrl` while the settings are missing (see above).
 
 Three client logos in `src/features/home/data/clients.ts` still load from rishvi.co.uk: `OrangeLogo_y.svg`, `amrita-logo.svg` and `logo-1.svg`. Copy them to `public/uploads` and update the paths.

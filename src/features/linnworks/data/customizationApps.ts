@@ -14,13 +14,6 @@ export const customizationHub = {
       'Third-party apps or customization apps in Linnworks refer to software extensions developed by external parties to enhance the functionality and customization options of the Linnworks platform. At Rishvi Ltd, our experience as a certified Linnworks customization partner spans more than a decade, during which we’ve crafted over 150 tailored solutions to meet the diverse needs of Linnworks users.',
       'Customization apps allow you to tailor software and platforms to meet your specific business needs. These apps enhance functionality, streamline processes, and provide a personalized user experience, ensuring that your tools work exactly how you need them to.',
     ],
-    images: [
-      { src: '/linnworks/customization-apps/phone.webp', alt: 'Smartphone home screen showing app icons' },
-      {
-        src: '/linnworks/customization-apps/laptop.webp',
-        alt: 'Laptop showing a project workspace beside a mug of coffee',
-      },
-    ],
   },
   apps: {
     kicker: 'Our App',
@@ -32,12 +25,6 @@ export const customizationHub = {
       'Our focus lies in developing customized solutions that enable businesses to achieve automation and efficiency in their operations. Leveraging our deep understanding of Linnworks’ capabilities and our expertise in software development, we work closely with clients to identify their unique requirements and build solutions that align perfectly with their business goals.',
       'Whether it’s automating order processing, streamlining inventory management, or optimizing product listings, our custom-built apps for Linnworks empower businesses to enhance productivity, reduce manual errors, and drive growth. Each solution is meticulously designed and rigorously tested to ensure seamless integration with Linnworks and maximum effectiveness in real-world scenarios',
     ],
-    image: {
-      src: '/linnworks/customization-apps/phone.webp',
-      width: 1600,
-      height: 1067,
-      alt: 'Smartphone home screen showing app icons',
-    },
   },
   strengths: [
     {

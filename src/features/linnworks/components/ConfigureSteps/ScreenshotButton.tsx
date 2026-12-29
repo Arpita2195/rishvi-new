@@ -1,7 +1,7 @@
 'use client'
 
 import { Maximize2, X } from 'lucide-react'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import type { Picture } from '../../linnworks.types'
 import styles from './ConfigureSteps.module.css'
 
@@ -31,7 +31,13 @@ export function ScreenshotButton({ image, label }: { image: Picture; label: stri
         data-motion="shot"
       >
         <span className={styles.dots} aria-hidden="true" />
-        <img {...image} alt={image.alt} loading="lazy" data-tall={image.height > image.width || undefined} />
+        <img
+          {...image}
+          alt={image.alt}
+          loading="lazy"
+          data-tall={image.height > image.width || undefined}
+          style={{ '--width': image.width, '--height': image.height } as CSSProperties}
+        />
         <span className={styles.enlarge}>
           <Maximize2 size={14} aria-hidden="true" /> View full size
         </span>

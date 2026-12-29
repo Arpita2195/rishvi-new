@@ -19,7 +19,7 @@ export function AboutUsMotion({ children, ...props }: ComponentPropsWithoutRef<'
       introReveal(one('intro'), [one('cta')])
 
       gsap.from(one('videoReveal'), {
-        autoAlpha: 0,
+        opacity: 0,
         scale: 1.02,
         duration: 0.5,
         ease: 'power2.out',

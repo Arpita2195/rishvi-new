@@ -189,6 +189,7 @@ const builtRoutes: readonly RoutePath[] = [
   routes.orderAddressCharacterReplacement,
   routes.odooPartner,
   routes.contactUs,
+  routes.booking,
   routes.docsOdooImplementation,
   routes.docsOdooCustomization,
   routes.docsOdooIntegration,
@@ -253,7 +254,8 @@ export const contactFormUrl =
   `${site.url}${routes.contactUs}#form-field-name:~:text=Phone%20Number` as const
 
 /**
- * Requests for a Linnworks audit too: the part after # is the section with the form on the current WordPress site.
+ * Requests for a Linnworks audit too, while the settings of our own form are missing: the part after # is
+ * the section with the form on the current WordPress site.
  * Change this before rishvi.co.uk moves to this project: the link would then point to its own page.
  */
 export const auditFormUrl = `${site.url}${routes.linnworksEfficiencyAudit}#contact` as const

@@ -1,29 +1,13 @@
 import { pageHref, routes } from '@/shared/config/routes'
-import { site } from '@/shared/config/site'
 import type { Stat } from '@/shared/config/stats'
-import type { Feature, Picture, Topic } from '../linnworks.types'
+import type { Feature, Topic } from '../linnworks.types'
 
-const picture = (name: string, width: number, height: number, alt: string): Picture => ({
-  src: `/linnworks/ai/${name}.webp`,
-  width,
-  height,
-  alt,
-})
 const card = (title: string, text: string): Feature => ({ title, points: [text] })
 const facts = (...list: [number, string][]): Stat[] => {
   const icons = ['projects', 'specialists', 'solutions'] as const
   return list.map(([value, label], i) => ({ value, label, suffix: '', icon: icons[i] }))
 }
-const booking = `${site.url}/booking/` as const
-
-const team = picture('team-laptops', 1200, 801, 'Team working together on laptops')
-const office = picture('team-office', 1080, 720, 'Team collaborating in a modern office')
-const closingImage: Picture = {
-  src: '/linnworks/efficiency-audit/team.webp',
-  width: 1000,
-  height: 1000,
-  alt: 'Team joining hands to celebrate success',
-}
+const booking = pageHref(routes.booking)
 
 /** As on rishvi.co.uk/linnworks/hyperstock-ai-hai/ */
 export const hai = {
@@ -39,7 +23,6 @@ export const hai = {
       'Ask your Linnworks data a question in plain English and get an operational answer in seconds. Hyperstock AI checks stock, orders, sales, purchase orders, suppliers, warehouses and returns for you, then explains what it found.',
     ],
     action: { label: 'Book a Hyperstock AI demo', href: booking },
-    images: [picture('assistant-bar', 1200, 862, 'AI assistant search bar on a laptop screen')],
   },
   facts: facts([31, 'Read Tools Available'], [6, 'Operational Areas Covered'], [33, 'Linnworks MCP tools']),
   problem: {
@@ -59,7 +42,6 @@ export const hai = {
       "How much cash is tied up in stock that hasn't sold?",
       'Why are customers returning SKU ABC-123?',
     ],
-    images: [team, office],
   },
   capabilities: {
     kicker: 'Capabilities',
@@ -142,7 +124,6 @@ export const hai = {
       'Measure the burn rate: uses consumption history to estimate the days of cover left.',
       'Compare with incoming stock: matches open purchase orders and due dates, then flags the gaps.',
     ],
-    images: [picture('chip', 1200, 800, 'Glowing AI chip on a circuit board')],
   },
   faq: { kicker: 'FAQ’s', heading: 'Hyperstock AI for Linnworks: Questions and Answers' },
   questions: [
@@ -161,7 +142,6 @@ export const hai = {
     heading: 'Your Linnworks data already has the answers. Let your team find them faster.',
     lead: ['See Hyperstock AI working on real Linnworks questions in a 30-minute demo with a Rishvi Linnworks specialist.'],
     action: { label: 'Book a Hyperstock AI demo', href: booking },
-    images: [closingImage],
   },
 }
 
@@ -179,7 +159,6 @@ export const agent = {
       'An AI agent that works through your Linnworks operation on its own schedule. It checks stock, spots blocked orders, prepares purchase orders and asks a person to approve before anything changes.',
     ],
     action: { label: 'Build a Custom Agent Now', href: booking },
-    images: [picture('key', 1280, 716, 'Glowing AI key on a keyboard')],
   },
   facts: facts([1, 'Approval Before any Change'], [6, 'Operational Areas Covered'], [33, 'Linnworks MCP tools']),
   versus: {
@@ -190,7 +169,6 @@ export const agent = {
     assistant:
       'is an assistant: you ask “what could run out this fortnight?” and it answers. A Linnworks AI agent is given a job, such as “keep A-class products in stock”, and runs it every morning. It gathers the data, works out what needs doing, and either reports or prepares the action for approval.',
     shared: 'Both run on the same Linnworks MCP server, so an agent uses exactly the tools and guardrails you already trust.',
-    images: [team, office],
     columns: ['', 'Assistant', 'Agent'],
     rows: [
       ['Starts when', 'You ask', 'On a schedule or trigger'],
@@ -222,7 +200,6 @@ export const agent = {
       'Test on your data: the agent runs in report-only mode so you can check its decisions first.',
       'Go live: switch on the schedule and approvals. We monitor and refine with you.',
     ],
-    images: [picture('processor', 1400, 900, 'AI processor chip powering an AI agent')],
   },
   faq: { kicker: 'FAQ’s', heading: 'Linnworks AI Agent: Questions and Answers' },
   questions: [
@@ -241,7 +218,6 @@ export const agent = {
       'Join the early-access list, or tell us the job you want automated and we’ll scope a custom agent.',
     ],
     action: { label: 'Request a custom agent', href: booking },
-    images: [closingImage],
   },
 }
 
@@ -261,7 +237,6 @@ export const mcp = {
       'Connect AI to Linnworks safely. Our Model Context Protocol (MCP) server turns the Linnworks API into 33 business-ready tools for stock, products, orders, sales, purchasing, warehouses and returns, with write access locked down by default.',
     ],
     action: { label: 'Talk to us about Linnworks MCP', href: booking },
-    images: [picture('laptop', 1600, 900, 'Laptop for AI and MCP integration')],
   },
   facts: facts([31, 'Read Tools Available'], [2, 'Write Tools, Gated'], [33, 'Linnworks MCP tools']),
   what: {
@@ -271,10 +246,6 @@ export const mcp = {
       'A Linnworks MCP server is a connector that lets AI assistants and agents use Linnworks data through a set of defined, permissioned tools.',
       'MCP, the Model Context Protocol, is an open standard for connecting AI models to business systems. Instead of handing an AI raw API access, the MCP server exposes named actions such as get_low_stock_items or get_purchase_orders, each with a clear purpose and clear limits.',
       'The AI chooses which tools to call, the server talks to Linnworks, and the results come back in a form the model can reason over. You decide which tools are switched on.',
-    ],
-    images: [
-      picture('white-robot', 1500, 901, 'White robot arm for automation'),
-      picture('assistant-bar', 1200, 862, 'AI assistant search bar on a laptop screen'),
     ],
   },
   inventory: {
@@ -345,7 +316,6 @@ export const mcp = {
       'Analysis included: consumption, stock cover and stock health are calculated for the model.',
       'Guardrails: write operations are separated and kept away from conversational AI.',
     ],
-    images: [picture('chip', 1200, 800, 'Glowing AI chip on a circuit board')],
   },
   faq: { kicker: 'FAQ’s', heading: 'Linnworks MCP: questions and answers' },
   questions: [
@@ -365,6 +335,5 @@ export const mcp = {
       'Talk to a Rishvi Linnworks specialist about connecting the MCP server, choosing tools or building custom ones.',
     ],
     action: { label: 'Talk to us about Linnworks MCP', href: booking },
-    images: [closingImage],
   },
 }

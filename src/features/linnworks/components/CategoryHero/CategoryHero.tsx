@@ -5,8 +5,6 @@ import { RevealSection } from '@/shared/components/ui/RevealSection'
 import { SectionIntro } from '@/shared/components/ui/SectionIntro'
 import { cx } from '@/shared/lib/cx'
 import { externalLinkProps } from '@/shared/lib/externalLink'
-import type { Picture } from '../../linnworks.types'
-import { Drift } from '@/shared/components/ui/Drift'
 import styles from './CategoryHero.module.css'
 
 interface Props {
@@ -14,14 +12,13 @@ interface Props {
     kicker: string
     heading: string
     paragraphs: string[]
-    images: Pick<Picture, 'src' | 'alt'>[]
     action?: { label: string; href: string }
   }
   /** The page's one drawing, beside the words. */
   drawing: ReactNode
 }
 
-/** The top of a category page: words and pictures, with its drawing. */
+/** The top of a category page: the words beside its drawing. */
 export function CategoryHero({ content, drawing }: Props) {
   return (
     <RevealSection className={styles.section} aria-labelledby="category-heading">
@@ -39,15 +36,6 @@ export function CategoryHero({ content, drawing }: Props) {
               <Button href={content.action.href} {...externalLinkProps(content.action.href)}>
                 {content.action.label}
               </Button>
-            </div>
-          )}
-          {content.images.length > 0 && (
-            <div className={styles.photos}>
-              {content.images.map(({ src, alt }, i) => (
-                <Drift key={src} distance={i === 0 ? 12 : -12}>
-                  <img src={src} alt={alt} width="1200" height="679" data-motion="reveal" data-delay={i * 0.08} />
-                </Drift>
-              ))}
             </div>
           )}
         </div>

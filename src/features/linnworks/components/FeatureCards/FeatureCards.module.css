@@ -2,18 +2,22 @@
   background: var(--light);
 }
 
-.image {
-  display: block;
-  width: min(100%, 760px);
-  height: 320px;
+.wide {
+  max-width: 900px;
   margin: 0 auto 32px;
-  border-radius: var(--radius-card);
-  object-fit: cover;
-  box-shadow: var(--shadow-card);
 }
 
-.whole {
-  height: auto;
+/* A drawing and the cards next to each other, two cards in a row */
+.beside {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
+  gap: clamp(28px, 4vw, 60px);
+  align-items: center;
+}
+
+.beside .item {
+  flex: 1 1 calc((100% - 22px) / 2);
+  min-width: min(100%, 220px);
 }
 
 .action {
@@ -94,6 +98,11 @@
   margin-top: 10px;
 }
 
+.card p,
+.points li {
+  text-wrap: wrap;
+}
+
 .points li::marker {
   color: var(--violet);
 }
@@ -103,5 +112,33 @@
     translate: var(--lift);
     border-color: var(--violet-tint);
     box-shadow: var(--shadow-raised);
+  }
+}
+
+@media (max-width: 960px) {
+  .beside {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Two in a row, then one, always as wide as the page */
+@media (min-width: 701px) and (max-width: 1000px) {
+  .grid .item {
+    flex-basis: calc((100% - 22px) / 2);
+  }
+}
+
+/* One card in a row uses all of the row */
+@media (max-width: 700px) {
+  .grid {
+    gap: 16px;
+  }
+
+  .grid .item {
+    flex: 1 1 100%;
+  }
+
+  .card {
+    padding: 22px;
   }
 }

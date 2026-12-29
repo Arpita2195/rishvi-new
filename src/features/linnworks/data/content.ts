@@ -8,10 +8,6 @@ export const macrosIntro = {
     'At Rishvi Ltd, our proficiency as a certified Linnworks customization partner spans more than a decade, during which we’ve developed over 500 macros to streamline processes and enhance automation within Linnworks.',
     'With our custom solutions, users can automate the entire shipping process, from label creation to tracking details update, streamlining operations and saving valuable time.',
   ],
-  images: [
-    { src: '/linnworks/macros/index/photo-1.webp', alt: 'Laptop showing macro code beside a mug' },
-    { src: '/linnworks/macros/index/photo-2.webp', alt: 'Code on a laptop screen' },
-  ],
 }
 
 export const apps = {

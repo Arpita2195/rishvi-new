@@ -1,4 +1,5 @@
 import { Package, Workflow } from 'lucide-react'
+import { results } from '../../drawings/results'
 import type { MacroPageData } from '../../linnworks.types'
 import base from './HeroVisual.module.css'
 import { HeroVisualMotion } from './HeroVisualMotion'
@@ -31,6 +32,11 @@ export function MacroFlowVisual({ page }: { page: MacroPageData }) {
           </span>
         </div>
         <Connector />
+        {results[page.slug] && (
+          <div className={base.result} data-motion="node">
+            {results[page.slug]}
+          </div>
+        )}
         <ul className={`${base.pills} ${styles.outputs}`}>
           {page.features.slice(0, 3).map(({ title }) => (
             <li key={title} className={base.pill} data-motion="row">

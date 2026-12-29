@@ -1,4 +1,5 @@
 import { MousePointerClick } from 'lucide-react'
+import { results } from '../../drawings/results'
 import type { AppPageData } from '../../linnworks.types'
 import base from './HeroVisual.module.css'
 import { HeroVisualMotion } from './HeroVisualMotion'
@@ -32,6 +33,11 @@ export function OnScreenActionVisual({ page }: { page: AppPageData }) {
             </li>
           ))}
         </ul>
+        {results[page.slug] && (
+          <div className={base.result} data-motion="node">
+            {results[page.slug]}
+          </div>
+        )}
       </div>
     </HeroVisualMotion>
   )

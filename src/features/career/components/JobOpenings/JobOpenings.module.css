@@ -21,7 +21,6 @@
 
 .title {
   color: var(--navy);
-  line-height: 1.3;
 }
 
 .toggle {
@@ -64,7 +63,7 @@
 
 .listTitle {
   color: var(--violet);
-  font-size: 1rem;
+  font-size: var(--text-control);
   font-weight: 600;
   margin-bottom: 16px;
 }
@@ -152,7 +151,7 @@
     font: inherit;
     font-size: var(--title-small);
     font-weight: 600;
-    line-height: 1.35;
+    line-height: var(--title-line);
     text-align: left;
     cursor: pointer;
     transition: color 0.25s ease;

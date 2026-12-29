@@ -61,12 +61,12 @@ function ChangeManagement() {
         />
       </Piece>
       <Piece>
-        <Person at={[0.8, 3.4]} tone={styles.violet} />
+        <Person at={[0.8, 3.4]} look="dark" coat="violet" />
       </Piece>
       <Piece>
-        <Person at={[3, 4.9]} tone={styles.blue} />
-        <Person at={[4.2, 4.5]} tone={styles.blue} />
-        <Person at={[5.2, 3.7]} tone={styles.blue} />
+        <Person at={[3, 4.9]} look="brown" coat="blue" />
+        <Person at={[4.2, 4.5]} look="black" coat="blue" />
+        <Person at={[5.2, 3.7]} look="dark" coat="blue" />
       </Piece>
     </Platform>
   )
@@ -112,8 +112,8 @@ function StrategicMarketing() {
         <circle key={point[0]} r="5" className={styles.trendDot} transform={moveTo(point)} data-motion="dot" />
       ))}
       <Piece>
-        <Person at={[1.7, 4.6]} tone={styles.violet} />
-        <Person at={[3.2, 5.1]} tone={styles.blue} />
+        <Person at={[1.7, 4.6]} look="brown" coat="violet" />
+        <Person at={[3.2, 5.1]} look="black" coat="blue" />
       </Piece>
     </Platform>
   )
@@ -141,17 +141,17 @@ function Training() {
         />
       </Piece>
       <Piece>
-        <Person at={[0.9, 2.5]} tone={styles.violet} />
+        <Person at={[0.9, 2.5]} look="dark" coat="violet" />
       </Piece>
       <Piece>
-        <Person at={[2.6, 3.7]} tone={styles.blue} />
-        <Person at={[4, 3.7]} tone={styles.blue} />
-        <Person at={[5.4, 3.7]} tone={styles.blue} />
+        <Person at={[2.6, 3.7]} look="brown" coat="blue" />
+        <Person at={[4, 3.7]} look="black" coat="blue" />
+        <Person at={[5.4, 3.7]} look="dark" coat="blue" />
       </Piece>
       <Piece>
-        <Person at={[1.9, 5.3]} tone={styles.blue} />
-        <Person at={[3.3, 5.3]} tone={styles.blue} />
-        <Person at={[4.7, 5.3]} tone={styles.blue} />
+        <Person at={[1.9, 5.3]} look="brown" coat="blue" />
+        <Person at={[3.3, 5.3]} look="black" coat="blue" />
+        <Person at={[4.7, 5.3]} look="dark" coat="blue" />
       </Piece>
     </Platform>
   )

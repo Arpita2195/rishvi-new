@@ -5,6 +5,7 @@ import { ConfigureSteps } from './components/ConfigureSteps'
 import { FeatureCards } from './components/FeatureCards'
 import { GuideIntro } from './components/GuideIntro'
 import { MacroFlowVisual } from './components/HeroVisual'
+import { appDrawings } from './drawings/appPages'
 import type { MacroPageData } from './linnworks.types'
 
 const macroParents = [
@@ -20,6 +21,8 @@ interface Props {
 
 /** One macro's page: a setup guide, or what the macro does and why it helps. */
 export function MacroPage({ page, parents = macroParents }: Props) {
+  const own = appDrawings[page.slug]
+
   return (
     <>
       <Banner title={page.name} trail={parents} />
@@ -27,9 +30,7 @@ export function MacroPage({ page, parents = macroParents }: Props) {
         kicker={page.layout === 'guide' ? (page.code ?? `Start Using ${page.name}`) : page.name}
         heading={page.heading}
         intro={page.intro}
-        images={page.images}
-        // A macro with its own picture keeps it
-        visual={page.images ? undefined : <MacroFlowVisual page={page} />}
+        visual={own?.top ?? <MacroFlowVisual page={page} />}
         listLead="There are three steps you need to complete to start using the macro:"
         list={page.layout === 'guide' ? page.setup : undefined}
         installUrl={page.installUrl}
@@ -65,7 +66,7 @@ export function MacroPage({ page, parents = macroParents }: Props) {
             kicker="Benefits"
             heading={page.benefitsHeading}
             items={page.benefits}
-            image={page.benefitsImage}
+            drawing={own?.benefits}
             tinted
           />
         </>

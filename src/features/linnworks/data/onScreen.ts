@@ -12,14 +12,6 @@ export const onScreenHub = {
     "heading": "Introducing On-Screen Automation for Linnworks:",
     "paragraphs": [
       "Leverage the power of on-screen automation with the latest automationfor Linnworks. This innovative tool revolutionizes the way you interact with Linnworks, streamlining your workflows and boosting productivity like never before."
-    ],
-    "images": [
-      {
-        "src": "/linnworks/on-screen-automation/index/photo-1.webp",
-        "width": 1200,
-        "height": 721,
-        "alt": "Robotic arm working in a factory"
-      }
     ]
   },
   "apps": {
@@ -30,13 +22,7 @@ export const onScreenHub = {
   "about": {
     "paragraphs": [
       "workflows that seamlessly align with our clients’ business objectives and operational preferences.With our proven track record and Linnworks certification, businesses can trust us to build robust solutions for channel integration. Our solution not only connect businesses to Linnworks but also facilitates collaboration and growth opportunities. By enabling businesses to open their channels for multiple users to join their selling platform, we foster a collaborative ecosystem that enhances reach and boost sales potential."
-    ],
-    "image": {
-      "src": "/linnworks/on-screen-automation/index/robot.webp",
-      "width": 1200,
-      "height": 694,
-      "alt": "Robotic arm on display"
-    }
+    ]
   },
   "faq": {
     "kicker": "FAQ’s",
@@ -136,8 +122,8 @@ export const onScreenPages: AppPageData[] = [
               {
                 "image": {
                   "src": "/linnworks/on-screen-automation/change-despatch-date/step-2.webp",
-                  "width": 961,
-                  "height": 285,
+                  "width": 954,
+                  "height": 281,
                   "alt": "Changedate-step2"
                 }
               }
@@ -149,8 +135,8 @@ export const onScreenPages: AppPageData[] = [
               {
                 "image": {
                   "src": "/linnworks/on-screen-automation/change-despatch-date/step-3.avif",
-                  "width": 800,
-                  "height": 250,
+                  "width": 782,
+                  "height": 239,
                   "alt": "Changedate-step3"
                 }
               }
@@ -239,8 +225,8 @@ export const onScreenPages: AppPageData[] = [
               {
                 "image": {
                   "src": "/linnworks/on-screen-automation/package-splitter/step-2.webp",
-                  "width": 1116,
-                  "height": 851,
+                  "width": 1103,
+                  "height": 843,
                   "alt": "Package-Splitter-step2"
                 }
               }
@@ -255,8 +241,8 @@ export const onScreenPages: AppPageData[] = [
               {
                 "image": {
                   "src": "/linnworks/on-screen-automation/package-splitter/step-3.webp",
-                  "width": 429,
-                  "height": 339,
+                  "width": 425,
+                  "height": 332,
                   "alt": "Package-Splitter-step3"
                 }
               }
@@ -268,8 +254,8 @@ export const onScreenPages: AppPageData[] = [
               {
                 "image": {
                   "src": "/linnworks/on-screen-automation/package-splitter/step-4.webp",
-                  "width": 1107,
-                  "height": 827,
+                  "width": 1096,
+                  "height": 823,
                   "alt": "Package-Splitter-step4"
                 }
               }
@@ -297,8 +283,8 @@ export const onScreenPages: AppPageData[] = [
               {
                 "image": {
                   "src": "/linnworks/on-screen-automation/package-splitter/step-6.avif",
-                  "width": 800,
-                  "height": 612,
+                  "width": 776,
+                  "height": 595,
                   "alt": "Package-Splitter-step6"
                 }
               }
@@ -310,7 +296,7 @@ export const onScreenPages: AppPageData[] = [
               {
                 "image": {
                   "src": "/linnworks/on-screen-automation/package-splitter/step-7.avif",
-                  "width": 800,
+                  "width": 787,
                   "height": 549,
                   "alt": "Package-Splitter-step7"
                 }
@@ -395,12 +381,7 @@ export const onScreenPages: AppPageData[] = [
             ]
           }
         ],
-        "image": {
-          "src": "/linnworks/on-screen-automation/run-macro/benefits.webp",
-          "width": 1200,
-          "height": 801,
-          "alt": "Laptop on a white table"
-        }
+        "illustrated": true
       }
     ]
   },
@@ -478,12 +459,7 @@ export const onScreenPages: AppPageData[] = [
             ]
           }
         ],
-        "image": {
-          "src": "/linnworks/on-screen-automation/rename-sku/benefits.webp",
-          "width": 1200,
-          "height": 766,
-          "alt": "Team walking through a busy warehouse aisle"
-        }
+        "illustrated": true
       }
     ]
   }

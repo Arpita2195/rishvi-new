@@ -13,7 +13,7 @@ export function RowsMotion({ className, children }: { className?: string; childr
     () => {
       gsap.matchMedia().add(media.motion, () => {
         gsap.from('tbody tr', {
-          autoAlpha: 0,
+          opacity: 0,
           x: -18,
           duration: 0.35,
           ease: 'power2.out',

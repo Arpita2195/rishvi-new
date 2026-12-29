@@ -18,7 +18,7 @@ export function SetupStepsMotion({ children }: { children: ReactNode }) {
 
         gsap.from(items, {
           x: -16,
-          autoAlpha: 0,
+          opacity: 0,
           duration: 0.42,
           stagger: 0.14,
           ease: 'power2.out',

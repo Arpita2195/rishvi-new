@@ -9,7 +9,7 @@
   padding: 9px 12px;
   border-radius: 10px;
   color: var(--navy);
-  font-size: 1rem;
+  font-size: var(--text-control);
   font-weight: 500;
   line-height: 1.4;
   transition:

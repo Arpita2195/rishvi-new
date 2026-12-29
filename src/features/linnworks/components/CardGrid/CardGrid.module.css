@@ -22,6 +22,15 @@
   flex: 0 1 calc((100% - 22px) / 2);
 }
 
+.alone {
+  max-width: 960px;
+  margin-inline: auto;
+}
+
+.alone > li {
+  flex: 1 1 100%;
+}
+
 .card {
   display: flex;
   flex-direction: column;
@@ -81,5 +90,63 @@
   }
   .card:hover .more svg {
     translate: 4px 0;
+  }
+}
+
+/* The only card of a category lies across, with its drawing on the left */
+@media (min-width: 761px) {
+  .alone .card {
+    display: grid;
+    grid-template-columns: 340px minmax(0, 1fr);
+    grid-template-rows: 1fr auto auto 1fr;
+    column-gap: 34px;
+    padding: 0 34px 0 0;
+  }
+
+  .alone .scene {
+    display: grid;
+    grid-row: 1 / -1;
+    align-items: center;
+    margin: 0;
+    padding: 26px 20px;
+    border-radius: calc(var(--radius-card) - 1px) 0 0 calc(var(--radius-card) - 1px);
+  }
+
+  .alone h3 {
+    align-self: end;
+  }
+
+  .alone .more {
+    align-self: start;
+    margin-top: 0;
+  }
+}
+
+/* Two in a row, then one, always as wide as the page */
+@media (min-width: 761px) and (max-width: 1100px) {
+  .grid > li {
+    flex-basis: calc((100% - 22px) / 2);
+  }
+
+  .alone > li {
+    flex-basis: 100%;
+  }
+}
+
+@media (max-width: 760px) {
+  .grid {
+    gap: 16px;
+  }
+
+  .grid > li {
+    flex: 1 1 100%;
+  }
+
+  .card {
+    padding: 22px;
+  }
+
+  .scene {
+    margin: -22px -22px 18px;
   }
 }

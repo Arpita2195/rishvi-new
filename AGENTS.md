@@ -42,7 +42,7 @@ A feature-based modular monolith with three layers. Imports go in one direction 
 | Change the numbers in the `Stats` band | `src/shared/config/stats.ts` |
 | Change company details or social links | `src/shared/config/site.ts` |
 
-All forms belong in `src/features/lead-capture/`: one Zod schema per form, and the server-only code that checks and sends the email (`server/`). The contact form is there; the forms for Career and the Linnworks audit are still to come. The route file passes a form to the page, because features never import each other.
+All forms belong in `src/features/lead-capture/`: one Zod schema per form, and the server-only code that checks and sends the email (`server/`). The contact form and the Linnworks audit form are there and share `LeadForm`, `lead.schema.ts` and `receiveLead.ts`; the form for Career is still to come. The route file passes a form to the page, because features never import each other.
 
 This part is planned but does not exist yet. When it is needed, create it in this place and nowhere else:
 
@@ -79,8 +79,8 @@ A feature with types that several files use keeps them in `[feature].types.ts`. 
 ## 5. Styles
 
 - One CSS Module per component, with values from `tokens.css`. No new colours or sizes when a token fits; only drawings have some colours of their own.
-- **Text has three sizes**, the same on every page: `--text-body` for paragraphs and leads, `--text-card` for text in cards, lists and answers, `--text-small` for dates, notes and tight places. Each has its own `-line` height. Text is `--text` or `--navy`, never grey, and never below 15px; only labels, the menu and the bar above it are smaller. Card titles use `--title-small`, or `--title-large` for large cards.
-- **Long text is justified:** put the global class `prose` on the block, the paragraph or the list item. From 768px on its text has two straight edges and words may be split. Only for left-aligned text in a column of at least about 50 letters. `EvenText` gives a paragraph the ragged edge when its words would stand too far apart. Cards, short lists, tables, centred text and phones keep the ragged edge.
+- **Text has three sizes**, the same on every page: `--text-body` for paragraphs and leads, `--text-card` for text in cards, lists and answers, `--text-small` for dates, notes and tight places. Each has its own `-line` height. Text is `--text` or `--navy`, never grey, and never below 15px; only labels, the menu and the bar above it are smaller. Card titles use `--title-small`, or `--title-large` for large cards, both with `--title-line`. Tables use `--text-card`. Breadcrumbs, tabs and similar controls use `--text-control`, the label above a heading `--text-label`. Do not write a size or line height of your own for these.
+- **Long text is justified:** put the global class `prose` on the block, the paragraph or the list item. From 768px on its text has two straight edges and words may be split. Only for left-aligned text in a column of at least about 50 letters. `EvenText` finds the line breaks with the most even spaces, and gives a paragraph the ragged edge when its words would still stand too far apart. Paragraphs side by side or in one small block all have the same edge. Cards, short lists, tables and phones keep the ragged edge. Centred words are never justified; `SectionIntro` balances their lines.
 - **Large areas are light purple** (`--lilac-grad`, edge `--lilac-line`) with navy text and violet icons: tiles behind awards, big cards. Strong purple or navy is for the band with numbers, the footer, the product cards of the homepage, a panel that must stand out, buttons and small accents. Do not add another large strong area.
 - Show text from `data/` with `keepWhole(text)`, so words like e-commerce stay on one line. In a flex or grid row, put it in a `<span>`.
 - The theme is navy, violet, blue and a light tint, plus white. Do not add another theme colour.
@@ -95,13 +95,15 @@ The site must look the same on every page, so use the shared parts:
 | --- | --- |
 | Label, heading and lead text of a section | `SectionIntro` |
 | The main button | `Button` (it brings its own arrow; with `type="submit"` it sends a form) |
-| The title area of an inner page | `Banner` |
+| The title area of an inner page | `Banner`: the words are in the middle, or on the left when a picture stands beside them |
 | The closing banner, if the live page has one | `Cta` |
 | Slider arrows and lines | `SliderControls` |
 | Numbered steps or questions that open and close | `Accordion` (the homepage FAQ and the job list have their own) |
-| Illustrated people | `People` |
+| Illustrated people | `People`; small ones in an isometric drawing: `Figure` from `Isometric` |
 | The drawings of the Odoo services | `OdooScenes` |
 | Parts for flat drawings: tiles, bars, windows, boxes | `FlatDrawing` |
+| An app's real screens in phones | `PhoneStage` in `features/linnworks/components/`. Small text in a picture stays sharp only with a file of the shown width in `srcSet` and without endless movement |
+| A drawing on a Linnworks page | `LiveDrawing` with a scene from `features/linnworks/drawings/`; build it from `parts.tsx` and add it to the page's map (`servicePages`, `appPages`, `results`) |
 | The icon of a card on the Linnworks pages | `CardIcon` in `features/linnworks`; add the title to its `icons.ts` |
 | Links in an MDX file; a list of links that opens on small screens | `ContentLink`; `FoldBox` |
 | A video that opens over the page | `VideoDialog` with `PlayMark` |
@@ -159,7 +161,7 @@ The code does not follow the plan here yet. Do not fix these in passing; they ar
 - There is no linter for the import direction, and there are no automated tests.
 - `sitemap.ts` and `robots.ts` do not exist yet.
 - Two drawings still use a CSS blur: `WhyUsScene` (About Us) and `PlatformScene` (Linnworks Developer Services).
-- The Career and Linnworks audit buttons open the forms on the current live site. See "Before WordPress is switched off" in `README.md`.
+- The Career button opens the form on the current live site. Contact Us and the Linnworks audit fall back to theirs while the email settings are missing. See "Before WordPress is switched off" in `README.md`.
 
 <!-- BEGIN:nextjs-agent-rules -->
 
@@ -187,6 +189,6 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
   - **Card grids:** `GlowList` mouse-tracking glow, clean rounded `1px solid var(--line)` border (avoid full-width top gradient bars on every card in a grid — reserve edge accent bars for single featured panels like `VisionMission`), icon/number marker pop, and staggered bullet/text reveals (`FeatureCardsMotion` pattern).
   - **Numbered step lists:** Cascading step entrance with a drawing connector/progress line (`SetupStepsMotion` / `ConfigureStepsMotion`), plus scroll-scrubbed screenshot settle (`scale: 0.96 → 1`).
   - **Tables, media & lightboxes:** Staggered row reveals with a scroll-linked top progress bar (`RowsMotion`), subtle `Drift` parallax on paired/editorial images, `Unveil` wipe reveals on feature media, and native `<dialog>` lightboxes with `data-lenis-prevent`, backdrop/Escape close, focus restore, and soft scale-in animation (`VideoDialog` / `ScreenshotButton` pattern) instead of opening screenshots in a new tab.
-  - **Hub/category pages:** One animated SVG scene (`BuildOnEnter`) with subtle continuous `.flow` pulses and ambient `FlowLines` drift.
+  - **Hub/category pages:** One scene from `drawings/heroes/` that tells a short story in a loop (`StoryDrawing`, `Act`): one thing happens at a time, then it rests. The scene is drawn finished, never starts or stays with empty boxes, and phones get the same picture and the same story, only with its parts closer together and larger letters (`Stage`). This goes for every drawing and animation on the site: do not hide, replace or stop it on phones, unless its words could not be read. Ambient `FlowLines` drift behind it.
   - **Scroll direction (`scrub` vs `once`):** Use `scrub: 0.3` (reversible on scroll up) only for what looks complete at every point: connector/progress lines and media parallax/wipes (`SetupStepsMotion` line, `ConfigureStepsMotion`, `RowsMotion` bar, `Drift`, `Unveil`). Keep drawings, readable text, headings, cards, FAQ items, and table rows `once: true` so content never disappears when scrolling back up to re-read.
   - **Always:** Gate motion behind `media.motion` / `prefers-reduced-motion`, keep content visible without JS, and do not add sections or wording that are not on the live page unless asked.

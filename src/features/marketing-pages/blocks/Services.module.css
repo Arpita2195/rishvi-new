@@ -38,7 +38,6 @@
 .title {
   color: var(--navy);
   font-size: var(--title-small);
-  line-height: 1.35;
   margin-bottom: 8px;
 }
 

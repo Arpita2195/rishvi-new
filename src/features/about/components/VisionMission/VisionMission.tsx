@@ -27,7 +27,7 @@ export function VisionMission() {
           <span className={styles.highlight} aria-hidden="true" />
           <span className={styles.divider} data-motion="divider" aria-hidden="true" />
           {columns.map(({ title, text, Icon, motion }) => (
-            <article key={title} className={cx('prose', styles.column)} data-motion="column">
+            <article key={title} className={styles.column} data-motion="column">
               <span className={styles.glow} data-motion="glow" aria-hidden="true" />
               <Icon className={cx(styles.icon, motion)} size={32} strokeWidth={1.5} aria-hidden="true" />
               <h3 className={styles.title}>{keepWhole(title)}</h3>

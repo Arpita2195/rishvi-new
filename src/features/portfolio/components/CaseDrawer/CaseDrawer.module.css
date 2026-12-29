@@ -104,25 +104,36 @@
   background: linear-gradient(140deg, var(--violet-soft), #e3eefc);
 }
 
-.page {
+/* The window has square lower corners for the cards; here it stands free */
+.browser > span {
+  border-radius: var(--radius-small);
+}
+
+.browserScreen {
   height: min(52dvh, 460px);
+}
+
+.page,
+.phonePage {
+  height: 100%;
   overflow-y: auto;
-  overscroll-behavior: contain;
-  border-radius: var(--radius-icon);
-  background: #fff;
-  scrollbar-width: thin;
+  scrollbar-width: none;
+}
+
+.page::-webkit-scrollbar,
+.phonePage::-webkit-scrollbar {
+  display: none;
+}
+
+/* Inside the frame, which would cut off an outline around it */
+.page:focus-visible,
+.phonePage:focus-visible {
+  outline-offset: -3px;
 }
 
 .phone {
   width: min(250px, 100%);
   margin-inline: auto;
-}
-
-.phonePage {
-  height: 100%;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  scrollbar-width: none;
 }
 
 .controls {

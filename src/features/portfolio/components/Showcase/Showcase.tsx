@@ -13,14 +13,11 @@ import { categories, labels, projects, title } from '../../data/content'
 import type { CategoryId, Project } from '../../portfolio.types'
 import { CaseDrawer } from '../CaseDrawer'
 import { BrowserWindow, Picture, Shot } from '../ProjectFrame'
-import { Spotlight } from '../Spotlight'
 import styles from './Showcase.module.css'
 
 type Filter = CategoryId | 'all'
 
-const [spotlight, ...others] = projects
-
-/** The filter, the large first project and the grid of the rest; each opens in a drawer. */
+/** The filter and the grid of projects; each opens in a drawer. */
 export function Showcase() {
   const panelRef = useRef<HTMLDivElement>(null)
   const [filter, setFilter] = useState<Filter>('all')
@@ -28,12 +25,10 @@ export function Showcase() {
 
   const inFilter = (project: Project, id: Filter) => id === 'all' || project.category === id
   const shown = projects.filter(project => inFilter(project, filter))
-  const grid = shown.filter(project => project !== spotlight)
   const tabs = [{ id: 'all' as Filter, label: labels.all }, ...categories].map(tab => ({
     ...tab,
     count: projects.filter(project => inFilter(project, tab.id)).length,
   }))
-  const show = (project: Project) => setOpen(shown.indexOf(project))
 
   // The page has a new height, so the entrances start at new places
   useEffect(() => ScrollTrigger.refresh(), [filter])
@@ -41,7 +36,7 @@ export function Showcase() {
   // Touch screens have no hover: the card crossing the middle of the screen does what a hovered one does
   useEffect(() => {
     const panel = panelRef.current
-    if (!panel || !window.matchMedia('(hover: none)').matches) return
+    if (!panel) return
 
     const cards = Array.from(panel.querySelectorAll<HTMLElement>('[data-motion="card"]'))
     const observer = new IntersectionObserver(
@@ -52,10 +47,22 @@ export function Showcase() {
       { rootMargin: '-50% 0px -50% 0px' },
     )
 
-    cards.forEach(card => observer.observe(card))
-    return () => {
+    const touch = window.matchMedia('(hover: none)')
+    const stop = () => {
       observer.disconnect()
       cards.forEach(card => card.removeAttribute('data-active'))
+    }
+    // Follows a change too, such as a browser switched to its phone view without reloading
+    const update = () => {
+      stop()
+      if (touch.matches) cards.forEach(card => observer.observe(card))
+    }
+
+    update()
+    touch.addEventListener('change', update)
+    return () => {
+      touch.removeEventListener('change', update)
+      stop()
     }
   }, [filter])
 
@@ -73,24 +80,16 @@ export function Showcase() {
 
         <div ref={panelRef} id="work-panel" role="tabpanel" aria-labelledby={`work-tab-${filter}`}>
           <h2 className={styles.hidden}>{title}</h2>
-          <div hidden={!shown.includes(spotlight)}>
-            <Spotlight project={spotlight} onOpen={() => show(spotlight)} />
-          </div>
           <GlowList className={styles.grid}>
-            {others.map(project => {
-              const position = grid.indexOf(project)
-              return (
-                <li
-                  key={project.slug}
-                  // A last card without a partner takes the whole row
-                  className={cx(position === grid.length - 1 && grid.length % 2 === 1 && styles.wide)}
-                  hidden={position === -1}
-                  data-motion={others.indexOf(project) % 2 ? 'reveal-right' : 'reveal-left'}
-                >
-                  <ProjectCard project={project} onOpen={() => show(project)} />
-                </li>
-              )
-            })}
+            {projects.map((project, index) => (
+              <li
+                key={project.slug}
+                hidden={!shown.includes(project)}
+                data-motion={index % 2 ? 'reveal-right' : 'reveal-left'}
+              >
+                <ProjectCard project={project} onOpen={() => setOpen(shown.indexOf(project))} />
+              </li>
+            ))}
           </GlowList>
         </div>
       </div>

@@ -1,10 +1,11 @@
+import type { CSSProperties } from 'react'
 import { cx } from '@/shared/lib/cx'
 import type { Project } from '../../portfolio.types'
 import styles from './ProjectFrame.module.css'
 
 export type Device = 'desktop' | 'mobile'
 
-const WIDTHS = { desktop: 1000, mobile: 480 }
+const WIDTHS = { desktop: 1000, mobile: 360 }
 
 interface ShotProps {
   project: Project
@@ -22,6 +23,8 @@ export function Shot({ project: { slug, name, screens }, device = 'desktop', eag
       alt={`The home page of ${name} on a ${device === 'desktop' ? 'computer' : 'phone'}`}
       width={WIDTHS[device]}
       height={screens[device]}
+      // A longer page glides for longer, so it never rushes past
+      style={{ '--glide': `${Math.min(24, Math.max(7, screens[device] / 350)).toFixed(1)}s` } as CSSProperties}
       loading={eager ? 'eager' : 'lazy'}
     />
   )
@@ -35,7 +38,7 @@ export function BrowserWindow({ name, className, children }: { name: string; cla
         <span className={styles.dots} />
         <span className={styles.address}>{name}</span>
       </span>
-      <span className={cx(styles.screen, className)} data-motion="window">{children}</span>
+      <span className={cx(styles.screen, className)}>{children}</span>
     </span>
   )
 }

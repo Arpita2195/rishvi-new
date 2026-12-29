@@ -1,0 +1,15 @@
+.band,
+.mic {
+  fill: none;
+  stroke: var(--navy);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.mic {
+  stroke-width: 3;
+}
+
+.pad {
+  fill: var(--navy);
+}

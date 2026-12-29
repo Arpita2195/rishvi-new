@@ -18,11 +18,11 @@ export function HomePage() {
     <>
       <Hero />
       <FeaturedServices />
+      <LinnworksPartner />
       <AboutUs />
       <ClientsAndStats />
       <Products />
       <Faq />
-      <LinnworksPartner />
       <Testimonials items={testimonials} />
       <Technologies />
       <News />

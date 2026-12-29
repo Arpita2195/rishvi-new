@@ -19,13 +19,14 @@ The Vite homepage in Next.js (App Router) and TypeScript, with the same design a
 - `src/features/contact-us/` holds the Contact Us page.
 - `src/features/lead-capture/` holds the contact form: its rules in `contact.schema.ts`, which the browser and the server both use, and in `server/` the code that checks and sends a message. `src/app/api/contact/` receives it.
 - `src/features/blog/` holds the Blogs page and the look of an article. The articles themselves are in `content/posts/`.
-- `src/features/portfolio/` holds the Portfolio page. The work is listed in `data/content.ts`, screenshots of the websites are in `public/portfolio/sites/`, other pictures in `public/portfolio/`.
-- `src/features/docs/` holds the look of a documentation page. The pages themselves are in `content/docs/`.
+- `src/features/portfolio/` holds the Portfolio page. The work is listed in `data/content.ts`, full-page screenshots of the websites are in `public/portfolio/sites/` (take them again with `node scripts/capture-portfolio.mjs`; it also writes their heights to `data/screens.json`), other pictures in `public/portfolio/`.
+- `src/features/docs/` holds the Docs page at `/docs/` and the look of a documentation page. The pages themselves are in `content/docs/`; the categories of the Docs page are in `data/hub.ts`.
 - `src/features/marketing-pages/` holds the service pages made from standard blocks: Website Development with its five platform pages, Services, Power Automate with its five Power pages, Software Development, Digital Marketing, Virtual Services, Multichannel Solutions, the Linnworks Efficiency Audit, and UAE E-Invoicing and UK E-Invoicing. Pages that link to each other in a row (`others`) are listed in `data/groups.ts`.
 - `src/features/linnworks/` holds the Macros page and the page of each macro (`/linnworks/<slug>/`). The macro pages' words and picture paths are in `data/pages.ts`; their pictures are in `public/linnworks/macros/`.
 - The Custom Scripts page and its 18 script pages are in the same feature: the words are in `data/customScripts.ts` and `data/scripts.ts`, the pictures in `public/linnworks/custom-scripts/`.
 - The Shipping Integration page and its 3 integration pages are there too: the words are in `data/shipping.ts`, the pictures in `public/linnworks/shipping-integrations/`.
 - The On Screen Automation page and its 4 app pages are there as well: `data/onScreen.ts` and `public/linnworks/on-screen-automation/`.
+- The Linnworks Technical Support page (`/linnworks-technical-support/`) as well: `data/support.tsx` and `public/linnworks/technical-support/`.
 - The Channel Integrations page and its 4 channel pages too: `data/channels.ts` and `public/linnworks/channel-integrations/`.
 - `src/features/legal/` holds the Privacy Policy, Terms & Conditions, Cookie Policy and Data Processing Agreement pages. Their words are in `data/*.mdx`.
 - `src/shared/` holds what every page can use: header, footer, button, site settings, routes, animation helpers and design tokens.

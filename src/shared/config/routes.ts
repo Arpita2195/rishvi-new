@@ -77,6 +77,7 @@ export const routes = {
   expenseTrackerPrivacyPolicy: '/expense-tracker-privacy-policy/',
   expenseTrackerTermsConditions: '/expense-tracker-terms-conditions/',
   tracbluPrivacyPolicy: '/tracblu-privacy-policy/',
+  booking: '/booking/',
   businessConsultation: '/business-consultation/',
   hypershipAi: '/linnworks/hypership-ai/',
   missingPhoneNumberAndEmail: '/linnworks/missing-phone-number-and-email/',
@@ -209,6 +210,7 @@ const builtRoutes: readonly RoutePath[] = [
   routes.ukEInvoicing,
   routes.portfolio,
   routes.blog,
+  routes.docs,
   routes.services,
   routes.powerAutomate,
   routes.powerAi,
@@ -220,6 +222,7 @@ const builtRoutes: readonly RoutePath[] = [
   routes.digitalMarketing,
   routes.virtualServices,
   routes.multichannelSolutions,
+  routes.linnworksTechnicalSupport,
 ]
 
 /** Link to a page: inside this app once it is built, on the live site until then. */

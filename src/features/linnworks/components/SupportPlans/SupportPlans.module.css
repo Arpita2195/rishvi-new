@@ -1,0 +1,127 @@
+.photo {
+  display: block;
+  width: 100%;
+  height: 300px;
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  object-fit: cover;
+  /* Keeps the headphones above the cards */
+  object-position: 50% 40%;
+}
+
+/* The cards rise over the foot of the picture */
+.plans {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  margin: -52px 28px 0;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 28px 26px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: #fff;
+  box-shadow: var(--shadow-card);
+  transition: var(--lift-transition);
+}
+
+.featured {
+  border-color: var(--lilac-line);
+  background: var(--lilac-grad);
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  align-self: flex-start;
+  width: 54px;
+  height: 54px;
+  margin-bottom: 16px;
+  border-radius: var(--radius-icon);
+  background: linear-gradient(135deg, var(--blue), var(--violet));
+  color: #fff;
+}
+
+.card h3 {
+  font-size: var(--title-large);
+}
+
+.text {
+  color: var(--text);
+  font-size: var(--text-card);
+  line-height: var(--text-card-line);
+}
+
+/* A ticket stub: the line that separates the plan from what is in it */
+.note {
+  margin: 16px 0;
+  padding: 4px 0;
+  border-block: 2px dashed var(--violet-tint);
+  color: var(--violet-dark);
+  font-weight: 700;
+}
+
+/* Tall enough to tap */
+.note a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 10px 16px;
+  list-style: none;
+}
+
+.list li {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  color: var(--text);
+  font-size: var(--text-card);
+  line-height: 1.45;
+}
+
+.list svg {
+  flex-shrink: 0;
+  margin-top: 3px;
+  color: var(--violet);
+}
+
+.action {
+  margin-top: auto;
+  padding-top: 24px;
+}
+
+@media (hover: hover) {
+  .card:hover {
+    translate: var(--lift);
+    border-color: var(--violet-tint);
+    box-shadow: var(--shadow-raised);
+  }
+}
+
+@media (max-width: 800px) {
+  .photo {
+    height: 220px;
+  }
+  .plans {
+    grid-template-columns: minmax(0, 1fr);
+    margin: -32px 12px 0;
+  }
+}

@@ -1,0 +1,14 @@
+/* base.css takes the padding off every list, which would hide the bullets of an answer */
+.answers {
+  padding-left: 20px;
+}
+
+.answers li::marker {
+  color: var(--violet);
+}
+
+.link {
+  color: var(--violet);
+  font-weight: 600;
+  text-decoration: underline;
+}

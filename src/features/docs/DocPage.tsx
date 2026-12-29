@@ -6,7 +6,7 @@ import { FoldBox } from '@/shared/components/ui/FoldBox'
 import { MetaLine } from '@/shared/components/ui/MetaLine'
 import { odooScenes } from '@/shared/components/ui/OdooScenes'
 import { RevealSection } from '@/shared/components/ui/RevealSection'
-import { pageHref } from '@/shared/config/routes'
+import { pageHref, routes } from '@/shared/config/routes'
 import { cx } from '@/shared/lib/cx'
 import { getDocs, type Doc } from '@/shared/lib/content'
 import { DocEnd } from './components/DocEnd'
@@ -28,7 +28,7 @@ export async function DocPage({ doc }: { doc: Doc }) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: structuredData(doc) }} />
       <Banner
         title={title}
-        trail={[{ label: docsLabel }, { label: category, href: categoryPage && pageHref(categoryPage) }]}
+        trail={[{ label: docsLabel, href: pageHref(routes.docs) }, { label: category, href: categoryPage && pageHref(categoryPage) }]}
         drawing={
           Scene && (
             <BuildOnLoad className={styles.scene}>

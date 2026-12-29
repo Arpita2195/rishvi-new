@@ -124,6 +124,7 @@ export const headerMenu: NavItem[] = [
       { label: 'Hyperstock AI (HAI)', href: routes.hyperstockAiHai },
       { label: 'Linnworks AI Agent', href: routes.linnworksAiAgent },
       { label: 'Linnworks MCP Server', href: routes.linnworksMcpServer },
+      { label: 'Linnworks Technical Support', href: routes.linnworksTechnicalSupport },
     ],
   },
   {

@@ -8,7 +8,7 @@ import { externalLinkProps } from '@/shared/lib/externalLink'
 import { keepWhole } from '@/shared/lib/keepWhole'
 import { categories, labels } from '../../data/content'
 import type { Project } from '../../portfolio.types'
-import { Phone, Picture, Shot, type Device } from '../ProjectFrame'
+import { BrowserWindow, Phone, Picture, Shot, type Device } from '../ProjectFrame'
 import styles from './CaseDrawer.module.css'
 
 const devices = [
@@ -45,7 +45,10 @@ export function CaseDrawer({ projects, index, onIndex, onClose }: CaseDrawerProp
     dialogRef.current?.scrollTo(0, 0)
   }, [index])
 
-  const step = (by: number) => onIndex((index + by + projects.length) % projects.length)
+  const step = (by: number) => {
+    setDevice('desktop')
+    onIndex((index + by + projects.length) % projects.length)
+  }
 
   const onKeyDown = (event: KeyboardEvent) => {
     const by = { ArrowRight: 1, ArrowLeft: -1 }[event.key]
@@ -88,9 +91,13 @@ export function CaseDrawer({ projects, index, onIndex, onClose }: CaseDrawerProp
           {!screens ? (
             <Picture key={project.slug} project={project} />
           ) : device === 'desktop' ? (
-            // Scrolls like the page itself; reachable with the keyboard
-            <div key={project.slug} className={styles.page} tabIndex={0} role="region" aria-label={`The page of ${name}`} data-lenis-prevent>
-              <Shot project={project} eager />
+            <div key={project.slug} className={styles.browser}>
+              <BrowserWindow name={name} className={styles.browserScreen}>
+                {/* Scrolls like the page itself; reachable with the keyboard */}
+                <div className={styles.page} tabIndex={0} role="region" aria-label={`The page of ${name}`} data-lenis-prevent>
+                  <Shot project={project} eager />
+                </div>
+              </BrowserWindow>
             </div>
           ) : (
             <Phone key={project.slug} className={styles.phone}>

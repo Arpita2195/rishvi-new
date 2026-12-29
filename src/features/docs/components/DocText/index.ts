@@ -1,1 +1,1 @@
-export { DocText } from './DocText'
+export { DocText, readDocText } from './DocText'

@@ -1,4 +1,5 @@
 import type { Category, Project } from '../portfolio.types'
+import screens from './screens.json'
 
 export const title = 'Portfolio'
 
@@ -11,15 +12,14 @@ export const categories: readonly Category[] = [
 export const labels = {
   all: 'All',
   filter: 'Categories',
-  featured: 'Featured project',
   visit: 'Visit Site:',
   live: 'Visit Site',
   details: 'View Details',
   discuss: 'Discuss a similar project',
 }
 
-/** The sizes of the screenshots in public/portfolio/sites/. */
-const SCREENS = { desktop: 2500, mobile: 2092 }
+/** The heights of the full-page screenshots; written by scripts/capture-portfolio.mjs. */
+const SCREENS: Partial<Record<string, { desktop: number; mobile: number }>> = screens
 
 /** Names and descriptions are in the words of each site. */
 const website = (slug: string, name: string, href: `https://${string}`, description?: string): Project => ({
@@ -29,7 +29,7 @@ const website = (slug: string, name: string, href: `https://${string}`, descript
   href,
   description,
   tags: ['Website', new URL(href).hostname.replace(/^www\./, '')],
-  screens: SCREENS,
+  screens: SCREENS[slug],
 })
 
 const app = (slug: string, name: string, id: string): Project => ({
@@ -49,7 +49,7 @@ const odoo = (slug: string, name: string): Project => ({
   image: { alt: `Screens of the ${name} app on desktop screens` },
 })
 
-/** In the order of the live page. The first one is shown large. */
+/** In the order of the live page. */
 export const projects: readonly Project[] = [
   website(
     'numero-insights',

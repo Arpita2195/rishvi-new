@@ -19,14 +19,15 @@ The Vite homepage in Next.js (App Router) and TypeScript, with the same design a
 - `src/features/contact-us/` holds the Contact Us page.
 - `src/features/lead-capture/` holds the contact form: its rules in `contact.schema.ts`, which the browser and the server both use, and in `server/` the code that checks and sends a message. `src/app/api/contact/` receives it.
 - `src/features/blog/` holds the Blogs page and the look of an article. The articles themselves are in `content/posts/`.
-- `src/features/portfolio/` holds the Portfolio page. The work is listed in `data/content.ts`, screenshots of the websites are in `public/portfolio/sites/`, other pictures in `public/portfolio/`.
-- `src/features/docs/` holds the look of a documentation page. The pages themselves are in `content/docs/`.
+- `src/features/portfolio/` holds the Portfolio page. The work is listed in `data/content.ts`, full-page screenshots of the websites are in `public/portfolio/sites/` (take them again with `node scripts/capture-portfolio.mjs`; it also writes their heights to `data/screens.json`), other pictures in `public/portfolio/`.
+- `src/features/docs/` holds the Docs page at `/docs/` and the look of a documentation page. The pages themselves are in `content/docs/`; the categories of the Docs page are in `data/hub.ts`.
 - `src/features/marketing-pages/` holds the service pages made from standard blocks: Website Development with its five platform pages, Services, Power Automate with its five Power pages, Software Development, Digital Marketing, Virtual Services, Multichannel Solutions, the Linnworks Efficiency Audit, and UAE E-Invoicing and UK E-Invoicing. Pages that link to each other in a row (`others`) are listed in `data/groups.ts`.
 - `src/features/booking/` holds the Booking page with the company's Microsoft Bookings calendar. Microsoft only shows it on pages with https, so on localhost a button opens it instead.
 - `src/features/linnworks/` holds the Macros page and the page of each macro (`/linnworks/<slug>/`). The macro pages' words and picture paths are in `data/pages.ts`; their pictures are in `public/linnworks/macros/`.
 - The Custom Scripts page and its 18 script pages are in the same feature: the words are in `data/customScripts.ts` and `data/scripts.ts`; the sample values in the drawings come from `data/sampleValues.ts`.
 - The Shipping Integration page and its 3 integration pages are there too: the words are in `data/shipping.ts`, the pictures in `public/linnworks/shipping-integrations/`.
 - The On Screen Automation page and its 4 app pages are there as well: `data/onScreen.ts` and `public/linnworks/on-screen-automation/`.
+- The Linnworks Technical Support page (`/linnworks-technical-support/`) as well: `data/support.tsx` and `public/linnworks/technical-support/`.
 - The Channel Integrations page and its 4 channel pages too: `data/channels.ts` and `public/linnworks/channel-integrations/`.
 - The drawings of all Linnworks pages are in `src/features/linnworks/drawings/`; `results.tsx` holds the small result of each macro, script and integration.
 - `src/features/legal/` holds the Privacy Policy, Terms & Conditions, Cookie Policy and Data Processing Agreement pages. Their words are in `data/*.mdx`.
@@ -56,7 +57,7 @@ The table of contents, the reading time, the cards on the homepage (the three ne
 
 1. Add `content/docs/[slug].mdx`. It opens at `/docs/[slug]/`.
 2. Copy the header from another page there and fill it in. Pages with the same `category` are listed beside each other in their `order`; `scene` (a drawing beside the title) can be left out.
-3. Write the text in Markdown. Points written as `- **Title**, text` become a table of features, or a panel with check marks under a heading that starts with "Benefits". A numbered list becomes a path of steps. `## Get Started` becomes the closing box, where a paragraph that starts with a link to `/contact-us/` shows it as the button.
+3. Write the text in Markdown. Points written as `- **Title**, text` become a table of features, or a panel with check marks under a heading that starts with "Benefits". A numbered list becomes a path of steps. `## Get Started` becomes the closing box, where a paragraph that starts with a link to `/contact-us/` shows it as the button. A page with eight or more `##` and `###` headings gets a table of contents by itself.
 4. If other pages link to it, add its address to `routes` and `builtRoutes` in `src/shared/config/routes.ts`. If its category has a page of its own, add that to `categoryPages` in `src/features/docs/data/content.ts`.
 
 ## Adding a service page

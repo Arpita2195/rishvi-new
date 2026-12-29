@@ -1,0 +1,50 @@
+{
+  "numero-insights": {
+    "desktop": 5402,
+    "mobile": 13877
+  },
+  "nkb-stays": {
+    "desktop": 5570,
+    "mobile": 10775
+  },
+  "uk-e-invoicing": {
+    "desktop": 7549,
+    "mobile": 18033
+  },
+  "app-accountancy": {
+    "desktop": 6844,
+    "mobile": 15318
+  },
+  "lima-and-co": {
+    "desktop": 6018,
+    "mobile": 13236
+  },
+  "hyperstock": {
+    "desktop": 7666,
+    "mobile": 18869
+  },
+  "hyfecta": {
+    "desktop": 7051,
+    "mobile": 12786
+  },
+  "accuno-services": {
+    "desktop": 5853,
+    "mobile": 13959
+  },
+  "it-manage-service": {
+    "desktop": 4746,
+    "mobile": 12617
+  },
+  "alchemy-parts": {
+    "desktop": 3514,
+    "mobile": 4584
+  },
+  "effective-accountancy": {
+    "desktop": 7938,
+    "mobile": 18684
+  },
+  "aum-reiki": {
+    "desktop": 3833,
+    "mobile": 6776
+  }
+}

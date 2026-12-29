@@ -199,7 +199,7 @@
   }
   .card:hover .screen img {
     translate: 0 min(0px, calc(100cqh - 100%));
-    transition: translate 7s linear;
+    transition: translate var(--glide, 7s) linear;
   }
 }
 
@@ -225,27 +225,7 @@
 @media (hover: none) and (prefers-reduced-motion: no-preference) {
   .card[data-active] .screen img {
     translate: 0 min(0px, calc(100cqh - 100%));
-    transition: translate 7s linear;
-  }
-}
-
-@media (min-width: 801px) {
-  .grid .wide {
-    grid-column: span 2;
-  }
-  .wide .card {
-    flex-direction: row;
-  }
-  .wide .stage {
-    flex: 1.4;
-    aspect-ratio: auto;
-    min-height: 340px;
-  }
-  .wide .foot {
-    align-items: center;
-    border-top: 0;
-    border-left: 1px solid var(--line);
-    padding: 32px;
+    transition: translate var(--glide, 7s) linear;
   }
 }
 

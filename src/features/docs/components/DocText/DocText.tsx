@@ -54,11 +54,13 @@ function Section({ section: { id, text, level, blocks } }: { section: ContentSec
   )
 }
 
-/** The text of the file. Its lists get their look from what is in them. */
-export function DocText({ doc: { Content } }: { doc: Doc }) {
+/** The parts of the file. Its lists get their look from what is in them. */
+export function readDocText({ Content }: Doc) {
   // Called, not rendered, so the headings can be read from the result
-  const { intro, sections } = readSections(Content({ components: { a: ContentLink, p: ContentText, ul: PointList, ol: Steps } }))
+  return readSections(Content({ components: { a: ContentLink, p: ContentText, ul: PointList, ol: Steps } }))
+}
 
+export function DocText({ intro, sections }: ReturnType<typeof readDocText>) {
   return (
     <article className={cx('prose', styles.text)}>
       <div className={styles.intro}>{intro}</div>

@@ -175,6 +175,12 @@ export const cardIcons: Record<string, LucideIcon> = {
   'Internal Note Detection': Search,
   'Note Update': RefreshCw,
 
+  // Why choose Rishvi for support
+  'Certified Expertise': Award,
+  'Flexible Plans': SlidersHorizontal,
+  'Integration Services': Network,
+  'Reliable Assistance': Headset,
+
   // Services of the efficiency audit
   'Custom Workflows': Workflow,
   'SQL Custom Scripts': FileCode2,

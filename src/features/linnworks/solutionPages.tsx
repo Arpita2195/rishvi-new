@@ -3,7 +3,7 @@ import { routes } from '@/shared/config/routes'
 import { AgentPage, HaiPage, McpPage } from './AiPages'
 import { AppPage } from './AppPage'
 import { agent, hai, mcp } from './data/ai'
-import { activeAnts, amazonNotes, convertNotes, hyperPos } from './data/solutions'
+import { activeAnts, amazonNotes, convertNotes, hyperPos, volumetricPackage } from './data/solutions'
 import { hyperLook, hyperStock, revolutionizing } from './data/apps'
 import { HyperLookPage } from './HyperLookPage'
 import { HyperStockPage } from './HyperStockPage'
@@ -28,6 +28,7 @@ export const solutionPages: SolutionPage[] = [
   { ...convertNotes, content: <MacroPage page={convertNotes} parents={linnworks} /> },
   { ...activeAnts, content: <AppPage page={activeAnts} /> },
   { ...hyperPos, content: <AppPage page={hyperPos} /> },
+  { ...volumetricPackage, content: <MacroPage page={volumetricPackage} parents={linnworks} /> },
   { ...hai, content: <HaiPage /> },
   { ...agent, content: <AgentPage /> },
   { ...mcp, content: <McpPage /> },

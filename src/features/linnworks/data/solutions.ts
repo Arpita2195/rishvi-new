@@ -190,3 +190,50 @@ export const convertNotes: MacroPageData = {
     },
   ],
 }
+
+/** As on rishvi.co.uk/linnworks/volumetric-package/ */
+export const volumetricPackage: MacroPageData = {
+  layout: 'feature',
+  slug: 'volumetric-package',
+  name: 'Volumetric Package Automation',
+  metaTitle: 'Volumetric Package Automation for Linnworks | Rishvi Ltd',
+  metaDescription:
+    'Ensure courier-compliant packaging with Volumetric Package Automation. Auto-verify size limits and assign courier-specific identifiers in Linnworks with ease.',
+  heading: 'Automate Volumetric Package Checks and Courier Identifier Assignment in Linnworks',
+  intro: [
+    'Rishvi Ltd’s Volumetric Package Automation (RIS-RM-1037) helps ensure all your shipments meet courier-specific volumetric size limits and are assigned correct identifiers based on the courier in use.',
+    'This automation eliminates manual errors, enhances package traceability, and supports compliance with shipping partners’ size policies, directly within Linnworks.',
+  ],
+  featuresHeading: 'Key Functionalities of Volumetric Package Automation',
+  features: [
+    {
+      title: 'Measure Package Dimensions',
+      points: ['Automatically calculates the dimensions of each package based on entered values: length, width, and height.'],
+    },
+    {
+      title: 'Smart Side Selection & Calculation',
+      points: ['Identifies the two shortest sides, applies courier-specific formulas to verify size limits'],
+    },
+    {
+      title: 'Courier-Based Identifier Assignment',
+      points: ['Assigns unique identifiers to each package depending on the courier selected, ensuring compatibility with routing and sorting systems.'],
+    },
+    {
+      title: 'Size and Identifier Validation',
+      points: ['Final checks ensure both dimensional compliance and identifier mapping before order is marked ready for dispatch.'],
+    },
+  ],
+  benefitsHeading: 'Why Use Volumetric Automation by Rishvi Ltd?',
+  benefits: [
+    { title: 'Automation of a Manual Task', points: ['No need to manually check size limits or assign routing tags, let the macro do it instantly.'] },
+    {
+      title: 'Courier-Specific Logic Built-In',
+      points: ['Each courier’s volumetric rule is handled automatically, ensuring accurate compliance with DHL, DPD, Royal Mail, etc.'],
+    },
+    { title: 'Faster Despatch and Fewer Errors', points: ['Avoid rejected parcels due to wrong dimensions or missing identifiers.'] },
+    {
+      title: 'Easier Workflow for Warehouse Teams',
+      points: ['Warehouse teams can quickly verify whether a package passes or needs adjustment, no guesswork required.'],
+    },
+  ],
+}

@@ -40,6 +40,8 @@ export const routes = {
   linnworksAutomationRulesEngine: '/linnworks-automation-rules-engine/',
   linnworksApiIntegration: '/linnworks-api-integration/',
   hyperstockAiHai: '/linnworks/hyperstock-ai-hai/',
+  volumetricPackage: '/linnworks/volumetric-package/',
+  linnworksReportingSql: '/linnworks-reporting-sql/',
   linnworksAiAgent: '/linnworks/linnworks-ai-agent/',
   linnworksMcpServer: '/linnworks/linnworks-mcp-server/',
   websiteDevelopment: '/website-development/',
@@ -224,6 +226,15 @@ const builtRoutes: readonly RoutePath[] = [
   routes.virtualServices,
   routes.multichannelSolutions,
   routes.linnworksTechnicalSupport,
+  routes.linnworksReportingSql,
+  routes.volumetricPackage,
+  routes.businessConsultation,
+  routes.linnacademy2025,
+  routes.habitflowPrivacyPolicy,
+  routes.habitflowTermsOfUse,
+  routes.expenseTrackerPrivacyPolicy,
+  routes.expenseTrackerTermsConditions,
+  routes.tracbluPrivacyPolicy,
 ]
 
 /** Link to a page: inside this app once it is built, on the live site until then. */

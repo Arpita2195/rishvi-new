@@ -25,6 +25,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 export default async function Page({ params }: PageProps) {
   const page = getMarketingPage((await params).section)
   if (!page) notFound()
-  const form = page.path === routes.linnworksEfficiencyAudit && formsReady() ? <AuditForm /> : undefined
+  const asksForAudit = page.path === routes.linnworksEfficiencyAudit || page.path === routes.linnworksReportingSql
+  const form = asksForAudit && formsReady() ? <AuditForm /> : undefined
   return <PageRenderer page={page} form={form} />
 }

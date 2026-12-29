@@ -1,5 +1,4 @@
 import { pageHref, routes } from '@/shared/config/routes'
-import { site } from '@/shared/config/site'
 import type { Stat } from '@/shared/config/stats'
 import type { Feature, Topic } from '../linnworks.types'
 
@@ -8,7 +7,7 @@ const facts = (...list: [number, string][]): Stat[] => {
   const icons = ['projects', 'specialists', 'solutions'] as const
   return list.map(([value, label], i) => ({ value, label, suffix: '', icon: icons[i] }))
 }
-const booking = `${site.url}/booking/` as const
+const booking = pageHref(routes.booking)
 
 /** As on rishvi.co.uk/linnworks/hyperstock-ai-hai/ */
 export const hai = {

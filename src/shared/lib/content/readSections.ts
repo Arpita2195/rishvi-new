@@ -33,13 +33,18 @@ export function readSections(content: ReactNode): { intro: Block[]; sections: Co
   const root = isValidElement<{ children?: ReactNode }>(content) && content.type === Fragment ? content.props.children : content
   const intro: Block[] = []
   const sections: ContentSection[] = []
+  const used = new Map<string, number>()
 
   for (const block of Children.toArray(root)) {
     // Line breaks between the blocks
     if (!isValidElement<{ children?: ReactNode }>(block)) continue
     if (block.type === 'h2' || block.type === 'h3') {
       const text = textOf(block)
-      sections.push({ id: slugify(text), text, level: block.type === 'h2' ? 2 : 3, blocks: [] })
+      const slug = slugify(text)
+      const count = (used.get(slug) ?? 0) + 1
+      used.set(slug, count)
+      // Some articles use a heading twice
+      sections.push({ id: count > 1 ? `${slug}-${count}` : slug, text, level: block.type === 'h2' ? 2 : 3, blocks: [] })
     } else {
       const section = sections.at(-1)
       ;(section ? section.blocks : intro).push(block)

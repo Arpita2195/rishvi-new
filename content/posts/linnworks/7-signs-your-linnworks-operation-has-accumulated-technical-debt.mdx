@@ -1,0 +1,78 @@
+---
+title: "7 Signs Your Linnworks Operation Has Accumulated Technical Debt"
+seoTitle: "7 Signs Your Linnworks Operation Has Technical Debt | Rishvi"
+description: "Rules nobody understands, scripts with no owner, spreadsheet reports? Spot the 7 signs of Linnworks technical debt and learn how to pay it down."
+date: 2026-11-03
+category: Linnworks
+excerpt: "Rules nobody understands, scripts with no owner, spreadsheet reports? The 7 signs of Linnworks technical debt, and how to pay it down."
+image: /posts/linnworks/7-signs-your-linnworks-operation-has-accumulated-technical-debt
+---
+
+Every Linnworks setup starts with a plan. Then the business changes. New channels, couriers, warehouses and staff each bring a quick fix: a rule here, a macro there, a spreadsheet to cover a gap. Each fix makes sense at the time. Years later, the setup still works, but it is slower to change, harder to understand and more likely to break.
+
+That build-up is Linnworks technical debt. Like financial debt, a little is normal. The problem is when the “interest” (time lost, errors and risk) starts to cost more than paying it down would.
+
+Here are seven signs your Linnworks operation has accumulated more technical debt than it should, and what to do about it.
+
+## 7 signs of Linnworks technical debt
+
+**1. Rules nobody fully understands**
+
+Dozens of rules, some disabled, some duplicated per channel, and a run order nobody wants to touch. When an order is handled wrongly, working out why takes longer than fixing it. We cover this in detail in [when Linnworks rules become too complicated to maintain](/linnworks/when-linnworks-rules-become-too-complicated-to-maintain/).
+
+**2. Macros and scripts with no owner**
+
+Custom macros and scripts written years ago, by someone who has since left, with no notes on what they do. They keep running until a Linnworks update or a data change breaks them, and then nobody knows how to fix them.
+
+**3. Manual workarounds that became the process**
+
+Setting payment methods by hand, checking orders by eye, correcting services after import. Each started as a temporary fix and is now part of someone’s daily routine. Our post on [Linnworks processes worth reviewing for automation](/linnworks/10-linnworks-processes-worth-reviewing-for-automation/) lists the most common ones.
+
+**4. Reporting that lives in spreadsheets**
+
+Weekly exports, lookups and pivot tables rebuilt by hand, with different teams producing different numbers. See [Linnworks reporting: when standard reports are not enough](/linnworks/linnworks-reporting-when-standard-reports-are-not-enough/).
+
+**5. Integrations held together with files**
+
+CSV exports to a warehouse, FTP folders, and automation tools chained together. They work until one link fails quietly and orders stop moving. Our post on [when a custom Linnworks API integration makes sense](/linnworks/linnworks-api-integration-when-custom-development-makes-sense/) explains the alternatives.
+
+**6. Inventory data you can’t fully trust**
+
+Duplicate or retired SKUs still active, listings not linked to the right stock item, missing weights and dimensions, and items with no valid bin rack. Every automation built on top of that data inherits its errors, from shipping service selection to stock levels on channels.
+
+**7. Old apps, users and permissions nobody has reviewed**
+
+Apps installed for a trial years ago, user accounts for people who have left, and staff with more access than their role needs. As well as clutter, this is a security risk, because every app and user with access is a way into your order and customer data.
+
+## What technical debt costs
+
+- **Time:** every change takes longer because it has to be investigated and tested around old fixes, and staff spend part of each day on workarounds.
+- **Cost:** wrong shipping services, oversold stock and corrections add up, and new projects cost more because they have to work around what’s already there.
+- **Risk:** knowledge sits with one or two people, undocumented scripts can fail without warning, and unreviewed access leaves customer data exposed.
+
+## A practical example
+
+Imagine a seller who has used Linnworks for six years. Their operations lead leaves, and the new manager inherits more than 90 rules, a dozen macros, two warehouse CSV routines and a Monday reporting spreadsheet. This is an illustration, but it is a common situation.
+
+Within a month, a courier changes a service code. Some orders go out on the old service because a duplicate rule was missed, and a macro that set the despatch date stops working after a data change. Nobody knows which of the remaining rules and scripts are still needed, so nobody dares remove anything.
+
+A structured review finds that a third of the rules can be removed or merged, two macros can be retired, the CSV routines can be replaced by an integration, and three old apps and five ex-staff users still have access. The setup ends up smaller, documented and easier for the new team to own. The exact result depends on your setup.
+
+## How to pay down Linnworks technical debt
+
+1. **Take an inventory.** List your rules, macros, scripts, integrations, apps, users and regular reports, and note what each one is for.
+2. **Remove what isn’t used.** Delete expired rules, retire unused macros, uninstall old apps and remove users who have left.
+3. **Rank the rest by risk.** Fix first what runs most often and costs most when it goes wrong.
+4. **Clean the data.** Fix duplicate SKUs, unlinked listings and missing weights before building new automation on top of them.
+5. **Document as you go.** A short note for each rule, macro and integration means the setup no longer depends on one person.
+6. **Review regularly.** A short review every six to twelve months stops debt building up again.
+
+Our [Linnworks optimisation services](/linnworks-optimisation-services/) cover this kind of review and clean-up, and our [Linnworks technical support retainer](/linnworks-technical-support/) can keep your setup maintained afterwards.
+
+## How many of these signs apply to you?
+
+We offer a free, no-obligation 30-minute Linnworks Efficiency Review. We look at your rules, automations, integrations and data, and point out where technical debt is costing you the most, before any work is discussed.
+
+[Book your free Linnworks Efficiency Review](/linnworks-efficiency-audit/)
+
+To see everything we do for Linnworks users, from optimisation and macros to integrations and reporting, visit our [Linnworks services](/linnworks/) page.

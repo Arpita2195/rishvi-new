@@ -3,7 +3,7 @@ import { Button } from '@/shared/components/ui/Button'
 import { RevealSection } from '@/shared/components/ui/RevealSection'
 import { SectionIntro } from '@/shared/components/ui/SectionIntro'
 import { cx } from '@/shared/lib/cx'
-import { GlowList, glowStyles } from '../GlowList'
+import { GlowList, glowStyles } from '@/shared/components/ui/GlowList'
 import styles from './HelpCards.module.css'
 
 const ways = [

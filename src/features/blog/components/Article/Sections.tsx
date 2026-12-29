@@ -40,36 +40,41 @@ function lookOf({ text, level, blocks }: ContentSection) {
 
 interface SectionsProps {
   sections: readonly ContentSection[]
-  /** Position of the heading above the questions, or -1. Everything after it is a question. */
+  /** Position of the heading above the questions, or -1. The ### headings after it are the questions. */
   faq: number
 }
 
 export function Sections({ sections, faq }: SectionsProps) {
-  const text = faq === -1 ? sections : sections.slice(0, faq)
-  const questions = faq === -1 ? [] : sections.slice(faq + 1)
+  // The questions end at the next ## heading, where the text goes on
+  const next = sections.findIndex(({ level }, i) => i > faq && level === 2)
+  const end = next === -1 ? sections.length : next
+  const questions = faq === -1 ? [] : sections.slice(faq + 1, end)
+
+  const parts = (list: readonly ContentSection[]) =>
+    list.map(section => {
+      const { id, text, level, blocks } = section
+      const Tag = level === 2 ? 'h2' : 'h3'
+      return (
+        <div key={id} className={lookOf(section)}>
+          <Tag id={id}>
+            <HeadingText text={text} />
+          </Tag>
+          {blocks.map(block => {
+            const link = onlyLink(block)
+            if (!link) return block
+            return (
+              <p key={block.key}>
+                <Button href={contentHref(link.href)}>{link.children}</Button>
+              </p>
+            )
+          })}
+        </div>
+      )
+    })
 
   return (
     <>
-      {text.map(section => {
-        const { id, text, level, blocks } = section
-        const Tag = level === 2 ? 'h2' : 'h3'
-        return (
-          <div key={id} className={lookOf(section)}>
-            <Tag id={id}>
-              <HeadingText text={text} />
-            </Tag>
-            {blocks.map(block => {
-              const link = onlyLink(block)
-              if (!link) return block
-              return (
-                <p key={block.key}>
-                  <Button href={contentHref(link.href)}>{link.children}</Button>
-                </p>
-              )
-            })}
-          </div>
-        )
-      })}
+      {parts(faq === -1 ? sections : sections.slice(0, faq))}
       {faq !== -1 && (
         <div className={styles.part}>
           <h2 id={sections[faq].id}>{sections[faq].text}</h2>
@@ -77,6 +82,7 @@ export function Sections({ sections, faq }: SectionsProps) {
           <Questions items={questions.map(({ text, blocks }) => ({ title: text, content: blocks }))} />
         </div>
       )}
+      {faq !== -1 && parts(sections.slice(end))}
     </>
   )
 }

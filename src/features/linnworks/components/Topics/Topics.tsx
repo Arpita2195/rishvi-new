@@ -3,7 +3,7 @@ import { SectionIntro } from '@/shared/components/ui/SectionIntro'
 import { cx } from '@/shared/lib/cx'
 import type { Topic } from '../../linnworks.types'
 import { FeatureCardsMotion } from '../FeatureCards/FeatureCardsMotion'
-import { GlowList, glowStyles } from '../GlowList'
+import { GlowList, glowStyles } from '@/shared/components/ui/GlowList'
 import { Blocks } from './Blocks'
 import styles from './Topics.module.css'
 

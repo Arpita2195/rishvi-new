@@ -1,0 +1,75 @@
+/* Where the topic links land: below the header */
+.topic {
+  display: block;
+  scroll-margin-top: calc(var(--header-h) + 16px);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  list-style: none;
+}
+
+.grid li {
+  display: flex;
+  min-width: 0;
+}
+
+.grid li[hidden] {
+  display: none;
+}
+
+.pages {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-top: 40px;
+}
+
+.pages button {
+  display: grid;
+  place-items: center;
+  min-width: 42px;
+  height: 42px;
+  padding: 0 8px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-icon);
+  background: #fff;
+  color: var(--navy);
+  font: 600 var(--text-small) Manrope, sans-serif;
+  cursor: pointer;
+  transition: var(--lift-transition), background-color 0.25s ease, color 0.25s ease;
+}
+
+.pages button:hover:enabled {
+  translate: var(--lift);
+  border-color: var(--violet);
+}
+
+.pages button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.pages button.current {
+  border-color: var(--violet);
+  background: var(--violet);
+  color: #fff;
+}
+
+@media (max-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+}
+
+@media (max-width: 640px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+}

@@ -1,6 +1,6 @@
 import { cx } from '@/shared/lib/cx'
 import type { Picture } from '../../linnworks.types'
-import { Drift } from '../Drift'
+import { Drift } from '@/shared/components/ui/Drift'
 import styles from './GuideIntro.module.css'
 
 /** The overlapping pictures at the top of a page; with the scroll the front one moves further. */

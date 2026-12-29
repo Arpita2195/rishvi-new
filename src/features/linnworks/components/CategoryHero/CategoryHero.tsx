@@ -6,7 +6,7 @@ import { SectionIntro } from '@/shared/components/ui/SectionIntro'
 import { cx } from '@/shared/lib/cx'
 import { externalLinkProps } from '@/shared/lib/externalLink'
 import type { Picture } from '../../linnworks.types'
-import { Drift } from '../Drift'
+import { Drift } from '@/shared/components/ui/Drift'
 import styles from './CategoryHero.module.css'
 
 interface Props {

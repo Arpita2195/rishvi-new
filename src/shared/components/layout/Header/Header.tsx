@@ -156,6 +156,17 @@ export function Header() {
 
   useEffect(() => () => clearTimeout(subTimer.current), [])
 
+  // The menu on small screens opens with the group of the current page already unfolded
+  const toggleMenu = () => {
+    if (!open) {
+      const current = headerMenu
+        .flatMap(({ label, children = [] }) => children.map(child => ({ key: `${label}:${child.label}`, child })))
+        .find(({ child }) => child.children && holds(child, path))
+      if (current) showSub(current.key)
+    }
+    setOpen(!open)
+  }
+
   useEffect(() => {
     const updateHeader = () => setStuck(window.scrollY > 12)
     updateHeader()
@@ -172,7 +183,7 @@ export function Header() {
         <button
           type="button"
           className={cx(styles.toggle, open && styles.isOpen)}
-          onClick={() => setOpen(!open)}
+          onClick={toggleMenu}
           aria-expanded={open}
           aria-label={open ? 'Close menu' : 'Menu'}
         >

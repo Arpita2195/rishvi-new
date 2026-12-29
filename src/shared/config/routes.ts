@@ -207,6 +207,8 @@ const builtRoutes: readonly RoutePath[] = [
   routes.cookiePolicy,
   routes.dataProcessingAgreement,
   routes.ukEInvoicing,
+  routes.portfolio,
+  routes.blog,
   routes.services,
   routes.powerAutomate,
   routes.powerAi,

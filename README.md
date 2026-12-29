@@ -18,7 +18,8 @@ The Vite homepage in Next.js (App Router) and TypeScript, with the same design a
 - `src/features/odoo-partner/` holds the Odoo Partner page.
 - `src/features/contact-us/` holds the Contact Us page.
 - `src/features/lead-capture/` holds the contact form: its rules in `contact.schema.ts`, which the browser and the server both use, and in `server/` the code that checks and sends a message. `src/app/api/contact/` receives it.
-- `src/features/blog/` holds the look of an article. The articles themselves are in `content/posts/`.
+- `src/features/blog/` holds the Blogs page and the look of an article. The articles themselves are in `content/posts/`.
+- `src/features/portfolio/` holds the Portfolio page. The work is listed in `data/content.ts`, screenshots of the websites are in `public/portfolio/sites/`, other pictures in `public/portfolio/`.
 - `src/features/docs/` holds the look of a documentation page. The pages themselves are in `content/docs/`.
 - `src/features/marketing-pages/` holds the service pages made from standard blocks: Website Development with its five platform pages, Services, Power Automate with its five Power pages, Software Development, Digital Marketing, Virtual Services, Multichannel Solutions, the Linnworks Efficiency Audit, and UAE E-Invoicing and UK E-Invoicing. Pages that link to each other in a row (`others`) are listed in `data/groups.ts`.
 - `src/features/linnworks/` holds the Macros page and the page of each macro (`/linnworks/<slug>/`). The macro pages' words and picture paths are in `data/pages.ts`; their pictures are in `public/linnworks/macros/`.

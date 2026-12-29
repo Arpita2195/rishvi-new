@@ -4,7 +4,7 @@ import type { Post } from '@/shared/lib/content'
 
 /** Title, description and sharing picture of an article, for the routes that show one. */
 export function articleMetadata(post: Post): Metadata {
-  const images = [{ url: `${post.image}.jpg`, width: 1200, height: 675, alt: post.title }]
+  const images = post.image ? [{ url: `${post.image}.jpg`, width: 1200, height: 675, alt: post.title }] : undefined
 
   return {
     title: post.seoTitle,

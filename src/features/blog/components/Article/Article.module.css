@@ -150,6 +150,62 @@
   background: var(--light);
 }
 
+/* Parts that only some older articles have */
+
+.text blockquote {
+  margin-bottom: 20px;
+  padding: 18px 22px 1px;
+  border-left: 4px solid var(--violet);
+  border-radius: var(--radius-icon);
+  background: var(--light);
+}
+
+.text figure {
+  margin-bottom: 20px;
+}
+
+.text figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-small);
+}
+
+.text figcaption {
+  margin-top: 8px;
+  font-size: var(--text-small);
+}
+
+.text :global(.article-table) {
+  overflow-x: auto;
+  margin-bottom: 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-small);
+  background: #fff;
+  box-shadow: var(--shadow-card);
+}
+
+.text table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-card);
+  line-height: var(--text-card-line);
+}
+
+.text th,
+.text td {
+  padding: 14px 18px;
+  text-align: left;
+}
+
+.text th {
+  background: var(--violet-soft);
+}
+
+.text tbody tr + tr {
+  border-top: 1px solid var(--line);
+}
+
 /* A numbered part: the number in the margin, a line between the parts */
 
 .numbered {

@@ -1,4 +1,4 @@
-import { GlowList, glowStyles } from '../GlowList'
+import { GlowList, glowStyles } from '@/shared/components/ui/GlowList'
 import { CardIcon } from '../CardIcon'
 import styles from './Strengths.module.css'
 

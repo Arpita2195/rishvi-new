@@ -1,0 +1,75 @@
+.window {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  border-radius: var(--radius-small) var(--radius-small) 0 0;
+  background: #fff;
+  box-shadow: var(--shadow-raised);
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 32px;
+  padding: 0 14px;
+  border-bottom: 1px solid var(--line);
+  background: #fff;
+}
+
+/* Three dots from one element */
+.dots {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  margin-right: 30px;
+  border-radius: 50%;
+  background: var(--magenta);
+  box-shadow:
+    15px 0 var(--violet),
+    30px 0 var(--blue);
+}
+
+.address {
+  overflow: hidden;
+  padding: 1px 12px;
+  border-radius: 999px;
+  background: var(--light);
+  color: var(--text);
+  font-size: 0.75rem;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.screen {
+  display: block;
+  container-type: size;
+  overflow: hidden;
+  background: var(--light);
+}
+
+.shot {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.phone {
+  display: block;
+  padding: 6px;
+  border-radius: 26px;
+  background: var(--navy);
+  box-shadow: 0 18px 40px -12px rgba(32, 34, 61, 0.55);
+}
+
+.phone .screen {
+  aspect-ratio: 390 / 780;
+  border-radius: 20px;
+}
+
+.app {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-small);
+}

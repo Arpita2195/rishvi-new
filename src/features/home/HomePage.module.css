@@ -7,10 +7,10 @@
 }
 .sections > section:nth-of-type(odd) { background: var(--lilac); }
 .sections > section:nth-of-type(even) { background: #fff; }
-/* The colour of the last one ends where the footer begins */
+/* The last one is white like the one before it, so the two share one space; its colour ends where the footer begins */
 .sections > section:last-of-type {
-  padding-top: var(--section-space);
-  background: linear-gradient(var(--lilac), var(--lilac)) 0 0 / 100% calc(100% - var(--over-footer)) no-repeat;
+  padding-top: 0;
+  background: linear-gradient(#fff, #fff) 0 0 / 100% calc(100% - var(--over-footer)) no-repeat;
 }
 
 @media (max-width: 960px) {

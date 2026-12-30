@@ -1,0 +1,123 @@
+.section {
+  overflow-x: clip;
+  background: #fff;
+}
+
+/* The parcel, seen from above */
+.parcel {
+  position: relative;
+  padding: 52px;
+  border-radius: 28px;
+  background: linear-gradient(130deg, #d9cbf8, #c9dcf8);
+  box-shadow: inset 0 0 0 1px rgba(107, 63, 214, 0.12), inset 0 -14px 0 rgba(79, 42, 171, 0.08);
+}
+
+.tape {
+  position: absolute;
+  inset: 0 auto 0 50%;
+  width: 120px;
+  translate: -50% 0;
+  background: rgba(255, 255, 255, 0.45);
+  border-inline: 1px solid rgba(255, 255, 255, 0.7);
+}
+
+.label {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 330px;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 26px 50px -22px rgba(32, 34, 61, 0.4), 0 4px 12px -6px rgba(32, 34, 61, 0.16);
+}
+
+.from { padding: 38px 40px 40px; }
+.from h2 { margin-bottom: 20px; }
+
+/* The part that is torn off */
+.to {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 38px 34px 40px;
+  border-left: 2px dashed var(--violet-tint);
+}
+.to::before, .to::after {
+  content: '';
+  position: absolute;
+  left: -14px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #d1d3f8;
+}
+.to::before { top: -13px; }
+.to::after { bottom: -13px; }
+
+.stamp { align-self: flex-end; width: 128px; rotate: 9deg; }
+.ring { fill: var(--lilac); stroke: var(--violet); stroke-width: 3; }
+.ringThin { fill: none; stroke: var(--violet); stroke-width: 1.2; stroke-dasharray: 3 4; }
+
+.word {
+  margin-top: 14px;
+  color: var(--violet-dark);
+  font-size: var(--text-small);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.name { margin: -8px 0 6px; color: var(--navy); font-size: 1.9rem; font-weight: 800; line-height: 1.3; }
+.to a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 32px;
+  color: var(--navy);
+  font-size: var(--text-card);
+  font-weight: 600;
+}
+.to a svg { color: var(--violet); }
+.to a:hover { color: var(--violet-dark); }
+.to a:focus-visible { outline: var(--focus-ring); outline-offset: 3px; border-radius: 6px; }
+/* The delivery times */
+.hours {
+  margin-top: 8px;
+  padding: 10px 14px;
+  border: 1.5px solid var(--navy);
+  border-radius: 8px;
+  color: var(--navy);
+  font-size: var(--text-small);
+  font-weight: 700;
+  line-height: 1.45;
+  text-align: left;
+}
+.code { width: 100%; height: 92px; margin-top: auto; fill: var(--navy); }
+
+@media (max-width: 1020px) {
+  .parcel { padding: 32px; }
+  .label { grid-template-columns: minmax(0, 1fr); }
+  .to {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 4px 20px;
+    padding: 30px 40px 34px;
+    border-left: 0;
+    border-top: 2px dashed var(--violet-tint);
+  }
+  .to > * { grid-column: 1; justify-self: start; }
+  .to .stamp { grid-column: 2; grid-row: 1 / 5; align-self: center; }
+  .to .code { grid-column: 1 / -1; height: 56px; margin-top: 14px; }
+  .to::before { left: -13px; top: -14px; }
+  .to::after { left: auto; right: -13px; top: -14px; bottom: auto; }
+  .word { margin-top: 0; }
+  .name { margin-top: 0; }
+}
+
+@media (max-width: 600px) {
+  .parcel { margin-inline: -8px; padding: 14px; border-radius: 22px; }
+  .from { padding: 26px 18px 28px; }
+  .to { padding: 26px 18px 28px; }
+  .to .stamp { width: 92px; }
+  .name { font-size: 1.55rem; }
+}

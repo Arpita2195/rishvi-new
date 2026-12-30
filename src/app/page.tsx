@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { HomePage } from '@/features/home'
+import { ContactForm } from '@/features/lead-capture'
 
 export const metadata: Metadata = {
   title: 'Rishvi Ltd-Linnworks Certified Partner & Integration Experts',
@@ -8,5 +9,5 @@ export const metadata: Metadata = {
 }
 
 export default function Page() {
-  return <HomePage />
+  return <HomePage form={<ContactForm />} />
 }

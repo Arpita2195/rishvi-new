@@ -1,0 +1,201 @@
+.world {
+  --k: 0.8;
+  position: absolute;
+  left: calc(65% - 1300px * var(--k));
+  top: calc(62% - 520px * var(--k));
+  width: calc(2400px * var(--k));
+  aspect-ratio: 2400 / 1040;
+  pointer-events: none;
+}
+.fade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, var(--mist) 0%, rgb(from var(--mist) r g b / 0.96) 30%, rgb(from var(--mist) r g b / 0.7) 39%, rgb(from var(--mist) r g b / 0) 51%);
+  pointer-events: none;
+}
+.drawing { display: block; width: 100%; height: auto; overflow: visible; }
+
+/* The three visible sides of a block */
+.white { --box-top: var(--white-top, #fff); --box-left: var(--white-left, #faf8fe); --box-right: var(--white-right, #ece7fa); }
+.violet { --box-top: var(--violet-top, #cfc2f6); --box-left: var(--violet-left, #beaff0); --box-right: var(--violet-right, #aa9ae3); }
+.blue { --box-top: var(--blue-top, #c9dff9); --box-left: var(--blue-left, #b3d2f5); --box-right: var(--blue-right, #9dc2ec); }
+.navy { --box-top: var(--navy-top, #a9abca); --box-left: var(--navy-left, #9194b9); --box-right: var(--navy-right, #8184ab); }
+.violetTint { --box-top: var(--violetTint-top, #eee9fc); --box-left: var(--violetTint-left, #e4dcf9); --box-right: var(--violetTint-right, #d5cbf3); }
+.blueTint { --box-top: var(--blueTint-top, #e9f2fd); --box-left: var(--blueTint-left, #dae9fb); --box-right: var(--blueTint-right, #c8ddf6); }
+.slab { --box-top: var(--slab-top, #fbfaff); --box-left: var(--slab-left, #e6dff8); --box-right: var(--slab-right, #ddd4f4); }
+.parcel { --box-top: var(--parcel-top, #f5e6d0); --box-left: var(--parcel-left, #ecd6b8); --box-right: var(--parcel-right, #dfc5a3); }
+.glass { --box-top: var(--glass-top, #e6f1fd); --box-left: var(--glass-left, #dae9fb); --box-right: var(--glass-right, #c8ddf6); }
+
+.top, .roofLeft { fill: var(--box-top); }
+.left { fill: var(--box-left); }
+.roofLeft { fill: var(--box-left); }
+.gable { fill: var(--gable, #f4f1fd); }
+
+.pane { fill: var(--pane, #deebfb); }
+.paneDark { fill: var(--paneDark, #ddd5f5); }
+.paneLit { fill: var(--paneLit, #fdefd2); }
+.violetFill { fill: var(--violetFill, #b5a3ec); }
+.blueFill { fill: var(--blueFill, #a3c8f2); }
+.navyFill { fill: var(--navyFill, #9194b9); }
+.whiteFill { fill: var(--whiteFill, #fff); }
+.violetTintFill { fill: var(--violetTintFill, #e4dcf9); }
+.blueTintFill { fill: var(--blueTintFill, #d3e5fa); }
+.box { fill: var(--box, #ecd6b8); }
+.tape { fill: #f8ead2; }
+.shade { fill: var(--shade, rgba(32, 34, 61, 0.06)); }
+.marking { fill: var(--marking, rgba(255, 255, 255, 0.8)); }
+
+.trunk { stroke: #bdb1e2; stroke-width: 3.5; fill: none; }
+.leafDark { fill: var(--leafDark, #cfc5f0); }
+.leafLight { fill: var(--leafLight, #dfd7f7); }
+.lawn { fill: var(--lawn, #eee9fc); }
+.water { fill: var(--water, #c6dff9); }
+.markSide { fill: var(--markSide, #a48fe0); }
+.jet { fill: none; stroke: #fff; stroke-width: 2.6; stroke-linecap: round; opacity: 0.9; }
+
+.wheel { fill: #20223d; stroke: #8e93bd; stroke-width: 2; }
+.arm { fill: none; stroke: #aa9ae3; stroke-width: 8; stroke-linecap: round; stroke-linejoin: round; }
+.joint { fill: #fff; stroke: #aa9ae3; stroke-width: 2.5; }
+
+.trouser { fill: var(--navy); }
+.skin { fill: #e3ab84; }
+.hair { fill: #3a2a2e; }
+
+.rope { fill: none; stroke: #6a6e99; stroke-width: 1.5; }
+.droneArm { fill: none; stroke: #8184ab; stroke-width: 3.5; stroke-linecap: round; }
+.droneBody { fill: #aa9ae3; }
+.rotor { fill: rgba(64, 142, 227, 0.22); }
+
+.drive { transform: translate(calc((var(--start) - 0.5) * 2494px), calc((var(--start) - 0.5) * 1440px)); }
+.driveBack { transform: translate(calc((0.5 - var(--start)) * 2494px), calc((0.5 - var(--start)) * 1440px)); }
+.flight { transform: translate(120px, -210px); }
+
+/* A service: its symbol stands on the roof, with its name at the foot */
+.sign {
+  position: absolute;
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: var(--navy);
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.3;
+  white-space: nowrap;
+  translate: -50% calc(-138px * var(--k) * var(--big, 1));
+}
+.symbol { width: calc(108px * var(--k) * var(--big, 1)); height: auto; overflow: visible; transition: transform 0.35s ease; }
+.edge { fill: #5a35b8; }
+.face { fill: url(#city-violet); }
+.blueSign .edge { fill: #2f6fc4; }
+.blueSign .face { fill: url(#city-blue); }
+.name {
+  margin-top: -6px;
+  padding: 3px 11px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+.sign:is(:hover, :focus-visible) .symbol { transform: translateY(-7px); }
+.sign:is(:hover, :focus-visible) .name { background: var(--violet-dark); color: #fff; }
+
+.switch {
+  position: absolute;
+  left: 46%;
+  bottom: 24px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 10px 22px -8px rgba(32, 34, 61, 0.35);
+  color: var(--violet-dark);
+  cursor: pointer;
+}
+.switch:focus-visible, .sign:focus-visible { outline: var(--focus-ring); outline-offset: 3px; }
+[data-asleep] :is(.world, .drawing *) { animation-play-state: paused !important; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .drive { animation: drive 70s linear infinite; animation-delay: calc(var(--start) * -70s); }
+  .driveBack { animation-direction: reverse; animation-delay: calc(var(--start) * -70s); }
+  .flight { animation: flight 48s ease-in-out infinite; }
+  .hover { animation: hover 3.6s ease-in-out infinite alternate; }
+  .rotor { animation: rotor 0.4s linear infinite alternate; transform-box: fill-box; transform-origin: center; }
+  .fountain { animation: jet 3.2s ease-in-out infinite alternate; transform-origin: 0 0; }
+}
+@keyframes drive {
+  from { transform: translate(-1247px, -720px); }
+  to { transform: translate(1247px, 720px); }
+}
+@keyframes flight {
+  0%, 100% { transform: translate(250px, -190px); }
+  45%, 52% { transform: translate(-470px, -40px); }
+  75% { transform: translate(-120px, 120px); }
+}
+@keyframes hover { to { transform: translateY(-5px); } }
+@keyframes rotor { to { transform: scaleX(0.5); } }
+@keyframes jet { to { transform: scaleY(1.08); } }
+
+/* Phones look over the city from one side to the other */
+@media (max-width: 600px) and (prefers-reduced-motion: no-preference) {
+  .world { animation: look 40s ease-in-out infinite alternate; }
+}
+@keyframes look {
+  0%, 12% { translate: 95px 0; }
+  88%, 100% { translate: -215px 0; }
+}
+
+@media (max-width: 1500px) { .world { --k: 0.72; } }
+@media (max-width: 1300px) { .world { --k: 0.64; left: calc(63% - 1300px * var(--k)); } }
+@media (min-width: 1700px) { .world { --k: 0.98; } }
+
+@media (max-width: 1100px) {
+  .world { --k: 0.8; left: calc(50% - 1300px * var(--k)); top: calc(54% - 520px * var(--k)); }
+  .fade { background: linear-gradient(var(--mist), rgb(from var(--mist) r g b / 0) 24%); }
+}
+
+@media (min-width: 601px) and (max-width: 1100px) {
+  .world { --k: 0.74; top: calc(65% - 520px * var(--k)); }
+}
+
+@media (max-width: 600px) {
+  .world { --k: 0.58; --big: 1.1; top: calc(61% - 520px * var(--k)); }
+  .switch { left: calc(50% - 22px); bottom: 16px; }
+  .sign { font-size: 0.8rem; }
+}
+
+/* The homes and parks between the services stay in the background */
+.quiet {
+  --violet-top: #ebe5fb; --violet-left: #e4dcf9; --violet-right: #d9cff5;
+  --blue-top: #e6f0fc; --blue-left: #dceafb; --blue-right: #d0e1f7;
+  --violetFill: #ddd4f6; --paneLit: #efeafc; --pane: #eaf2fc;
+  --leafDark: #e3dbf8; --leafLight: #ece7fb; --water: #e2eefc;
+  --parcel-top: #f3effd; --parcel-left: #e8e1fa; --parcel-right: #ded5f6;
+}
+
+/* In the evening the streets go dark and the windows light up. As variables, because they reach the drawings behind <use> too */
+[data-night] .drawing {
+  --white-top: #474973; --white-left: #3b3d65; --white-right: #323457;
+  --violet-top: #57488c; --violet-left: #4a3d7b; --violet-right: #3d336a;
+  --blue-top: #42618b; --blue-left: #38547b; --blue-right: #2f486b;
+  --navy-top: #2d3057; --navy-left: #1c1e3b; --navy-right: #161831;
+  --violetTint-top: #504a7f; --violetTint-left: #443f6f; --violetTint-right: #39355f;
+  --blueTint-top: #40547a; --blueTint-left: #35486b; --blueTint-right: #2c3d5c;
+  --slab-top: #292c50; --slab-left: #212446; --slab-right: #1c1e3c;
+  --glass-top: #d9c594; --glass-left: #b29b62; --glass-right: #9a8551;
+  --parcel-top: #a08c72; --parcel-left: #8b775b; --parcel-right: #77654b;
+  --gable: #3b3d65; --pane: #cdb887; --paneDark: #2b2e54; --paneLit: #e6d5ab;
+  --leafDark: #36376a; --leafLight: #41427a; --lawn: #2f315c; --water: #3b69a3;
+  --violetFill: #6b5aa6; --blueFill: #5b86bd; --navyFill: #1c1e3b; --violetTintFill: #8d7fc0; --blueTintFill: #7598c4;
+  --box: #8b775b; --markSide: #4a3b85; --marking: rgba(255, 255, 255, 0.1); --shade: rgba(0, 0, 0, 0.16);
+}
+[data-night] .quiet {
+  --violet-top: #3a3868; --violet-left: #33315c; --violet-right: #2c2a51;
+  --blue-top: #324165; --blue-left: #2b395a; --blue-right: #26324f;
+  --violetFill: #2b2e54; --pane: #5a5470; --paneLit: #8a7c68;
+  --leafDark: #2d2f58; --leafLight: #353764; --water: #2c456e;
+  --parcel-top: #474973; --parcel-left: #3b3d65; --parcel-right: #323457;
+}
+[data-night] .name { background: rgba(32, 35, 70, 0.9); color: #fff; }

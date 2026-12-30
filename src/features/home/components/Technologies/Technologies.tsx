@@ -1,83 +1,38 @@
 'use client'
 
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { gsap, useGSAP } from '@/shared/animation/gsap'
 import { media } from '@/shared/animation/media'
-import { introReveal, whileVisible } from '@/shared/animation/presets'
+import { introReveal } from '@/shared/animation/presets'
 import { SectionIntro } from '@/shared/components/ui/SectionIntro'
 import { cx } from '@/shared/lib/cx'
 import { technologies } from '../../data/technologies'
 import styles from './Technologies.module.css'
 
+/** From the inner orbit to the outer one. */
+const orbits = [...technologies].reverse()
+
+/** The technologies circle round the Rishvi mark, each category on its own orbit. A button brings one of them forward. */
 export function Technologies() {
   const introRef = useRef<HTMLDivElement>(null)
   const tabsRef = useRef<HTMLDivElement>(null)
-  const marqueeRef = useRef<HTMLDivElement>(null)
-  const trackRef = useRef<HTMLDivElement>(null)
-  const groupRef = useRef<HTMLDivElement>(null)
-  const marqueeTweenRef = useRef<gsap.core.Tween | null>(null)
+  const skyRef = useRef<HTMLDivElement>(null)
+  const [chosen, setChosen] = useState<string | null>(null)
 
-  const [tab, setTab] = useState(technologies[0].name)
-  const items = (technologies.find(({ name }) => name === tab) ?? technologies[0]).items
-
-  // Repeat short lists so one half of the track is always wider than the screen
-  const repeatCount = items.length <= 4 ? 3 : 2
-  const halfItems = Array.from({ length: repeatCount }, (_, cycle) =>
-    items.map(item => ({ ...item, cycle })),
-  ).flat()
-
-  // One-time entrance of the heading and tabs
   useGSAP(() => {
     gsap.matchMedia().add(media.motion, () => {
       introReveal(introRef.current!, [tabsRef.current])
     })
   })
 
-  // Seamless marquee, rebuilt when the category changes
-  useGSAP(
-    () => {
-      gsap.matchMedia().add(media.motion, () => {
-        gsap.fromTo(
-          marqueeRef.current,
-          { opacity: 0.35, y: 6 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.35,
-            ease: 'power2.out',
-            clearProps: 'opacity,transform',
-          },
-        )
-
-        const halfWidth = groupRef.current!.getBoundingClientRect().width || 2200
-        const duration = Math.max(18, halfWidth / 58)
-
-        marqueeTweenRef.current = gsap.fromTo(
-          trackRef.current,
-          { xPercent: 0 },
-          {
-            xPercent: -50,
-            duration,
-            ease: 'none',
-            repeat: -1,
-            scrollTrigger: whileVisible(marqueeRef.current),
-          },
-        )
-      })
-      return () => {
-        marqueeTweenRef.current = null
-      }
-    },
-    { dependencies: [tab], revertOnUpdate: true },
-  )
-
-  const setSpeed = (timeScale: number) => {
-    if (marqueeTweenRef.current) {
-      gsap.to(marqueeTweenRef.current, { timeScale, duration: 0.35, ease: 'power2.out' })
-    }
-  }
-  const pauseMarquee = () => setSpeed(0)
-  const resumeMarquee = () => setSpeed(1)
+  // The orbits turn only while they are on the screen
+  useEffect(() => {
+    const sky = skyRef.current
+    if (!sky) return
+    const observer = new IntersectionObserver(([entry]) => sky.toggleAttribute('data-asleep', !entry?.isIntersecting))
+    observer.observe(sky)
+    return () => observer.disconnect()
+  }, [])
 
   return (
     <section className={styles.section} aria-labelledby="technologies-heading">
@@ -91,51 +46,37 @@ export function Technologies() {
           ref={introRef}
         />
 
-        <div className={styles.tabs} ref={tabsRef} role="tablist" aria-label="Technology categories">
-          {technologies.map(({ name: category }) => (
+        <div className={styles.tabs} ref={tabsRef} role="group" aria-label="Technology categories">
+          {technologies.map(({ name }) => (
             <button
-              key={category}
+              key={name}
               type="button"
-              role="tab"
-              aria-selected={tab === category}
-              className={cx(styles.tab, tab === category && styles.isActive)}
-              onClick={() => setTab(category)}
+              aria-pressed={chosen === name}
+              className={cx(styles.tab, chosen === name && styles.isActive)}
+              onClick={() => setChosen(chosen === name ? null : name)}
             >
-              {category}
+              {name}
             </button>
           ))}
         </div>
-      </div>
 
-      <div
-        className={styles.marquee}
-        ref={marqueeRef}
-        onMouseEnter={pauseMarquee}
-        onMouseLeave={resumeMarquee}
-        onTouchStart={pauseMarquee}
-        onTouchEnd={resumeMarquee}
-        onTouchCancel={resumeMarquee}
-      >
-        <div className={styles.track} ref={trackRef}>
-          <div className={styles.group} ref={groupRef}>
-            {halfItems.map(({ name, logo, cycle }) => (
-              <div
-                className={cx(styles.card, cycle > 0 && styles.cardRepeat)}
-                key={`a-${tab}-${cycle}-${name}`}
-                aria-hidden={cycle > 0 ? 'true' : undefined}
-              >
-                <img src={logo} alt={cycle === 0 ? name : ''} width={126} height={104} loading="eager" decoding="async" />
-              </div>
-            ))}
+        <div ref={skyRef} className={styles.sky}>
+          <div className={styles.centre} aria-hidden="true">
+            <img src="/logo-icon-white.svg" alt="" width={64} height={64} loading="lazy" />
           </div>
-
-          <div className={cx(styles.group, styles.groupDup)} aria-hidden="true">
-            {halfItems.map(({ name, logo, cycle }) => (
-              <div className={styles.card} key={`b-${tab}-${cycle}-${name}`}>
-                <img src={logo} alt="" width={126} height={104} loading="eager" decoding="async" />
-              </div>
-            ))}
-          </div>
+          {orbits.map(({ name, items }, i) => (
+            <ul
+              key={name}
+              className={cx(styles.orbit, styles[`orbit${i + 1}`], chosen === name && styles.front, chosen && chosen !== name && styles.back)}
+              aria-label={name}
+            >
+              {items.map(({ name: item, logo }, place) => (
+                <li key={item} className={styles.moon} style={{ '--place': place / items.length } as CSSProperties}>
+                  <img src={logo} alt={item} width={126} height={104} loading="lazy" />
+                </li>
+              ))}
+            </ul>
+          ))}
         </div>
       </div>
     </section>

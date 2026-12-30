@@ -9,8 +9,13 @@ export const products: Product[] = [
     description:
       'AI-powered shipping and packaging optimisation to improve shipping efficiency and reduce operational costs.',
     href: routes.hypershipAi,
-    gradient: 'linear-gradient(128deg, #3269c0 0%, #3d6ccb 48%, #6e5ec7 100%)',
-    glow: 'rgba(58, 114, 200, 0.36)',
+    picture: {
+      src: '/home/products/hypership-ai.webp',
+      alt: 'HyperShip AI chooses the box that fits an order best, beside its settings in Linnworks',
+      width: 1170,
+      height: 840,
+      kind: 'free',
+    },
   },
   {
     id: 'hyperstock-ai',
@@ -19,8 +24,13 @@ export const products: Product[] = [
     description:
       'An AI-powered inventory assistant that helps businesses understand stock, orders and inventory data.',
     href: routes.hyperstockAiHai,
-    gradient: 'linear-gradient(128deg, #3d6ccb 0%, #6e5ec7 48%, #8c56c2 100%)',
-    glow: 'rgba(110, 94, 199, 0.36)',
+    picture: {
+      src: '/home/products/hyperstock-ai.webp',
+      alt: 'A question to HyperStock AI and its answer with the stock in each place',
+      width: 1280,
+      height: 993,
+      kind: 'free',
+    },
   },
   {
     id: 'hyper-pos',
@@ -29,8 +39,13 @@ export const products: Product[] = [
     description:
       'A smart point-of-sale solution that connects retail operations with inventory and order management.',
     href: routes.hyperPosForLinnworks,
-    gradient: 'linear-gradient(128deg, #6e5ec7 0%, #8c56c2 50%, #9d52bd 100%)',
-    glow: 'rgba(140, 86, 194, 0.36)',
+    picture: {
+      src: '/portfolio/odoo-pos.webp',
+      alt: 'The screens of Hyper POS on a monitor',
+      width: 1100,
+      height: 506,
+      kind: 'cover',
+    },
   },
   {
     id: 'hyperstock-inventory',
@@ -39,8 +54,13 @@ export const products: Product[] = [
     description:
       'Simplify warehouse operations with smart inventory tracking, stock management and scanning capabilities.',
     href: routes.hyperstockInventoryManagement,
-    gradient: 'linear-gradient(128deg, #3269c0 0%, #3d6ccb 52%, #6e5ec7 100%)',
-    glow: 'rgba(74, 121, 209, 0.36)',
+    picture: {
+      src: '/linnworks/hyperstock-inventory-management/app-1240.webp',
+      alt: 'The HyperStock app on three phones',
+      width: 1240,
+      height: 1020,
+      kind: 'free',
+    },
   },
   {
     id: 'hyperlook',
@@ -49,8 +69,13 @@ export const products: Product[] = [
     description:
       'Get meaningful business insights through sales analytics, revenue tracking and operational reporting.',
     href: routes.hyperlookForLinnworks,
-    gradient: 'linear-gradient(128deg, #3d6ccb 0%, #6e5ec7 44%, #9d52bd 100%)',
-    glow: 'rgba(110, 94, 199, 0.36)',
+    picture: {
+      src: '/home/products/hyperlook.webp',
+      alt: 'HyperLook on three phones: total sales, the dashboard and orders by country',
+      width: 1300,
+      height: 892,
+      kind: 'free',
+    },
   },
   {
     id: 'linnworks-ai-agent',
@@ -59,7 +84,12 @@ export const products: Product[] = [
     description:
       'AI-powered operational assistance for inventory monitoring, order management and business workflows.',
     href: routes.linnworksAiAgent,
-    gradient: 'linear-gradient(128deg, #3269c0 0%, #6e5ec7 54%, #8c56c2 100%)',
-    glow: 'rgba(110, 94, 199, 0.36)',
+    picture: {
+      src: '/home/products/linnworks-ai-agent.webp',
+      alt: 'The Linnworks AI Agent checks stock and orders and asks for approval',
+      width: 1293,
+      height: 943,
+      kind: 'free',
+    },
   },
 ]

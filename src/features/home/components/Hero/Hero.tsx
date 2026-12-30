@@ -1,42 +1,16 @@
-import { BackgroundVideo } from '@/shared/components/ui/BackgroundVideo'
 import { Button } from '@/shared/components/ui/Button'
 import { pageHref, routes } from '@/shared/config/routes'
 import { cx } from '@/shared/lib/cx'
+import { City } from './city/City'
+import { CityMotion } from './city/CityMotion'
 import styles from './Hero.module.css'
 
 export function Hero() {
   return (
     <section className={styles.section} aria-label="Introduction">
-      <div className={styles.media} aria-hidden="true">
-        <BackgroundVideo
-          className={styles.frame}
-          src="/hero-ecosystem.mp4"
-          smallSrc="/hero-ecosystem-small.mp4"
-          poster="/hero-ecosystem.webp"
-        >
-          <picture>
-            <source
-              srcSet="/hero-ecosystem-full.webp"
-              type="image/webp"
-              media="(prefers-reduced-motion: reduce)"
-            />
-            <source srcSet="/hero-ecosystem.webp" type="image/webp" />
-            <img
-              src="/hero-ecosystem.jpg"
-              alt=""
-              width="1920"
-              height="1080"
-              loading="eager"
-              decoding="async"
-              fetchPriority="high"
-              className={styles.poster}
-            />
-          </picture>
-        </BackgroundVideo>
-      </div>
-
-      <div className={styles.overlay} aria-hidden="true" />
-
+      <CityMotion className={styles.scene}>
+        <City />
+      </CityMotion>
       <div className={cx('wrap', styles.inner)}>
         <div className={styles.copy}>
           <p className={styles.kicker}>

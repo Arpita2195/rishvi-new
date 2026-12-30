@@ -1,114 +1,61 @@
-.kicker {
-  margin-bottom: 10px;
-}
-
-.section p {
-  margin-bottom: 12px;
-}
-
-.kicker {
-  color: var(--text);
-  font-weight: 400;
-}
-
+/* The city fills the whole section; the light on the left keeps the text easy to read */
 .section {
+  --ground: #f1edfc;
+  --mist: #f7f6fc;
   position: relative;
-  /* The screen below the 83px sticky header, but never taller than the 16:9 video */
-  min-height: min(calc(100svh - 83px), 56.25vw);
   display: flex;
   align-items: center;
-  padding: 72px 0;
-  background: #eef1f5;
-  color: var(--navy);
+  min-height: clamp(600px, calc(100svh - 146px), 900px);
   overflow: hidden;
   isolation: isolate;
+  color: var(--navy);
+  background: var(--ground);
 }
 
-.media {
+.scene {
   position: absolute;
   inset: 0;
-  z-index: 0;
-  pointer-events: none;
-}
-
-/* The whole video, uncropped, against the right edge */
-.frame {
-  position: absolute;
-  inset: 0 0 0 auto;
-  height: 100%;
-  max-width: 100%;
-  aspect-ratio: 16 / 9;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%);
-  mask-image: linear-gradient(90deg, transparent, #000 14%);
-}
-
-.frame picture {
-  display: block;
-  height: 100%;
-}
-
-.poster {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.frame :is(img, video) {
-  object-position: 50% 25%;
-}
-
-.overlay {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  background: linear-gradient(
-    90deg,
-    rgba(247, 246, 252, 0.98) 0%,
-    rgba(247, 246, 252, 0.94) 38%,
-    rgba(247, 246, 252, 0.6) 47%,
-    rgba(247, 246, 252, 0) 57%
-  );
+  overflow: hidden;
 }
 
 .inner {
   position: relative;
-  z-index: 2;
+  pointer-events: none;
 }
 
 .copy {
   max-width: 540px;
+  pointer-events: auto;
 }
 
 .section .kicker {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  color: var(--violet);
+  margin-bottom: 18px;
+  color: var(--violet-dark);
   font-size: 0.92rem;
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  margin-bottom: 18px;
 }
 
 .section .kicker::before {
   content: '';
+  flex-shrink: 0;
   width: 28px;
   height: 2px;
   border-radius: 2px;
   background: var(--violet);
-  flex-shrink: 0;
 }
 
 .section .title {
+  margin-bottom: 22px;
   color: var(--navy);
   font-size: clamp(2.1rem, 3.5vw, 3.3rem);
   font-weight: 700;
   line-height: 1.09;
   letter-spacing: -0.025em;
-  margin-bottom: 22px;
 }
 
 .accent {
@@ -119,6 +66,8 @@
   /* Forced colours remove the gradient, so the text must keep its own colour there */
   @media (forced-colors: none) {
     .accent {
+      /* Room for the tail of the p, which the clipping would cut */
+      padding-bottom: 0.12em;
       background: var(--text-grad);
       /* Each line of text gets the whole gradient */
       -webkit-box-decoration-break: clone;
@@ -126,104 +75,79 @@
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
-      /* Room for the tail of the p, which the clipping would cut */
-      padding-bottom: 0.12em;
     }
   }
 }
 
 .section .desc {
-  color: var(--text);
-  font-size: clamp(1rem, 1.15vw, 1.1rem);
-  line-height: 1.6;
   max-width: 48ch;
   margin-bottom: 28px;
+  color: var(--text);
+  font-size: var(--text-body);
+  line-height: 1.6;
+  text-wrap: balance;
 }
 
-@media (min-width: 901px) {
-  /* Lines the text up with the header logo */
+/* Lines the text up with the header logo */
+@media (min-width: 1101px) {
   .section .inner {
     width: var(--bar-width);
   }
-  /* Darker, because the video shows faintly behind it */
-  .section .kicker {
-    color: var(--violet-dark);
-  }
-  .section .desc {
-    text-wrap: balance;
-  }
 }
 
-@media (max-width: 1200px) {
-  .copy {
-    max-width: 440px;
-  }
-  .overlay {
-    background: linear-gradient(
-      90deg,
-      rgba(247, 246, 252, 0.98) 0%,
-      rgba(247, 246, 252, 0.95) 45%,
-      rgba(247, 246, 252, 0.62) 55%,
-      rgba(247, 246, 252, 0) 67%
-    );
-  }
-}
-
-/* Copy on top, the whole video below it, uncropped */
-@media (max-width: 900px) {
+/* The text on top, the city below it */
+@media (max-width: 1100px) {
   .section {
-    align-items: flex-start;
+    flex-direction: column;
+    align-items: stretch;
     min-height: 0;
-    background: #e9eef1;
-    padding-top: 112px;
-    padding-bottom: calc(56.25vw + 32px);
+    padding: 40px 0 0;
+    background: linear-gradient(var(--mist) 0 40%, var(--ground) 70%);
   }
-  .frame {
-    inset: auto 0 0;
-    height: auto;
-    -webkit-mask-image: linear-gradient(transparent, #000 10%);
-    mask-image: linear-gradient(transparent, #000 10%);
-  }
-  .copy {
-    max-width: 560px;
-  }
-  .overlay {
-    background: none;
+  .scene {
+    position: relative;
+    inset: auto;
+    order: 1;
+    height: 550px;
+    margin-top: 8px;
   }
 }
 
-@media (max-width: 768px) {
+@media (min-width: 601px) and (max-width: 1100px) {
+  .scene { height: 680px; }
+}
+
+@media (min-width: 1101px) and (max-width: 1350px) {
+  .copy { max-width: 440px; }
+}
+
+@media (max-width: 600px) {
   .section {
-    padding: 104px 0 calc(56.25vw + 32px);
-  }
-  .section .kicker {
-    font-size: 0.82rem;
-    margin-bottom: 14px;
+    padding-top: 32px;
   }
   .section .title {
-    font-size: clamp(1.8rem, 7vw, 2.4rem);
-    margin-bottom: 16px;
-  }
-  .section .desc {
-    font-size: var(--text-control);
-    margin-bottom: 24px;
+    font-size: clamp(1.8rem, 7.6vw, 2.4rem);
   }
 }
+
+/* Evening */
+.section[data-night] {
+  --ground: #202344;
+  --mist: #1b1d38;
+  color: #fff;
+}
+.section[data-night] :is(.title, .desc) { color: #fff; }
+.section[data-night] .kicker { color: #cbbaf7; }
+.section[data-night] .accent { background-image: linear-gradient(110deg, #7db7f3, #c9a5f5); }
 
 /* The text rises in as soon as the page paints. CSS only, so it never waits for JavaScript. */
 @media (prefers-reduced-motion: no-preference) {
   .copy > * {
     animation: rise 0.5s cubic-bezier(0.22, 1, 0.36, 1) backwards;
   }
-  .copy > :nth-child(2) {
-    animation-delay: 0.06s;
-  }
-  .copy > :nth-child(3) {
-    animation-delay: 0.14s;
-  }
-  .copy > :nth-child(4) {
-    animation-delay: 0.22s;
-  }
+  .copy > :nth-child(2) { animation-delay: 0.06s; }
+  .copy > :nth-child(3) { animation-delay: 0.14s; }
+  .copy > :nth-child(4) { animation-delay: 0.22s; }
 }
 
 @keyframes rise {

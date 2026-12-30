@@ -1,6 +1,6 @@
 import type { RoutePath } from '@/shared/config/routes'
 
-export type ServiceIcon = 'workflow' | 'boxes' | 'megaphone' | 'code' | 'lightbulb' | 'globe'
+export type ServiceIcon = 'workflow' | 'boxes' | 'megaphone' | 'code' | 'lightbulb' | 'globe' | 'macro'
 
 export interface Service {
   title: string
@@ -8,19 +8,23 @@ export interface Service {
   linkLabel: string
   href: RoutePath
   icon: ServiceIcon
+  photo: { src: string; alt: string }
 }
 
-export type ProductId =
-  'hypership-ai' | 'hyperstock-ai' | 'hyper-pos' | 'hyperstock-inventory' | 'hyperlook' | 'linnworks-ai-agent'
-
 export interface Product {
-  id: ProductId
+  id: string
   title: string
   tag: string
   description: string
   href: RoutePath
-  gradient: string
-  glow: string
+  picture: {
+    src: string
+    alt: string
+    width: number
+    height: number
+    /** Fills the frame, or stands free on the background. */
+    kind: 'cover' | 'free'
+  }
 }
 
 export interface TechnologyCategory {

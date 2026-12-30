@@ -25,7 +25,7 @@ function LogoList({ alt }: { alt: string }) {
         height={aspectRatio && 100}
         style={logoStyle(aspectRatio)}
         alt={alt}
-        loading="eager"
+        loading="lazy"
         decoding="async"
       />
     </div>

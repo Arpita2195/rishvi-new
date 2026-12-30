@@ -9,7 +9,7 @@
   justify-content: center;
   flex-wrap: wrap;
   gap: 18px;
-  margin-bottom: 36px;
+  margin-bottom: 28px;
 }
 
 .tab {
@@ -45,112 +45,125 @@
   box-shadow: var(--btn-shadow);
 }
 
-.marquee {
+.tab:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 3px;
+}
+
+@property --turn {
+  syntax: '<angle>';
+  inherits: true;
+  initial-value: 0deg;
+}
+
+.sky {
+  --w: 104px;
+  --h: 84px;
   position: relative;
-  width: min(1320px, 100% - 24px);
-  /* Room for the shadows, which the row would cut off */
-  margin: -14px auto -46px;
-  padding: 14px 0 46px;
-  overflow: hidden;
-  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
-  mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
+  height: 640px;
+  max-width: 1240px;
+  margin-inline: auto;
 }
 
-.track {
-  display: flex;
-  width: max-content;
+.centre {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  translate: -50% -50%;
+  background: linear-gradient(130deg, #3a84da, var(--violet));
+  box-shadow: 0 0 0 14px rgba(107, 63, 214, 0.08), 0 0 0 30px rgba(107, 63, 214, 0.05);
 }
 
-.group {
-  display: flex;
-  align-items: center;
-  gap: 26px;
-  padding-right: 26px;
-  flex-shrink: 0;
+.orbit {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  pointer-events: none;
 }
+.orbit1 { --rx: 215px; --ry: 112px; --turn: 20deg; --time: 46s; }
+.orbit2 { --rx: 375px; --ry: 190px; --turn: 50deg; --time: 70s; }
+.orbit3 { --rx: 540px; --ry: 268px; --turn: 0deg; --time: 96s; }
 
-.card {
-  flex: 0 0 auto;
-  width: 174px;
-  height: 156px;
-  padding: 26px 24px;
+/* The line of the orbit */
+.orbit::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(2 * var(--rx));
+  height: calc(2 * var(--ry));
+  border: 1.5px dashed var(--violet-tint);
+  border-radius: 50%;
+  translate: -50% -50%;
+  transition: border-color 0.4s ease;
+}
+.front::before { border-color: var(--violet); }
+
+.moon {
+  --angle: calc(var(--turn) + var(--place) * 360deg);
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: var(--w);
+  height: var(--h);
+  margin: calc(var(--h) / -2) 0 0 calc(var(--w) / -2);
+  padding: 12px 14px;
+  border: 1px solid var(--line);
   border-radius: var(--radius-small);
   background: #fff;
-  border: 1px solid var(--line);
   box-shadow: var(--shadow-card);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: var(--lift-transition);
+  pointer-events: auto;
+  /* Nearer at the bottom, further away at the top */
+  transform: translate(calc(cos(var(--angle)) * var(--rx)), calc(sin(var(--angle)) * var(--ry))) scale(calc(0.92 + sin(var(--angle)) * 0.1));
+  transition: opacity 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+}
+.moon img { display: block; width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+.back .moon { opacity: 0.22; }
+.front { z-index: 1; }
+.front .moon { border-color: var(--violet-tint); box-shadow: var(--shadow-raised); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .orbit { animation: turn var(--time) linear infinite; }
+  .orbit2 { animation-direction: reverse; }
+  .sky:has(.moon:hover) .orbit, .sky[data-asleep] .orbit { animation-play-state: paused; }
+}
+@keyframes turn {
+  from { --turn: 0deg; }
+  to { --turn: 360deg; }
 }
 
-@media (hover: hover) {
-  .card:hover {
-    translate: var(--lift);
-    border-color: var(--violet-tint);
-    box-shadow: var(--shadow-raised);
-  }
-}
-
-.card img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
+@media (max-width: 1240px) {
+  .sky { --w: 88px; --h: 74px; height: 580px; }
+  .orbit1 { --rx: 160px; --ry: 105px; }
+  .orbit2 { --rx: 275px; --ry: 178px; }
+  .orbit3 { --rx: min(395px, 50vw - 78px); --ry: 246px; }
 }
 
 @media (max-width: 960px) {
-  .group {
-    gap: 20px;
-    padding-right: 20px;
-  }
-  .card {
-    width: 154px;
-    height: 138px;
-    padding: 22px 20px;
-  }
+  .sky { --w: 78px; --h: 66px; }
+  .orbit1 { --rx: 120px; --ry: 105px; }
+  .orbit2 { --rx: 205px; --ry: 178px; }
+  .orbit3 { --rx: min(290px, 50vw - 64px); --ry: 246px; }
 }
 
+/* Phones: the orbits stand upright */
 @media (max-width: 640px) {
-  .tabs {
-    gap: 12px;
-    margin-bottom: 30px;
-  }
-  .tab {
-    min-width: 108px;
-  }
-  .marquee {
-    width: 100%;
-  }
-  .group {
-    gap: 16px;
-    padding-right: 16px;
-  }
-  .card {
-    width: 136px;
-    height: 122px;
-    padding: 18px 16px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .track {
-    width: 100%;
-    transform: none !important;
-  }
-  .group {
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 16px;
-    padding-right: 0;
-    width: 100%;
-  }
-  .groupDup,
-  .cardRepeat {
-    display: none;
-  }
-  .marquee {
-    -webkit-mask-image: none;
-    mask-image: none;
-  }
+  .tabs { gap: 12px; }
+  .tab { min-width: 100px; padding-inline: 18px; }
+  .sky { --w: 56px; --h: 50px; height: 560px; }
+  .centre { width: 72px; height: 72px; box-shadow: 0 0 0 8px rgba(107, 63, 214, 0.08); }
+  .centre img { width: 40px; height: 40px; }
+  .moon { padding: 7px; border-radius: 12px; }
+  .orbit1 { --rx: calc(50vw - 122px); --ry: 98px; }
+  .orbit2 { --rx: calc(50vw - 76px); --ry: 174px; }
+  .orbit3 { --rx: calc(50vw - 44px); --ry: 246px; }
 }

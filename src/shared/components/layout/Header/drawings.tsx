@@ -1,5 +1,5 @@
 import type { CSSProperties, ReactNode } from 'react'
-import { Box, Face, Figure, toPixels, toPoints, type Point } from '@/shared/components/ui/Isometric'
+import { Box, Face, toPixels, toPoints, type Point } from '@/shared/components/ui/Isometric'
 import type { NavLink } from '@/shared/config/navigation'
 import { routes } from '@/shared/config/routes'
 import styles from './drawings.module.css'
@@ -196,34 +196,13 @@ const scenes: Partial<Record<NavLink['href'], ReactNode>> = {
   [routes.channelIntegrations]: channels,
 }
 
-/** Where the one who walks through the drawings stands in each of them. */
-const spots: Partial<Record<NavLink['href'], Point>> = {
-  [routes.macros]: [0.5, 2.85],
-  [routes.customScripts]: [0.75, 2.6],
-  [routes.shippingIntegrations]: [0.8, 2.65],
-  [routes.onScreenAutomation]: [3, 1.15],
-  [routes.channelIntegrations]: [2.25, 3.05],
-}
-
-const appsSpot: Point = [0.9, 2.55]
-
-/**
- * The drawing of an entry of the mega menu; the one without a page of its own gets the app. The
- * scene changes with the entry, while the same person walks over to their place in the new one.
- */
+/** The drawing of an entry of the mega menu; the one without a page of its own gets the app. */
 export function MenuDrawing({ href }: { href?: NavLink['href'] }) {
-  const { x, y } = toPixels((href && spots[href]) || appsSpot)
-
   return (
     <svg className={styles.drawing} viewBox="-92 -46 184 154" aria-hidden="true" focusable="false">
       <Box at={[0, 0, -0.2]} size={[3.3, 3.3, 0.2]} tone={styles.floor} />
+      {/* A new element for each entry, so that its scene is set down again */}
       <g key={href ?? 'apps'}>{href ? scenes[href] : apps}</g>
-      <g className={styles.walker} style={{ transform: `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)` }}>
-        {/* A new element for each entry, so that the steps start again */}
-        <g key={href ?? 'apps'} className={styles.steps}>
-          <Figure look="brown" coat="var(--violet)" />
-        </g>
-      </g>
     </svg>
   )
 }

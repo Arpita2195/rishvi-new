@@ -113,7 +113,7 @@
   line-height: var(--text-small-line);
 }
 
-/* The columns are narrow: more words may be split, so that the edges stay straight without wide spaces */
+/* The columns are narrow: words are split, so that the edges stay straight without wide spaces */
 .section .desc {
   /* Also where EvenText would choose a ragged edge */
   --straight: always;

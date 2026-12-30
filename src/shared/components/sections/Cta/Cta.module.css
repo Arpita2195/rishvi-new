@@ -85,13 +85,13 @@
   bottom: -194px;
   background: radial-gradient(
     closest-side,
-    rgba(241, 195, 219, 0.505) 0%,
-    rgba(239, 191, 217, 0.434) 25%,
-    rgba(236, 180, 212, 0.321) 50%,
-    rgba(233, 173, 210, 0.241) 62%,
-    rgba(232, 170, 208, 0.13) 75%,
-    rgba(232, 169, 208, 0.03) 88%,
-    rgba(232, 169, 208, 0) 100%
+    rgba(156, 198, 245, 0.505) 0%,
+    rgba(156, 198, 245, 0.434) 25%,
+    rgba(156, 198, 245, 0.321) 50%,
+    rgba(156, 198, 245, 0.241) 62%,
+    rgba(156, 198, 245, 0.13) 75%,
+    rgba(156, 198, 245, 0.03) 88%,
+    rgba(156, 198, 245, 0) 100%
   );
 }
 
@@ -116,8 +116,8 @@
   height: 230px;
   bottom: -105px;
   left: 12%;
-  border: 1.5px solid rgba(217, 155, 203, 0.2);
-  background: radial-gradient(circle at 70% 70%, rgba(252, 231, 243, 0.24), transparent 70%);
+  border: 1.5px solid rgba(107, 159, 217, 0.2);
+  background: radial-gradient(circle at 70% 70%, rgba(223, 236, 252, 0.24), transparent 70%);
 }
 
 .content {

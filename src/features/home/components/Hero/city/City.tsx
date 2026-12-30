@@ -90,8 +90,8 @@ export function City() {
               <stop offset="1" stopColor="#8460dc" />
             </linearGradient>
             <linearGradient id="city-blue" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stopColor="#8ac0f5" />
-              <stop offset="1" stopColor="#5698e2" />
+              <stop offset="0" stopColor="#79b5f2" />
+              <stop offset="1" stopColor="#4a8edc" />
             </linearGradient>
             <g id="city-homes">
               <Homes />

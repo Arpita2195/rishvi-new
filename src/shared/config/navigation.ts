@@ -9,10 +9,14 @@ export interface NavLink {
 export interface NavSubItem extends NavLink {
   /** Pages under this one; the header opens them with the arrow beside it. */
   children?: NavLink[]
+  /** Shown in the strip at the bottom of a mega menu. */
+  featured?: boolean
 }
 
 export interface NavItem extends NavLink {
   children?: NavSubItem[]
+  /** How the dropdown is drawn on a desktop; a plain list when not set. */
+  layout?: 'mega' | 'columns'
 }
 
 export const headerMenu: NavItem[] = [
@@ -20,6 +24,7 @@ export const headerMenu: NavItem[] = [
     label: 'About Us',
     href: routes.aboutUs,
     children: [
+      { label: 'Portfolio', href: routes.portfolio },
       { label: 'Career', href: routes.career },
       { label: 'Linnworks Developer Services', href: routes.linnworksDeveloperServices },
       { label: 'Hire Developer', href: routes.hireDeveloper },
@@ -28,6 +33,7 @@ export const headerMenu: NavItem[] = [
   {
     label: 'Linnworks',
     href: routes.linnworks,
+    layout: 'mega',
     children: [
       {
         label: 'Macros',
@@ -115,17 +121,17 @@ export const headerMenu: NavItem[] = [
       { label: 'Active Ants Fulfilment', href: routes.activeAntsFulfilment },
       { label: 'Hyper POS for Linnworks', href: routes.hyperPosForLinnworks },
       { label: 'Volumetric Package Automation', href: routes.volumetricPackage },
-      { label: 'Linnworks Efficiency Audit', href: routes.linnworksEfficiencyAudit },
       { label: 'Linnworks Optimisation Services', href: routes.linnworksOptimisationServices },
       {
         label: 'Linnworks Automation & Rules Engine',
         href: routes.linnworksAutomationRulesEngine,
       },
-      { label: 'Linnworks API integration', href: routes.linnworksApiIntegration },
       { label: 'Linnworks Reporting & SQL', href: routes.linnworksReportingSql },
-      { label: 'Hyperstock AI (HAI)', href: routes.hyperstockAiHai },
-      { label: 'Linnworks AI Agent', href: routes.linnworksAiAgent },
-      { label: 'Linnworks MCP Server', href: routes.linnworksMcpServer },
+      { label: 'Hyperstock AI (HAI)', href: routes.hyperstockAiHai, featured: true },
+      { label: 'Linnworks AI Agent', href: routes.linnworksAiAgent, featured: true },
+      { label: 'Linnworks MCP Server', href: routes.linnworksMcpServer, featured: true },
+      { label: 'Linnworks API integration', href: routes.linnworksApiIntegration, featured: true },
+      { label: 'Linnworks Efficiency Audit', href: routes.linnworksEfficiencyAudit, featured: true },
     ],
   },
   {
@@ -142,6 +148,7 @@ export const headerMenu: NavItem[] = [
   {
     label: 'Services',
     href: routes.services,
+    layout: 'columns',
     children: [
       {
         label: 'Power Automate',

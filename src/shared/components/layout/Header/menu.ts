@@ -5,6 +5,7 @@ type Href = NavLink['href']
 
 /** The line under each link of the menu: what the page is for, short enough to stay on one line. */
 export const notes: Partial<Record<Href, string>> = {
+  [routes.portfolio]: 'Case studies and client projects',
   [routes.career]: 'Open roles at Rishvi',
   [routes.linnworksDeveloperServices]: 'Expert help to build on Linnworks',
   [routes.hireDeveloper]: 'Developers for scripts and integrations',

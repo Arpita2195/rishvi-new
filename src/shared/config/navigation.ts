@@ -24,6 +24,7 @@ export const headerMenu: NavItem[] = [
     label: 'About Us',
     href: routes.aboutUs,
     children: [
+      { label: 'Portfolio', href: routes.portfolio },
       { label: 'Career', href: routes.career },
       { label: 'Linnworks Developer Services', href: routes.linnworksDeveloperServices },
       { label: 'Hire Developer', href: routes.hireDeveloper },

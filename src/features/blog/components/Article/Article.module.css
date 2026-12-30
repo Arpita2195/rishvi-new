@@ -337,8 +337,7 @@
 
 /* On a low window the list scrolls, so the button under it stays in view */
 .scroll {
-  max-height: calc(100vh - var(--header-h) - 290px);
-  min-height: 150px;
+  max-height: max(150px, calc(100vh - var(--header-h) - 290px));
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-width: thin;

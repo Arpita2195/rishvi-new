@@ -119,11 +119,13 @@ export const headerMenu: NavItem[] = [
       },
       { label: 'Active Ants Fulfilment', href: routes.activeAntsFulfilment },
       { label: 'Hyper POS for Linnworks', href: routes.hyperPosForLinnworks },
+      { label: 'Volumetric Package Automation', href: routes.volumetricPackage },
       { label: 'Linnworks Optimisation Services', href: routes.linnworksOptimisationServices },
       {
         label: 'Linnworks Automation & Rules Engine',
         href: routes.linnworksAutomationRulesEngine,
       },
+      { label: 'Linnworks Reporting & SQL', href: routes.linnworksReportingSql },
       { label: 'Hyperstock AI (HAI)', href: routes.hyperstockAiHai, featured: true },
       { label: 'Linnworks AI Agent', href: routes.linnworksAiAgent, featured: true },
       { label: 'Linnworks MCP Server', href: routes.linnworksMcpServer, featured: true },
@@ -179,7 +181,7 @@ export const headerMenu: NavItem[] = [
 export const networkSites = [
   {
     name: 'Rishvi Hyper Commerce',
-    href: site.url,
+    href: routes.home,
     logo: { src: '/uploads/rishvi-3d-tile.webp', width: 704, height: 151 },
   },
   {

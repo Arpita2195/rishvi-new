@@ -36,7 +36,6 @@ export const channels: Channel[] = [
 export const message = {
   kicker: 'Contact Us',
   heading: 'Send Us Message',
-  button: 'Send Message',
 }
 
 export const support = {

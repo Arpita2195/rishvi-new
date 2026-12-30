@@ -10,7 +10,7 @@ export const receiveAudit = receiveLead({
   page: routes.linnworksEfficiencyAudit,
   toMail: ({ name, email, phone, company, service, message }) => ({
     subject: `Linnworks Efficiency Audit request: ${service}${name && ` from ${name}`}`,
-    replyTo: email,
+    replyTo: { email, name },
     text: mailText(
       [
         [leadText.name, name],

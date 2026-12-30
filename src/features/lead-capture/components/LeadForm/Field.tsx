@@ -12,6 +12,8 @@ export interface FieldState {
 interface FieldProps {
   name: string
   label: string
+  /** What the field takes, in small letters under it. */
+  hint?: string
   state: FieldState
   required?: boolean
   wide?: boolean
@@ -20,9 +22,10 @@ interface FieldProps {
 }
 
 /** A label, an input and, when it is wrong, what to change. */
-export function Field({ name, label, state, required, wide, children }: FieldProps) {
+export function Field({ name, label, hint, state, required, wide, children }: FieldProps) {
   const id = state.idOf(name)
   const error = state.errors[name]
+  const described = [error && `${id}-error`, hint && `${id}-hint`].filter(Boolean).join(' ')
   return (
     <div className={cx(styles.field, wide && styles.wide)}>
       <label htmlFor={id}>
@@ -34,8 +37,13 @@ export function Field({ name, label, state, required, wide, children }: FieldPro
         name,
         required,
         'aria-invalid': error ? true : undefined,
-        'aria-describedby': error ? `${id}-error` : undefined,
+        'aria-describedby': described || undefined,
       })}
+      {hint && (
+        <p id={`${id}-hint`} className={styles.hint}>
+          {hint}
+        </p>
+      )}
       {error && (
         <p id={`${id}-error`} className={styles.error}>
           <CircleAlert size={17} aria-hidden="true" />

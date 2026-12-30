@@ -28,8 +28,6 @@ export interface ButtonLink {
   label: string
   /** A page, a full address, or #id for a place on this page. */
   href: string
-  /** For our forms that are still on the live site; other websites always open in a new tab. */
-  newTab?: boolean
 }
 
 interface Intro {
@@ -47,8 +45,8 @@ export interface SplitBlock extends Intro {
   /** Points with a tick, after the paragraphs. */
   points?: readonly RichString[]
   button?: ButtonLink
-  /** The form that the route passes in takes the place of the button, with this higher drawing beside it. */
-  form?: DrawingName
+  /** Shows the form that the route passes in. */
+  form?: true
   /** Short facts in one line under the text and the drawing. */
   facts?: readonly string[]
   /** A sentence after the points. */

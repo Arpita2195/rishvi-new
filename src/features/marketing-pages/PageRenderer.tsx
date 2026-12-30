@@ -58,7 +58,7 @@ interface PageProps {
 function PageBlock({ block, place, page, form }: PageProps & { block: Block; place: Placement }) {
   switch (block.type) {
     case 'split':
-      return <Split {...block} {...(block.form && form ? { form, drawing: block.form } : { form: undefined })} {...place} />
+      return <Split {...block} form={block.form && form} {...place} />
     case 'spotlight':
       return <Spotlight {...block} {...place} />
     case 'steps':

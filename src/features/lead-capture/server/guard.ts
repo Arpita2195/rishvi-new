@@ -29,10 +29,16 @@ export function sameOrigin(request: Request): boolean {
   return new URL(origin).host === request.headers.get('host')
 }
 
-/** The fields of a sent form, or null when it is too large or in another format. */
-export async function readFields(request: Request): Promise<Record<string, unknown> | null> {
-  if (Number(request.headers.get('content-length') ?? 0) > MAX_BYTES) return null
+/** The fields of a sent form, or null when it is too large or in another format. Files only come in with `maxUpload`. */
+export async function readFields(request: Request, maxUpload = 0): Promise<Record<string, unknown> | null> {
+  const size = Number(request.headers.get('content-length') ?? 0)
+  if (size > MAX_BYTES + maxUpload) return null
   const type = request.headers.get('content-type') ?? ''
+  if (type.startsWith('multipart/form-data')) {
+    // Without a stated size it could be endless; browsers always state it
+    if (!maxUpload || !size) return null
+    return request.formData().then(Object.fromEntries<unknown>, () => null)
+  }
   const body = await request.text()
   if (body.length > MAX_BYTES) return null
   if (type.startsWith('application/x-www-form-urlencoded')) return Object.fromEntries(new URLSearchParams(body))

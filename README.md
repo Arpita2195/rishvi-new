@@ -80,22 +80,22 @@ The table of contents, the reading time, the cards on the homepage (the three ne
 
 ## Contact form: what to set in Vercel
 
-The forms on the Contact Us page and on the Linnworks Efficiency Audit page send each message as an email through Resend (resend.com). Both use the same three settings. Without them the forms cannot do that, so the website shows a button to the form on rishvi.co.uk instead. The subject of an audit request starts with "Linnworks Efficiency Audit request".
+The forms on the Contact Us, Linnworks Efficiency Audit, Linnworks Reporting & SQL and Career pages send each message as an email through Brevo (brevo.com), where rishvi.co.uk is already verified. All use the same three settings. Without them the forms still show, but every message ends in "was not sent" with our email address, phone number and WhatsApp. The subject of an audit request starts with "Linnworks Efficiency Audit request", that of a job application with "Job application". The CV comes as an attachment: PDF, DOC or DOCX, up to 4 MB, and it is not stored on the website.
 
-1. In Resend, add the domain `mail.rishvi.co.uk`. Use this subdomain and not `rishvi.co.uk` itself, so the records of the company's own mail stay as they are.
-2. Copy the DNS records that Resend shows to where the DNS of rishvi.co.uk is managed, and wait until Resend shows the domain as verified.
-3. In Resend, create an API key with sending access only.
+1. In Brevo, open Senders and check that `website@rishvi.co.uk` is in the list. If not, add it with the name "Rishvi website".
+2. In Brevo, open the settings for SMTP & API, then the API keys, and create a new key named "Rishvi website". If Brevo offers restricted access, allow only sending transactional emails. Brevo shows the key once.
+3. In Brevo, open Security, then Authorized IPs, and make sure that blocking of unknown IP addresses is off for API keys. Vercel sends from addresses that change, so Brevo could refuse messages. Look here first if messages stop arriving.
 4. In Vercel, open the project's Settings, then Environment Variables, and add for Production:
 
 | Name | Value |
 | --- | --- |
-| `RESEND_API_KEY` | the key from step 3; mark it as sensitive |
-| `CONTACT_FROM_EMAIL` | the sender, for example `website@mail.rishvi.co.uk` |
+| `BREVO_API_KEY` | the key from step 2; mark it as sensitive |
+| `CONTACT_FROM_EMAIL` | the sender from step 1: `website@rishvi.co.uk` |
 | `CONTACT_TO_EMAIL` | who receives the messages: `info@rishvi.co.uk` |
 
-5. Redeploy: the forms only appear after a new build. Then send one test message from each, check that it arrives and that "Reply" goes to the address typed in the form.
+5. Redeploy: Vercel uses new settings only in a new deployment. Then send one test message from each, check that it arrives and that "Reply" goes to the address typed in the form.
 
-On your own computer the forms always show, and say that the message was not sent until the same three settings are in `.env.local` (copy `.env.example`). Never commit a real key: the repository is public.
+On your own computer too, the forms say that the message was not sent until the same three settings are in `.env.local` (copy `.env.example`). Never commit a real key: the repository is public.
 
 Hidden field, shortest filling time and a limit per visitor keep simple spam out. If more gets through, add a limit in Vercel's firewall.
 
@@ -106,9 +106,3 @@ The text of `/uk-e-invoicing/` comes from the separate website ukeinvoice.co.uk.
 ## Chat, WhatsApp and the message card
 
 `src/shared/components/layout/ContactCorner/` holds the two round buttons of every page. The chat is the company's Tawk.to widget (`chatScript` in `src/shared/config/site.ts`); its script loads only when a visitor opens it, and its colours are set in the Tawk.to account. The card "Hey there!" is only on the homepage: after 20 seconds and some scrolling, once per visit, and not for 30 days after a visitor closed or used it.
-
-## Before WordPress is switched off
-
-The Career page's Send Message button opens the application form on rishvi.co.uk (`applicationFormUrl` in `src/shared/config/routes.ts`). Give it a new way in first, or that link will point back to its own page. The Contact Us and Linnworks Efficiency Audit pages have their own forms, but fall back to `contactFormUrl` and `auditFormUrl` while the settings are missing (see above).
-
-Three client logos in `src/features/home/data/clients.ts` still load from rishvi.co.uk: `OrangeLogo_y.svg`, `amrita-logo.svg` and `logo-1.svg`. Copy them to `public/uploads` and update the paths.

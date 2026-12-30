@@ -512,6 +512,7 @@ export function OneClickScene() {
 export function NewNameScene() {
   return (
     <Scene h={440}>
+      <Flow d="M496 179H508Q520 179 520 191V338Q520 350 508 350H462" at={0.15} />
       <Page x={40} y={28} w={460} h={264}>
         <Words x={22} y={58} size={18} head>
           Inventory
@@ -524,7 +525,6 @@ export function NewNameScene() {
           </Row>
         ))}
       </Page>
-      <Flow d="M270 212V304" at={0.15} />
       <Pop x={270} y={350} at={0.3}>
         <Card x={-196} y={-52} w={392} h={106} rx={18}>
           <Words x={24} y={36} size={16} tone="soft">

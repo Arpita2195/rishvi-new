@@ -1,21 +1,23 @@
-import { ArrowRight, Boxes, CodeXml, Globe, Lightbulb, Megaphone, Workflow, Zap, type LucideIcon } from 'lucide-react'
+import type { ReactNode } from 'react'
+import { ArrowRight } from 'lucide-react'
 import { Button } from '@/shared/components/ui/Button'
 import { SectionIntro } from '@/shared/components/ui/SectionIntro'
 import { pageHref, routes } from '@/shared/config/routes'
 import { keepWhole } from '@/shared/lib/keepWhole'
 import { services } from '../../data/services'
-import type { ServiceIcon } from '../../home.types'
+import type { ServiceDrawing } from '../../home.types'
+import { Apps, Automation, Block, BLOCK, Consultation, Growth, Laptop, Stock, WebShop } from '../Stations'
 import styles from './FeaturedServices.module.css'
 import { FeaturedServicesMotion } from './FeaturedServicesMotion'
 
-const ICONS: Record<ServiceIcon, LucideIcon> = {
-  workflow: Workflow,
-  macro: Zap,
-  boxes: Boxes,
-  megaphone: Megaphone,
-  code: CodeXml,
-  lightbulb: Lightbulb,
-  globe: Globe,
+const DRAWINGS: Record<ServiceDrawing, () => ReactNode> = {
+  stock: Stock,
+  automation: Automation,
+  apps: Apps,
+  growth: Growth,
+  laptop: Laptop,
+  consultation: Consultation,
+  webShop: WebShop,
 }
 
 export function FeaturedServices() {
@@ -51,17 +53,15 @@ export function FeaturedServices() {
           </svg>
 
           <ul className={styles.cards}>
-            {services.map(({ title, description, linkLabel, href, icon, photo }) => {
-              const Icon = ICONS[icon]
+            {services.map(({ title, description, linkLabel, href, drawing }) => {
+              const Drawing = DRAWINGS[drawing]
               return (
                 <li key={title} className={styles.slot} data-motion="card">
                   <article className={styles.card}>
-                    <div className={styles.photo}>
-                      <img {...photo} width={800} height={520} loading="lazy" />
-                    </div>
-                    <span className={styles.icon} aria-hidden="true">
-                      <Icon size={24} strokeWidth={1.8} />
-                    </span>
+                    <svg className={styles.drawing} viewBox="-211 -102 422 338" aria-hidden="true" focusable="false">
+                      <Block at={[0, 0, -0.18]} size={[BLOCK, BLOCK, 0.18]} tone="slab" />
+                      <Drawing />
+                    </svg>
                     <h3 className={styles.name}>{title}</h3>
                     <p className={styles.desc}>{keepWhole(description)}</p>
                     <a className={styles.cta} href={pageHref(href)} aria-label={linkLabel}>

@@ -1,14 +1,14 @@
 import type { RoutePath } from '@/shared/config/routes'
 
-export type ServiceIcon = 'workflow' | 'boxes' | 'megaphone' | 'code' | 'lightbulb' | 'globe' | 'macro'
+/** The drawing on the card of a service. */
+export type ServiceDrawing = 'stock' | 'automation' | 'apps' | 'growth' | 'laptop' | 'consultation' | 'webShop'
 
 export interface Service {
   title: string
   description: string
   linkLabel: string
   href: RoutePath
-  icon: ServiceIcon
-  photo: { src: string; alt: string }
+  drawing: ServiceDrawing
 }
 
 export interface Product {

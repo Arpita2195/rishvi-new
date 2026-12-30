@@ -1,0 +1,27 @@
+/* The three visible sides of a block */
+.white { --box-top: var(--white-top, #fff); --box-left: var(--white-left, #faf8fe); --box-right: var(--white-right, #ece7fa); }
+.violet { --box-top: var(--violet-top, #dcd3f8); --box-left: var(--violet-left, #cdc1f3); --box-right: var(--violet-right, #bdafec); }
+.blue { --box-top: var(--blue-top, #dce7fa); --box-left: var(--blue-left, #cadaf6); --box-right: var(--blue-right, #b9cdf1); }
+.navy { --box-top: var(--navy-top, #c9c6e4); --box-left: var(--navy-left, #b4b1d6); --box-right: var(--navy-right, #a5a2cb); }
+.violetTint { --box-top: var(--violetTint-top, #eee9fc); --box-left: var(--violetTint-left, #e4dcf9); --box-right: var(--violetTint-right, #d5cbf3); }
+.blueTint { --box-top: var(--blueTint-top, #e9f2fd); --box-left: var(--blueTint-left, #dae9fb); --box-right: var(--blueTint-right, #c8ddf6); }
+.slab { --box-top: var(--slab-top, #fbfaff); --box-left: var(--slab-left, #e6dff8); --box-right: var(--slab-right, #ddd4f4); }
+.parcel { --box-top: var(--parcel-top, #f6f0ea); --box-left: var(--parcel-left, #ece2da); --box-right: var(--parcel-right, #e0d3ca); }
+
+.glassFill { fill: var(--glassFill, #fbfaff); }
+.codeFill { fill: var(--codeFill, #7476a3); }
+.keyDark { fill: var(--keyDark, #8b8db5); }
+.violetFill { fill: var(--violetFill, #b5a3ec); }
+.blueFill { fill: var(--blueFill, #b3cbf3); }
+.navyFill { fill: var(--navyFill, #aeabd2); }
+.whiteFill { fill: var(--whiteFill, #fff); }
+.violetTintFill { fill: var(--violetTintFill, #e4dcf9); }
+.blueTintFill { fill: var(--blueTintFill, #d3e5fa); }
+.box { fill: var(--box, #e6dad2); }
+.tape { fill: #fff; opacity: 0.8; }
+.graph, .flow { fill: none; stroke: #8f73e2; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.graph { stroke-width: 4; }
+.flow { stroke: #fff; stroke-width: 2.5; }
+
+.arm { fill: none; stroke: #aa9ae3; stroke-width: 8; stroke-linecap: round; stroke-linejoin: round; }
+.joint { fill: #fff; stroke: #aa9ae3; stroke-width: 2.5; }

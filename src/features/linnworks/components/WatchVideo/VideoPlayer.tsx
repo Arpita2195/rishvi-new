@@ -1,7 +1,7 @@
 'use client'
 
-import { Play } from 'lucide-react'
 import { useState } from 'react'
+import { PlayMark } from '@/shared/components/ui/VideoDialog'
 import styles from './WatchVideo.module.css'
 
 /** A picture until it is clicked, so nothing is loaded from YouTube before the visitor asks. */
@@ -20,9 +20,7 @@ export function VideoPlayer({ id, poster, title }: { id: string; poster: string;
       ) : (
         <button type="button" onClick={() => setPlaying(true)} aria-label={`Play video: ${title}`}>
           <img src={poster} alt="" width="1280" height="720" loading="lazy" />
-          <span className={styles.play} aria-hidden="true">
-            <Play size={30} fill="currentColor" />
-          </span>
+          <PlayMark />
         </button>
       )}
     </div>

@@ -65,6 +65,19 @@
   outline-offset: -4px;
 }
 
+/* On phones only the invitation, so that the card does not take half of the screen */
+@media (max-width: 600px) {
+  .card {
+    padding: 16px 18px 18px;
+  }
+  .heading {
+    margin-bottom: 4px;
+  }
+  .card p:first-of-type {
+    display: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .card {
     animation: none;

@@ -26,7 +26,7 @@ export const services: Service[] = [
     linkLabel: 'Discover Odoo ERP Solutions',
     href: routes.odooPartner,
     icon: 'boxes',
-    photo: { src: '/home/services/odoo.webp', alt: 'The apps of Odoo on a screen' },
+    photo: { src: '/home/services/odoo.webp', alt: 'Signs of three Odoo apps' },
   },
   {
     title: 'Digital Marketing',

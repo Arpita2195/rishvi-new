@@ -15,6 +15,7 @@ import { News } from './components/News'
 import { Products } from './components/Products'
 import { ReviewBadges } from './components/ReviewBadges'
 import { Technologies } from './components/Technologies'
+import styles from './HomePage.module.css'
 
 /** The homepage sections, in page order. The order also sets up the scroll animations correctly. The route passes in the contact form. */
 export function HomePage({ form }: { form: ReactNode }) {
@@ -31,10 +32,14 @@ export function HomePage({ form }: { form: ReactNode }) {
         <ReviewBadges />
       </Testimonials>
       <Technologies />
-      <News />
+      <div className={styles.white}>
+        <News />
+      </div>
       <Certification />
       <ContactLabel form={form} />
-      <Cta />
+      <div className={styles.light}>
+        <Cta />
+      </div>
       <MessageCard />
     </>
   )

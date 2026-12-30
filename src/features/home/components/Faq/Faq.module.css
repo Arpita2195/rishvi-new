@@ -1,6 +1,6 @@
 .section {
   position: relative;
-  background: #fff;
+  background: var(--light);
   overflow-x: clip;
   overflow-y: visible;
 }

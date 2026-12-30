@@ -1,0 +1,4 @@
+/* The sections take turns: white, light, white, and so on. These two are shared with pages that have another order */
+.white > section { background: #fff; }
+/* Ends above the footer, which the banner overlaps by 108px (Cta.module.css) */
+.light > section { background: linear-gradient(var(--light), var(--light)) no-repeat 0 0 / 100% calc(100% - 108px); }

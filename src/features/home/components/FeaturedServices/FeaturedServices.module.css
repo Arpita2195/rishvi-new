@@ -1,7 +1,7 @@
 .section {
   --fg: var(--navy);
   padding: var(--section-space) 24px;
-  background: #fff;
+  background: var(--light);
   color: var(--fg);
   overflow-x: clip;
 }

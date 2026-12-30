@@ -7,7 +7,7 @@ import styles from './Hero.module.css'
 
 export function Hero() {
   return (
-    <section className={styles.section} aria-label="Introduction">
+    <section className={styles.section} aria-label="Introduction" data-fills-corners>
       <CityMotion className={styles.scene}>
         <City />
       </CityMotion>

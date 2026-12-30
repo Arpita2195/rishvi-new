@@ -105,4 +105,4 @@ The text of `/uk-e-invoicing/` comes from the separate website ukeinvoice.co.uk.
 
 ## Chat, WhatsApp and the message card
 
-`src/shared/components/layout/ContactCorner/` holds the two round buttons of every page. The chat is the company's Tawk.to widget (`chatScript` in `src/shared/config/site.ts`); its script loads only when a visitor opens it, and its colours are set in the Tawk.to account. The card "Hey there!" is only on the homepage: after 20 seconds and some scrolling, once per visit, and not for 30 days after a visitor closed or used it.
+`src/shared/components/layout/ContactCorner/` holds the two round buttons of every page. On phones and tablets they wait while a section marked `data-fills-corners`, the hero of the homepage, reaches the bottom corners. The chat is the company's Tawk.to widget (`chatScript` in `src/shared/config/site.ts`); its script loads only when a visitor opens it, and its colours are set in the Tawk.to account. The card "Hey there!" is only on the homepage: after 20 seconds and some scrolling, once per visit, and not for 30 days after a visitor closed or used it.

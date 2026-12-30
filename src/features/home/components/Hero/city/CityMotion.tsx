@@ -30,6 +30,18 @@ export function CityMotion({ className, children }: { className?: string; childr
     return () => seen.disconnect()
   }, [])
 
+  // On phones and tablets the contact buttons would cover services: they wait until the hero is above the bottom corners
+  useEffect(() => {
+    const section = ref.current?.closest('section')
+    if (!section) return
+    const corners = new IntersectionObserver(
+      ([entry]) => section.toggleAttribute('data-fills-corners', entry?.isIntersecting),
+      { rootMargin: '-88% 0px 0px' },
+    )
+    corners.observe(section)
+    return () => corners.disconnect()
+  }, [])
+
   useGSAP(
     () => {
       const mm = gsap.matchMedia()

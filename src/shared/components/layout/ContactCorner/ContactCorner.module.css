@@ -15,7 +15,9 @@
   box-shadow: 0 0 0 2px #fff, var(--btn-shadow);
   transition:
     translate 0.3s ease,
-    box-shadow 0.3s ease;
+    box-shadow 0.3s ease,
+    opacity 0.3s ease,
+    visibility 0.3s;
 }
 
 .whatsapp {
@@ -98,6 +100,14 @@
 @media (max-width: 600px) {
   :global(body:has(main form :is(input, textarea, select):focus)) .button {
     visibility: hidden;
+  }
+}
+
+/* On phones and tablets they also wait until a section with something in the bottom corners has gone by */
+@media (max-width: 1100px) and (scripting: enabled) {
+  :global(body:has([data-fills-corners])) .button {
+    visibility: hidden;
+    opacity: 0;
   }
 }
 

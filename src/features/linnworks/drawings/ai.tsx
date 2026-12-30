@@ -325,8 +325,8 @@ export function ToolsScene() {
   ]
   return (
     <Scene h={480}>
-      <Flow d="M270 86V130" at={0} still />
-      <Flow d="M270 362V404" at={0.6} blue still />
+      <Flow d="M270 86V130" at={0} />
+      <Flow d="M270 362V404" at={0.6} blue wait={1.8} />
       <Pop x={270} y={60} at={0}>
         <rect className={styles.dark} x="-128" y="-34" width="256" height="68" rx="18" />
         <Glyph icon={Sparkles} x={-92} y={0} size={28} tone="iconLight" />
@@ -352,7 +352,6 @@ export function ToolsScene() {
           </Words>
         </Card>
       </Pop>
-      <path className={styles.dot} d="M270 94V404" pathLength={1} />
     </Scene>
   )
 }

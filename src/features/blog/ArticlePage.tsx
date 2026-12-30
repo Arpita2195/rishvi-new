@@ -1,6 +1,7 @@
 import { Banner } from '@/shared/components/sections/Banner'
 import { Cta } from '@/shared/components/sections/Cta'
 import { News } from '@/shared/components/sections/News'
+import { routes } from '@/shared/config/routes'
 import { getPosts, postCard, type Post } from '@/shared/lib/content'
 import { Article } from './components/Article'
 import { Details } from './components/Details'
@@ -18,7 +19,7 @@ export async function ArticlePage({ post }: { post: Post }) {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: structuredData(post) }} />
-      <Banner title="Blog" heading={post.title} label={post.category} picture={post.image}>
+      <Banner title="Blog" titleHref={routes.blog} heading={post.title} label={post.category} picture={post.image}>
         <Details post={post} />
       </Banner>
       <Article post={post} />

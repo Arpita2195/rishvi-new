@@ -3,12 +3,15 @@ import { FlowLines } from '@/shared/components/ui/FlowLines'
 import { Photo } from '@/shared/components/ui/Photo'
 import { routes } from '@/shared/config/routes'
 import { cx } from '@/shared/lib/cx'
+import { breadcrumbList } from '@/shared/lib/jsonLd'
 import { keepWhole } from '@/shared/lib/keepWhole'
 import styles from './Banner.module.css'
 
 interface BannerProps {
   /** The place in the breadcrumb and, without a heading of its own, the page title. */
   title: string
+  /** For articles: the page of that place. The heading is then the last place for search engines. */
+  titleHref?: string
   /** A longer page title. */
   heading?: string
   /** For articles: a small label above the title, a picture beside it and a line under it. */
@@ -24,9 +27,12 @@ interface BannerProps {
 }
 
 /** The coloured band with the page title at the top of every page except the homepage. */
-export function Banner({ title, heading, label, picture, children, drawing, foot, trail = [] }: BannerProps) {
+export function Banner({ title, titleHref, heading, label, picture, children, drawing, foot, trail = [] }: BannerProps) {
+  const places = [...trail, { label: title, href: titleHref }, ...(titleHref && heading ? [{ label: heading }] : [])]
+
   return (
     <section className={cx(styles.section, Boolean(foot) && styles.withFoot)} aria-labelledby="page-heading">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: breadcrumbList(places) }} />
       <FlowLines className={styles.waves} />
       <div className={cx('wrap', Boolean(picture || drawing) && styles.split)}>
         <div className={styles.copy}>

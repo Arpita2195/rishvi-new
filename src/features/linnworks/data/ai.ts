@@ -13,7 +13,7 @@ const booking = pageHref(routes.booking)
 export const hai = {
   slug: 'hyperstock-ai-hai',
   name: 'Hyperstock AI (HAI)',
-  metaTitle: 'Hyperstock AI (HAI)',
+  metaTitle: 'Hyperstock AI for Linnworks | AI Inventory & Order Assistant',
   metaDescription:
     'Ask your Linnworks data in plain English. Hyperstock AI answers stock, order, sales, purchasing and returns questions in seconds.',
   intro: {
@@ -149,7 +149,7 @@ export const hai = {
 export const agent = {
   slug: 'linnworks-ai-agent',
   name: 'Linnworks AI agent',
-  metaTitle: 'Linnworks AI Agent',
+  metaTitle: 'Linnworks AI Agent | Custom AI Agents for Linnworks | Rishvi',
   metaDescription:
     'Linnworks AI agents that check stock, triage blocked orders and draft purchase orders for your approval. Packaged agent coming soon; custom agents available now.',
   intro: {
@@ -227,7 +227,7 @@ const tools = (title: string, ...list: string[]): Topic => ({ title, blocks: [{ 
 export const mcp = {
   slug: 'linnworks-mcp-server',
   name: 'Linnworks MCP Server',
-  metaTitle: 'Linnworks MCP Server',
+  metaTitle: 'Linnworks MCP Server | Connect AI to Linnworks Safely | Rishvi',
   metaDescription:
     "Rishvi's Linnworks MCP server gives AI assistants and agents 33 tools for stock, orders, sales, purchasing, warehouses and returns, with write access locked down.",
   intro: {

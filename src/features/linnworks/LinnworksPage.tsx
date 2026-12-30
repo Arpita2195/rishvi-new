@@ -21,7 +21,7 @@ export function LinnworksPage() {
       <Banner title="Linnworks" />
       <CategoryHero content={intro} drawing={<HubScene />} />
       <CardGrid content={services} cards={cards} drawings={serviceDrawings} more="Learn More" />
-      <Partner directional />
+      <Partner directional badgeHref="https://www.linnworks.com/partners/" />
       <CategoryFaq content={faq} questions={questions} />
       <RevealSection aria-labelledby="experience-heading">
         <div className="wrap">

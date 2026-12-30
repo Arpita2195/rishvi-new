@@ -15,7 +15,6 @@ import { DocNav } from './components/DocNav'
 import { DocText, readDocText } from './components/DocText'
 import { categoryPages, contentsFrom, contentsTitle, docsLabel, updatedLabel } from './data/content'
 import styles from './DocPage.module.css'
-import { structuredData } from './structuredData'
 
 /** One documentation page, with the other pages of its category beside it. */
 export async function DocPage({ doc }: { doc: Doc }) {
@@ -29,7 +28,6 @@ export async function DocPage({ doc }: { doc: Doc }) {
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: structuredData(doc) }} />
       <Banner
         title={title}
         trail={[{ label: docsLabel, href: pageHref(routes.docs) }, { label: category, href: categoryPage && pageHref(categoryPage) }]}

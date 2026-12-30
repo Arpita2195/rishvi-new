@@ -10,6 +10,8 @@ export type Block = ReactElement<{ children?: ReactNode }>
 
 /** A heading with everything up to the next one. */
 export interface ContentSection extends Heading {
+  /** The heading as written, with its links. */
+  title: ReactNode
   blocks: Block[]
 }
 
@@ -44,7 +46,7 @@ export function readSections(content: ReactNode): { intro: Block[]; sections: Co
       const count = (used.get(slug) ?? 0) + 1
       used.set(slug, count)
       // Some articles use a heading twice
-      sections.push({ id: count > 1 ? `${slug}-${count}` : slug, text, level: block.type === 'h2' ? 2 : 3, blocks: [] })
+      sections.push({ id: count > 1 ? `${slug}-${count}` : slug, text, title: block.props.children, level: block.type === 'h2' ? 2 : 3, blocks: [] })
     } else {
       const section = sections.at(-1)
       ;(section ? section.blocks : intro).push(block)

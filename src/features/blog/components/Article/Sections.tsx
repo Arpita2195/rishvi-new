@@ -1,4 +1,4 @@
-import { Children, isValidElement } from 'react'
+import { Children, isValidElement, type ReactNode } from 'react'
 import { Button } from '@/shared/components/ui/Button'
 import { contentHref, ContentLink, ContentText } from '@/shared/components/ui/ContentLink'
 import type { Block, ContentSection } from '@/shared/lib/content'
@@ -7,9 +7,10 @@ import { Questions } from '../Questions'
 import styles from './Article.module.css'
 
 /** "Step 1: Set Up" and "1. Build" get a tile with the number. The full words stay for screen readers. */
-function HeadingText({ text }: { text: string }) {
-  const [, word, number, mark, rest] = /^(Step )?(\d+)([.:]) (.*)$/.exec(text) ?? []
-  if (!number) return text
+function HeadingText({ title }: { title: ReactNode }) {
+  const [first, ...others] = Children.toArray(title)
+  const [, word, number, mark, rest] = (typeof first === 'string' && /^(Step )?(\d+)([.:]) (.*)$/.exec(first)) || []
+  if (!number) return title
   return (
     <>
       <span className={styles.step}>
@@ -17,7 +18,10 @@ function HeadingText({ text }: { text: string }) {
         {number}
         <span className={styles.mark}>{mark}</span>
       </span>{' '}
-      <span>{rest}</span>
+      <span>
+        {rest}
+        {others}
+      </span>
     </>
   )
 }
@@ -52,12 +56,12 @@ export function Sections({ sections, faq }: SectionsProps) {
 
   const parts = (list: readonly ContentSection[]) =>
     list.map(section => {
-      const { id, text, level, blocks } = section
+      const { id, title, level, blocks } = section
       const Tag = level === 2 ? 'h2' : 'h3'
       return (
         <div key={id} className={lookOf(section)}>
           <Tag id={id}>
-            <HeadingText text={text} />
+            <HeadingText title={title} />
           </Tag>
           {blocks.map(block => {
             const link = onlyLink(block)

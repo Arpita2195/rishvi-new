@@ -11,6 +11,7 @@ import { ScrollProgress } from '@/shared/components/layout/ScrollProgress'
 import { SkipLink } from '@/shared/components/layout/SkipLink'
 import { SmoothScroll } from '@/shared/components/layout/SmoothScroll'
 import { site } from '@/shared/config/site'
+import { jsonLd, organization } from '@/shared/lib/jsonLd'
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -34,6 +35,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         />
       </head>
       <body>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(organization) }} />
         <div id="top">
           <SkipLink />
           <NetworkBar />

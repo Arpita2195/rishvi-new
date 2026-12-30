@@ -122,7 +122,7 @@ export const routes = {
 export type RoutePath = (typeof routes)[keyof typeof routes]
 
 /** Pages that already exist in this app. Add a route here when its page is built. */
-const builtRoutes: readonly RoutePath[] = [
+export const builtRoutes: readonly RoutePath[] = [
   routes.home,
   routes.aboutUs,
   routes.career,

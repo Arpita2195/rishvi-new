@@ -1,6 +1,7 @@
 import { RevealSection } from '@/shared/components/ui/RevealSection'
 import { SectionIntro } from '@/shared/components/ui/SectionIntro'
 import { cx } from '@/shared/lib/cx'
+import { externalLinkProps } from '@/shared/lib/externalLink'
 import styles from './Partner.module.css'
 
 const partner = {
@@ -10,7 +11,18 @@ const partner = {
 }
 
 /** The certificate and badge, on the About Us and Linnworks pages. */
-export function Partner({ directional }: { directional?: boolean }) {
+export function Partner({ directional, badgeHref }: { directional?: boolean; badgeHref?: string }) {
+  const badge = (
+    <img
+      src="/uploads/linnworks-certified-shield.webp"
+      alt="Linnworks Certified Partner"
+      width="1536"
+      height="1536"
+      loading="lazy"
+      className={cx(styles.award, styles.badge)}
+    />
+  )
+
   return (
     <RevealSection className={styles.section} aria-labelledby="partner-heading">
       <div className="wrap">
@@ -36,14 +48,13 @@ export function Partner({ directional }: { directional?: boolean }) {
           </div>
           <div className={styles.card} data-motion={directional ? 'reveal-right' : 'reveal'} data-delay="0.1">
             <div className={styles.tile}>
-              <img
-                src="/uploads/linnworks-certified-shield.webp"
-                alt="Linnworks Certified Partner"
-                width="1536"
-                height="1536"
-                loading="lazy"
-                className={cx(styles.award, styles.badge)}
-              />
+              {badgeHref ? (
+                <a href={badgeHref} {...externalLinkProps(badgeHref)}>
+                  {badge}
+                </a>
+              ) : (
+                badge
+              )}
             </div>
           </div>
         </div>

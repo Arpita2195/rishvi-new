@@ -5,7 +5,7 @@ import { NewsCard, type NewsItem } from './NewsCard'
 import { NewsMotion } from './NewsMotion'
 
 interface NewsProps {
-  intro: { kicker?: string; heading: string; lead: string }
+  intro: { kicker?: string; heading: string; lead?: string }
   items: readonly NewsItem[]
 }
 
@@ -16,7 +16,7 @@ export function News({ intro, items }: NewsProps) {
       <div className="wrap">
         <SectionIntro id="news-heading" {...intro} centered />
 
-        <div className={cx(styles.grid, items.length === 2 && styles.pair)} data-motion="grid">
+        <div className={cx(styles.grid, items.length === 2 && styles.pair, items.length > 6 && items.length % 4 === 0 && styles.four)} data-motion="grid">
           {items.map(item => (
             <div className={styles.cardSlot} key={item.href}>
               <NewsCard {...item} />

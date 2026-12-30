@@ -15,6 +15,11 @@
   justify-content: center;
 }
 
+.four {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
+}
+
 .cardSlot {
   display: flex;
   min-width: 0;
@@ -116,7 +121,8 @@
 }
 
 @media (max-width: 1024px) {
-  .grid {
+  .grid,
+  .four {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 24px;
   }
@@ -133,6 +139,7 @@
 
 @media (max-width: 640px) {
   .grid,
+  .four,
   .pair {
     grid-template-columns: minmax(0, 1fr);
     gap: 20px;

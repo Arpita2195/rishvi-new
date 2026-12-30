@@ -30,7 +30,7 @@ export const optimisation: ServicePageData = {
   path: routes.linnworksOptimisationServices,
   name: 'Linnworks Optimisation',
   meta: {
-    title: 'Linnworks Optimisation Services',
+    title: 'Linnworks Optimisation Services | Rishvi Ltd',
     description:
       'Get more from the Linnworks setup you already have. We fix workflows, rules, and reporting that have drifted out of sync before any new development begins.',
   },
@@ -74,9 +74,9 @@ export const automation: ServicePageData = {
   path: routes.linnworksAutomationRulesEngine,
   name: 'Linnworks Automation & Rules Engine',
   meta: {
-    title: 'Linnworks Automation & Rules Engine',
+    title: 'Linnworks Automation & Rules Engine Support | Rishvi Ltd',
     description:
-      'Fix complex Linnworks Rules Engine setups and automate manual order work. Certified Linnworks partner, 12+ years. Book a free efficiency review.',
+      'Fix complex Linnworks Rules Engine setups and automate manual order work. Certified Linnworks partner, 13+ years. Book a free efficiency review.',
   },
   heading: "Automate the Work That's Slowing You Down",
   intro: [
@@ -116,9 +116,9 @@ export const apiIntegration: ServicePageData = {
   path: routes.linnworksApiIntegration,
   name: 'Linnworks API & Custom Integration',
   meta: {
-    title: 'Linnworks API & Custom Integration',
+    title: 'Linnworks API Integration Services | Rishvi Ltd',
     description:
-      'Custom Linnworks API integrations for marketplaces, ERP/accounting and couriers. Certified Linnworks partner, 12+ years. Book a free Efficiency Review.',
+      'Custom Linnworks API integrations for marketplaces, ERP/accounting and couriers. Certified Linnworks partner, 13+ years. Book a free Efficiency Review.',
   },
   heading: 'Connect Linnworks to Everything You Run On',
   intro: [

@@ -305,6 +305,7 @@ export const ukEInvoicing: MarketingPage = {
         },
       ],
     },
+    { type: 'news', intro: { heading: 'UK E-Invoicing Articles' }, from: 'uk-e-invoicing', all: true },
     {
       type: 'split',
       anchor: 'contact',

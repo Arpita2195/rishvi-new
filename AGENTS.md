@@ -44,9 +44,7 @@ A feature-based modular monolith with three layers. Imports go in one direction 
 
 All forms belong in `src/features/lead-capture/`: one Zod schema per form, and the server-only code that checks and sends the email (`server/`). The contact form and the Linnworks audit form are there and share `LeadForm`, `lead.schema.ts` and `receiveLead.ts`; the form for Career is still to come. The route file passes a form to the page, because features never import each other.
 
-This part is planned but does not exist yet. When it is needed, create it in this place and nowhere else:
-
-- `src/shared/config/redirects.ts`: redirects for old URLs.
+Redirects for old URLs are in `src/shared/config/redirects.ts`. `sitemap.ts` lists `builtRoutes`, the articles and the documentation by itself. `Banner` writes the breadcrumb for search engines.
 
 ## 3. What a feature looks like
 
@@ -164,7 +162,6 @@ The code does not follow the plan here yet. Do not fix these in passing; they ar
 
 - Internal links are plain `a` elements. The plan is `next/link`, changed everywhere in one go.
 - There is no linter for the import direction, and there are no automated tests.
-- `sitemap.ts` and `robots.ts` do not exist yet.
 - Two drawings still use a CSS blur: `WhyUsScene` (About Us) and `PlatformScene` (Linnworks Developer Services).
 - The Career button opens the form on the current live site. Contact Us and the Linnworks audit fall back to theirs while the email settings are missing. See "Before WordPress is switched off" in `README.md`.
 

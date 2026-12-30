@@ -1,9 +1,19 @@
 import createMDX from '@next/mdx'
 import type { NextConfig } from 'next'
+import { redirects } from './src/shared/config/redirects'
 
 const nextConfig: NextConfig = {
   // Keep the WordPress-style URLs, for example /about-us/
   trailingSlash: true,
+  redirects: () => redirects,
+  // The Vercel addresses are copies: only rishvi.co.uk belongs in search engines
+  headers: () => [
+    {
+      source: '/:path*',
+      has: [{ type: 'host', value: '(?:.*\\.)?vercel\\.app' }],
+      headers: [{ key: 'X-Robots-Tag', value: 'noindex' }],
+    },
+  ],
 }
 
 const withMDX = createMDX({

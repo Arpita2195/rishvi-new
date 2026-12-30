@@ -277,8 +277,10 @@ export interface CertificationBlock {
 /** Article cards: the three newest of a folder in content/posts/, or the ones given here. */
 export interface NewsBlock {
   type: 'news'
-  intro: { kicker?: string; heading: string; lead: string }
+  intro: { kicker?: string; heading: string; lead?: string }
   from: string | readonly NewsItem[]
+  /** Every article of the folder. */
+  all?: boolean
 }
 
 /** The band with the numbers of the company. */

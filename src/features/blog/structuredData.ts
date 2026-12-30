@@ -1,11 +1,9 @@
 import { site } from '@/shared/config/site'
-import { jsonLd } from '@/shared/lib/jsonLd'
+import { jsonLd, organization } from '@/shared/lib/jsonLd'
 import type { Post } from '@/shared/lib/content'
 
 /** The article in the form that search engines read. */
 export function structuredData({ title, description, image, date, href, category }: Post): string {
-  const publisher = { '@type': 'Organization', name: site.name, url: site.url }
-
   return jsonLd({
     '@type': 'BlogPosting',
     headline: title,
@@ -15,6 +13,6 @@ export function structuredData({ title, description, image, date, href, category
     articleSection: category,
     mainEntityOfPage: site.url + href,
     author: { '@type': 'Organization', name: 'Rishvi', url: site.url },
-    publisher,
+    publisher: { '@id': organization['@id'] },
   })
 }

@@ -1,6 +1,7 @@
 import type { CSSProperties, ReactNode } from 'react'
 import { Blocks, Boxes, Code2, FileCheck2, Megaphone, Sparkles, Store, Workflow, type LucideIcon } from 'lucide-react'
 import { cx } from '@/shared/lib/cx'
+import { keepWhole } from '@/shared/lib/keepWhole'
 import { moveTo, toPixels } from '@/shared/components/ui/Isometric'
 import { pageHref, routes, type RoutePath } from '@/shared/config/routes'
 import { BLOCK, CodeTower, Homes, InvoiceOffice, Lab, MediaTower, Modules, Park, Plaza, ShopStreet, Warehouse, Works } from './districts'
@@ -142,7 +143,7 @@ export function City() {
           return (
             <a key={name} href={pageHref(href)} className={cx(styles.sign, i % 2 === 1 && styles.blueSign)} style={place}>
               <Symbol icon={icon} />
-              <span className={styles.name}>{name}</span>
+              <span className={styles.name}>{keepWhole(name)}</span>
             </a>
           )
         })}

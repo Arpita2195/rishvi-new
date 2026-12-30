@@ -140,33 +140,29 @@ section:not([data-night]) .drawing { opacity: 0.7; }
 @keyframes rotor { to { transform: scaleX(0.5); } }
 @keyframes jet { to { transform: scaleY(1.08); } }
 
-/* Phones look over the city from one side to the other */
-@media (max-width: 600px) and (prefers-reduced-motion: no-preference) {
-  .world { animation: look 40s ease-in-out infinite alternate; }
-}
-@keyframes look {
-  0%, 12% { translate: 95px 0; }
-  88%, 100% { translate: -215px 0; }
-}
-
 @media (max-width: 1500px) { .world { --k: 0.72; } }
 @media (max-width: 1300px) { .world { --k: 0.64; left: calc(63% - 1300px * var(--k)); } }
-@media (min-width: 1700px) { .world { --k: 0.98; } }
+@media (max-width: 1200px) { .world { left: calc(61% - 1300px * var(--k)); } }
+@media (min-width: 1700px) { .world { --k: 0.9; } }
+@media (min-width: 1700px) and (max-height: 990px) { .world { --k: 0.74; } }
 
+/* Below the text the whole city is in view, with all its services, as on a large screen.
+   1479 and 385 are the middle of the services in the drawing */
 @media (max-width: 1100px) {
-  .world { --k: 0.8; left: calc(50% - 1300px * var(--k)); top: calc(54% - 520px * var(--k)); }
-  .fade { background: linear-gradient(var(--mist), rgb(from var(--mist) r g b / 0) 24%); }
+  .world { --k: 0.76; left: calc(50% - 1479px * var(--k)); top: calc(51% - 385px * var(--k)); }
+  .fade { background: linear-gradient(var(--mist), rgb(from var(--mist) r g b / 0) 18%); }
+  .switch { left: 16px; bottom: 16px; }
 }
-
-@media (min-width: 601px) and (max-width: 1100px) {
-  .world { --k: 0.74; top: calc(65% - 520px * var(--k)); }
-}
-
+@media (max-width: 960px) { .world { --k: 0.66; } }
+@media (max-width: 760px) { .world { --k: 0.55; --big: 1.1; } }
 @media (max-width: 600px) {
-  .world { --k: 0.58; --big: 1.1; top: calc(61% - 520px * var(--k)); }
-  .switch { left: calc(50% - 22px); bottom: 16px; }
-  .sign { font-size: 0.8rem; }
+  .world { --k: 0.42; --big: 1.25; }
+  .sign { font-size: 0.78rem; line-height: 1.15; }
+  .name { width: min-content; padding: 3px 8px; border-radius: 10px; text-align: center; white-space: normal; }
 }
+@media (max-width: 460px) { .world { --k: 0.37; --big: 1.32; } }
+@media (max-width: 380px) { .world { --k: 0.34; --big: 1.2; } }
+@media (max-width: 350px) { .world { --k: 0.295; } .sign { font-size: 0.7rem; } }
 
 /* The homes and parks between the services stay in the background */
 .quiet {

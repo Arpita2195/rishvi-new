@@ -85,6 +85,7 @@
   color: var(--text);
   font-size: var(--text-body);
   line-height: 1.6;
+  text-align: start;
   text-wrap: balance;
 }
 
@@ -108,13 +109,16 @@
     position: relative;
     inset: auto;
     order: 1;
-    height: 550px;
-    margin-top: 8px;
+    height: 760px;
+    margin-top: 0;
   }
 }
 
-@media (min-width: 601px) and (max-width: 1100px) {
-  .scene { height: 680px; }
+@media (max-width: 960px) {
+  .scene { height: 660px; }
+}
+@media (max-width: 760px) {
+  .scene { height: 560px; }
 }
 
 @media (min-width: 1101px) and (max-width: 1350px) {
@@ -125,6 +129,7 @@
   .section {
     padding-top: 32px;
   }
+  .scene { height: 450px; }
   .section .title {
     font-size: clamp(1.8rem, 7.6vw, 2.4rem);
   }

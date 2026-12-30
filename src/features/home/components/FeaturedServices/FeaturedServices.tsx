@@ -2,7 +2,6 @@ import { ArrowRight, Boxes, CodeXml, Globe, Lightbulb, Megaphone, Workflow, Zap,
 import { Button } from '@/shared/components/ui/Button'
 import { SectionIntro } from '@/shared/components/ui/SectionIntro'
 import { pageHref, routes } from '@/shared/config/routes'
-import { cx } from '@/shared/lib/cx'
 import { keepWhole } from '@/shared/lib/keepWhole'
 import { services } from '../../data/services'
 import type { ServiceIcon } from '../../home.types'
@@ -23,8 +22,6 @@ export function FeaturedServices() {
   return (
     <FeaturedServicesMotion className={styles.section} aria-labelledby="featured-services-heading">
       <div className={styles.panel}>
-        <span className={cx(styles.glow, styles.glowA)} data-motion="glow" aria-hidden="true" />
-        <span className={cx(styles.glow, styles.glowB)} data-motion="glow" aria-hidden="true" />
 
         <div className={styles.head}>
           <SectionIntro

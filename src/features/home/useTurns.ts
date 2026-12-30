@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
 import { useReducedMotion } from '@/shared/animation/useReducedMotion'
 
 /**
- * For tabs or a shelf that go on by themselves while they are on the screen, until a visitor chooses one.
+ * For tabs that go on by themselves while they are on the screen, until a visitor chooses one.
  * `next` is called when the time of a tab is over (the end of its CSS animation).
  */
 export function useTurns(count: number) {
@@ -41,12 +41,9 @@ export function useTurns(count: number) {
   return {
     root,
     active,
-    /** On the screen now. */
-    seen,
+    choose,
     plays: seen && !chosen && !still,
     next: () => setActive((active + 1) % count),
-    /** Shows the one at this place and stops the turns. */
-    choose,
     onKeyDown,
     /** What the tab at this place needs. */
     tab: (index: number) => ({

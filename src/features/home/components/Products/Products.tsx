@@ -1,9 +1,26 @@
+import { ArrowRight, Bot, Boxes, PackageCheck, Ruler, ScanLine, Split, Store, Truck, Workflow } from 'lucide-react'
+import type { CSSProperties } from 'react'
 import { SectionIntro } from '@/shared/components/ui/SectionIntro'
+import { pageHref } from '@/shared/config/routes'
+import { keepWhole } from '@/shared/lib/keepWhole'
+import { products } from '../../data/products'
 import styles from './Products.module.css'
-import { ProductShelf } from './ProductShelf'
 import { ProductsMotion } from './ProductsMotion'
+import { ProductsScreen } from './ProductsScreen'
 
-/** The products stand on a shelf; one of them is open. */
+const ICONS = {
+  ship: PackageCheck,
+  stock: Boxes,
+  shop: Store,
+  phone: ScanLine,
+  agent: Bot,
+  split: Split,
+  truck: Truck,
+  measure: Ruler,
+  rules: Workflow,
+}
+
+/** The products as a folding screen of photos: one part is open, the others are folded beside it (below it on phones). */
 export function Products() {
   return (
     <ProductsMotion className={styles.section} aria-labelledby="products-heading">
@@ -16,7 +33,30 @@ export function Products() {
           centered
         />
       </div>
-      <ProductShelf />
+      <ProductsScreen
+        items={products.map(({ id, title, tag, description, href, icon, focus, picture }) => {
+          const Icon = ICONS[icon]
+          return {
+            id,
+            title,
+            icon: <Icon size={22} strokeWidth={1.9} aria-hidden="true" />,
+            photo: <img className={styles.photo} {...picture} style={{ '--focus': `${focus}%` } as CSSProperties} loading="lazy" />,
+            text: (
+              <>
+                <div>
+                  <span className={styles.tag}>{tag}</span>
+                  <h3>{title}</h3>
+                  <p>{keepWhole(description)}</p>
+                </div>
+                <a className={styles.link} href={pageHref(href)} aria-label={`Explore ${title}`}>
+                  Explore Product
+                  <ArrowRight size={17} strokeWidth={2.2} aria-hidden="true" />
+                </a>
+              </>
+            ),
+          }
+        })}
+      />
     </ProductsMotion>
   )
 }

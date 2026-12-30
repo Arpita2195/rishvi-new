@@ -19,15 +19,6 @@ export function FeaturedServicesMotion({ children, ...props }: ComponentPropsWit
 
       introReveal(one('intro'), [one('button')])
 
-      // Soft background glows drift at different speeds
-      all('glow').forEach((glow, i) => {
-        gsap.to(glow, {
-          yPercent: i % 2 ? -14 : 14,
-          ease: 'none',
-          scrollTrigger: { trigger: root.current, start: 'top bottom', end: 'bottom top', scrub: true },
-        })
-      })
-
       // Desktop: the arc draws itself while the cards rise into place, centre first
       mm.add('(min-width: 1281px)', () => {
         const arcLine = one('arcLine')

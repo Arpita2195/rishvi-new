@@ -22,22 +22,20 @@ export function HomePage({ form }: { form: ReactNode }) {
   return (
     <>
       <Hero />
-      <ClientsAndStats />
-      <FeaturedServices />
-      <LinnworksPartner />
-      <AboutUs />
-      <Products />
-      <Faq />
-      <Testimonials items={testimonials}>
-        <ReviewBadges />
-      </Testimonials>
-      <Technologies />
-      <div className={styles.white}>
+      <div className={styles.sections}>
+        <ClientsAndStats />
+        <FeaturedServices />
+        <LinnworksPartner />
+        <AboutUs />
+        <Products />
+        <Faq />
+        <Testimonials items={testimonials}>
+          <ReviewBadges />
+        </Testimonials>
+        <Technologies />
         <News />
-      </div>
-      <Certification />
-      <ContactLabel form={form} />
-      <div className={styles.light}>
+        <Certification />
+        <ContactLabel form={form} />
         <Cta />
       </div>
       <MessageCard />

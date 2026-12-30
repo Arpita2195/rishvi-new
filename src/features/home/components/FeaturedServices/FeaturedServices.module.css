@@ -1,7 +1,6 @@
 .section {
   --fg: var(--navy);
   padding: var(--section-space) 24px;
-  background: var(--light);
   color: var(--fg);
   overflow-x: clip;
 }
@@ -10,55 +9,6 @@
   position: relative;
   max-width: 1480px;
   margin-inline: auto;
-  padding: 64px 32px 72px;
-  border-radius: var(--radius-card);
-  overflow: hidden;
-  isolation: isolate;
-  background: linear-gradient(180deg, var(--light) 0%, var(--violet-soft) 100%);
-  border: 1px solid var(--line);
-}
-
-.glow {
-  position: absolute;
-  z-index: -1;
-  border-radius: 50%;
-  pointer-events: none;
-}
-
-.glowA {
-  width: 700px;
-  height: 700px;
-  left: -220px;
-  top: calc(30% - 140px);
-  background: radial-gradient(
-    closest-side,
-    rgba(185, 165, 238, 0.278) 0%,
-    rgba(185, 165, 238, 0.262) 25%,
-    rgba(185, 165, 238, 0.23) 38%,
-    rgba(185, 165, 238, 0.175) 50%,
-    rgba(185, 165, 238, 0.108) 62%,
-    rgba(185, 165, 238, 0.051) 75%,
-    rgba(185, 165, 238, 0.018) 88%,
-    rgba(185, 165, 238, 0) 100%
-  );
-}
-
-.glowB {
-  width: 640px;
-  height: 640px;
-  right: -200px;
-  bottom: -180px;
-  background: radial-gradient(
-    closest-side,
-    rgba(156, 198, 245, 0.271) 0%,
-    rgba(156, 198, 245, 0.244) 25%,
-    rgba(156, 198, 245, 0.204) 38%,
-    rgba(156, 198, 245, 0.147) 50%,
-    rgba(156, 198, 245, 0.088) 62%,
-    rgba(156, 198, 245, 0.041) 75%,
-    rgba(156, 198, 245, 0.015) 88%,
-    rgba(156, 198, 245, 0) 100%
-  );
 }
 
 .head {
@@ -187,7 +137,7 @@
 }
 
 @media (min-width: 1600px) {
-  .panel { max-width: 1680px; padding-inline: 48px; }
+  .panel { max-width: 1680px; }
   .cards { gap: 18px; }
   .card { padding-inline: 18px; }
   .photo { margin-inline: -18px; }
@@ -196,7 +146,6 @@
 
 @media (max-width: 1280px) {
   .section { padding: var(--section-space) 14px; }
-  .panel { padding: 48px 20px; }
   .head { margin-bottom: 40px; }
   /* Four in a curve, and three below them */
   .cards { grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 18px; }
@@ -217,7 +166,6 @@
 }
 
 @media (max-width: 560px) {
-  .panel { padding-inline: 16px; }
   .arc { display: none; }
   .arcDown {
     display: block;

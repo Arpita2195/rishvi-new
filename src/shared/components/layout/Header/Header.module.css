@@ -159,7 +159,7 @@
   /* The list scrolls, not the dropdown, so that a panel beside the dropdown is not cut off */
   .list,
   .sub {
-    max-height: calc(100vh - 110px);
+    max-height: calc(100vh - 144px);
     overflow: auto;
     scrollbar-width: thin;
     scrollbar-color: var(--lilac-line) transparent;

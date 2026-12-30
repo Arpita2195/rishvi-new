@@ -28,7 +28,7 @@
   margin: 0;
   padding: 28px;
   border-radius: var(--radius-card);
-  background: var(--light);
+  background: var(--lilac);
 }
 
 /* The picture has wide empty edges; the shadow makes the white shield stand out */

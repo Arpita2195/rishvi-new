@@ -1,6 +1,5 @@
 /* Above the round buttons of ContactCorner */
 .card {
-  --edges: start;
   position: fixed;
   left: calc(16px + env(safe-area-inset-left));
   bottom: calc(86px + env(safe-area-inset-bottom));

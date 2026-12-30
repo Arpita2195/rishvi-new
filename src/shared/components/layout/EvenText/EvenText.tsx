@@ -12,14 +12,19 @@ const WHOLE_WORDS = 0.65
 const FITS = [0, -0.004, 0.004, -0.008, 0.008, -0.012, 0.012, 0.016, -0.016, 0.02, -0.02, 0.026].flatMap(letters =>
   [0, -0.02, 0.02, -0.04, 0.04].map(words => [`${words}em`, `${letters}em`]),
 )
+/** A text that has to have straight edges can also be a few pixels narrower than its card. */
+const NARROWER = [2, 4, 6, 8].flatMap(sides =>
+  [0, -0.008, 0.008, -0.016, 0.016, -0.024, 0.024].map(letters => ['0em', `${letters}em`, `0 ${sides}px`]),
+)
 /** Text is prepared this far before it comes on the screen, so a long page does not do it all at once. */
 const AHEAD = '1500px 0px'
 /** Milliseconds of work in one frame, so scrolling stays smooth. */
 const TIME = 6
 
-function fit(text: HTMLElement, [words, letters]: string[]) {
+function fit(text: HTMLElement, [words, letters, sides = '']: string[]) {
   text.style.wordSpacing = words
   text.style.letterSpacing = letters
+  text.style.padding = sides
 }
 
 /** The widest space between two words, in font sizes. */
@@ -46,7 +51,7 @@ function widestSpace(text: HTMLElement, size: number) {
  * Text on the screen keeps its height; below it, a line more or less moves nothing that a visitor sees.
  * Words that somebody may be reading already stay where they are.
  */
-function makeEven(text: HTMLElement, reading: boolean) {
+function makeEven(text: HTMLElement, reading: boolean, always: boolean) {
   const size = parseFloat(getComputedStyle(text).fontSize)
   if (reading) return widestSpace(text, size) <= WIDEST_SPACE
 
@@ -61,9 +66,9 @@ function makeEven(text: HTMLElement, reading: boolean) {
   let widest = widestSpace(text, size)
   if (widest <= GOOD_SPACE) return true
   let best = ['', '']
-  for (const change of FITS) {
+  for (const change of always ? [...FITS, ...NARROWER] : FITS) {
     fit(text, change)
-    if (Math.abs(text.offsetHeight - height) > line) continue
+    if (!always && Math.abs(text.offsetHeight - height) > line) continue
     const space = widestSpace(text, size)
     if (space < widest) [best, widest] = [change, space]
     if (widest <= GOOD_SPACE) break
@@ -110,7 +115,11 @@ export function EvenText() {
       text.removeAttribute('data-ragged')
       failed.delete(text)
       if (getComputedStyle(text).textAlign !== 'justify') return
-      if (!makeEven(text, reading)) failed.add(text)
+      // A text in a card can ask for straight edges in any case, with the best spaces there are
+      const always = Boolean(getComputedStyle(text).getPropertyValue('--straight'))
+      const even = makeEven(text, reading, always)
+      if (always) return
+      if (!even) failed.add(text)
       const texts = row(text, [...near])
       if (!texts.some(other => failed.has(other))) return
       for (const other of texts) {

@@ -14,6 +14,8 @@
   pointer-events: none;
 }
 .drawing { display: block; width: 100%; height: auto; overflow: visible; }
+/* By day the city is a quiet background for the symbols */
+section:not([data-night]) .drawing { opacity: 0.7; }
 
 /* The three visible sides of a block */
 .white { --box-top: var(--white-top, #fff); --box-left: var(--white-left, #faf8fe); --box-right: var(--white-right, #ece7fa); }
@@ -82,12 +84,12 @@
   font-weight: 700;
   line-height: 1.3;
   white-space: nowrap;
-  translate: -50% calc(-138px * var(--k) * var(--big, 1));
+  translate: -50% calc(-128px * var(--k) * var(--big, 1));
 }
-.symbol { width: calc(108px * var(--k) * var(--big, 1)); height: auto; overflow: visible; transition: transform 0.35s ease; }
-.edge { fill: #5a35b8; }
+.symbol { width: calc(100px * var(--k) * var(--big, 1)); height: auto; overflow: visible; transition: transform 0.35s ease; }
+.edge { fill: #6d4cc4; }
 .face { fill: url(#city-violet); }
-.blueSign .edge { fill: #2f6fc4; }
+.blueSign .edge { fill: #4583d0; }
 .blueSign .face { fill: url(#city-blue); }
 .name {
   margin-top: -6px;
@@ -118,9 +120,9 @@
 [data-asleep] :is(.world, .drawing *) { animation-play-state: paused !important; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .drive { animation: drive 70s linear infinite; animation-delay: calc(var(--start) * -70s); }
-  .driveBack { animation-direction: reverse; animation-delay: calc(var(--start) * -70s); }
-  .flight { animation: flight 48s ease-in-out infinite; }
+  .drive { animation: drive 95s linear infinite; animation-delay: calc(var(--start) * -95s); }
+  .driveBack { animation-direction: reverse; animation-delay: calc(var(--start) * -95s); }
+  .flight { animation: flight 60s ease-in-out infinite; }
   .hover { animation: hover 3.6s ease-in-out infinite alternate; }
   .rotor { animation: rotor 0.4s linear infinite alternate; transform-box: fill-box; transform-origin: center; }
   .fountain { animation: jet 3.2s ease-in-out infinite alternate; transform-origin: 0 0; }

@@ -1,6 +1,21 @@
 /* White and light purple in turn, from the clients on; it follows from the order of the sections */
-.sections { background: #fff; }
+.sections {
+  --section-space: 76px;
+  /* How far the last section reaches over the footer (Cta.module.css) */
+  --over-footer: 108px;
+  background: #fff;
+}
 .sections > section:nth-of-type(odd) { background: var(--lilac); }
 .sections > section:nth-of-type(even) { background: #fff; }
-/* The last one reaches over the footer; its colour ends where the footer begins */
-.sections > section:last-of-type { background: linear-gradient(var(--lilac), var(--lilac)) 0 0 / 100% calc(100% - 108px) no-repeat; }
+/* The colour of the last one ends where the footer begins */
+.sections > section:last-of-type {
+  padding-top: var(--section-space);
+  background: linear-gradient(var(--lilac), var(--lilac)) 0 0 / 100% calc(100% - var(--over-footer)) no-repeat;
+}
+
+@media (max-width: 960px) {
+  .sections { --section-space: 60px; --over-footer: 90px; }
+}
+@media (max-width: 640px) {
+  .sections { --section-space: 52px; --over-footer: 68px; }
+}

@@ -90,7 +90,7 @@
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  color: var(--violet);
+  color: var(--violet-dark);
   font-size: var(--text-small);
   font-weight: 700;
   letter-spacing: 0.04em;

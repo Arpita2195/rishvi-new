@@ -1,6 +1,6 @@
 /* The city fills the whole section; the light on the left keeps the text easy to read */
 .section {
-  --ground: #f1edfc;
+  --ground: var(--lilac);
   --mist: #f7f6fc;
   position: relative;
   display: flex;

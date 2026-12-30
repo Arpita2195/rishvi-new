@@ -110,7 +110,7 @@
 }
 .open .text { visibility: visible; opacity: 1; transition: opacity 0.4s ease 0.4s; }
 .text h3 { margin: 0 0 6px; color: var(--navy); font-size: var(--title-large); line-height: var(--title-line); }
-.text p { margin: 0; font-size: var(--text-card); line-height: var(--text-card-line); text-align: left; hyphens: manual; }
+.text p { margin: 0; font-size: var(--text-card); line-height: var(--text-card-line); }
 .tag { display: block; margin-bottom: 4px; color: var(--violet-dark); font-size: var(--text-small); font-weight: 600; }
 
 .link {

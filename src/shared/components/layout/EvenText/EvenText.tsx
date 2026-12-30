@@ -150,9 +150,13 @@ export function EvenText() {
           if (!isIntersecting) continue
           const text = target as HTMLElement
           screen.unobserve(text)
-          near.add(text)
           if (!started && boundingClientRect.top < innerHeight && !text.closest('[data-motion]')) atStart.add(text)
-          size.observe(text)
+          // The closed parts of a list are cut off, so they never come near: they are prepared with the open one
+          const parts = text.closest('[data-folds]')?.querySelectorAll<HTMLElement>(TEXTS) ?? [text]
+          for (const part of parts) {
+            near.add(part)
+            size.observe(part)
+          }
         }
         started = true
       },

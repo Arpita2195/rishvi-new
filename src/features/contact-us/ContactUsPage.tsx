@@ -6,7 +6,7 @@ import { Message } from './components/Message'
 import { Support } from './components/Support'
 
 /** The Contact Us sections, in page order. The route passes the form in, as it belongs to another feature. */
-export function ContactUsPage({ form }: { form?: ReactNode }) {
+export function ContactUsPage({ form }: { form: ReactNode }) {
   return (
     <>
       <Banner title="Contact Us" />

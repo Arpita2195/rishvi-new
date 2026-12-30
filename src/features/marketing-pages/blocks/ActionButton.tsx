@@ -4,10 +4,10 @@ import { externalLinkProps } from '@/shared/lib/externalLink'
 import type { ButtonLink } from '../marketing-pages.types'
 
 /** The button of a block. */
-export function ActionButton({ label, href, newTab }: ButtonLink) {
+export function ActionButton({ label, href }: ButtonLink) {
   const address = contentHref(href)
   return (
-    <Button href={address} {...(newTab ? { target: '_blank', rel: 'noopener' } : externalLinkProps(address))}>
+    <Button href={address} {...externalLinkProps(address)}>
       {label}
     </Button>
   )

@@ -254,19 +254,3 @@ export function linkHref(href: RoutePath | `https://${string}`): string {
  */
 export const applicationFormUrl =
   `${site.url}${routes.career}#form-field-name:~:text=Please%20fill%20out%20the%20form%20below` as const
-
-/**
- * The form on the current WordPress site, for as long as our own cannot deliver messages yet
- * (README.md, "Contact form: what to set in Vercel"). The part after # brings the
- * middle of the form into view: its heading cannot be used, it is still invisible when the browser looks for it.
- * Change this before rishvi.co.uk moves to this project: the link would then point to its own page.
- */
-export const contactFormUrl =
-  `${site.url}${routes.contactUs}#form-field-name:~:text=Phone%20Number` as const
-
-/**
- * Requests for a Linnworks audit too, while the settings of our own form are missing: the part after # is
- * the section with the form on the current WordPress site.
- * Change this before rishvi.co.uk moves to this project: the link would then point to its own page.
- */
-export const auditFormUrl = `${site.url}${routes.linnworksEfficiencyAudit}#contact` as const

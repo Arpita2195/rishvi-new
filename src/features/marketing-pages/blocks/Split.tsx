@@ -34,7 +34,7 @@ export function Split({ kicker, heading, paragraphs = [], points, button, facts,
             </p>
           )}
           {form && <div data-motion="reveal">{form}</div>}
-          {button && !form && (
+          {button && (
             <div className={styles.action} data-motion="reveal" data-delay="0.1">
               <ActionButton {...button} />
             </div>

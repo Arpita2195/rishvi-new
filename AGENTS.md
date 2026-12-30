@@ -163,7 +163,7 @@ The code does not follow the plan here yet. Do not fix these in passing; they ar
 - Internal links are plain `a` elements. The plan is `next/link`, changed everywhere in one go.
 - There is no linter for the import direction, and there are no automated tests.
 - Two drawings still use a CSS blur: `WhyUsScene` (About Us) and `PlatformScene` (Linnworks Developer Services).
-- The Career button opens the form on the current live site. Contact Us and the Linnworks audit fall back to theirs while the email settings are missing. See "Before WordPress is switched off" in `README.md`.
+- The Career button opens the form on the current live site. See "Before WordPress is switched off" in `README.md`.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

@@ -1,4 +1,4 @@
-import { auditFormUrl, routes } from '@/shared/config/routes'
+import { routes } from '@/shared/config/routes'
 import type { MarketingPage } from '../marketing-pages.types'
 
 export const linnworksReportingSql: MarketingPage = {
@@ -101,9 +101,8 @@ export const linnworksReportingSql: MarketingPage = {
       anchor: 'contact',
       kicker: 'Contact Us',
       heading: 'Request Your Free Linnworks Efficiency Audit',
-      button: { label: 'Request My Free Audit', href: auditFormUrl, newTab: true },
-      form: 'auditRequest',
-      drawing: 'call',
+      form: true,
+      drawing: 'auditRequest',
     },
   ],
 }

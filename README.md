@@ -80,7 +80,7 @@ The table of contents, the reading time, the cards on the homepage (the three ne
 
 ## Contact form: what to set in Vercel
 
-The forms on the Contact Us page and on the Linnworks Efficiency Audit page send each message as an email through Brevo (brevo.com), where rishvi.co.uk is already verified. Both use the same three settings. Without them the forms cannot do that, so the website shows a button to the form on rishvi.co.uk instead. The subject of an audit request starts with "Linnworks Efficiency Audit request".
+The forms on the Contact Us page and on the Linnworks Efficiency Audit page send each message as an email through Brevo (brevo.com), where rishvi.co.uk is already verified. Both use the same three settings. Without them the forms still show, but every message ends in "was not sent" with our email address, phone number and WhatsApp. The subject of an audit request starts with "Linnworks Efficiency Audit request".
 
 1. In Brevo, open Senders and check that `website@rishvi.co.uk` is in the list. If not, add it with the name "Rishvi website".
 2. In Brevo, open the settings for SMTP & API, then the API keys, and create a new key named "Rishvi website". If Brevo offers restricted access, allow only sending transactional emails. Brevo shows the key once.
@@ -93,9 +93,9 @@ The forms on the Contact Us page and on the Linnworks Efficiency Audit page send
 | `CONTACT_FROM_EMAIL` | the sender from step 1: `website@rishvi.co.uk` |
 | `CONTACT_TO_EMAIL` | who receives the messages: `info@rishvi.co.uk` |
 
-5. Redeploy: the forms only appear after a new build. Then send one test message from each, check that it arrives and that "Reply" goes to the address typed in the form.
+5. Redeploy: Vercel uses new settings only in a new deployment. Then send one test message from each, check that it arrives and that "Reply" goes to the address typed in the form.
 
-On your own computer the forms always show, and say that the message was not sent until the same three settings are in `.env.local` (copy `.env.example`). Never commit a real key: the repository is public.
+On your own computer too, the forms say that the message was not sent until the same three settings are in `.env.local` (copy `.env.example`). Never commit a real key: the repository is public.
 
 Hidden field, shortest filling time and a limit per visitor keep simple spam out. If more gets through, add a limit in Vercel's firewall.
 
@@ -109,6 +109,6 @@ The text of `/uk-e-invoicing/` comes from the separate website ukeinvoice.co.uk.
 
 ## Before WordPress is switched off
 
-The Career page's Send Message button opens the application form on rishvi.co.uk (`applicationFormUrl` in `src/shared/config/routes.ts`). Give it a new way in first, or that link will point back to its own page. The Contact Us and Linnworks Efficiency Audit pages have their own forms, but fall back to `contactFormUrl` and `auditFormUrl` while the settings are missing (see above).
+The Career page's Send Message button opens the application form on rishvi.co.uk (`applicationFormUrl` in `src/shared/config/routes.ts`). Give it a new way in first, or that link will point back to its own page.
 
 Three client logos in `src/features/home/data/clients.ts` still load from rishvi.co.uk: `OrangeLogo_y.svg`, `amrita-logo.svg` and `logo-1.svg`. Copy them to `public/uploads` and update the paths.

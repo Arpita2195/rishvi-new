@@ -13,8 +13,6 @@ function mailSettings() {
   return key && from && to ? { key, from, to } : null
 }
 
-export const canDeliver = () => mailSettings() !== null
-
 /** One line, so that nothing a visitor types can become a header of its own. */
 const oneLine = (value: string, longest: number) => value.replace(/[\r\n\t]+/g, ' ').trim().slice(0, longest)
 

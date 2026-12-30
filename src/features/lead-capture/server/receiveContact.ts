@@ -10,7 +10,7 @@ export const receiveContact = receiveLead({
   page: routes.contactUs,
   toMail: ({ name, email, phone, service, message }) => ({
     subject: `Website message: ${service}${name && ` from ${name}`}`,
-    replyTo: email,
+    replyTo: { email, name },
     text: mailText(
       [
         [leadText.name, name],

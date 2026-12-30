@@ -238,6 +238,13 @@ main:not(:has([id='cta-heading'])) ~ .footer {
   }
 }
 
+/* Room for the round buttons of ContactCorner at the end of the page */
+@media (max-width: 1360px) {
+  .bottom {
+    padding-bottom: calc(88px + env(safe-area-inset-bottom));
+  }
+}
+
 /* The links take two rows here: no lines between them, so both rows start at the edge */
 @media (max-width: 600px) {
   .legalLinks a {

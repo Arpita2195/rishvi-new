@@ -108,6 +108,7 @@ The site must look the same on every page, so use the shared parts:
 | An app's real screens in phones | `PhoneStage` in `features/linnworks/components/`. Small text in a picture stays sharp only with a file of the shown width in `srcSet` and without endless movement |
 | A drawing on a Linnworks page | `LiveDrawing` with a scene from `features/linnworks/drawings/`; build it from `parts.tsx` and add it to the page's map (`servicePages`, `appPages`, `results`) |
 | The icon of a card on the Linnworks pages | `CardIcon` in `features/linnworks`; add the title to its `icons.ts` |
+| The round WhatsApp and chat buttons of every page | `ContactCorner`. Nothing of Tawk.to may load before a visitor opens the chat; keep the bottom corners free of other fixed parts |
 | Links in an MDX file; a list of links that opens on small screens | `ContentLink`; `FoldBox` |
 | A video that opens over the page | `VideoDialog` with `PlayMark` |
 | A band with numbers | `Stats` (company numbers, or the page's own) |
@@ -122,6 +123,7 @@ When you change one of these, check every page that uses it.
 - Import GSAP only from `@/shared/animation/gsap`, and use `useGSAP()`.
 - Run animations inside `gsap.matchMedia()` with `media.motion`, so visitors who asked for less motion see a still page.
 - The content must be visible and readable without JavaScript. Never hide it in CSS and wait for an animation to show it.
+- `gsap.ts` also works around a fault of ScrollTrigger that could leave a page blank. Test it before you remove it: open a Linnworks service page and jump to its end while it loads, about 100 times.
 - Find elements by `data-motion`, never by class name. Parts of a drawing use `data-build` (see `build.ts`).
 - Use the ready-made parts first: `RevealSection` for entrances, `BuildOnScroll` for drawings (`BuildOnLoad` at the top of a page; both start with a part already drawn, so no frame is empty), `presets.ts` for the site's timing. Always spread a preset (`{ ...FADE_UP }`), because GSAP changes the object it gets.
 - Simple hover and fade effects are plain CSS.

@@ -9,6 +9,7 @@ import {
   type CSSProperties,
   type KeyboardEvent,
   type PointerEvent,
+  type ReactNode,
 } from 'react'
 import { gsap, useGSAP } from '@/shared/animation/gsap'
 import { media } from '@/shared/animation/media'
@@ -53,8 +54,14 @@ function initialsOf(name: string) {
   return (parts[0][0] + parts[1][0]).toUpperCase()
 }
 
+interface TestimonialsProps {
+  items: readonly Testimonial[]
+  /** Shown under the cards, for example where to read more reviews. */
+  children?: ReactNode
+}
+
 /** Reviews of clients as a fan of cards. */
-export function Testimonials({ items }: { items: readonly Testimonial[] }) {
+export function Testimonials({ items, children }: TestimonialsProps) {
   const sectionRef = useRef<HTMLElement>(null)
   const introRef = useRef<HTMLDivElement>(null)
   const stageRef = useRef<HTMLDivElement>(null)
@@ -488,6 +495,7 @@ export function Testimonials({ items }: { items: readonly Testimonial[] }) {
         onMove={stepBy}
         onSelect={goToIndex}
       />
+      {children}
     </section>
   )
 }

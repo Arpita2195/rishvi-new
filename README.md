@@ -103,6 +103,10 @@ Hidden field, shortest filling time and a limit per visitor keep simple spam out
 
 The text of `/uk-e-invoicing/` comes from the separate website ukeinvoice.co.uk. While both are online, `canonical` in `src/features/marketing-pages/data/uk-e-invoicing.ts` names that website as the original for search engines, and its three article cards open there. Before that website is switched off, remove `canonical` and bring the articles over.
 
+## Chat, WhatsApp and the message card
+
+`src/shared/components/layout/ContactCorner/` holds the two round buttons of every page. The chat is the company's Tawk.to widget (`chatScript` in `src/shared/config/site.ts`); its script loads only when a visitor opens it, and its colours are set in the Tawk.to account. The card "Hey there!" is only on the homepage: after 20 seconds and some scrolling, once per visit, and not for 30 days after a visitor closed or used it.
+
 ## Before WordPress is switched off
 
 The Career page's Send Message button opens the application form on rishvi.co.uk (`applicationFormUrl` in `src/shared/config/routes.ts`). Give it a new way in first, or that link will point back to its own page. The Contact Us and Linnworks Efficiency Audit pages have their own forms, but fall back to `contactFormUrl` and `auditFormUrl` while the settings are missing (see above).

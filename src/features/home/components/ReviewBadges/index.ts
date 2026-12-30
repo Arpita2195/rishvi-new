@@ -1,0 +1,1 @@
+export { ReviewBadges } from './ReviewBadges'

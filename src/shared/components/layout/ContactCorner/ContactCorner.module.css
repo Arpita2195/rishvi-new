@@ -1,0 +1,121 @@
+/* Above the page, below the header with its menu (20) */
+.button {
+  position: fixed;
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  z-index: 15;
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: #fff;
+  cursor: pointer;
+  box-shadow: 0 0 0 2px #fff, var(--btn-shadow);
+  transition:
+    translate 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.whatsapp {
+  left: calc(16px + env(safe-area-inset-left));
+  /* WhatsApp green, dark enough for a white sign */
+  background: #0f8046;
+}
+
+.chat {
+  right: calc(16px + env(safe-area-inset-right));
+  background: var(--btn-grad) 0 50% / 200% 100%;
+}
+
+.button:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 4px;
+}
+
+@media (hover: hover) {
+  .button:hover {
+    translate: 0 -2px;
+    box-shadow: 0 0 0 2px #fff, var(--btn-shadow-hover);
+  }
+}
+
+.spinner {
+  animation: turn 1s linear infinite;
+}
+
+@keyframes turn {
+  to {
+    rotate: 360deg;
+  }
+}
+
+.note {
+  position: fixed;
+  right: calc(16px + env(safe-area-inset-right));
+  bottom: calc(84px + env(safe-area-inset-bottom));
+  z-index: 16;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px;
+  width: min(320px, 100vw - 32px);
+  padding: 14px 6px 14px 18px;
+  border: 1px solid var(--lilac-line);
+  border-radius: var(--radius-small);
+  background: #fff;
+  color: var(--text);
+  font-size: var(--text-small);
+  line-height: var(--text-small-line);
+  box-shadow: var(--shadow-raised);
+}
+
+.note a {
+  color: var(--violet-dark);
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.noteClose {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin-block: -8px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--navy);
+  cursor: pointer;
+}
+
+.noteClose:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: -4px;
+}
+
+/* On phones the buttons make room while someone fills in a form */
+@media (max-width: 600px) {
+  :global(body:has(main form :is(input, textarea, select):focus)) .button {
+    visibility: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button {
+    transition: none;
+  }
+  .button:hover {
+    translate: none;
+  }
+  .spinner {
+    animation-duration: 4s;
+  }
+}
+
+@media print {
+  .button,
+  .note {
+    display: none;
+  }
+}

@@ -1,0 +1,1 @@
+export { ContactCorner } from './ContactCorner'

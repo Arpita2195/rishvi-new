@@ -1,249 +1,3 @@
-.bar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  height: 76px;
-}
-
-.nav {
-  display: flex;
-  gap: clamp(12px, 1.35vw, 22px);
-  align-items: center;
-  font-size: 0.9rem;
-  font-weight: 700;
-}
-
-.item {
-  position: relative;
-}
-
-/* A panel with rows. Under the mouse, and while its own pages show, a row turns violet from edge to edge. */
-.drop a,
-.subRow {
-  color: var(--navy);
-  font-weight: 600;
-  /* The words change in one quick step while the violet comes in, so they can be read all the time */
-  transition:
-    background-color 0.24s ease,
-    color 0.06s linear 0.07s;
-}
-
-.drop a {
-  display: block;
-  padding: 10px 22px;
-  line-height: 1.5;
-}
-
-.subRow {
-  display: flex;
-  align-items: stretch;
-}
-
-.subRow a {
-  flex: 1;
-  padding-right: 8px;
-  color: inherit;
-}
-
-.subToggle {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  border: 0;
-  background: none;
-  color: inherit;
-  cursor: pointer;
-}
-
-.subToggle svg {
-  transition: rotate 0.24s ease;
-}
-
-.drop a[aria-current='page'],
-.subRow.here {
-  background: var(--lilac);
-  color: var(--violet-dark);
-}
-
-.subRow.here a {
-  background: none;
-}
-
-.sub {
-  display: none;
-}
-
-.subShown {
-  display: block;
-}
-
-.drop :is(.list, .sub) > a:is(:active, :focus-visible),
-.subRow:is(.subOpen, :active, :has(:focus-visible)),
-.subRow:is(.subOpen, :active, :has(:focus-visible)) a {
-  background: var(--violet);
-  color: #fff;
-}
-
-@media (hover: hover) {
-  .drop :is(.list, .sub) > a:hover,
-  .subRow:hover,
-  .subRow:hover a {
-    background: var(--violet);
-    color: #fff;
-  }
-}
-
-.drop a:focus-visible,
-.subToggle:focus-visible {
-  outline: 2px solid #fff;
-  outline-offset: -5px;
-  border-radius: 9px;
-}
-
-@media (min-width: 1101px) {
-  .item > a {
-    padding-block: 11px;
-  }
-
-  .drop,
-  .sub {
-    display: none;
-    position: absolute;
-    top: 100%;
-    left: 0;
-    width: max-content;
-    min-width: 200px;
-    border-radius: 12px;
-    background: #fff;
-    box-shadow:
-      0 0 0 1px rgba(107, 63, 214, 0.08),
-      0 12px 36px rgba(76, 48, 168, 0.2);
-    opacity: 0;
-    /* While a panel fades out, the mouse must not open it again */
-    pointer-events: none;
-    transition:
-      opacity 0.2s ease,
-      display 0.2s allow-discrete;
-  }
-
-  .drop {
-    left: -22px;
-  }
-
-  .item:hover .drop,
-  .item:focus-within .drop,
-  .subShown {
-    z-index: 1;
-    display: block;
-    opacity: 1;
-    pointer-events: auto;
-  }
-
-  @starting-style {
-    .item:hover .drop,
-    .item:focus-within .drop,
-    .subShown {
-      opacity: 0;
-    }
-  }
-
-  .item.dismissed .drop {
-    display: none;
-  }
-
-  .item:last-of-type .drop {
-    left: auto;
-    right: 0;
-  }
-
-  /* The list scrolls, not the dropdown, so that a panel beside the dropdown is not cut off */
-  .list,
-  .sub {
-    max-height: calc(100vh - 110px);
-    overflow: auto;
-    scrollbar-width: thin;
-    scrollbar-color: var(--lilac-line) transparent;
-  }
-
-  .list {
-    border-radius: 12px;
-  }
-
-  .drop a {
-    white-space: nowrap;
-  }
-
-  /* The pages under a row open in a panel beside the dropdown */
-  .sub {
-    top: 0;
-    left: 100%;
-  }
-
-  .sub.flip {
-    right: 100%;
-    left: auto;
-  }
-
-  .subToggle svg {
-    rotate: -90deg;
-  }
-}
-
-.toggle {
-  display: none;
-  background: none;
-  border: 0;
-}
-
-.nav .button {
-  margin: 0;
-}
-
-@media (max-width: 1100px) {
-  .toggle {
-    display: block;
-  }
-  .nav {
-    display: none;
-    position: absolute;
-    top: 76px;
-    left: 0;
-    right: 0;
-    max-height: 75vh;
-    overflow: auto;
-    flex-direction: column;
-    align-items: flex-start;
-    background: #fff;
-    padding: 20px;
-    box-shadow: 0 20px 30px #0002;
-  }
-  .nav.open {
-    display: flex;
-  }
-  .list {
-    padding: 6px 0 10px;
-  }
-  .drop a {
-    padding-inline: 14px;
-  }
-  .drop a,
-  .subRow {
-    border-radius: 10px;
-  }
-  .sub {
-    margin: 2px 0 6px 14px;
-    padding-left: 8px;
-    border-left: 2px solid var(--violet-soft);
-  }
-  .subToggle[aria-expanded='true'] svg {
-    rotate: 180deg;
-  }
-}
-
-.header :global(.wrap).bar {
-  width: var(--bar-width);
-}
-
 .header {
   position: sticky;
   top: 0;
@@ -260,7 +14,11 @@
   border-bottom-color: transparent;
 }
 
-.header .bar {
+.header :global(.wrap).bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: var(--bar-width);
   height: 82px;
 }
 
@@ -271,7 +29,15 @@
   mix-blend-mode: multiply;
 }
 
-.header .item > a {
+.nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(8px, 1.2vw, 20px);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.top {
   display: inline-flex;
   align-items: center;
   gap: 7px;
@@ -279,30 +45,39 @@
   transition: color 0.2s ease;
 }
 
-.header .current > a,
-.header .item:has(:focus-visible) > a {
+.current > .top,
+.opened > .top,
+.opened > .menuToggle,
+.item:has(> .top:focus-visible) > .top {
   color: var(--violet);
 }
 
-.navCaret {
-  flex-shrink: 0;
-  transition: rotate 0.24s ease;
-}
-
 @media (hover: hover) {
-  .header .item:hover > a {
+  .item:hover > .top {
     color: var(--violet);
   }
 }
 
-@media (min-width: 1101px) {
-  .item:hover .navCaret,
-  .item:focus-within .navCaret {
-    rotate: 180deg;
-  }
+.menuToggle,
+.groupToggle {
+  border: 0;
+  background: none;
+  color: var(--navy);
+  font: inherit;
+  cursor: pointer;
 }
 
-.header .toggle {
+.menuToggle svg,
+.groupCaret,
+.drawerCaret {
+  flex-shrink: 0;
+  transition: rotate 0.24s ease;
+}
+
+.toggle {
+  display: none;
+  background: none;
+  border: 0;
   color: var(--navy);
 }
 
@@ -313,29 +88,560 @@
   font-weight: 600;
 }
 
-@media (min-width: 769px) and (max-width: 1100px) {
+.name,
+.note {
+  display: block;
+}
+
+.link {
+  display: block;
+  padding: 10px 14px;
+  border-radius: 10px;
+  transition: background-color 0.2s ease;
+}
+
+.name {
+  color: var(--navy);
+  font-weight: 600;
+  line-height: 1.45;
+  transition: color 0.2s ease;
+}
+
+.note {
+  color: var(--text);
+  font-size: 0.8rem;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.link[aria-current='page'],
+.link:focus-visible {
+  background: var(--light);
+}
+
+.link[aria-current='page'] .name,
+.link:focus-visible .name {
+  color: var(--violet-dark);
+}
+
+@media (hover: hover) {
+  .link:hover {
+    background: var(--light);
+  }
+
+  .link:hover .name {
+    color: var(--violet-dark);
+  }
+}
+
+.link:focus-visible,
+.viewAll:focus-visible,
+.groupToggle:focus-visible,
+.menuToggle:focus-visible {
+  outline: 2px solid var(--violet);
+  outline-offset: -2px;
+}
+
+.row {
+  display: flex;
+  align-items: stretch;
+}
+
+/* A thin line icon before a section of a dropdown, with no box around it */
+.link.withIcon,
+.row .groupLink,
+.columns .links .heading,
+.mega .loose .groupName {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.link.withIcon {
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.sectionIcon {
+  flex-shrink: 0;
+  color: var(--violet);
+}
+
+.link .sectionIcon {
+  margin-top: 2px;
+}
+
+.groupLink {
+  color: var(--navy);
+  font-weight: 700;
+}
+
+.row.here .groupLink,
+.row.here .groupToggle {
+  color: var(--violet-dark);
+}
+
+/* Desktop: a bar with dropdowns */
+@media (min-width: 1101px) {
+  .header :global(.wrap).bar {
+    position: relative;
+  }
+
+  .nav {
+    align-self: stretch;
+  }
+
+  .item {
+    position: relative;
+    display: flex;
+    align-self: stretch;
+    align-items: center;
+  }
+
+  .drawerCaret {
+    display: none;
+  }
+
+  .menuToggle {
+    display: grid;
+    place-items: center;
+    width: 20px;
+    height: 32px;
+    border-radius: 6px;
+  }
+
+  .header:not([data-ready]) .menuToggle {
+    display: none;
+  }
+
+  .opened > .menuToggle svg {
+    rotate: 180deg;
+  }
+
+  .drop {
+    display: none;
+    position: absolute;
+    top: calc(100% - 8px);
+    z-index: 1;
+    max-height: calc(100vh - 150px);
+    overflow: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--lilac-line) transparent;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-small);
+    background: #fff;
+    box-shadow: var(--shadow-raised);
+    font-size: 0.9rem;
+    opacity: 0;
+    translate: var(--shift, 0) -6px;
+    /* While a panel fades out, the mouse must not open it again */
+    pointer-events: none;
+    transition:
+      opacity 0.2s ease,
+      translate 0.25s ease,
+      display 0.25s allow-discrete;
+  }
+
+  .opened .drop,
+  .header:not([data-ready]) .item:is(:hover, :focus-within) .drop {
+    display: block;
+    opacity: 1;
+    translate: var(--shift, 0) 0;
+    pointer-events: auto;
+  }
+
+  @starting-style {
+    .opened .drop {
+      opacity: 0;
+      translate: var(--shift, 0) -6px;
+    }
+  }
+
+  .list .drop {
+    left: -16px;
+    width: max-content;
+    min-width: 290px;
+    padding: 10px;
+  }
+
+  .list:last-of-type .drop {
+    left: auto;
+    right: 0;
+  }
+
+  /* The large menus are centred under the whole bar */
+  .item.mega,
+  .item.columns {
+    position: static;
+  }
+
+  .mega .drop,
+  .columns .drop {
+    --shift: -50%;
+    left: 50%;
+  }
+
+  .mega .drop {
+    width: min(1100px, 100%);
+  }
+
+  .columns .drop {
+    width: min(720px, 100%);
+  }
+
+  /* Mega menu: the entries on the left, the pages of the picked one beside them */
+  .mega .menu {
+    position: relative;
+    display: grid;
+    grid-template-columns: 275px minmax(0, 1fr);
+    grid-template-rows: repeat(var(--groups), auto) 1fr auto;
+    /* Leaves room for the drawing under the entries */
+    min-height: min(540px, 100vh - 152px);
+    /* The tint of the left side, behind all the entries */
+    background: linear-gradient(90deg, var(--light) 275px, #fff 275px);
+  }
+
+  .header:not([data-ready]) .mega .menu {
+    display: block;
+    background: #fff;
+  }
+
+  .header:not([data-ready]) .mega .row .sectionIcon {
+    background: none;
+  }
+
+  /* Only the script can place what moves with the picked entry */
+  .header:not([data-ready]) :is(.tab, .route, .parcel) {
+    display: none;
+  }
+
+  .mega .group {
+    display: contents;
+  }
+
+  .mega .row {
+    position: relative;
+    z-index: 1;
+    grid-column: 1;
+    margin: 0 0 4px 14px;
+  }
+
+  .mega .group:first-of-type .row {
+    margin-top: 18px;
+  }
+
+  /* The picked entry is a tab that runs into its pages, with the corners curving out to meet them */
+  .tab {
+    position: absolute;
+    top: 0;
+    left: 14px;
+    width: 261px;
+    border-radius: 999px 0 0 999px;
+    background: #fff;
+    pointer-events: none;
+    transition:
+      translate 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+      height 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .tab::before,
+  .tab::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    width: 18px;
+    height: 18px;
+  }
+
+  .tab::before {
+    bottom: 100%;
+    background: radial-gradient(circle at 0 0, transparent 17.5px, #fff 18px);
+  }
+
+  .tab::after {
+    top: 100%;
+    background: radial-gradient(circle at 0 100%, transparent 17.5px, #fff 18px);
+  }
+
+  /* The route of an order runs down through the icons */
+  .route {
+    position: absolute;
+    left: 40px;
+    border-left: 2px dashed var(--violet-tint);
+    pointer-events: none;
+  }
+
+  .parcel {
+    position: absolute;
+    z-index: 2;
+    top: 0;
+    left: 35px;
+    width: 12px;
+    height: 12px;
+    pointer-events: none;
+    transition: translate 0.55s cubic-bezier(0.45, 0, 0.25, 1);
+  }
+
+  /* The route stops at each icon and goes on below it */
+  .mega .row .sectionIcon {
+    width: 24px;
+    height: 24px;
+    margin: -3px;
+    padding: 3px;
+    border-radius: 50%;
+    background: var(--light);
+  }
+
+  .mega .row.active .sectionIcon {
+    background: #fff;
+  }
+
+  .mega .groupLink {
+    flex: 1;
+    padding: 10px 4px 10px 18px;
+    border-radius: 999px 0 0 999px;
+    font-weight: 600;
+  }
+
+  .mega .groupLink:focus-visible {
+    outline: 2px solid var(--violet);
+    outline-offset: -2px;
+  }
+
+  .mega .row.active :is(.groupLink, .groupToggle),
+  .mega .row .groupLink:hover {
+    color: var(--violet-dark);
+  }
+
+  .mega .groupLink:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .header:not([data-ready]) .mega .groupToggle {
+    display: none;
+  }
+
+  .mega .groupToggle {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    border: 0;
+    border-radius: 10px;
+    background: none;
+    cursor: pointer;
+  }
+
+  /* The arrow is the button of an entry with a page; without one, the whole row is */
+  .mega .groupName {
+    display: none;
+  }
+
+  .mega .loose .groupToggle {
+    display: flex;
+    flex: 1;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 15px 10px 18px;
+    border-radius: 999px 0 0 999px;
+    font-weight: 600;
+    text-align: left;
+  }
+
+  .mega .loose .groupName {
+    display: flex;
+  }
+
+  .mega .groupCaret {
+    rotate: -90deg;
+    color: var(--violet-mid);
+    transition:
+      color 0.2s ease,
+      translate 0.2s ease;
+  }
+
+  .mega .row.active .groupCaret {
+    color: var(--violet);
+    translate: 3px 0;
+  }
+
+  .art {
+    grid-column: 1;
+    grid-row: calc(var(--groups) + 1);
+    align-self: end;
+    /* Smaller in a low window, so that it stays whole above the strip */
+    height: clamp(80px, 100vh - 522px, 160px);
+    padding: 0 14px 8px;
+  }
+
+  .header:not([data-ready]) .art {
+    display: none;
+  }
+
+  .mega .pages {
+    display: none;
+    grid-column: 2;
+    grid-row: 1 / -2;
+    padding: 16px 26px 6px;
+    animation: fade 0.3s ease;
+  }
+
+  .mega .pages.active,
+  .header:not([data-ready]) .mega .pages {
+    display: block;
+  }
+
+  .mega .pagesHead {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 24px;
+    padding: 0 14px;
+    margin-bottom: 10px;
+  }
+
+  .title {
+    color: var(--navy);
+    font-family: Sora, 'Sora Fallback', sans-serif;
+    font-size: var(--title-small);
+    font-weight: 700;
+  }
+
+  .viewAll {
+    color: var(--violet-dark);
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .mega .pagesList {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-content: start;
+    gap: 0 10px;
+  }
+
+  .mega .pagesList .link {
+    padding-block: 5px;
+  }
+
+  /* With a mouse the descriptions show on pointing; a touch screen cannot point, so they stay */
+  @media (hover: hover) {
+    /* The line keeps its room while it is out of sight, so nothing moves when it shows */
+    .mega .note {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .mega .link:is(:hover, :focus-visible) .note {
+      opacity: 1;
+    }
+  }
+
+  /* Stays in sight when a low window makes the panel scroll */
+  .strip {
+    position: sticky;
+    bottom: 0;
+    display: flex;
+    grid-column: 1 / -1;
+    grid-row: -2;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    padding: 8px 12px;
+    border-top: 1px solid var(--line);
+    background: var(--light);
+  }
+
+  /* White marks a link here, as the strip has the tint itself */
+  .strip .link:is(:hover, :focus-visible, [aria-current='page']) {
+    background: #fff;
+  }
+
+  .strip .note {
+    display: none;
+  }
+
+  /* Services: two columns */
+  .columns .menu {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 24px;
+    padding: 20px;
+  }
+
+  .columns .groupToggle,
+  .columns .pagesHead {
+    display: none;
+  }
+
+  .columns .row,
+  .columns .heading {
+    display: block;
+    padding: 0 14px 10px;
+    margin-bottom: 6px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .columns .groupLink,
+  .columns .heading {
+    color: var(--violet-dark);
+    font-family: Sora, 'Sora Fallback', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Tablets and phones: a drawer */
+@media (max-width: 1100px) {
+  .menuToggle,
+  .groupName,
+  .pagesHead,
+  .links .heading,
+  .loose > .row {
+    display: none;
+  }
+
+  .art {
+    height: 130px;
+    margin: 4px 0 6px;
+  }
+
   .header .toggle {
-    width: 44px;
-    height: 44px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    margin-right: -6px;
     border-radius: 10px;
     cursor: pointer;
-    flex-shrink: 0;
-    margin-right: -6px;
     transition: background-color 0.2s ease;
   }
+
   .header .toggle:hover,
   .header .toggle:focus-visible {
     background: var(--light);
   }
+
   .toggleLines {
     position: relative;
+    display: block;
     width: 22px;
     height: 16px;
-    display: block;
   }
+
   .toggleLines i {
     position: absolute;
     left: 0;
@@ -348,29 +654,35 @@
       opacity 0.2s ease,
       top 0.3s cubic-bezier(0.22, 1, 0.36, 1);
   }
+
   .toggleLines i:nth-child(1) {
     top: 0;
   }
+
   .toggleLines i:nth-child(2) {
     top: 7px;
   }
+
   .toggleLines i:nth-child(3) {
     top: 14px;
   }
+
   .toggle.isOpen .toggleLines i:nth-child(1) {
     top: 7px;
     transform: rotate(45deg);
   }
+
   .toggle.isOpen .toggleLines i:nth-child(2) {
     opacity: 0;
     transform: scaleX(0);
   }
+
   .toggle.isOpen .toggleLines i:nth-child(3) {
     top: 7px;
     transform: rotate(-45deg);
   }
-  .header .nav {
-    display: flex;
+
+  .nav {
     position: absolute;
     top: 100%;
     left: 0;
@@ -393,141 +705,115 @@
       transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
       visibility 0.28s ease;
   }
-  .header .nav.open {
+
+  .nav.open {
     opacity: 1;
     visibility: visible;
     pointer-events: auto;
     transform: translateY(0);
   }
-  .header .nav .item > a {
+
+  .top {
     width: 100%;
-    padding: 10px 14px 10px 4px;
     justify-content: space-between;
+    padding: 10px 14px 10px 4px;
     border-bottom: 1px solid var(--line);
   }
-  .header .nav .headerSupportBtn {
-    margin-top: 10px;
-    text-align: center;
-    justify-content: center;
+
+  .menu {
+    padding: 6px 0 8px;
+  }
+
+  .tab,
+  .route,
+  .parcel {
+    display: none;
+  }
+
+
+  .link,
+  .groupLink {
+    display: block;
+    padding: 8px 14px;
+  }
+
+  .note {
+    white-space: normal;
+  }
+
+  .groupLink {
+    flex: 1;
+  }
+
+  .row .groupLink {
+    background: none;
+    color: inherit;
+  }
+
+  .groupToggle {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+
+  .groupToggle[aria-expanded='true'] .groupCaret {
+    rotate: 180deg;
+  }
+
+  .pages {
+    display: none;
+    margin: 2px 0 6px 14px;
+    padding-left: 8px;
+    border-left: 2px solid var(--violet-soft);
+  }
+
+  .pages.unfolded {
+    display: block;
+  }
+
+  .loose > .pages {
+    display: block;
+    margin: 0;
+    padding: 0;
+    border: 0;
   }
 }
 
 @media (max-width: 768px) {
+  /* Keeps the links under a drawing in sight on a small screen */
+  .art {
+    height: 100px;
+  }
+
   .header :global(.wrap).bar {
     width: 100%;
     padding-inline: 20px;
     height: 64px;
   }
+
   .header .bar > a img {
     width: 114px;
-    height: auto;
-  }
-  .header .toggle {
-    width: 44px;
-    height: 44px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 10px;
-    cursor: pointer;
-    flex-shrink: 0;
-    margin-right: -6px;
-    transition: background-color 0.2s ease;
-  }
-  .header .toggle:hover,
-  .header .toggle:focus-visible {
-    background: var(--light);
-  }
-  .toggleLines {
-    position: relative;
-    width: 22px;
-    height: 16px;
-    display: block;
-  }
-  .toggleLines i {
-    position: absolute;
-    left: 0;
-    width: 100%;
-    height: 2px;
-    border-radius: 2px;
-    background: var(--navy);
-    transition:
-      transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
-      opacity 0.2s ease,
-      top 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  .toggleLines i:nth-child(1) {
-    top: 0;
-  }
-  .toggleLines i:nth-child(2) {
-    top: 7px;
-  }
-  .toggleLines i:nth-child(3) {
-    top: 14px;
-  }
-  .toggle.isOpen .toggleLines i:nth-child(1) {
-    top: 7px;
-    transform: rotate(45deg);
-  }
-  .toggle.isOpen .toggleLines i:nth-child(2) {
-    opacity: 0;
-    transform: scaleX(0);
-  }
-  .toggle.isOpen .toggleLines i:nth-child(3) {
-    top: 7px;
-    transform: rotate(-45deg);
-  }
-  .header .nav {
-    display: flex;
-    position: absolute;
-    top: 100%;
-    left: 0;
-    right: 0;
-    max-height: 75vh;
-    overflow-y: auto;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 2px;
-    background: #fff;
-    padding: 14px 20px 20px;
-    border-top: 1px solid var(--line);
-    box-shadow: 0 18px 32px rgba(32, 34, 61, 0.12);
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-    transform: translateY(-8px);
-    transition:
-      opacity 0.28s ease,
-      transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-      visibility 0.28s ease;
-  }
-  .header .nav.open {
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
-    transform: translateY(0);
-  }
-  .header .nav .item > a {
-    width: 100%;
-    padding: 10px 14px 10px 4px;
-    justify-content: space-between;
-    border-bottom: 1px solid var(--line);
-  }
-  .header .nav .headerSupportBtn {
-    margin-top: 10px;
-    text-align: center;
-    justify-content: center;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .drop,
-  .sub,
-  .drop a,
-  .subRow,
-  .subToggle svg,
-  .navCaret,
-  .header .item > a {
+  .menuToggle svg,
+  .groupCaret,
+  .drawerCaret,
+  .mega .groupCaret,
+  .mega .note,
+  .tab,
+  .parcel,
+  .toggleLines i,
+  .nav {
     transition: none;
+  }
+
+  .mega .pages {
+    animation: none;
   }
 }

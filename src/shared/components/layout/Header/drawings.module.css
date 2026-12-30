@@ -1,0 +1,143 @@
+/* The colours of the three visible sides of a box */
+.floor {
+  --box-top: #fff;
+  --box-left: var(--violet-soft);
+  --box-right: var(--lilac-line);
+}
+
+.white {
+  --box-top: #fff;
+  --box-left: var(--lilac);
+  --box-right: var(--violet-soft);
+}
+
+.violet {
+  --box-top: var(--violet-mid);
+  --box-left: var(--violet);
+  --box-right: var(--violet-dark);
+}
+
+.blue {
+  --box-top: var(--blue-tint);
+  --box-left: var(--blue);
+  --box-right: var(--blue-dark);
+}
+
+.tint {
+  --box-top: var(--violet-soft);
+  --box-left: var(--violet-tint);
+  --box-right: var(--violet-mid);
+}
+
+.navy {
+  --box-top: var(--violet-dark);
+  --box-left: var(--navy);
+  --box-right: var(--navy);
+}
+
+.drawing {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.paper {
+  fill: #fff;
+}
+
+.ink {
+  fill: var(--violet);
+}
+
+.light {
+  fill: var(--violet-tint);
+}
+
+.sky {
+  fill: var(--blue);
+}
+
+.tyre {
+  fill: var(--navy);
+}
+
+/* The inside of the van */
+.hold {
+  fill: var(--violet-dark);
+}
+
+.wire {
+  fill: none;
+  stroke: var(--violet-mid);
+  stroke-width: 1.6;
+  stroke-dasharray: 4 4;
+}
+
+/* Each part is set down once, one after another, as the drawing comes into sight */
+.part {
+  animation: place 0.4s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  animation-delay: calc(var(--order) * 0.1s);
+}
+
+@keyframes place {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+/* The head reads the parcel under it, once, when the parcels have landed */
+.scan {
+  animation: scan 0.7s ease-in-out 0.55s;
+}
+
+@keyframes scan {
+  50% {
+    opacity: 0.4;
+  }
+}
+
+/* The parcel goes from beside the others, up and into the van, as the walker arrives */
+.load {
+  animation: load 0.9s cubic-bezier(0.45, 0, 0.25, 1) 0.6s backwards;
+}
+
+@keyframes load {
+  from {
+    transform: translate(-19.5px, 26.5px);
+  }
+
+  55% {
+    transform: translate(-14px, 4px);
+  }
+}
+
+.walker {
+  transition: transform 0.8s cubic-bezier(0.45, 0, 0.55, 1);
+}
+
+/* Four steps on the way */
+.steps {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: step 0.2s ease-in-out 4;
+}
+
+@keyframes step {
+  50% {
+    transform: translateY(-3px) rotate(4deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .part,
+  .scan,
+  .load,
+  .steps {
+    animation: none;
+  }
+
+  .walker {
+    transition: none;
+  }
+}

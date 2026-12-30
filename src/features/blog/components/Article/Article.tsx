@@ -31,13 +31,17 @@ export function Article({ post: { Content } }: { post: Post }) {
   const headings = sections
     .filter(({ level }, i) => level === 2 || faq === -1 || i < faq || sections.slice(faq + 1, i).some(part => part.level === 2))
     .map(({ id, text, level }) => ({ id, text, level }))
+  // Some older articles are one text without headings
+  const hasContents = headings.length > 0
 
   return (
     <section className={styles.section} aria-label="Article">
       <div className={cx('wrap', styles.grid)}>
-        <FoldBox className={styles.smallContents} title={contentsTitle}>
-          <Contents headings={headings} />
-        </FoldBox>
+        {hasContents && (
+          <FoldBox className={styles.smallContents} title={contentsTitle}>
+            <Contents headings={headings} />
+          </FoldBox>
+        )}
 
         <article className={styles.text}>
           {intro}
@@ -45,14 +49,16 @@ export function Article({ post: { Content } }: { post: Post }) {
         </article>
 
         <aside className={styles.side}>
-          <nav className={styles.contents} aria-labelledby="contents-heading">
-            <p id="contents-heading" className={styles.sideTitle}>
-              {contentsTitle}
-            </p>
-            <div className={styles.scroll} data-lenis-prevent>
-              <Contents headings={headings} />
-            </div>
-          </nav>
+          {hasContents && (
+            <nav className={styles.contents} aria-labelledby="contents-heading">
+              <p id="contents-heading" className={styles.sideTitle}>
+                {contentsTitle}
+              </p>
+              <div className={styles.scroll} data-lenis-prevent>
+                <Contents headings={headings} />
+              </div>
+            </nav>
+          )}
           <div className={styles.contact}>
             <h2 className={styles.sideTitle}>{contact.heading}</h2>
             <Button href={pageHref(routes.contactUs)}>{contact.button}</Button>

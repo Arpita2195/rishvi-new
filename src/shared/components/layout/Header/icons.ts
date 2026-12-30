@@ -1,5 +1,5 @@
 import {
-  ArrowLeftRight, Briefcase, Building2, ChartColumn, Code2, FileCheck2, HandCoins, Hammer, LayoutGrid,
+  ArrowLeftRight, Briefcase, Building2, ChartColumn, Code2, FileCheck2, FolderKanban, HandCoins, Hammer, LayoutGrid,
   Megaphone, MousePointerClick, Network, PanelsTopLeft, Plug, Settings2, ShieldCheck, ShoppingBag, ShoppingCart,
   Sparkles, Store, Truck, UserPlus, Users, Workflow, Zap, type LucideIcon,
 } from 'lucide-react'
@@ -8,6 +8,7 @@ import { routes } from '@/shared/config/routes'
 
 /** The sections of the dropdowns. The long lists of pages in the mega menu go without. */
 const icons: Partial<Record<NavLink['href'], LucideIcon>> = {
+  [routes.portfolio]: FolderKanban,
   [routes.career]: Briefcase,
   [routes.linnworksDeveloperServices]: Code2,
   [routes.hireDeveloper]: UserPlus,

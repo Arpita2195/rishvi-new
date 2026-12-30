@@ -5,6 +5,8 @@ export interface Mail {
   text: string
   /** The visitor's address, so that "Reply" in the mailbox goes to them. */
   replyTo: { email: string; name?: string }
+  /** `content` is the file in base64. */
+  attachment?: { name: string; content: string }
 }
 
 /** From the environment only; README.md says what to set. */
@@ -38,7 +40,7 @@ async function errorCode(response: Response): Promise<string> {
  * Sends a mail to the company through Brevo and says whether it was accepted. Another mail service only needs
  * a change in this file. What a visitor wrote is never logged.
  */
-export async function deliver({ subject, text, replyTo }: Mail): Promise<boolean> {
+export async function deliver({ subject, text, replyTo, attachment }: Mail): Promise<boolean> {
   const settings = mailSettings()
   if (!settings) {
     console.error('Form mail not sent: a setting is missing (README.md)')
@@ -56,8 +58,9 @@ export async function deliver({ subject, text, replyTo }: Mail): Promise<boolean
         subject: oneLine(subject, 200),
         textContent: text,
         htmlContent: asHtml(text),
+        ...(attachment && { attachment: [attachment] }),
       }),
-      signal: AbortSignal.timeout(9000),
+      signal: AbortSignal.timeout(attachment ? 25_000 : 9000),
     })
     if (!response.ok) console.error(`Form mail not sent: Brevo answered ${response.status} (${await errorCode(response)})`)
     return response.ok

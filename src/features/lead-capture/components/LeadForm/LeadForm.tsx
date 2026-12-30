@@ -19,17 +19,22 @@ interface Props {
   /** The rules, loaded with the first field a visitor goes to, so the page itself stays light. */
   loadCheck: () => Promise<(values: unknown) => Checked<unknown>>
   text: LeadText
+  nameRequired?: boolean
+  /** For a form with a file. The file takes a whole row, and so does the name, which leaves no gap. */
+  upload?: boolean
   /** The fields between the phone number and the message. */
   children: (state: FieldState) => ReactNode
 }
 
-async function send(endpoint: string, values: Record<string, unknown>): Promise<LeadAnswer> {
+async function send(endpoint: string, values: FormData, upload?: boolean): Promise<LeadAnswer> {
   try {
     const response = await fetch(endpoint, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify(values),
-      signal: AbortSignal.timeout(20_000),
+      // With a file the browser itself sets the type
+      headers: { Accept: 'application/json', ...(!upload && { 'Content-Type': 'application/json' }) },
+      body: upload ? values : JSON.stringify(Object.fromEntries(values)),
+      // A file can take a while on a phone
+      signal: AbortSignal.timeout(upload ? 90_000 : 20_000),
     })
     return (await response.json()) as LeadAnswer
   } catch {
@@ -41,7 +46,7 @@ async function send(endpoint: string, values: Record<string, unknown>): Promise<
  * A form that goes to the company by email: name, email, phone, its own fields and a message.
  * It also works without JavaScript: the browser then sends it and opens a result page.
  */
-export function LeadForm({ id, endpoint, loadCheck, text, children }: Props) {
+export function LeadForm({ id, endpoint, loadCheck, text, nameRequired, upload, children }: Props) {
   const form = useRef<HTMLFormElement>(null)
   const result = useRef<HTMLDivElement>(null)
   const opened = useRef(0)
@@ -58,7 +63,7 @@ export function LeadForm({ id, endpoint, loadCheck, text, children }: Props) {
     if (state === 'sent' || state === 'failed') result.current?.focus()
   }, [state])
 
-  const read = () => Object.fromEntries(new FormData(form.current ?? undefined))
+  const read = () => new FormData(form.current ?? undefined)
 
   const showErrors = (found: LeadErrors) => {
     setErrors(found)
@@ -74,14 +79,15 @@ export function LeadForm({ id, endpoint, loadCheck, text, children }: Props) {
     setState('sending')
     const values = read()
     // If the rules cannot be loaded, the server still checks
-    const checked = await loadCheck().then(check => check(values)).catch(() => null)
+    const checked = await loadCheck().then(check => check(Object.fromEntries(values))).catch(() => null)
     if (checked && 'errors' in checked) {
       setState('open')
       showErrors(checked.errors)
       return
     }
     setErrors({})
-    const answer = await send(endpoint, { ...values, elapsed: Date.now() - opened.current })
+    values.set('elapsed', String(Date.now() - opened.current))
+    const answer = await send(endpoint, values, upload)
     setState(answer.status === 'invalid' ? 'open' : answer.status)
     if (answer.status === 'invalid') showErrors(answer.errors)
   }
@@ -90,7 +96,7 @@ export function LeadForm({ id, endpoint, loadCheck, text, children }: Props) {
   const recheck = async (event: FormEvent<HTMLFormElement>) => {
     const { name } = event.target as HTMLInputElement
     if (!(name in errors)) return
-    const checked = (await loadCheck())(read())
+    const checked = (await loadCheck())(Object.fromEntries(read()))
     const error = 'errors' in checked ? checked.errors[name] : undefined
     setErrors(({ [name]: _, ...others }) => (error ? { ...others, [name]: error } : others))
   }
@@ -112,11 +118,12 @@ export function LeadForm({ id, endpoint, loadCheck, text, children }: Props) {
       className={styles.form}
       action={endpoint}
       method="post"
+      encType={upload ? 'multipart/form-data' : undefined}
       onSubmit={submit}
       onChange={recheck}
       onFocus={() => void loadCheck().catch(() => {})}
     >
-      <Field name="name" label={leadText.name} state={fields}>
+      <Field name="name" label={leadText.name} state={fields} required={nameRequired} wide={upload}>
         {input => <input {...input} type="text" autoComplete="name" maxLength={100} />}
       </Field>
       <Field name="email" label={leadText.email} state={fields} required>

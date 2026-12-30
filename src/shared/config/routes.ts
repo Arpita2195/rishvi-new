@@ -246,11 +246,3 @@ export function pageHref(path: RoutePath): string {
 export function linkHref(href: RoutePath | `https://${string}`): string {
   return href.startsWith('https://') ? href : pageHref(href as RoutePath)
 }
-
-/**
- * Job applications still use the form on the current WordPress site.
- * The part after # brings the sentence above the form into view, or its first field in older browsers.
- * Change this before rishvi.co.uk moves to this project: the link would then point to its own page.
- */
-export const applicationFormUrl =
-  `${site.url}${routes.career}#form-field-name:~:text=Please%20fill%20out%20the%20form%20below` as const

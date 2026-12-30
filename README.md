@@ -80,7 +80,7 @@ The table of contents, the reading time, the cards on the homepage (the three ne
 
 ## Contact form: what to set in Vercel
 
-The forms on the Contact Us page and on the Linnworks Efficiency Audit page send each message as an email through Brevo (brevo.com), where rishvi.co.uk is already verified. Both use the same three settings. Without them the forms still show, but every message ends in "was not sent" with our email address, phone number and WhatsApp. The subject of an audit request starts with "Linnworks Efficiency Audit request".
+The forms on the Contact Us, Linnworks Efficiency Audit, Linnworks Reporting & SQL and Career pages send each message as an email through Brevo (brevo.com), where rishvi.co.uk is already verified. All use the same three settings. Without them the forms still show, but every message ends in "was not sent" with our email address, phone number and WhatsApp. The subject of an audit request starts with "Linnworks Efficiency Audit request", that of a job application with "Job application". The CV comes as an attachment: PDF, DOC or DOCX, up to 4 MB, and it is not stored on the website.
 
 1. In Brevo, open Senders and check that `website@rishvi.co.uk` is in the list. If not, add it with the name "Rishvi website".
 2. In Brevo, open the settings for SMTP & API, then the API keys, and create a new key named "Rishvi website". If Brevo offers restricted access, allow only sending transactional emails. Brevo shows the key once.
@@ -106,9 +106,3 @@ The text of `/uk-e-invoicing/` comes from the separate website ukeinvoice.co.uk.
 ## Chat, WhatsApp and the message card
 
 `src/shared/components/layout/ContactCorner/` holds the two round buttons of every page. The chat is the company's Tawk.to widget (`chatScript` in `src/shared/config/site.ts`); its script loads only when a visitor opens it, and its colours are set in the Tawk.to account. The card "Hey there!" is only on the homepage: after 20 seconds and some scrolling, once per visit, and not for 30 days after a visitor closed or used it.
-
-## Before WordPress is switched off
-
-The Career page's Send Message button opens the application form on rishvi.co.uk (`applicationFormUrl` in `src/shared/config/routes.ts`). Give it a new way in first, or that link will point back to its own page.
-
-Three client logos in `src/features/home/data/clients.ts` still load from rishvi.co.uk: `OrangeLogo_y.svg`, `amrita-logo.svg` and `logo-1.svg`. Copy them to `public/uploads` and update the paths.

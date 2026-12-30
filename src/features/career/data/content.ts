@@ -44,5 +44,4 @@ export const application = {
   kicker: 'Get a Quote',
   heading: 'Explore Career Opportunities with Us',
   text: 'We currently have the above job openings available. Please fill out the form below, and we will get back to you soon. If there are no open positions that match your profile at the moment, feel free to submit the form, and we’ll reach out to you for future opportunities.',
-  button: 'Send Message',
 }

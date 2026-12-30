@@ -1,18 +1,15 @@
-import { Button } from '@/shared/components/ui/Button'
-import { FlowLines } from '@/shared/components/ui/FlowLines'
+import type { ReactNode } from 'react'
 import { RevealSection } from '@/shared/components/ui/RevealSection'
 import { SectionIntro } from '@/shared/components/ui/SectionIntro'
-import { applicationFormUrl } from '@/shared/config/routes'
 import { application } from '../../data/content'
 import styles from './Application.module.css'
 
-/** Invites visitors to apply. The form itself is still on the current website and opens in a new tab. */
-export function Application() {
+/** Invites visitors to apply, with the form that the route passes in. */
+export function Application({ form }: { form: ReactNode }) {
   return (
     <RevealSection className={styles.section} aria-labelledby="application-heading">
       <div className="wrap">
         <div className={styles.panel}>
-          <FlowLines className={styles.lines} />
           <SectionIntro
             id="application-heading"
             kicker={application.kicker}
@@ -20,9 +17,7 @@ export function Application() {
             lead={application.text}
           />
           <div data-motion="reveal" data-delay="0.1">
-            <Button href={applicationFormUrl} target="_blank" rel="noopener" className={styles.button}>
-              {application.button}
-            </Button>
+            {form}
           </div>
         </div>
       </div>

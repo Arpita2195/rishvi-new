@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { CareerPage } from '@/features/career'
+import { CareerForm } from '@/features/lead-capture'
 
 export const metadata: Metadata = {
   title: 'Career at Rishvi Ltd | Join Our Team of Innovators',
@@ -8,5 +9,5 @@ export const metadata: Metadata = {
 }
 
 export default function Page() {
-  return <CareerPage />
+  return <CareerPage form={<CareerForm />} />
 }

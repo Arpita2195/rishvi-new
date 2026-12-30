@@ -2,6 +2,7 @@ import { Banner } from '@/shared/components/sections/Banner'
 import { Button } from '@/shared/components/ui/Button'
 import { routes } from '@/shared/config/routes'
 import { auditText } from '../../data/audit'
+import { careerText } from '../../data/career'
 import { contactText } from '../../data/contact'
 import { leadText } from '../../data/lead'
 import { DirectContact } from '../DirectContact'
@@ -9,6 +10,7 @@ import styles from './LeadResult.module.css'
 
 const forms = {
   contact: { text: contactText, page: { label: 'Contact Us', href: routes.contactUs } },
+  career: { text: careerText, page: { label: 'Career', href: routes.career } },
   audit: { text: auditText, page: { label: 'Linnworks Efficiency Audit', href: routes.linnworksEfficiencyAudit } },
 }
 

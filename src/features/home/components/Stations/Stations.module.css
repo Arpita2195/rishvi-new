@@ -19,9 +19,9 @@
 .blueTintFill { fill: var(--blueTintFill, #d3e5fa); }
 .box { fill: var(--box, #e6dad2); }
 .tape { fill: #fff; opacity: 0.8; }
-.graph, .flow { fill: none; stroke: #8f73e2; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.graph, .flow { fill: none; stroke: var(--graph, #8f73e2); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
 .graph { stroke-width: 4; }
 .flow { stroke: #fff; stroke-width: 2.5; }
 
-.arm { fill: none; stroke: #aa9ae3; stroke-width: 8; stroke-linecap: round; stroke-linejoin: round; }
-.joint { fill: #fff; stroke: #aa9ae3; stroke-width: 2.5; }
+.arm { fill: none; stroke: var(--arm, #aa9ae3); stroke-width: 8; stroke-linecap: round; stroke-linejoin: round; }
+.joint { fill: #fff; stroke: var(--arm, #aa9ae3); stroke-width: 2.5; }

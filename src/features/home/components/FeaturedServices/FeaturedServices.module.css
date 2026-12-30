@@ -84,7 +84,20 @@
   height: auto;
   margin: 0 -12px 18px;
   aspect-ratio: 1.25;
-  background: linear-gradient(135deg, var(--lilac), #e4ebfc);
+  background: linear-gradient(135deg, var(--violet-soft), #dbe7fc);
+  /* The full colours of the theme: violet, blue and navy, each lighter on top and darker on the right */
+  --white-left: #f1ecfd; --white-right: var(--lilac-line);
+  --violet-top: #a78cf0; --violet-left: #8662e0; --violet-right: var(--violet);
+  --blue-top: #8fc0f7; --blue-left: #5fa2ec; --blue-right: var(--blue);
+  --navy-top: #4a4d7e; --navy-left: #2f325a; --navy-right: var(--navy);
+  --violetTint-top: #d5c8f9; --violetTint-left: #bda9f1; --violetTint-right: #a48aea;
+  --blueTint-top: #cfe3fb; --blueTint-left: #b0d1f8; --blueTint-right: #8fbdf3;
+  --slab-top: #fff; --slab-left: #c9b9f3; --slab-right: #b3a0ec;
+  --parcel-top: #cfe3fb; --parcel-left: #a3cbf8; --parcel-right: #74adee;
+  --glassFill: #fff; --codeFill: var(--navy); --keyDark: #4a4d7e;
+  --violetFill: #8662e0; --blueFill: #5fa2ec; --navyFill: #2f325a;
+  --violetTintFill: #d5c8f9; --blueTintFill: #cfe3fb; --box: #74adee;
+  --graph: var(--violet); --arm: var(--violet-dark);
 }
 
 .name { margin: 0 0 8px; color: var(--fg); font-size: 1.1rem; }

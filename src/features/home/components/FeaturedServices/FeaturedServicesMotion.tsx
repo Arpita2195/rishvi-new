@@ -1,9 +1,9 @@
 'use client'
 
 import { useRef, type ComponentPropsWithoutRef } from 'react'
-import { gsap, ScrollTrigger, useGSAP } from '@/shared/animation/gsap'
+import { gsap, useGSAP } from '@/shared/animation/gsap'
 import { media } from '@/shared/animation/media'
-import { ENTER, FADE_UP, introReveal } from '@/shared/animation/presets'
+import { introReveal } from '@/shared/animation/presets'
 import { motionTargets } from '@/shared/animation/targets'
 
 export function FeaturedServicesMotion({ children, ...props }: ComponentPropsWithoutRef<'section'>) {
@@ -14,6 +14,9 @@ export function FeaturedServicesMotion({ children, ...props }: ComponentPropsWit
     const mm = gsap.matchMedia()
 
     mm.add(media.motion, () => {
+      const stage = one('stage')
+      const cards = all('card')
+
       introReveal(one('intro'), [one('button')])
 
       // Soft background glows drift at different speeds
@@ -25,11 +28,53 @@ export function FeaturedServicesMotion({ children, ...props }: ComponentPropsWit
         })
       })
 
-      // One row after the other
-      ScrollTrigger.batch(all('card'), {
-        start: ENTER,
-        once: true,
-        onEnter: cards => gsap.fromTo(cards, { y: 40, opacity: 0 }, { ...FADE_UP, y: 0, opacity: 1, duration: 0.6, stagger: 0.09 }),
+      // Desktop: the arc draws itself while the cards rise into place, centre first
+      mm.add('(min-width: 1281px)', () => {
+        const arcLine = one('arcLine')
+        gsap.set(arcLine, { strokeDasharray: 1, strokeDashoffset: 1 })
+        gsap
+          .timeline({
+            defaults: { ease: 'none' },
+            scrollTrigger: { trigger: stage, start: 'top 96%', end: 'top 80%', scrub: 0.3 },
+          })
+          .to(arcLine, { strokeDashoffset: 0, duration: 1 }, 0)
+          .from(
+            cards,
+            {
+              y: 60,
+              opacity: 0,
+              scale: 0.96,
+              duration: 0.6,
+              stagger: { each: 0.12, from: 'center' },
+              ease: 'power3.out',
+            },
+            0.1,
+          )
+      })
+
+      // Tablet and mobile: the same line and the same rise, card by card because they are below each other
+      mm.add('(max-width: 1280px)', () => {
+        const drawn = { strokeDasharray: 1, strokeDashoffset: 1 }
+        gsap.from(one('arcLine'), {
+          ...drawn,
+          ease: 'none',
+          scrollTrigger: { trigger: stage, start: 'top 96%', end: 'top 60%', scrub: 0.3 },
+        })
+        gsap.from(one('arcDown'), {
+          ...drawn,
+          ease: 'none',
+          scrollTrigger: { trigger: stage, start: 'top 80%', end: 'bottom 80%', scrub: 0.3 },
+        })
+        cards.forEach(card => {
+          gsap.from(card, {
+            y: 60,
+            opacity: 0,
+            scale: 0.96,
+            duration: 0.6,
+            ease: 'power3.out',
+            scrollTrigger: { trigger: card, start: 'top 98%', once: true },
+          })
+        })
       })
     })
   })

@@ -1,38 +1,26 @@
 'use client'
 
-import { useEffect, useRef, useState, type CSSProperties } from 'react'
+import { useRef, type CSSProperties } from 'react'
 import { gsap, useGSAP } from '@/shared/animation/gsap'
 import { media } from '@/shared/animation/media'
 import { introReveal } from '@/shared/animation/presets'
 import { SectionIntro } from '@/shared/components/ui/SectionIntro'
 import { cx } from '@/shared/lib/cx'
 import { technologies } from '../../data/technologies'
+import { useTurns } from '../../useTurns'
 import styles from './Technologies.module.css'
 
-/** From the inner orbit to the outer one. */
-const orbits = [...technologies].reverse()
-
-/** The technologies circle round the Rishvi mark, each category on its own orbit. A button brings one of them forward. */
+/** One category at a time, as a row of thick tiles that turn over one after the other when the next category comes. */
 export function Technologies() {
-  const introRef = useRef<HTMLDivElement>(null)
-  const tabsRef = useRef<HTMLDivElement>(null)
-  const skyRef = useRef<HTMLDivElement>(null)
-  const [chosen, setChosen] = useState<string | null>(null)
+  const intro = useRef<HTMLDivElement>(null)
+  const list = useRef<HTMLDivElement>(null)
+  const { root, active, plays, next, onKeyDown, tab } = useTurns(technologies.length)
 
   useGSAP(() => {
     gsap.matchMedia().add(media.motion, () => {
-      introReveal(introRef.current!, [tabsRef.current])
+      introReveal(intro.current!, [list.current])
     })
   })
-
-  // The orbits turn only while they are on the screen
-  useEffect(() => {
-    const sky = skyRef.current
-    if (!sky) return
-    const observer = new IntersectionObserver(([entry]) => sky.toggleAttribute('data-asleep', !entry?.isIntersecting))
-    observer.observe(sky)
-    return () => observer.disconnect()
-  }, [])
 
   return (
     <section className={styles.section} aria-labelledby="technologies-heading">
@@ -43,40 +31,34 @@ export function Technologies() {
           heading="Technologies we use"
           lead="Building secure, scalable and high-performance digital solutions."
           centered
-          ref={introRef}
+          ref={intro}
         />
 
-        <div className={styles.tabs} ref={tabsRef} role="group" aria-label="Technology categories">
-          {technologies.map(({ name }) => (
-            <button
-              key={name}
-              type="button"
-              aria-pressed={chosen === name}
-              className={cx(styles.tab, chosen === name && styles.isActive)}
-              onClick={() => setChosen(chosen === name ? null : name)}
-            >
-              {name}
-            </button>
-          ))}
-        </div>
-
-        <div ref={skyRef} className={styles.sky}>
-          <div className={styles.centre} aria-hidden="true">
-            <img src="/logo-icon-white.svg" alt="" width={64} height={64} loading="lazy" />
+        <div ref={root} className={cx(plays && styles.plays)}>
+          <div className={styles.tabs} ref={list} role="tablist" aria-label="Technology categories" onKeyDown={onKeyDown}>
+            {technologies.map(({ name }, i) => (
+              <button key={name} {...tab(i)} id={`technology-tab-${i}`} aria-controls={`technology-${i}`} className={styles.tab}>
+                {name}
+                {i === active && <i className={styles.time} onAnimationEnd={next} aria-hidden="true" />}
+              </button>
+            ))}
           </div>
-          {orbits.map(({ name, items }, i) => (
-            <ul
-              key={name}
-              className={cx(styles.orbit, styles[`orbit${i + 1}`], chosen === name && styles.front, chosen && chosen !== name && styles.back)}
-              aria-label={name}
-            >
-              {items.map(({ name: item, logo }, place) => (
-                <li key={item} className={styles.moon} style={{ '--place': place / items.length } as CSSProperties}>
-                  <img src={logo} alt={item} width={126} height={104} loading="lazy" />
-                </li>
-              ))}
-            </ul>
-          ))}
+
+          <div className={styles.rows}>
+            {technologies.map(({ name, items }, i) => (
+              <div key={name} id={`technology-${i}`} className={cx(styles.row, i === active && styles.shown)} role="tabpanel" aria-labelledby={`technology-tab-${i}`}>
+                <ul className={cx(styles.tiles, items.length === 4 && styles.four)}>
+                  {items.map(({ name: item, logo }, place) => (
+                    <li key={item} className={styles.slot} style={{ '--place': place } as CSSProperties}>
+                      <div className={styles.tile}>
+                        <img src={logo} alt={item} width={126} height={104} loading="lazy" />
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>

@@ -1,169 +1,121 @@
 .section {
-  position: relative;
+  overflow-x: clip;
   background: var(--light);
-  overflow: hidden;
 }
 
 .tabs {
   display: flex;
   justify-content: center;
-  flex-wrap: wrap;
-  gap: 18px;
-  margin-bottom: 28px;
+  width: fit-content;
+  margin: 0 auto 44px;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: var(--shadow-small);
 }
 
 .tab {
-  appearance: none;
-  min-width: 146px;
-  /* The size of a button */
-  padding: 13px 27px;
-  font: inherit;
-  font-size: var(--text-small);
-  font-weight: 600;
-  border-radius: var(--btn-radius);
-  background: #fff;
-  color: var(--violet);
-  border: 1px solid var(--line);
-  box-shadow: var(--shadow-small);
-  cursor: pointer;
-  transition:
-    box-shadow 0.25s ease,
-    color 0.25s ease,
-    border-color 0.25s ease,
-    background 0.25s ease;
-}
-
-.tab:hover:not(.isActive) {
-  border-color: var(--violet-tint);
-  box-shadow: var(--shadow-card);
-}
-
-.tab.isActive {
-  background: var(--violet);
-  color: #fff;
-  border-color: transparent;
-  box-shadow: var(--btn-shadow);
-}
-
-.tab:focus-visible {
-  outline: var(--focus-ring);
-  outline-offset: 3px;
-}
-
-@property --turn {
-  syntax: '<angle>';
-  inherits: true;
-  initial-value: 0deg;
-}
-
-.sky {
-  --w: 104px;
-  --h: 84px;
   position: relative;
-  height: 640px;
-  max-width: 1240px;
-  margin-inline: auto;
+  overflow: hidden;
+  min-width: 150px;
+  padding: 13px 26px;
+  border: 0;
+  border-radius: var(--btn-radius);
+  background: none;
+  color: var(--navy);
+  font: inherit;
+  font-size: var(--text-control);
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
+.tab:hover { background: var(--lilac); }
+.tab[aria-selected='true'] { background: var(--violet); color: #fff; }
+.tab:focus-visible { outline: var(--focus-ring); outline-offset: 3px; }
 
-.centre {
+/* Fills while the category is shown; then the next one comes */
+.time {
   position: absolute;
-  left: 50%;
-  top: 50%;
-  display: grid;
-  place-items: center;
-  width: 112px;
-  height: 112px;
-  border-radius: 50%;
-  translate: -50% -50%;
-  background: linear-gradient(130deg, #3a84da, var(--violet));
-  box-shadow: 0 0 0 14px rgba(107, 63, 214, 0.08), 0 0 0 30px rgba(107, 63, 214, 0.05);
+  inset: auto 0 0;
+  height: 4px;
+  background: var(--blue-tint);
+  transform-origin: left;
+  transform: scaleX(0);
 }
+.plays .time { animation: time 5s linear forwards; }
+.plays:hover .time, .plays:focus-within .time { animation-play-state: paused; }
+@keyframes time { to { transform: scaleX(1); } }
 
-.orbit {
-  position: absolute;
-  inset: 0;
+.rows { display: grid; }
+.row { grid-area: 1 / 1; }
+
+.tiles {
+  --columns: 6;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 28px 24px;
   margin: 0;
-  padding: 0;
+  /* Room for the thickness and the shadow of the tiles */
+  padding: 0 0 34px;
   list-style: none;
-  pointer-events: none;
 }
-.orbit1 { --rx: 215px; --ry: 112px; --turn: 20deg; --time: 46s; }
-.orbit2 { --rx: 375px; --ry: 190px; --turn: 50deg; --time: 70s; }
-.orbit3 { --rx: 540px; --ry: 268px; --turn: 0deg; --time: 96s; }
 
-/* The line of the orbit */
-.orbit::before {
-  content: '';
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: calc(2 * var(--rx));
-  height: calc(2 * var(--ry));
-  border: 1.5px dashed var(--violet-tint);
-  border-radius: 50%;
-  translate: -50% -50%;
-  transition: border-color 0.4s ease;
+.slot {
+  width: calc((100% - (var(--columns) - 1) * 24px) / var(--columns));
+  perspective: 700px;
 }
-.front::before { border-color: var(--violet); }
 
-.moon {
-  --angle: calc(var(--turn) + var(--place) * 360deg);
-  position: absolute;
-  left: 50%;
-  top: 50%;
+/* A thick tile, like the symbols in the hero */
+.tile {
   display: grid;
+  grid-template: 100% / 100%;
   place-items: center;
-  width: var(--w);
-  height: var(--h);
-  margin: calc(var(--h) / -2) 0 0 calc(var(--w) / -2);
-  padding: 12px 14px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-small);
-  background: #fff;
-  box-shadow: var(--shadow-card);
-  pointer-events: auto;
-  /* Nearer at the bottom, further away at the top */
-  transform: translate(calc(cos(var(--angle)) * var(--rx)), calc(sin(var(--angle)) * var(--ry))) scale(calc(0.92 + sin(var(--angle)) * 0.1));
-  transition: opacity 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+  height: 168px;
+  padding: 30px 26px;
+  border: 1px solid #fff;
+  border-radius: 24px;
+  background: linear-gradient(160deg, #fff 40%, #f4f0fd);
+  box-shadow: 0 10px 0 #cfc1f5, 0 11px 0 1px rgba(107, 63, 214, 0.16), 0 30px 30px -14px rgba(79, 42, 171, 0.32);
 }
-.moon img { display: block; width: 100%; height: 100%; min-height: 0; object-fit: contain; }
-.back .moon { opacity: 0.22; }
-.front { z-index: 1; }
-.front .moon { border-color: var(--violet-tint); box-shadow: var(--shadow-raised); }
+.slot:nth-child(even) .tile { box-shadow: 0 10px 0 #b9d5f7, 0 11px 0 1px rgba(64, 142, 227, 0.2), 0 30px 30px -14px rgba(47, 111, 196, 0.32); }
+.tile img { display: block; width: 100%; height: 100%; object-fit: contain; }
 
-@media (prefers-reduced-motion: no-preference) {
-  .orbit { animation: turn var(--time) linear infinite; }
-  .orbit2 { animation-direction: reverse; }
-  .sky:has(.moon:hover) .orbit, .sky[data-asleep] .orbit { animation-play-state: paused; }
-}
-@keyframes turn {
-  from { --turn: 0deg; }
-  to { --turn: 360deg; }
+@media (scripting: enabled) {
+  .row { visibility: hidden; transition: visibility 0s 0.6s; }
+  .row.shown { visibility: visible; transition: none; }
 }
 
-@media (max-width: 1240px) {
-  .sky { --w: 88px; --h: 74px; height: 580px; }
-  .orbit1 { --rx: 160px; --ry: 105px; }
-  .orbit2 { --rx: 275px; --ry: 178px; }
-  .orbit3 { --rx: min(395px, 50vw - 78px); --ry: 246px; }
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  /* Away: turned to its edge, from the first tile to the last */
+  .row .tile { transform: rotateY(90deg); transition: transform 0.26s ease-in calc(var(--place) * 0.05s), translate 0.25s ease, box-shadow 0.25s ease; }
+  .shown .tile { transform: none; transition: translate 0.25s ease, box-shadow 0.25s ease; animation: arrive 0.55s cubic-bezier(0.2, 0.9, 0.3, 1.15) calc(0.26s + var(--place) * 0.05s) backwards; }
+}
+@keyframes arrive { from { transform: rotateY(-90deg); } }
+
+/* Pressed like a key */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .slot .tile:hover { translate: 0 6px; box-shadow: 0 4px 0 #cfc1f5, 0 5px 0 1px rgba(107, 63, 214, 0.16), 0 16px 20px -12px rgba(79, 42, 171, 0.32); }
 }
 
-@media (max-width: 960px) {
-  .sky { --w: 78px; --h: 66px; }
-  .orbit1 { --rx: 120px; --ry: 105px; }
-  .orbit2 { --rx: 205px; --ry: 178px; }
-  .orbit3 { --rx: min(290px, 50vw - 64px); --ry: 246px; }
+@media (max-width: 1100px) {
+  .tiles { --columns: 3; max-width: 640px; margin-inline: auto; gap: 34px 24px; }
+  .four { --columns: 2; max-width: 420px; }
+  .tile { height: 150px; }
 }
 
-/* Phones: the orbits stand upright */
-@media (max-width: 640px) {
-  .tabs { gap: 12px; }
-  .tab { min-width: 100px; padding-inline: 18px; }
-  .sky { --w: 56px; --h: 50px; height: 560px; }
-  .centre { width: 72px; height: 72px; box-shadow: 0 0 0 8px rgba(107, 63, 214, 0.08); }
-  .centre img { width: 40px; height: 40px; }
-  .moon { padding: 7px; border-radius: 12px; }
-  .orbit1 { --rx: calc(50vw - 122px); --ry: 98px; }
-  .orbit2 { --rx: calc(50vw - 76px); --ry: 174px; }
-  .orbit3 { --rx: calc(50vw - 44px); --ry: 246px; }
+@media (max-width: 600px) {
+  .tabs { width: 100%; margin-bottom: 32px; }
+  .tab { flex: 1; min-width: 0; padding-inline: 8px; }
+  .tiles { gap: 28px 14px; }
+  .slot { width: calc((100% - (var(--columns) - 1) * 14px) / var(--columns)); }
+  .four { max-width: 240px; }
+  .tile { height: 104px; padding: 18px 14px; border-radius: 18px; }
+}
+
+/* Without JavaScript all categories are there, below each other */
+@media (scripting: none) {
+  .tabs { display: none; }
+  .row { grid-area: auto; }
 }

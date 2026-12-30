@@ -39,29 +39,44 @@ export function FeaturedServices() {
           </Button>
         </div>
 
-        <ul className={styles.cards}>
-          {services.map(({ title, description, linkLabel, href, icon, photo }) => {
-            const Icon = ICONS[icon]
-            return (
-              <li key={title} className={styles.slot} data-motion="card">
-                <article className={styles.card}>
-                  <div className={styles.photo}>
-                    <img {...photo} width={800} height={520} loading="lazy" />
-                  </div>
-                  <span className={styles.icon} aria-hidden="true">
-                    <Icon size={26} strokeWidth={1.8} />
-                  </span>
-                  <h3 className={styles.name}>{title}</h3>
-                  <p className={styles.desc}>{keepWhole(description)}</p>
-                  <a className={styles.cta} href={pageHref(href)} aria-label={linkLabel}>
-                    <span>Explore</span>
-                    <ArrowRight size={16} strokeWidth={2} aria-hidden="true" />
-                  </a>
-                </article>
-              </li>
-            )
-          })}
-        </ul>
+        <div className={styles.stage} data-motion="stage">
+          <svg className={styles.arc} viewBox="0 0 1000 240" preserveAspectRatio="none" aria-hidden="true">
+            <path
+              className={styles.arcLine}
+              data-motion="arcLine"
+              pathLength="1"
+              d="M0 12 Q500 250 1000 12"
+            />
+          </svg>
+          {/* The same line on phones, from card to card */}
+          <svg className={styles.arcDown} viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+            <path className={styles.arcLine} data-motion="arcDown" pathLength="1" d="M50 4 C20 20 80 34 50 50 S20 80 50 96" />
+          </svg>
+
+          <ul className={styles.cards}>
+            {services.map(({ title, description, linkLabel, href, icon, photo }) => {
+              const Icon = ICONS[icon]
+              return (
+                <li key={title} className={styles.slot} data-motion="card">
+                  <article className={styles.card}>
+                    <div className={styles.photo}>
+                      <img {...photo} width={800} height={520} loading="lazy" />
+                    </div>
+                    <span className={styles.icon} aria-hidden="true">
+                      <Icon size={24} strokeWidth={1.8} />
+                    </span>
+                    <h3 className={styles.name}>{title}</h3>
+                    <p className={styles.desc}>{keepWhole(description)}</p>
+                    <a className={styles.cta} href={pageHref(href)} aria-label={linkLabel}>
+                      <span>Explore</span>
+                      <ArrowRight size={16} strokeWidth={2} aria-hidden="true" />
+                    </a>
+                  </article>
+                </li>
+              )
+            })}
+          </ul>
+        </div>
       </div>
     </FeaturedServicesMotion>
   )

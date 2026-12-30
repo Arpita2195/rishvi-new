@@ -4,6 +4,17 @@ import type { Product } from '../home.types'
 /** The photos come from the product pages of rishvi.co.uk. */
 export const products: Product[] = [
   {
+    id: 'hyperstock-inventory',
+    title: 'HyperStock Inventory Management',
+    tag: 'Warehouse Suite',
+    description:
+      'Simplify warehouse operations with smart inventory tracking, stock management and scanning capabilities.',
+    href: routes.hyperstockInventoryManagement,
+    icon: 'phone',
+    focus: 50,
+    picture: { src: '/home/products/hyperstock-inventory-management.webp', alt: 'The HyperStock app on three phones', width: 1400, height: 1160 },
+  },
+  {
     id: 'hypership-ai',
     title: 'HyperShip AI',
     tag: 'Logistics AI',
@@ -35,17 +46,6 @@ export const products: Product[] = [
     icon: 'shop',
     focus: 35,
     picture: { src: '/home/products/hyper-pos.webp', alt: 'A customer at the till of a clothes shop, with the products on a tablet', width: 1500, height: 1000 },
-  },
-  {
-    id: 'hyperstock-inventory',
-    title: 'HyperStock Inventory Management',
-    tag: 'Warehouse Suite',
-    description:
-      'Simplify warehouse operations with smart inventory tracking, stock management and scanning capabilities.',
-    href: routes.hyperstockInventoryManagement,
-    icon: 'phone',
-    focus: 50,
-    picture: { src: '/home/products/hyperstock-inventory-management.webp', alt: 'The HyperStock app on three phones', width: 1400, height: 1160 },
   },
   {
     id: 'linnworks-ai-agent',

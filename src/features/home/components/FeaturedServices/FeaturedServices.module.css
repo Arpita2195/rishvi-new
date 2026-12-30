@@ -103,24 +103,15 @@
 .name { margin: 0 0 8px; color: var(--fg); font-size: 1.1rem; }
 
 .desc {
-  /* Two straight edges under a centred title; the last line stays in the middle */
-  --edges: justify;
-  text-align-last: center;
+  --edges: center;
   margin: 0 0 14px;
   color: var(--text);
   font-size: var(--text-small);
   line-height: var(--text-small-line);
 }
 
-/* The columns are narrow: words are split, so that the edges stay straight without wide spaces */
-.section .desc {
-  /* Also where EvenText would choose a ragged edge */
-  --straight: always;
-  text-align: justify;
-  text-wrap: wrap;
-  hyphens: auto;
-  hyphenate-limit-chars: 5 2 2;
-}
+/* Seven cards in a row are too narrow for straight edges: the spaces between the words would be uneven */
+.section .desc { text-align: center; text-wrap: balance; hyphens: manual; }
 
 .cta {
   display: inline-flex;
@@ -166,6 +157,17 @@
   .card { min-height: 380px; }
   .drawing { aspect-ratio: 1.42; }
   .arc { top: 130px; }
+  /* Wide enough for two straight edges; the last line stays in the middle */
+  .section .desc {
+    --edges: justify;
+    /* Also where EvenText would choose a ragged edge */
+    --straight: always;
+    text-align: justify;
+    text-align-last: center;
+    text-wrap: wrap;
+    hyphens: auto;
+    hyphenate-limit-chars: 5 2 2;
+  }
 }
 
 @media (max-width: 900px) {

@@ -34,7 +34,7 @@
 /* Room for the longest text, so the section keeps its height when another step opens */
 .text {
   --lines: 2;
-  min-height: calc(var(--lines) * 1.6em + 12px);
+  min-height: calc(var(--lines) * 1.6em + 24px);
 }
 
 @media (max-width: 900px) {

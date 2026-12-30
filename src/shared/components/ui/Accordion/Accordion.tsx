@@ -32,7 +32,7 @@ export function Accordion({ id, items, open, onOpen, className, contentClassName
         const isOpen = i === open
         return (
           <div key={title} className={cx(styles.item, isOpen && styles.open)}>
-            <h3>
+            <h3 className={styles.heading}>
               <button
                 type="button"
                 className={styles.button}

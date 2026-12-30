@@ -1,6 +1,4 @@
 .list {
-  display: grid;
-  gap: 8px;
   max-width: 900px;
   margin-inline: auto;
 }

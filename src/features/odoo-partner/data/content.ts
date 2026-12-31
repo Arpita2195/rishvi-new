@@ -13,6 +13,13 @@ export const intro = {
   ],
   quote: '“From strategy to support - we make Odoo work for you.”',
   button: 'Book a Consultation',
+  secondButton: 'See Linnworks-Odoo sync',
+  certificates: [
+    { image: '/uploads/linnworks-certified-black.webp', width: 153, height: 200, alt: 'Linnworks Certified Partner' },
+    { image: '/uploads/iso-27001-logo.webp', width: 473, height: 473, alt: 'ISO/IEC 27001:2022 certified' },
+    { image: '/uploads/cmmi-level-3-logo.webp', width: 680, height: 566, alt: 'CMMI Level 3' },
+    { image: '/uploads/odoo-learning-partner-small.webp', width: 256, height: 128, alt: 'Odoo Learning Partner' },
+  ],
 }
 
 export const services = {

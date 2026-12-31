@@ -5,6 +5,13 @@
   line-height: var(--text-body-line);
 }
 
+.figure {
+  display: block;
+  color: var(--violet);
+  font-size: 3.5em;
+  line-height: 1.05;
+}
+
 .centered {
   max-width: 840px;
   margin: 0 auto 36px;

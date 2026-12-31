@@ -7,7 +7,7 @@
 
 .panel {
   position: relative;
-  max-width: 1480px;
+  max-width: 1280px;
   margin-inline: auto;
 }
 
@@ -32,7 +32,7 @@
 .arc {
   position: absolute;
   left: 0;
-  top: 210px;
+  top: 130px;
   width: 100%;
   height: 210px;
   overflow: visible;
@@ -46,19 +46,19 @@
   vector-effect: non-scaling-stroke;
 }
 
+/* Four in a curve, and three below them */
 .cards {
   position: relative;
   display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 14px;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 24px;
   align-items: start;
   list-style: none;
 }
 
-.slot { display: flex; }
-.slot:is(:nth-child(2), :nth-child(6)) { margin-top: 56px; }
-.slot:is(:nth-child(3), :nth-child(5)) { margin-top: 90px; }
-.slot:nth-child(4) { margin-top: 102px; }
+.slot { display: flex; grid-column: span 2; }
+.slot:nth-child(5) { grid-column: 2 / span 2; }
+.slot:is(:nth-child(2), :nth-child(3), :nth-child(6)) { margin-top: 32px; }
 
 .card {
   --edges: center;
@@ -67,9 +67,9 @@
   flex-direction: column;
   align-items: center;
   width: 100%;
-  min-height: 424px;
+  min-height: 380px;
   overflow: hidden;
-  padding: 0 12px 20px;
+  padding: 0 18px 22px;
   border: 1px solid var(--line);
   border-radius: var(--radius-card);
   background: #fff;
@@ -82,8 +82,8 @@
 .drawing {
   align-self: stretch;
   height: auto;
-  margin: 0 -12px 18px;
-  aspect-ratio: 1.25;
+  margin: 0 -18px 18px;
+  aspect-ratio: 1.42;
   background: linear-gradient(135deg, var(--violet-soft), #dbe7fc);
   /* The full colours of the theme: violet, blue and navy, each lighter on top and darker on the right */
   --white-left: #f1ecfd; --white-right: var(--lilac-line);
@@ -100,18 +100,26 @@
   --graph: var(--violet); --arm: var(--violet-dark);
 }
 
-.name { margin: 0 0 8px; color: var(--fg); font-size: 1.1rem; }
+.name { margin: 0 0 8px; color: var(--fg); font-size: var(--title-small); line-height: var(--title-line); }
 
 .desc {
-  --edges: center;
   margin: 0 0 14px;
   color: var(--text);
   font-size: var(--text-small);
   line-height: var(--text-small-line);
 }
 
-/* Seven cards in a row are too narrow for straight edges: the spaces between the words would be uneven */
-.section .desc { text-align: center; text-wrap: balance; hyphens: manual; }
+/* Two straight edges under a centred title; the last line stays in the middle */
+.section .desc {
+  --edges: justify;
+  /* Also where EvenText would choose a ragged edge */
+  --straight: always;
+  text-align: justify;
+  text-align-last: center;
+  text-wrap: wrap;
+  hyphens: auto;
+  hyphenate-limit-chars: 5 2 2;
+}
 
 .cta {
   display: inline-flex;
@@ -138,36 +146,16 @@
 }
 
 @media (min-width: 1600px) {
-  .panel { max-width: 1680px; }
-  .cards { gap: 18px; }
-  .card { padding-inline: 18px; }
-  .drawing { margin-inline: -18px; }
-  .name { font-size: var(--title-small); }
+  .panel { max-width: 1400px; }
+  .desc { font-size: var(--text-card); line-height: var(--text-card-line); }
 }
 
 @media (max-width: 1280px) {
   .section { padding: var(--section-space) 14px; }
   .head { margin-bottom: 40px; }
-  /* Four in a curve, and three below them */
-  .cards { grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 18px; }
-  .slot { grid-column: span 2; }
-  .slot:nth-child(5) { grid-column: 2 / span 2; }
-  .slot:nth-child(n) { margin-top: 0; }
-  .slot:is(:nth-child(2), :nth-child(3), :nth-child(6)) { margin-top: 32px; }
-  .card { min-height: 380px; }
-  .drawing { aspect-ratio: 1.42; }
-  .arc { top: 130px; }
-  /* Wide enough for two straight edges; the last line stays in the middle */
-  .section .desc {
-    --edges: justify;
-    /* Also where EvenText would choose a ragged edge */
-    --straight: always;
-    text-align: justify;
-    text-align-last: center;
-    text-wrap: wrap;
-    hyphens: auto;
-    hyphenate-limit-chars: 5 2 2;
-  }
+  .cards { gap: 18px; }
+  .card { padding-inline: 12px; }
+  .drawing { margin-inline: -12px; }
 }
 
 @media (max-width: 900px) {
@@ -192,8 +180,4 @@
   .slot:nth-child(n) { margin-top: 0; width: auto; justify-self: stretch; }
   .drawing { aspect-ratio: 2.1; }
   .desc { font-size: var(--text-card); line-height: var(--text-card-line); }
-}
-
-@media (min-width: 2200px) {
-  .panel { max-width: 1840px; }
 }

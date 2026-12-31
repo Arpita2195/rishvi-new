@@ -3,11 +3,8 @@
 import { useRef, type ComponentPropsWithoutRef } from 'react'
 import { gsap, useGSAP } from '@/shared/animation/gsap'
 import { media } from '@/shared/animation/media'
-import { FADE_UP, POP_IN } from '@/shared/animation/presets'
+import { ENTER, FADE_UP, POP_IN } from '@/shared/animation/presets'
 import { motionTargets } from '@/shared/animation/targets'
-
-// Later than the site's usual start: this section peeks in below the hero, and would play out unseen
-const SEEN = 'top 65%'
 
 export function ClientsAndStatsMotion({ children, ...props }: ComponentPropsWithoutRef<'div'>) {
   const root = useRef<HTMLDivElement>(null)
@@ -24,7 +21,7 @@ export function ClientsAndStatsMotion({ children, ...props }: ComponentPropsWith
 
       // The words come in, the number grows as it counts up and then pulses once
       gsap
-        .timeline({ scrollTrigger: { trigger: intro, start: SEEN, once: true } })
+        .timeline({ scrollTrigger: { trigger: intro, start: ENTER, once: true } })
         .from(intro, { ...FADE_UP })
         .fromTo(count, { value: 0 }, { value: parseInt(total ?? '', 10), duration: 1.2, ease: 'power2.out', onStart: show, onUpdate: show }, 0)
         .from(figure, { scale: 0.85, duration: 1.2, ease: 'power2.out' }, 0)
@@ -34,7 +31,7 @@ export function ClientsAndStatsMotion({ children, ...props }: ComponentPropsWith
       gsap.from(all('logo'), {
         ...POP_IN,
         stagger: { amount: 0.6, grid: 'auto', from: 'start' },
-        scrollTrigger: { trigger: one('logos'), start: 'top 75%', once: true },
+        scrollTrigger: { trigger: one('logos'), start: ENTER, once: true },
       })
 
       return () => {

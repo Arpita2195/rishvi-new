@@ -1,0 +1,171 @@
+.section {
+  /* The space above comes from the white section before it */
+  padding-top: 0;
+  background: #fff;
+  overflow-x: clip;
+}
+
+.panel {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr);
+  gap: 40px;
+  align-items: center;
+  padding: 36px 44px 30px;
+  border-radius: 32px;
+  background: linear-gradient(120deg, var(--violet-soft), #e6effd);
+}
+
+.copy { display: grid; gap: 24px; justify-items: start; }
+
+/* The fan: each card covers a part of the one before it */
+.stack {
+  display: flex;
+  justify-content: center;
+  margin: 0;
+  padding: 18px 0 12px;
+  list-style: none;
+}
+
+.slot {
+  flex: 0 1 112px;
+  min-width: 0;
+  rotate: calc(var(--turn) * 2.4deg);
+  /* The outer cards lie a little lower */
+  translate: 0 calc(var(--turn) * var(--turn) * 2.6px);
+}
+.slot:last-child { flex: 0 0 168px; }
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 168px;
+  height: 216px;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 16px 30px -12px rgba(45, 28, 110, 0.36);
+  color: var(--navy);
+  transition: translate 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+.card img {
+  width: 100%;
+  height: 118px;
+  border-radius: 12px;
+  object-fit: cover;
+}
+.name {
+  /* Stays readable beside the next card */
+  max-width: 92px;
+  padding: 10px 0 0 4px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+.slot:last-child .name { max-width: none; }
+
+.card:is(:hover, :focus-visible) {
+  translate: 0 -14px;
+  border-color: var(--violet-mid);
+  box-shadow: 0 26px 40px -14px rgba(45, 28, 110, 0.45);
+}
+.card:focus-visible { outline: var(--focus-ring); outline-offset: 2px; }
+/* Its place stays empty while the large card is open */
+.card[data-taken] { opacity: 0; transition: none; translate: none; }
+
+.section .hint {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 14px 0 0;
+  color: var(--violet-dark);
+  font-size: var(--text-small);
+  font-weight: 600;
+}
+
+/* The large card */
+.dialog {
+  width: min(400px, 100vw - 32px);
+  max-height: calc(100dvh - 24px);
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 28px;
+  background: #fff;
+  box-shadow: 0 40px 80px -20px rgba(20, 14, 60, 0.6);
+  color: var(--navy);
+}
+.dialog::backdrop {
+  background: rgba(32, 34, 61, 0.62);
+  transition: opacity 0.4s ease;
+}
+.dialog[data-closing]::backdrop { opacity: 0; }
+
+.large { position: relative; padding: 16px; }
+.large img {
+  display: block;
+  width: 100%;
+  height: min(236px, 34dvh);
+  border-radius: 18px;
+  object-fit: cover;
+}
+.close {
+  position: absolute;
+  top: 26px;
+  right: 26px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--navy);
+  box-shadow: 0 6px 16px rgba(32, 34, 61, 0.25);
+  cursor: pointer;
+}
+.close:focus-visible { outline: var(--focus-ring); outline-offset: 2px; }
+
+.info { padding: 20px 10px 12px; text-align: start; }
+.info h3 { margin: 0 0 8px; font-size: 1.4rem; line-height: 1.2; }
+.info p { margin: 0 0 14px; font-size: var(--text-card); line-height: 1.55; text-align: start; }
+.info .fact {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 20px;
+  color: var(--violet-dark);
+  font-weight: 700;
+}
+
+@media (max-width: 1180px) {
+  .panel { grid-template-columns: 1fr; gap: 26px; padding: 32px 28px 26px; }
+}
+
+/* Two rows of three, the second over the feet of the first */
+@media (max-width: 760px) {
+  .panel { padding: 28px 16px 24px; border-radius: 26px; }
+  .stack { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; padding: 8px 0 0; }
+  .slot, .slot:last-child { rotate: none; translate: none; }
+  .slot:nth-child(3n + 1) { rotate: -3deg; }
+  .slot:nth-child(3n) { rotate: 3deg; }
+  .slot:nth-child(3n + 2) { translate: 0 -8px; }
+  .slot:nth-child(n + 4) { margin-top: -12px; }
+  .card { width: calc(100% + 8px); height: 172px; margin-left: -4px; padding: 6px; border-radius: 16px; }
+  .card img { height: 84px; }
+  .name, .slot:last-child .name { max-width: none; padding: 8px 2px 0; font-size: 0.78rem; }
+}
+
+@media (max-width: 350px) {
+  .copy a { padding-inline: 14px; }
+  .name, .slot:last-child .name { font-size: 0.68rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card, .dialog::backdrop { transition: none; }
+  .card:is(:hover, :focus-visible) { translate: none; }
+}

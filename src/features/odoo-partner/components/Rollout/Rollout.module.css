@@ -1,0 +1,98 @@
+.section {
+  --rise: 38px;
+  background: #fff;
+}
+
+.intro {
+  max-width: 48%;
+}
+
+.stair {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: calc(var(--rise) * -2 + 18px);
+  list-style: none;
+}
+
+/* Every step reaches the ground */
+.step {
+  margin-top: calc((3 - var(--step)) * var(--rise));
+  padding: 20px 20px 26px;
+  border-top: 4px solid color-mix(in srgb, var(--violet) calc(var(--step) * 33.4%), var(--blue));
+  border-radius: var(--radius-small) var(--radius-small) 0 0;
+  background: linear-gradient(180deg, var(--violet-soft), var(--lilac) 55%, #fff);
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.number {
+  color: var(--violet);
+  font-family: Sora, 'Sora Fallback', sans-serif;
+  font-size: 2.3rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-icon);
+  background: #fff;
+  color: var(--violet);
+  box-shadow: var(--shadow-small);
+}
+
+.title {
+  color: var(--navy);
+}
+
+.text {
+  font-size: var(--text-card);
+  line-height: var(--text-card-line);
+}
+
+@media (max-width: 960px) {
+  .intro {
+    max-width: none;
+  }
+
+  .stair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: 24px;
+  }
+
+  .step {
+    margin-top: 0;
+    border-radius: var(--radius-small);
+    background: linear-gradient(180deg, var(--violet-soft), var(--lilac));
+  }
+}
+
+/* A small stair to the right on a phone */
+@media (max-width: 600px) {
+  .stair {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .step {
+    margin-left: calc(var(--step) * 10px);
+    padding: 16px 18px;
+  }
+
+  .top {
+    margin-bottom: 8px;
+  }
+
+  .number {
+    font-size: 1.9rem;
+  }
+}

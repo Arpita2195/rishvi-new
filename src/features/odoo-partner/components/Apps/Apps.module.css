@@ -1,0 +1,125 @@
+.section {
+  background: #fff;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.62fr) minmax(0, 1fr);
+  gap: clamp(32px, 5vw, 76px);
+  align-items: center;
+}
+
+/* Half a block is one column, so each row stands in the middle of the next */
+.blocks {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 10px 0;
+  list-style: none;
+}
+
+.block {
+  display: flex;
+  flex-direction: column;
+  grid-column: span 2;
+  align-items: center;
+  gap: 9px;
+  min-height: 118px;
+  margin-inline: 5px;
+  padding: 15px 6px 10px;
+  border: 1px solid var(--lilac-line);
+  border-radius: var(--radius-small);
+  background: linear-gradient(170deg, #fff, var(--lilac));
+  box-shadow: var(--shadow-small);
+  transition: var(--lift-transition);
+}
+
+.block:first-child {
+  grid-column: 3 / span 2;
+}
+
+.block:nth-child(4) {
+  grid-column: 2 / span 2;
+}
+
+/* Violet above, blue at the foot */
+.icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 46px;
+  height: 46px;
+  border-radius: var(--radius-icon);
+  background: var(--violet);
+  color: #fff;
+}
+
+.block:nth-child(n + 4) .icon {
+  background: #5257cd;
+}
+
+.block:nth-child(n + 8) .icon {
+  background: var(--blue-dark);
+}
+
+.name {
+  color: var(--navy);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.base {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 10px 5px 0;
+  padding: 14px;
+  border-radius: var(--radius-small);
+  background: linear-gradient(110deg, var(--violet-dark), var(--violet));
+  color: #fff;
+  font-weight: 600;
+}
+
+@media (hover: hover) {
+  .block:hover {
+    translate: var(--lift);
+    border-color: var(--violet-tint);
+    box-shadow: var(--shadow-raised);
+  }
+}
+
+@media (max-width: 1100px) {
+  .grid {
+    gap: 20px;
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .blocks {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .block,
+  .block:first-child,
+  .block:nth-child(4) {
+    grid-column: auto;
+    min-height: 110px;
+    margin-inline: 0;
+    padding: 13px 3px 8px;
+  }
+
+  .base {
+    margin: 8px 0 0;
+  }
+}
+
+@media (max-width: 360px) {
+  .blocks {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

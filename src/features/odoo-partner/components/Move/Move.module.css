@@ -1,0 +1,171 @@
+.section {
+  background: var(--light);
+}
+
+.band {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+  gap: clamp(28px, 4vw, 56px);
+  align-items: center;
+  padding: clamp(26px, 3.4vw, 44px);
+  border: 1px solid var(--lilac-line);
+  border-radius: var(--radius-card);
+  background: linear-gradient(110deg, #eaf2fd, var(--violet-soft));
+}
+
+.copy > :last-child > :last-child {
+  margin-bottom: 0;
+}
+
+.route {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 18px;
+  align-items: center;
+}
+
+.from {
+  margin-bottom: 12px;
+  color: var(--violet-dark);
+  font-size: var(--text-small);
+  line-height: var(--text-small-line);
+}
+
+.sources {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  list-style: none;
+}
+
+/* What is left behind has a dashed edge, as in the drawing of Odoo Migration */
+.source {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 56px;
+  padding: 8px 7px;
+  border: 1.5px dashed var(--violet-tint);
+  border-radius: var(--radius-icon);
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--navy);
+  font-size: var(--text-small);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.sign {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 32px;
+  height: 30px;
+  color: var(--violet);
+}
+
+.sign img {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 100%;
+}
+
+.arrow svg {
+  display: block;
+}
+
+.arrow path {
+  fill: none;
+  stroke: var(--violet);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1 2;
+}
+
+.goal {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 128px;
+  height: 128px;
+  border: 2px solid var(--violet);
+  border-radius: var(--radius-card);
+  background: #fff;
+  box-shadow: var(--shadow-raised);
+}
+
+.goal img {
+  width: 96px;
+  height: auto;
+}
+
+.done {
+  position: absolute;
+  right: -12px;
+  bottom: -12px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: var(--violet);
+  color: #fff;
+}
+
+@media (max-width: 1100px) {
+  .band {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* The way goes down on a phone */
+@media (max-width: 600px) {
+  .band {
+    gap: 22px;
+    padding: 24px 18px 30px;
+  }
+
+  .route {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: 16px;
+  }
+
+  .route > :first-child {
+    width: 100%;
+  }
+
+  .source {
+    gap: 4px;
+    padding-inline: 5px;
+  }
+
+  .arrow {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 64px;
+  }
+
+  .arrow svg {
+    flex-shrink: 0;
+    width: 64px;
+    rotate: 90deg;
+  }
+
+  .goal {
+    height: 104px;
+  }
+}
+
+@media (max-width: 360px) {
+  .sources {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .source {
+    min-height: 46px;
+  }
+}

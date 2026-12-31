@@ -57,7 +57,7 @@ export function CardStack({ services, hint }: { services: readonly PopularServic
   return (
     <div ref={root}>
       <ul className={styles.stack} data-motion="stack">
-        {services.map(({ name, image, href }, i) => (
+        {services.map(({ name, image, focus, href }, i) => (
           <li key={name} className={styles.slot} style={{ '--turn': i - (services.length - 1) / 2 } as CSSProperties} data-motion="service">
             <a
               href={pageHref(href)}
@@ -66,7 +66,7 @@ export function CardStack({ services, hint }: { services: readonly PopularServic
               data-taken={open?.index === i || undefined}
               onClick={event => take(event, i)}
             >
-              <img src={image} alt="" width="1500" height="1000" loading="lazy" />
+              <img src={image} alt="" width="1500" height="1000" loading="lazy" style={{ objectPosition: focus }} />
               <span className={styles.name}>{name}</span>
             </a>
           </li>

@@ -14,50 +14,59 @@ export interface PopularService {
   /** One line about our experience with it */
   fact?: string
   image: string
+  /** The part of the picture that the card shows; the middle if left out */
+  focus?: string
   href: RoutePath
 }
 
-/** The words of the main Linnworks page */
+/** The services of the Linnworks menu that carry its name, in the words of their pages */
 export const popularServices: readonly PopularService[] = [
   {
-    name: 'Macros',
-    text: 'Automate repetitive tasks and boost efficiency with custom macros tailored to your needs.',
-    fact: '500 macros created',
-    image: '/home/products/rules-engine.webp',
-    href: routes.macros,
+    name: 'Linnworks AI Agent',
+    text: 'AI-powered operational assistance for inventory monitoring, order management and business workflows.',
+    fact: 'Approval before any change',
+    image: '/home/products/linnworks-ai-agent.webp',
+    href: routes.linnworksAiAgent,
   },
   {
-    name: 'Custom Scripts',
-    text: 'Enhance workflows and efficiency with custom scripts tailored to your specific needs.',
-    fact: '850+ scripts developed',
+    name: 'Linnworks MCP Server',
+    text: "Rishvi's Linnworks MCP server gives AI assistants and agents 33 tools for stock, orders, sales, purchasing, warehouses and returns, with write access locked down.",
+    fact: '33 Linnworks MCP tools',
     image: '/services/automated-flow.webp',
-    href: routes.customScripts,
+    focus: 'left',
+    href: routes.linnworksMcpServer,
   },
   {
-    name: 'Shipping Integrations',
-    text: 'Seamlessly connect and optimize your shipping processes with robust integrations.',
-    fact: '3 shipping integrations',
-    image: '/home/products/hypership-ai.webp',
-    href: routes.shippingIntegrations,
+    name: 'Linnworks API Integration',
+    text: 'Custom Linnworks API integrations for marketplaces, ERP/accounting and couriers.',
+    image: '/services/website-hyperstock.webp',
+    href: routes.linnworksApiIntegration,
   },
   {
-    name: 'Channel Integrations',
-    text: 'Unify your sales channels with seamless and efficient channel integrations.',
-    fact: '8+ channel integrations',
-    image: '/home/products/hyper-pos.webp',
-    href: routes.channelIntegrations,
+    name: 'Linnworks Automation & Rules Engine',
+    text: 'Fix complex Linnworks Rules Engine setups and automate manual order work.',
+    image: '/home/products/rules-engine.webp',
+    href: routes.linnworksAutomationRulesEngine,
   },
   {
-    name: 'HyperStock Inventory Management',
-    text: 'Optimize stock levels and prevent shortages with HyperStock Inventory Management.',
-    image: '/home/products/hyperstock-inventory-management.webp',
-    href: routes.hyperstockInventoryManagement,
+    name: 'Linnworks Reporting & SQL',
+    text: 'Custom SQL reports, data extracts and management dashboards for Linnworks.',
+    fact: '850+ scripts developed',
+    image: '/linnworks/hyperlook-for-linnworks/total-orders.webp',
+    focus: '50% 22%',
+    href: routes.linnworksReportingSql,
   },
   {
-    name: 'Customization Apps',
-    text: 'Enhance your systems with tailored customization apps for unique business needs.',
-    fact: '150 customization apps built',
-    image: '/home/products/package-splitter.webp',
-    href: routes.customizationApps,
+    name: 'Linnworks Optimisation Services',
+    text: 'Get more from the Linnworks setup you already have. We fix workflows, rules, and reporting that have drifted out of sync before any new development begins.',
+    image: '/home/products/hyperstock-ai.webp',
+    href: routes.linnworksOptimisationServices,
+  },
+  {
+    name: 'Linnworks Efficiency Audit',
+    text: "Get a free 30-minute Linnworks Efficiency Audit from a Certified Partner with 13+ years' experience.",
+    fact: 'Free, 30 minutes',
+    image: '/linnworks/technical-support/support-call.webp',
+    href: routes.linnworksEfficiencyAudit,
   },
 ]

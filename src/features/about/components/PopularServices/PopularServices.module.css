@@ -7,15 +7,18 @@
 
 .panel {
   display: grid;
-  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr);
-  gap: 40px;
+  grid-template-columns: minmax(0, 0.66fr) minmax(0, 1.6fr);
+  gap: 24px;
   align-items: center;
-  padding: 36px 44px 30px;
+  padding: 34px 32px 28px;
   border-radius: 32px;
   background: linear-gradient(120deg, var(--violet-soft), #e6effd);
 }
 
-.copy { display: grid; gap: 24px; justify-items: start; }
+.copy { display: grid; gap: 22px; justify-items: start; }
+.copy a { padding-inline: 20px; }
+/* The column is too narrow for two straight edges */
+.section .copy p { text-align: start; }
 
 /* The fan: each card covers a part of the one before it */
 .stack {
@@ -27,11 +30,11 @@
 }
 
 .slot {
-  flex: 0 1 112px;
+  flex: 0 1 104px;
   min-width: 0;
-  rotate: calc(var(--turn) * 2.4deg);
+  rotate: calc(var(--turn) * 2deg);
   /* The outer cards lie a little lower */
-  translate: 0 calc(var(--turn) * var(--turn) * 2.6px);
+  translate: 0 calc(var(--turn) * var(--turn) * 2px);
 }
 .slot:last-child { flex: 0 0 168px; }
 
@@ -57,9 +60,9 @@
 }
 .name {
   /* Stays readable beside the next card */
-  max-width: 92px;
+  max-width: 88px;
   padding: 10px 0 0 4px;
-  font-size: 0.8rem;
+  font-size: 0.75rem;
   font-weight: 700;
   line-height: 1.25;
   text-align: start;
@@ -132,7 +135,7 @@
 
 .info { padding: 20px 10px 12px; text-align: start; }
 .info h3 { margin: 0 0 8px; font-size: 1.4rem; line-height: 1.2; }
-.info p { margin: 0 0 14px; font-size: var(--text-card); line-height: 1.55; text-align: start; }
+.info p { margin: 0 0 14px; font-size: var(--text-card); line-height: 1.5; text-align: start; }
 .info .fact {
   display: flex;
   align-items: center;
@@ -143,25 +146,27 @@
 }
 
 @media (max-width: 1180px) {
-  .panel { grid-template-columns: 1fr; gap: 26px; padding: 32px 28px 26px; }
+  .panel { grid-template-columns: minmax(0, 1fr); gap: 26px; padding: 32px 28px 26px; }
 }
 
-/* Two rows of three, the second over the feet of the first */
+/* Rows of two, three and two, each over the feet of the one before */
 @media (max-width: 760px) {
   .panel { padding: 28px 16px 24px; border-radius: 26px; }
-  .stack { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; padding: 8px 0 0; }
-  .slot, .slot:last-child { rotate: none; translate: none; }
-  .slot:nth-child(3n + 1) { rotate: -3deg; }
-  .slot:nth-child(3n) { rotate: 3deg; }
-  .slot:nth-child(3n + 2) { translate: 0 -8px; }
-  .slot:nth-child(n + 4) { margin-top: -12px; }
-  .card { width: calc(100% + 8px); height: 172px; margin-left: -4px; padding: 6px; border-radius: 16px; }
+  .stack { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0; padding: 8px 0 0; }
+  .slot { grid-column: span 2; translate: none; }
+  .slot:is(:nth-child(1), :nth-child(6)) { grid-column: 2 / span 2; }
+  .slot:is(:nth-child(1), :nth-child(3), :nth-child(6)) { rotate: -3deg; }
+  .slot:is(:nth-child(2), :nth-child(5), :nth-child(7)) { rotate: 3deg; }
+  .slot:nth-child(4) { rotate: none; translate: 0 -8px; }
+  .slot:nth-child(n + 3) { margin-top: -22px; }
+  .card { width: calc(100% + 8px); height: 176px; margin-left: -4px; padding: 6px; border-radius: 16px; }
   .card img { height: 84px; }
-  .name, .slot:last-child .name { max-width: none; padding: 8px 2px 0; font-size: 0.78rem; }
+  .name, .slot:last-child .name { max-width: none; padding: 8px 2px 0; font-size: 0.75rem; }
 }
 
 @media (max-width: 350px) {
   .copy a { padding-inline: 14px; }
+  .large img { height: 24dvh; }
   .name, .slot:last-child .name { font-size: 0.68rem; }
 }
 

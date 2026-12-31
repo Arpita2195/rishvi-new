@@ -76,3 +76,21 @@
   height: 26px;
   background: var(--violet);
 }
+
+/* Many lines stand in rows of six, and the pause button in line, so all of it fits a phone */
+@media (max-width: 640px) {
+  .controls {
+    gap: 6px;
+  }
+
+  .ticks {
+    flex-wrap: wrap;
+    justify-content: center;
+    max-width: 144px;
+    height: auto;
+  }
+
+  .toggle {
+    position: static;
+  }
+}

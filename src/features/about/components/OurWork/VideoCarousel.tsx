@@ -22,7 +22,7 @@ export function VideoCarousel({ videos }: { videos: Video[] }) {
     <div role="group" aria-roledescription="carousel" aria-labelledby="our-work-heading">
       <ul className={styles.track} ref={trackRef}>
         {Array.from({ length: COPIES }, (_, copy) =>
-          videos.map(({ youtubeId, thumbnail }, i) => {
+          videos.map(({ youtubeId, title, thumbnail }, i) => {
             // The other copies only keep the row endless: the mouse can use them, nothing else needs to
             const isCopy = copy !== 1
             return (
@@ -30,7 +30,7 @@ export function VideoCarousel({ videos }: { videos: Video[] }) {
                 <button
                   type="button"
                   className={styles.video}
-                  aria-label={`Play video ${i + 1}`}
+                  aria-label={`Play video: ${title}`}
                   tabIndex={isCopy ? -1 : undefined}
                   onMouseDown={isCopy ? e => e.preventDefault() : undefined}
                   onClick={() => setPlaying(i)}
@@ -47,7 +47,7 @@ export function VideoCarousel({ videos }: { videos: Video[] }) {
       <SliderControls
         previousLabel="Previous videos"
         nextLabel="Next videos"
-        itemLabels={videos.map((_, i) => `Go to video ${i + 1}`)}
+        itemLabels={videos.map(({ title }) => `Go to video: ${title}`)}
         active={index}
         onMove={move}
         onSelect={goTo}
@@ -65,7 +65,7 @@ export function VideoCarousel({ videos }: { videos: Video[] }) {
       {playing !== null && (
         <VideoDialog
           youtubeId={videos[playing].youtubeId}
-          label={`Video ${playing + 1}`}
+          label={videos[playing].title}
           onClose={() => setPlaying(null)}
         />
       )}

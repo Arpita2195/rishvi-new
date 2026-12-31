@@ -1,6 +1,6 @@
 import type { ClientLogo } from '../home.types'
 
-/** aspectRatio keeps the logos visually balanced in the marquee. */
+/** aspectRatio keeps the logos visually balanced. */
 export const clients: ClientLogo[] = [
   { name: 'Divchi', src: '/uploads/client-divchi-logo-trim.webp', aspectRatio: 3.022 },
   { name: 'Sole Bliss', src: '/uploads/client-sole-bliss-web-logo-trim.webp', aspectRatio: 5.344 },
@@ -17,13 +17,13 @@ export const clients: ClientLogo[] = [
   { name: 'The Lovely Gift Group', src: '/uploads/client-lgg-logo-trim.webp', aspectRatio: 1.168, faint: true },
   { name: 'Furnishings For Less', src: '/uploads/client-ffl-logo-smaller-120x91-1-png-trim.webp', aspectRatio: 1.284, faint: true },
   { name: 'AutoArt Styling', src: '/uploads/client-autoart-small-jpeg-trim.webp', aspectRatio: 4.075, faint: true },
-  { name: 'Orange Packaging', src: '/uploads/client-orange-logo.svg' },
+  { name: 'Orange Packaging', src: '/uploads/client-orange-logo.svg', aspectRatio: 5.015 },
   { name: 'Huni', src: '/uploads/client-images-2-trim.webp', aspectRatio: 2.974 },
   { name: 'Sweetzy', src: '/uploads/client-sweetzy123-trim.webp', aspectRatio: 2.006, faint: true },
   { name: 'UK Bathroom Store', src: '/uploads/client-logo-trim.webp', aspectRatio: 5.946 },
   { name: 'Janan', src: '/uploads/client-janan-trim.webp', aspectRatio: 3.512 },
-  { name: 'Amrita Nutrition', src: '/uploads/client-amrita-logo.svg' },
-  { name: 'Dako Furniture', src: '/uploads/client-logo-1.svg' },
+  { name: 'Amrita Nutrition', src: '/uploads/client-amrita-logo.svg', aspectRatio: 2.392 },
+  { name: 'Dako Furniture', src: '/uploads/client-logo-1.svg', aspectRatio: 3.545 },
   { name: 'POSPaper', src: '/uploads/client-logox2-456x173-trim.webp', aspectRatio: 2.636, faint: true },
   { name: 'Esselle Retail', src: '/uploads/client-header-logo-trim.webp', aspectRatio: 3, faint: true },
   { name: 'Stomp', src: '/uploads/client-stomp-logo-644df359-a920-4c8b-87f7-f9a8c-trim.webp', aspectRatio: 1.87 },

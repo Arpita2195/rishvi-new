@@ -25,7 +25,7 @@ export function SectionIntro({ id, heading, figure, kicker, lead, centered, ref 
       )}
       {/* The entrance moves whole words: without keepWhole the heading could wrap differently before it */}
       <h2 id={id} data-motion="heading">
-        {figure && <><span className={styles.figure}>{figure}</span>{' '}</>}
+        {figure && <><span className={styles.figure} data-motion="figure">{figure}</span>{' '}</>}
         {keepWhole(heading)}
       </h2>
       {lead && (

@@ -7,9 +7,27 @@
 
 .figure {
   display: block;
+  width: fit-content;
   color: var(--violet);
   font-size: 3.5em;
+  font-variant-numeric: tabular-nums;
   line-height: 1.05;
+}
+
+.centered .figure {
+  margin-inline: auto;
+}
+
+/* The headline gradient of the homepage hero. Forced colours remove it, so the text keeps its own colour there */
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+  @media (forced-colors: none) {
+    .figure {
+      background: var(--text-grad);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+  }
 }
 
 .centered {

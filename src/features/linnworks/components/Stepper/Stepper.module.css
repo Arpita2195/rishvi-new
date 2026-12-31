@@ -163,7 +163,7 @@
   align-items: center;
   justify-content: space-between;
   padding: 16px 32px;
-  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
 }
 
 .controls button {

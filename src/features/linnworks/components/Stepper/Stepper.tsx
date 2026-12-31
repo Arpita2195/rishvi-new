@@ -80,6 +80,18 @@ export function Stepper({ items, unit, action }: Props) {
         <span className={styles.progress} aria-hidden="true">
           <span style={{ transform: `scaleX(${(active + 1) / total})` }} />
         </span>
+        {/* Above the item, so the buttons stay put while the card changes height */}
+        <div className={styles.controls}>
+          <button type="button" className={styles.previous} aria-disabled={active === 0} onClick={() => go(active - 1)}>
+            <ArrowLeft size={16} strokeWidth={2.2} aria-hidden="true" /> Previous
+          </button>
+          <span className={styles.position} aria-live="polite">
+            {active + 1} / {total}
+          </span>
+          <button type="button" className={styles.next} aria-disabled={active === total - 1} onClick={() => go(active + 1)}>
+            {next} <ArrowRight size={16} strokeWidth={2.2} aria-hidden="true" />
+          </button>
+        </div>
         <div>
           {items.map(({ title, content }, i) => (
             <div key={`${i}-${title}`} id={`${id}-${i}`} className={styles.panel} data-active={i === active || undefined}>
@@ -91,17 +103,6 @@ export function Stepper({ items, unit, action }: Props) {
               {content}
             </div>
           ))}
-        </div>
-        <div className={styles.controls}>
-          <button type="button" className={styles.previous} aria-disabled={active === 0} onClick={() => go(active - 1)}>
-            <ArrowLeft size={16} strokeWidth={2.2} aria-hidden="true" /> Previous
-          </button>
-          <span className={styles.position} aria-live="polite">
-            {active + 1} / {total}
-          </span>
-          <button type="button" className={styles.next} aria-disabled={active === total - 1} onClick={() => go(active + 1)}>
-            {next} <ArrowRight size={16} strokeWidth={2.2} aria-hidden="true" />
-          </button>
         </div>
       </div>
 

@@ -117,8 +117,8 @@
 
 /* Tablets and phones: as high as the content */
 @media (max-width: 960px) {
-  /* The curves stay as flat as on a laptop */
-  .waves { bottom: 6px; height: clamp(180px, 40vw, 320px); }
+  /* They meet behind the laptop here too, and not below it */
+  .waves { bottom: 100px; height: clamp(290px, 56vw, 460px); }
   .section { height: auto; }
   .section .inner { gap: 28px; width: calc(100% - 40px); height: auto; padding-block: 36px; }
   .laptop { flex: none; }

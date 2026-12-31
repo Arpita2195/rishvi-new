@@ -9,14 +9,17 @@
 
 .waves {
   position: absolute;
-  inset: auto 0 0;
+  inset: auto 0 3%;
   width: 100%;
-  height: 62%;
+  height: 47%;
+  overflow: visible;
   fill: none;
+  stroke: url(#hero-waves);
 }
 .waves path { stroke-width: 1.3; vector-effect: non-scaling-stroke; }
-.blue { stroke: var(--blue); }
-.magenta { stroke: var(--magenta); }
+.blue { stop-color: var(--blue); }
+.violet { stop-color: var(--violet); }
+.magenta { stop-color: var(--magenta); }
 
 .section .inner {
   position: relative;
@@ -113,13 +116,15 @@
 }
 
 /* Tablets and phones: as high as the content */
-@media (max-width: 1100px) {
+@media (max-width: 960px) {
+  /* The curves stay as flat as on a laptop */
+  .waves { bottom: 6px; height: clamp(180px, 40vw, 320px); }
   .section { height: auto; }
   .section .inner { gap: 28px; width: calc(100% - 40px); height: auto; padding-block: 36px; }
   .laptop { flex: none; }
 }
 @media (max-width: 600px) {
-  .section .inner { gap: 16px; padding-block: 18px 20px; }
+  .section .inner { gap: 20px; width: calc(100% - 24px); padding-block: 18px 26px; }
   .section .title { font-size: clamp(1.6rem, 7.4vw, 2.2rem); }
   .section .desc { margin-bottom: 14px; font-size: 0.92rem; }
   .actions { gap: 10px; }

@@ -29,7 +29,11 @@ export interface TechnologyCategory {
 }
 
 export interface ClientLogo {
+  /** For the alt text; left out where the logo does not say who it is. */
+  name?: string
   src: string
+  /** Small or pale artwork, which gets more of its tile. */
+  faint?: boolean
   aspectRatio?: number
 }
 

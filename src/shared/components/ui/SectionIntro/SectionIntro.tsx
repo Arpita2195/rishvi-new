@@ -5,6 +5,8 @@ import styles from './SectionIntro.module.css'
 interface SectionIntroProps {
   id: string
   heading: string
+  /** A number that opens the heading, large on its own line. */
+  figure?: string
   kicker?: string
   lead?: string
   centered?: boolean
@@ -13,7 +15,7 @@ interface SectionIntroProps {
 }
 
 /** Label, heading and optional lead text at the top of a section. */
-export function SectionIntro({ id, heading, kicker, lead, centered, ref }: SectionIntroProps) {
+export function SectionIntro({ id, heading, figure, kicker, lead, centered, ref }: SectionIntroProps) {
   return (
     <div ref={ref} className={centered ? styles.centered : undefined} data-motion="intro">
       {kicker && (
@@ -23,6 +25,7 @@ export function SectionIntro({ id, heading, kicker, lead, centered, ref }: Secti
       )}
       {/* The entrance moves whole words: without keepWhole the heading could wrap differently before it */}
       <h2 id={id} data-motion="heading">
+        {figure && <><span className={styles.figure} data-motion="figure">{figure}</span>{' '}</>}
         {keepWhole(heading)}
       </h2>
       {lead && (

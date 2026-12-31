@@ -34,7 +34,14 @@ export function CareerSteps({ steps }: { steps: readonly CareerStep[] }) {
     >
       <ol className={styles.list}>
         {steps.map(({ icon: Icon, title, text }, i) => (
-          <li key={title} className={styles.step} data-motion="step" style={{ '--i': i } as CSSProperties}>
+          <li
+            key={title}
+            className={styles.step}
+            data-motion="step"
+            // The first reason can be read before the script starts; CareerStepsMotion moves it on
+            data-current={i === 0 ? '' : undefined}
+            style={{ '--i': i } as CSSProperties}
+          >
             <span className={styles.tread} aria-hidden="true" />
             {i < steps.length - 1 && (
               <span className={styles.stairway} aria-hidden="true">

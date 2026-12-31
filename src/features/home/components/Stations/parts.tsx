@@ -13,11 +13,6 @@ export const Front = ({ at: [x, y, z], w, h, className }: { at: Spot; w: number;
   <Face className={className} points={[[x, y, z], [x + w, y, z], [x + w, y, z + h], [x, y, z + h]]} />
 )
 
-/** A flat shape on a wall that faces down to the right. */
-export const Side = ({ at: [x, y, z], d, h, className }: { at: Spot; d: number; h: number; className?: string }) => (
-  <Face className={className} points={[[x, y, z], [x, y + d, z], [x, y + d, z + h], [x, y, z + h]]} />
-)
-
 export const Flat = ({ at: [x, y, z], w, d, className }: { at: Spot; w: number; d: number; className?: string }) => (
   <Face className={className} points={[[x, y, z], [x + w, y, z], [x + w, y + d, z], [x, y + d, z]]} />
 )

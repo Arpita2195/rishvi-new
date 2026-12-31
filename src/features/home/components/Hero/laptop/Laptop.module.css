@@ -1,0 +1,283 @@
+/* The picture takes the room it is given. `--u` is a 350th of its height and `--card` the scale of the cards,
+   so that everything grows and shrinks together */
+.scene { container-type: size; }
+
+.stage {
+  --h: min(100cqh, 30cqw);
+  --u: calc(var(--h) / 350);
+  --card: min(1.2px, var(--h) / 275, (100cqw - 1.26 * var(--h) - 52px) / 832);
+  --column: max(162px, 208 * var(--card));
+  position: relative;
+  display: flex;
+  justify-content: center;
+  height: var(--h);
+}
+
+/* The laptop */
+.laptop {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: calc(640 * var(--u));
+  height: calc(350 * var(--u));
+  translate: -50%;
+}
+
+.lid {
+  position: absolute;
+  top: 0;
+  left: calc(60 * var(--u));
+  width: calc(520 * var(--u));
+  height: calc(320 * var(--u));
+  padding: calc(11 * var(--u)) calc(11 * var(--u)) calc(14 * var(--u));
+  border-radius: calc(22 * var(--u)) calc(22 * var(--u)) calc(6 * var(--u)) calc(6 * var(--u));
+  background: linear-gradient(#34364f, #1b1c30);
+  box-shadow: inset 0 0 0 1.5px #5b5d7d;
+}
+
+.screen {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  padding-top: calc(34 * var(--u));
+  border-radius: calc(10 * var(--u)) calc(10 * var(--u)) 2px 2px;
+  overflow: hidden;
+  background: linear-gradient(135deg, #3f74d8, var(--violet) 48%, #b045dd);
+  color: #fff;
+}
+
+/* A soft reflection on the glass */
+.screen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(112deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.03) 34%, transparent 34.2%);
+}
+
+.screen .mug { width: calc(96 * var(--u)); }
+.order { margin-top: calc(12 * var(--u)); font-size: calc(31 * var(--u)); font-weight: 700; line-height: 1.25; }
+.state { color: #ece5fd; font-size: calc(16 * var(--u)); }
+
+.steps {
+  position: absolute;
+  right: calc(92 * var(--u));
+  bottom: calc(26 * var(--u));
+  left: calc(92 * var(--u));
+  display: flex;
+  justify-content: space-between;
+}
+.steps::before {
+  content: '';
+  position: absolute;
+  inset: calc(50% - 1px) calc(10 * var(--u)) auto;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.55);
+}
+.step {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: calc(27 * var(--u));
+  height: calc(27 * var(--u));
+  border-radius: 50%;
+  background: #fff;
+  color: var(--violet);
+}
+.step svg { width: 58%; height: 58%; stroke-width: 3.5; }
+
+.base {
+  position: absolute;
+  top: calc(320 * var(--u));
+  left: 0;
+  width: 100%;
+  height: calc(20 * var(--u));
+  border-radius: 3px 3px calc(22 * var(--u)) calc(22 * var(--u));
+  background: linear-gradient(#f3f2fa, #c3c1d8 45%, #8f8daf);
+}
+.base::before {
+  content: '';
+  position: absolute;
+  left: 42%;
+  width: 16%;
+  height: 38%;
+  border-radius: 0 0 calc(10 * var(--u)) calc(10 * var(--u));
+  background: #a9a7c4;
+}
+.shadow {
+  position: absolute;
+  top: calc(328 * var(--u));
+  left: -4%;
+  width: 108%;
+  height: calc(36 * var(--u));
+  background: radial-gradient(closest-side, rgba(45, 28, 110, 0.38), transparent);
+}
+
+/* The services */
+.cards {
+  position: relative;
+  display: grid;
+  /* The middle is the screen, whose edges lie under the inner cards */
+  grid-template-columns: repeat(2, var(--column)) calc(440 * var(--u)) repeat(2, var(--column));
+  grid-template-rows: 1fr 1.25fr;
+  gap: 12px;
+  height: calc(320 * var(--u));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card.marketing { grid-area: 1 / 2; align-self: end; }
+.card.invoice { grid-area: 2 / 2; }
+.card.agent { grid-area: 1 / 4; align-self: end; }
+.card.accounts { grid-area: 2 / 4; }
+.card.shop { grid-area: 1 / 1 / 3; align-self: center; }
+.card.stock { grid-area: 1 / 5 / 3; align-self: center; }
+
+.card a {
+  display: block;
+  padding: calc(12 * var(--card)) calc(13 * var(--card));
+  border: 1px solid transparent;
+  border-radius: calc(16 * var(--card));
+  background: #fff;
+  box-shadow: 0 26px 44px -18px rgba(45, 28, 110, 0.5), 0 2px 6px rgba(45, 28, 110, 0.1);
+  color: var(--navy);
+  transition: var(--lift-transition);
+}
+.card a:is(:hover, :focus-visible) { translate: var(--lift); border-color: var(--violet-mid); }
+.card a:focus-visible { outline: var(--focus-ring); outline-offset: 3px; }
+
+.name {
+  display: flex;
+  align-items: center;
+  gap: calc(10 * var(--card));
+  font-size: max(12.5px, calc(15 * var(--card)));
+  font-weight: 700;
+  line-height: 1.15;
+  text-align: start;
+}
+.icon {
+  flex-shrink: 0;
+  width: calc(34 * var(--card));
+  height: calc(34 * var(--card));
+  padding: calc(8 * var(--card));
+  border-radius: calc(10 * var(--card));
+  background: var(--violet);
+  color: #fff;
+}
+.card:is(.stock, .accounts) .icon { background: var(--blue-dark); }
+
+.preview {
+  display: block;
+  margin-top: calc(11 * var(--card));
+  font-size: max(10.5px, calc(12.5 * var(--card)));
+  font-weight: 600;
+  line-height: 1.5;
+}
+.line { display: block; height: calc(8 * var(--card)); border-radius: 9px; background: #cbbcf5; }
+
+.product { display: flex; gap: calc(12 * var(--card)); }
+.photo {
+  display: grid;
+  place-items: center;
+  width: calc(54 * var(--card));
+  height: calc(54 * var(--card));
+  border-radius: calc(10 * var(--card));
+  background: var(--lilac);
+}
+.photo .mug { width: 62%; }
+.offer { flex: 1; display: grid; align-content: center; gap: calc(8 * var(--card)); }
+.buy { padding: calc(3 * var(--card)); border-radius: calc(7 * var(--card)); background: var(--violet); color: #fff; text-align: center; }
+
+.channel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: calc(5 * var(--card));
+  padding: calc(3 * var(--card)) calc(9 * var(--card));
+  border-radius: calc(7 * var(--card));
+  background: var(--light);
+}
+.tick {
+  display: grid;
+  place-items: center;
+  width: calc(16 * var(--card));
+  height: calc(16 * var(--card));
+  border-radius: 50%;
+  background: var(--violet);
+  color: #fff;
+}
+.tick svg { width: 64%; height: 64%; stroke-width: 3.5; }
+
+.paper {
+  position: relative;
+  display: grid;
+  gap: calc(8 * var(--card));
+  padding: calc(12 * var(--card));
+  border-radius: calc(9 * var(--card));
+  background: var(--light);
+}
+.paper .tick { position: absolute; top: 50%; right: calc(12 * var(--card)); width: calc(28 * var(--card)); height: calc(28 * var(--card)); translate: 0 -50%; }
+
+.chart { display: flex; align-items: flex-end; gap: calc(8 * var(--card)); height: calc(62 * var(--card)); }
+.chart i { flex: 1; border-radius: calc(5 * var(--card)) calc(5 * var(--card)) 0 0; background: var(--violet-tint); }
+.chart i:nth-child(even) { background: var(--blue); }
+
+.chat { display: flex; gap: calc(6 * var(--card)); white-space: nowrap; }
+.chat span { padding: calc(5 * var(--card)) calc(6.5 * var(--card)); border-radius: calc(9 * var(--card)); background: var(--lilac); }
+.chat .answer { background: var(--violet); color: #fff; }
+
+.mug { display: block; height: auto; }
+.handle { fill: none; stroke: var(--blue-dark); stroke-width: 5; }
+.cup { fill: var(--blue); }
+.rim { fill: var(--blue-dark); }
+.band { fill: #dcebfc; }
+
+/* On tablets and phones the laptop stands above the services, whose names are enough there: so all fits in one screen */
+@media (max-width: 1100px) {
+  .scene { container-type: inline-size; }
+  .stage { --u: min(1px, 100cqw / 660, max(0.72px, (100svh - 640px) / 350)); --card: 1px; display: block; height: auto; }
+  .laptop { position: relative; }
+  .cards { grid-template: auto / repeat(3, minmax(0, 1fr)); gap: 14px; height: auto; margin-top: 14px; }
+  .card:nth-child(n) { grid-area: auto; align-self: stretch; }
+  .card a { display: flex; align-items: center; height: 100%; }
+  .preview { display: none; }
+}
+@media (max-width: 600px) {
+  .stage { --u: min(0.5px, 100cqw / 660); --card: 0.85px; }
+  .order { font-size: calc(38 * var(--u)); }
+  .state { font-size: calc(23 * var(--u)); }
+  .screen { padding-top: calc(24 * var(--u)); }
+  .step { width: calc(36 * var(--u)); height: calc(36 * var(--u)); }
+  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .card a { padding: 8px 10px; }
+}
+
+/* The cards come out of the screen one by one, each step gets its tick, and then all rests.
+   `--at` is the moment of a service, `--x` and `--y` lead back to the middle of the screen */
+.marketing { --at: 0.5s; --x: 80%; --y: 30%; }
+.shop { --at: 0.8s; --x: 150%; --y: 0%; }
+.stock { --at: 1.1s; --x: -150%; --y: 0%; }
+.invoice { --at: 1.4s; --x: 80%; --y: -30%; }
+.accounts { --at: 1.7s; --x: -80%; --y: -30%; }
+.agent { --at: 2s; --x: -80%; --y: 30%; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .screen { animation: light 0.7s ease-out backwards; }
+  .card { animation: emerge 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--at) backwards; }
+  .step { animation: tick 0.4s cubic-bezier(0.34, 1.4, 0.64, 1) calc(var(--at) + 0.4s) backwards; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card a { transition: none; }
+}
+
+@keyframes light {
+  from { filter: brightness(0.35); }
+}
+@keyframes emerge {
+  from { opacity: 0; transform: translate(var(--x), var(--y)) scale(0.55); }
+}
+@keyframes tick {
+  from { opacity: 0; transform: scale(0.3); }
+}

@@ -2,6 +2,7 @@
 
 import { ArrowLeft, ArrowRight } from 'lucide-react'
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react'
+import { ScrollTrigger } from '@/shared/animation/gsap'
 import { keepWhole } from '@/shared/lib/keepWhole'
 import styles from './Stepper.module.css'
 
@@ -40,6 +41,11 @@ export function Stepper({ items, unit, action }: Props) {
     })
   }, [active])
 
+  // The card changes height, which moves where the sections below start their animations
+  useEffect(() => {
+    ScrollTrigger.refresh()
+  }, [active])
+
   const go = (to: number) => setActive(Math.min(Math.max(to, 0), total - 1))
 
   return (
@@ -74,7 +80,7 @@ export function Stepper({ items, unit, action }: Props) {
         <span className={styles.progress} aria-hidden="true">
           <span style={{ transform: `scaleX(${(active + 1) / total})` }} />
         </span>
-        <div className={styles.panels}>
+        <div>
           {items.map(({ title, content }, i) => (
             <div key={`${i}-${title}`} id={`${id}-${i}`} className={styles.panel} data-active={i === active || undefined}>
               <span className={styles.watermark} aria-hidden="true">

@@ -135,14 +135,8 @@
   transform-origin: 0 50%;
 }
 
-/* All in one place, so the card is as tall as its longest item and the buttons never move */
-.panels {
-  display: grid;
-}
-
 .panel {
   position: relative;
-  grid-area: 1 / 1;
   min-width: 0;
   padding: 24px 32px;
   overflow-wrap: anywhere;
@@ -225,8 +219,9 @@
 }
 
 @media (scripting: enabled) {
+  /* The card is only as tall as the chosen item, so a short one leaves no empty space */
   .panel:not([data-active]) {
-    visibility: hidden;
+    display: none;
   }
 }
 
@@ -242,9 +237,6 @@
   .progress,
   .controls {
     display: none;
-  }
-  .panel {
-    grid-area: auto;
   }
   .panel + .panel {
     border-top: 1px solid var(--line);

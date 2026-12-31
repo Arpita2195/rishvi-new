@@ -162,6 +162,10 @@
   gap: 12px;
 }
 
+.linkText {
+  min-width: 0;
+}
+
 .sectionIcon {
   flex-shrink: 0;
   color: var(--violet);
@@ -518,27 +522,19 @@
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     align-content: start;
-    gap: 0 10px;
+    gap: 4px 10px;
   }
 
   .mega .pagesList .link {
-    padding-block: 5px;
+    padding-block: 8px;
   }
 
-  /* With a mouse the descriptions show on pointing; a touch screen cannot point, so they stay */
-  @media (hover: hover) {
-    /* The line keeps its room while it is out of sight, so nothing moves when it shows */
-    .mega .note {
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-      opacity: 0;
-      transition: opacity 0.2s ease;
-    }
-
-    .mega .link:is(:hover, :focus-visible) .note {
-      opacity: 1;
-    }
+  /* Keep each note to one line so the 3-column grid stays compact and balanced */
+  .mega .note {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    margin-top: 2px;
   }
 
   /* Stays in sight when a low window makes the panel scroll */
@@ -549,10 +545,24 @@
     grid-column: 1 / -1;
     grid-row: -2;
     flex-wrap: wrap;
+    align-items: center;
     justify-content: space-between;
-    padding: 8px 12px;
+    gap: 4px;
+    padding: 8px 10px;
     border-top: 1px solid var(--line);
     background: var(--light);
+  }
+
+  .strip .link {
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+  }
+
+  .strip .sectionIcon {
+    width: 16px;
+    height: 16px;
+    margin-top: 0;
   }
 
   /* White marks a link here, as the strip has the tint itself */

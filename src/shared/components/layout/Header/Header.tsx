@@ -58,7 +58,7 @@ function Link({ label, href, path, icon }: NavLink & { path: string; icon?: bool
       {...externalLinkProps(href)}
     >
       {icon && <SectionIcon href={href} />}
-      <span>
+      <span className={styles.linkText}>
         <span className={styles.name}>{label}</span>
         {notes[href] && <span className={styles.note}>{notes[href]}</span>}
       </span>
@@ -79,7 +79,7 @@ interface GroupProps {
   item: Omit<NavSubItem, 'href'> & { href?: NavSubItem['href'] }
   /** The page that is open now. */
   path: string
-  /** Its pages have icons too; not so in the long lists of the mega menu. */
+  /** Its pages have icons too. */
   pageIcons: boolean
   /** Its pages show beside the list of the mega menu. */
   active: boolean
@@ -281,7 +281,7 @@ export function Header() {
               key={key}
               item={group}
               path={path}
-              pageIcons={layout !== 'mega'}
+              pageIcons
               active={active}
               unfolded={unfolded === key}
               expanded={desktop ? active : unfolded === key}
@@ -319,7 +319,7 @@ export function Header() {
         )}
         {featured.length > 0 && (
           <div className={styles.strip}>
-            {featured.map(child => <Link key={child.label} {...child} path={path} />)}
+            {featured.map(child => <Link key={child.label} {...child} path={path} icon />)}
           </div>
         )}
       </div>

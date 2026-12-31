@@ -12,9 +12,9 @@ export function Message({ form }: { form: ReactNode }) {
   return (
     <RevealSection className={styles.section} aria-labelledby="message-heading">
       <div className={cx('wrap', styles.grid)}>
-        <div>
+        <div className={styles.formCard} data-motion="reveal">
           <SectionIntro id="message-heading" kicker={message.kicker} heading={message.heading} />
-          <div data-motion="reveal" data-delay="0.1">
+          <div className={styles.formBody} data-motion="reveal" data-delay="0.1">
             {form}
           </div>
         </div>

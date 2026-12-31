@@ -1,0 +1,168 @@
+.section {
+  background: var(--light);
+}
+
+.board {
+  display: grid;
+  grid-template-columns: minmax(0, 236px) 110px minmax(0, 1fr) 110px minmax(0, 236px);
+  align-items: center;
+}
+
+.hub {
+  --edges: center;
+  padding: 26px 18px 24px;
+  border: 1px solid var(--lilac-line);
+  border-radius: var(--radius-card);
+  background: linear-gradient(160deg, #fff 30%, var(--lilac));
+  box-shadow: var(--shadow-card);
+  text-align: center;
+}
+
+.logo {
+  display: grid;
+  place-items: center;
+  height: 104px;
+  margin-bottom: 14px;
+}
+
+.logo img {
+  width: auto;
+  max-width: 100%;
+  height: 104px;
+}
+
+.second .logo img {
+  width: 128px;
+  height: auto;
+}
+
+.name {
+  margin-bottom: 4px;
+  color: var(--navy);
+}
+
+.text {
+  font-size: var(--text-small);
+  line-height: var(--text-small-line);
+  text-align: center;
+  text-wrap: balance;
+}
+
+.lines svg {
+  display: block;
+}
+
+.line {
+  fill: none;
+  stroke: var(--way);
+  stroke-width: 2;
+  stroke-dasharray: 1 2;
+}
+
+.odoo {
+  --way: var(--violet);
+  --tint: var(--violet-soft);
+  --word: var(--violet-dark);
+}
+
+.linnworks {
+  --way: var(--blue);
+  --tint: #e4effd;
+  --word: #245a9f;
+}
+
+.both {
+  --way: var(--violet-mid);
+  --tint: var(--lilac);
+  --word: var(--violet-dark);
+}
+
+.rows {
+  display: grid;
+  gap: 12px;
+  list-style: none;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  height: 60px;
+  padding: 0 12px 0 20px;
+  border: 1.5px solid color-mix(in srgb, var(--way) 55%, #fff);
+  border-radius: var(--radius-small);
+  background: #fff;
+  box-shadow: var(--shadow-small);
+}
+
+.flow {
+  color: var(--navy);
+  font-size: var(--text-card);
+  font-weight: 600;
+}
+
+.way {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--tint);
+  color: var(--word);
+  font-size: var(--text-small);
+  font-weight: 600;
+}
+
+/* Both systems on top, what flows between them below */
+@media (max-width: 960px) {
+  .board {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .lines {
+    display: none;
+  }
+
+  .hub {
+    align-self: stretch;
+    padding: 18px 12px;
+  }
+
+  .second {
+    grid-area: 1 / 2;
+  }
+
+  .rows {
+    grid-column: 1 / -1;
+  }
+
+  .logo,
+  .logo img {
+    height: 76px;
+  }
+
+  .second .logo img {
+    width: 104px;
+    height: auto;
+  }
+}
+
+@media (max-width: 600px) {
+  .rows {
+    gap: 10px;
+  }
+
+  .row {
+    height: 54px;
+    padding-left: 14px;
+  }
+}
+
+@media (min-width: 961px) and (max-width: 1180px) {
+  .board {
+    grid-template-columns: minmax(0, 200px) 110px minmax(0, 1fr) 110px minmax(0, 200px);
+  }
+}

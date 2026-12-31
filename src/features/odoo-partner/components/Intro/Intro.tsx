@@ -26,12 +26,26 @@ export function Intro() {
               <Quote className={styles.mark} size={22} fill="currentColor" strokeWidth={0} aria-hidden="true" />
               {intro.quote}
             </blockquote>
-            <Button href={pageHref(routes.contactUs)}>{intro.button}</Button>
+            <div className={styles.actions}>
+              <Button href={pageHref(routes.contactUs)}>{intro.button}</Button>
+              <Button href={pageHref(routes.docsOdooIntegration)} className={styles.second}>
+                {intro.secondButton}
+              </Button>
+            </div>
           </div>
         </div>
-        <BuildOnLoad className={styles.scene}>
-          <ModulesScene />
-        </BuildOnLoad>
+        <div className={styles.visualCol}>
+          <BuildOnLoad className={styles.scene}>
+            <ModulesScene />
+          </BuildOnLoad>
+          <ul className={styles.logos} aria-label="Certifications and partnerships">
+            {intro.certificates.map(({ image, width, height, alt }) => (
+              <li key={image}>
+                <img src={image} alt={alt} width={width} height={height} />
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </RevealSection>
   )

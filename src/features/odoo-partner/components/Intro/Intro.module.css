@@ -36,15 +36,69 @@
   color: var(--violet);
 }
 
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+/* The second choice beside the filled button, matching the About Us Welcome section */
+.actions .second {
+  background: #fff;
+  box-shadow: inset 0 0 0 1.5px var(--violet);
+  color: var(--violet-dark);
+}
+
+.actions .second:is(:hover, :focus-visible) {
+  background: var(--violet-soft);
+}
+
+.visualCol {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
 .scene {
   width: min(100%, 600px);
   margin-inline: auto;
 }
 
+.logos {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  width: 100%;
+  max-width: 560px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.logos li {
+  height: 104px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #fff;
+}
+
+.logos img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
 /* The drawing is larger than its column and uses the free space at the edge of the page */
 @media (min-width: 961px) {
-  .scene {
+  .visualCol {
     width: calc(100% + clamp(0px, (100vw - 1180px) / 2.6, 130px));
+  }
+
+  .scene {
+    width: 100%;
     margin-right: 0;
     margin-left: 0;
   }
@@ -54,5 +108,25 @@
   .grid {
     grid-template-columns: minmax(0, 1fr);
     gap: 28px;
+  }
+
+  .logos {
+    max-width: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .actions a {
+    width: 100%;
+    padding-inline: 16px;
+  }
+
+  .logos {
+    gap: 10px;
+  }
+
+  .logos li {
+    height: 84px;
+    padding: 8px;
   }
 }

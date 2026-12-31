@@ -8,8 +8,17 @@ export const welcome = {
     'Provide Solutions to improve upon and exploit the weaknesses of businesses to assure increased productivity and efficiency in resources utilization hence a steady growth.',
     'Thank you for visiting our website and we hope it is of interest to you. At Rishvi Ltd we have strong core values and believe that getting to know you and your business is fundamental to achieving successful outcomes.',
   ],
-  button: 'Learn more about Linnworks',
+  button: 'Book a Free 30-Min Review',
+  secondButton: 'Explore Services',
 }
+
+/** Under the buttons of the welcome text */
+export const partnerLogos = [
+  { image: '/uploads/linnworks-certified-black.webp', width: 153, height: 200, alt: 'Linnworks Certified Partner' },
+  { image: '/uploads/iso-27001-logo.webp', width: 473, height: 473, alt: 'ISO/IEC 27001:2022 certified' },
+  { image: '/uploads/cmmi-level-3-logo.webp', width: 680, height: 566, alt: 'CMMI Level 3' },
+  { image: '/uploads/odoo-learning-partner-small.webp', width: 256, height: 128, alt: 'Odoo Learning Partner' },
+]
 
 export const founder = {
   kicker: 'Our Motive',

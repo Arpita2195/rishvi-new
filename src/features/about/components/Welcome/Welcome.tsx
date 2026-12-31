@@ -1,11 +1,10 @@
 import { Button } from '@/shared/components/ui/Button'
 import { RevealSection } from '@/shared/components/ui/RevealSection'
 import { SectionIntro } from '@/shared/components/ui/SectionIntro'
-import { site } from '@/shared/config/site'
+import { pageHref, routes } from '@/shared/config/routes'
 import { cx } from '@/shared/lib/cx'
-import { externalLinkProps } from '@/shared/lib/externalLink'
 import { keepWhole } from '@/shared/lib/keepWhole'
-import { welcome } from '../../data/content'
+import { partnerLogos, welcome } from '../../data/content'
 import { OrderScene } from './OrderScene'
 import styles from './Welcome.module.css'
 
@@ -19,9 +18,19 @@ export function Welcome() {
             {welcome.paragraphs.map(text => (
               <p key={text}>{keepWhole(text)}</p>
             ))}
-            <Button href={site.linnworksCustomUrl} {...externalLinkProps(site.linnworksCustomUrl)}>
-              {welcome.button}
-            </Button>
+            <div className={styles.actions}>
+              <Button href={pageHref(routes.booking)}>{welcome.button}</Button>
+              <Button href={pageHref(routes.services)} className={styles.second}>
+                {welcome.secondButton}
+              </Button>
+            </div>
+            <ul className={styles.logos}>
+              {partnerLogos.map(({ image, ...logo }) => (
+                <li key={image}>
+                  <img src={image} {...logo} />
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
         <OrderScene />

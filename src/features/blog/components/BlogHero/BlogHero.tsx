@@ -4,7 +4,7 @@ import { pageHref, routes } from '@/shared/config/routes'
 import { externalLinkProps } from '@/shared/lib/externalLink'
 import { keepWhole } from '@/shared/lib/keepWhole'
 import { hero, title, type ListedPost } from '../../data/list'
-import { topicId } from '../../data/topicId'
+import { listPath } from '../../data/listPath'
 import { BlogHeroMotion } from './BlogHeroMotion'
 import styles from './BlogHero.module.css'
 
@@ -34,7 +34,7 @@ export function BlogHero({ posts, categories }: BlogHeroProps) {
           <ul className={styles.topics} aria-label={hero.topicsLabel}>
             {categories.map(({ id, label }) => (
               <li key={id}>
-                <a href={`#${topicId(id)}`}>{keepWhole(label)}</a>
+                <a href={listPath(id)}>{keepWhole(label)}</a>
               </li>
             ))}
           </ul>

@@ -1,3 +1,5 @@
 export { ArticlePage } from './ArticlePage'
 export { articleMetadata } from './articleMetadata'
 export { BlogPage } from './BlogPage'
+export { getListPages } from './data/list'
+export { listPath } from './data/listPath'

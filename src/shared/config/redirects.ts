@@ -1,6 +1,6 @@
 import { routes } from './routes'
 
-/** The article lists of WordPress, each now a filter on the Blog page (its folder in content/posts/). */
+/** The article lists that have a page at /category/ (their folders in content/posts/). */
 const categories = 'odoo-vs-xero|odoo|uae-e-invoicing|uk-e-invoicing|ecommerce-system-integrations|linnworks|linnacademy'
 
 /** Articles that once had an address without their category. */
@@ -17,12 +17,14 @@ const moved = {
 
 /** Old addresses of the WordPress site and the page that has their content now. */
 export const redirects = [
-  // #topic-… opens the filter (PostList in features/blog)
-  { source: `/category/:id(${categories})/:rest*`, destination: `${routes.blog}#topic-:id` },
-  { source: '/category/:rest*', destination: routes.blog },
+  { source: `/category/:id(${categories})/feed`, destination: '/category/:id/' },
+  { source: `/category/:id(${categories})/page/1`, destination: '/category/:id/' },
+  // Every other address under /category/
+  { source: '/category', destination: routes.blog },
+  { source: `/category/:id((?!(?:${categories})(?:/|$))[^/]+)/:rest*`, destination: routes.blog },
   { source: '/author/:rest*', destination: routes.blog },
   { source: '/blog/:page(\\d+)', destination: routes.blog },
-  { source: '/blog/page/:page(\\d+)', destination: routes.blog },
+  { source: '/blog/page/1', destination: routes.blog },
   { source: '/docs-category/:rest*', destination: routes.docs },
   { source: '/docs/:slug([\\w-]+)\\.md', destination: `${routes.docs}:slug/` },
   { source: '/contact', destination: routes.contactUs },

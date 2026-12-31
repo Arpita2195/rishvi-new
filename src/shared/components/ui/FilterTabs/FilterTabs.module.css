@@ -49,7 +49,9 @@
   border-color: var(--violet);
 }
 
-.tab[aria-selected='true'] {
+/* aria-current marks the chosen one of LinkTabs */
+.tab[aria-selected='true'],
+.tab[aria-current='page'] {
   border-color: transparent;
   background: var(--violet);
   color: #fff;
@@ -82,7 +84,8 @@
   line-height: 20px;
 }
 
-.tab[aria-selected='true'] .count {
+.tab[aria-selected='true'] .count,
+.tab[aria-current='page'] .count {
   background: #fff;
   color: var(--violet-dark);
 }

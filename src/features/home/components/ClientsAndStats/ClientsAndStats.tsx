@@ -6,13 +6,14 @@ import { clients } from '../../data/clients'
 import styles from './ClientsAndStats.module.css'
 import { ClientsAndStatsMotion } from './ClientsAndStatsMotion'
 
-/** Gives every logo the same visual area, limited to the size of its place. */
+/** Gives every logo the same visual area, matched to the grid cell's proportions. */
 function logoStyle(aspectRatio?: number): CSSProperties | undefined {
   if (!aspectRatio) return undefined
-  const width = Math.min(100, (Math.sqrt(0.6 * aspectRatio) * 100) / Math.sqrt(2.6))
+  const slotRatio = 1.35
+  const width = Math.min(100, (Math.sqrt(0.58 * aspectRatio) * 100) / Math.sqrt(slotRatio))
   return {
     width: `${width.toFixed(1)}%`,
-    maxHeight: `${Math.min(100, (width * 2.6) / aspectRatio).toFixed(1)}%`,
+    maxHeight: `${Math.min(100, (width * slotRatio) / aspectRatio).toFixed(1)}%`,
   }
 }
 

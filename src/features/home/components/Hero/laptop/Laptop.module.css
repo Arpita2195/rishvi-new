@@ -253,6 +253,7 @@
     margin-inline: auto;
   }
   .laptop { top: calc(38 * var(--s)); }
+  .base { left: 4%; width: 92%; }
   .screen { padding-top: calc(48 * var(--u)); }
   .screen .mug { width: calc(76 * var(--u)); }
   .order { font-size: calc(33 * var(--u)); }
@@ -290,8 +291,8 @@
 /* The cards come out of the screen one by one, each step gets its tick, and then all rests.
    `--at` is the moment of a service, `--x` and `--y` lead back to the middle of the screen */
 .marketing { --at: 0.5s; --x: 80%; --y: 30%; }
-.shop { --at: 0.8s; --x: 150%; --y: 0%; }
-.stock { --at: 1.1s; --x: -150%; --y: 0%; }
+.shop { --at: 0.8s; --x: calc(1.5 * var(--column) + 110 * var(--u)); --y: 0%; }
+.stock { --at: 1.1s; --x: calc(-1.5 * var(--column) - 110 * var(--u)); --y: 0%; }
 .invoice { --at: 1.4s; --x: 80%; --y: -30%; }
 .accounts { --at: 1.7s; --x: -80%; --y: -30%; }
 .agent { --at: 2s; --x: -80%; --y: 30%; }

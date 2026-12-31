@@ -38,6 +38,29 @@ export const message = {
   heading: 'Send Us Message',
 }
 
+export const nextSteps = {
+  kicker: 'Process',
+  heading: 'What Happens Next',
+  lead: 'No hard sell. Just a clear conversation about what would save your team the most time.',
+  steps: [
+    {
+      number: '01',
+      title: 'We reply within a working day',
+      text: 'A specialist reads your message and suggests a convenient time to chat.',
+    },
+    {
+      number: '02',
+      title: 'Free 30-minute review',
+      text: 'We look at your setup together and spot quick wins you can act on right away.',
+    },
+    {
+      number: '03',
+      title: 'Clear proposal',
+      text: 'Scope, timeline and price, agreed up front before any work starts.',
+    },
+  ],
+}
+
 export const support = {
   kicker: 'Support',
   heading: 'Support & Response Times',

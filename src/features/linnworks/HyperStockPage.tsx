@@ -19,7 +19,7 @@ export function HyperStockPage() {
       <div style={{ background: '#fff' }}>
         <WatchVideo {...video} />
       </div>
-      <ConfigureSteps kicker="Our App" heading={install.heading} lead={install.lead} steps={install.steps} installUrl={install.url} />
+      <ConfigureSteps kicker="Setup Guide" heading={install.heading} lead={install.lead} steps={install.steps} installUrl={install.url} />
       <HelpCards />
       <Cta />
     </>

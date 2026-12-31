@@ -46,10 +46,11 @@ export function MacroPage({ page, parents = macroParents }: Props) {
             icons
           />
           <ConfigureSteps
-            kicker="Our App"
+            kicker="Setup Guide"
             heading="Configure the macro"
             lead={page.configureLead}
             steps={page.steps}
+            installUrl={page.installUrl}
           />
           <FeatureCards id="usage-heading" kicker="Usage" heading="Usage of App" items={page.usage} />
         </>

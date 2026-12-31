@@ -1,0 +1,331 @@
+.stepper {
+  display: grid;
+  grid-template-columns: minmax(0, 330px) minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  grid-template-areas:
+    'tabs card'
+    'action card';
+  column-gap: 48px;
+  row-gap: 22px;
+  align-items: start;
+}
+
+.tabs {
+  grid-area: tabs;
+  position: relative;
+  display: grid;
+  gap: 6px;
+  /* Room for the focus ring inside the scrolling box */
+  padding: 4px;
+  max-height: 560px;
+  overflow-y: auto;
+  list-style: none;
+  scrollbar-width: thin;
+}
+
+.tab {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  width: 100%;
+  padding: 14px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-small);
+  background: none;
+  color: var(--navy);
+  font-family: inherit;
+  font-size: var(--text-small);
+  line-height: var(--text-small-line);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.tab[aria-current] {
+  border-color: var(--lilac-line);
+  background: var(--lilac-grad);
+}
+
+.tabs li {
+  position: relative;
+}
+
+/* The line from one number to the next */
+.tabs li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 60px;
+  bottom: -14px;
+  left: 35px;
+  width: 1px;
+  background: var(--line);
+}
+
+.tab:focus-visible,
+.controls button:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 1px;
+}
+
+.number {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-icon);
+  background: #fff;
+  color: var(--violet);
+  font-weight: 600;
+}
+
+.tab[aria-current] .number {
+  border-color: transparent;
+  background: linear-gradient(135deg, var(--blue), var(--violet));
+  color: #fff;
+}
+
+.name {
+  min-width: 0;
+}
+
+.unit,
+.count {
+  display: block;
+  color: var(--violet-dark);
+  line-height: 1.6;
+  font-size: var(--text-label);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.title {
+  display: -webkit-box;
+  overflow: hidden;
+  font-weight: 700;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+}
+
+.card {
+  grid-area: card;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-small);
+  background: #fff;
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+.progress {
+  display: block;
+  height: 3px;
+  background: var(--violet-soft);
+}
+
+.progress span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--blue), var(--violet));
+  transform-origin: 0 50%;
+}
+
+/* All in one place, so the card is as tall as its longest item and the buttons never move */
+.panels {
+  display: grid;
+}
+
+.panel {
+  position: relative;
+  grid-area: 1 / 1;
+  min-width: 0;
+  padding: 24px 32px;
+  overflow-wrap: anywhere;
+}
+
+.panel > h3 {
+  margin: 8px 0 18px;
+}
+
+.watermark {
+  position: absolute;
+  top: 6px;
+  right: 24px;
+  line-height: 1.2;
+  color: transparent;
+  font:
+    700 2.8rem Sora, 'Sora Fallback', sans-serif;
+  -webkit-text-stroke: 1px var(--violet-soft);
+}
+
+.controls {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 32px;
+  border-top: 1px solid var(--line);
+}
+
+.controls button {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  min-height: 44px;
+  padding: 10px 22px;
+  border: 0;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: var(--text-control);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.controls .previous {
+  padding-inline: 4px;
+  background: none;
+  color: var(--navy);
+}
+
+.controls .next {
+  background: var(--navy);
+  color: #fff;
+}
+
+.controls button[aria-disabled='true'] {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.position {
+  font-size: var(--text-small);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.action {
+  grid-area: action;
+  padding-inline: 4px;
+  --edges: center;
+  text-align: center;
+}
+
+/* Dark and fully round, like the Next button */
+.action > a {
+  width: 100%;
+  border-radius: 999px;
+  background: var(--navy);
+  box-shadow: var(--shadow-small);
+}
+
+@media (scripting: enabled) {
+  .panel:not([data-active]) {
+    visibility: hidden;
+  }
+}
+
+/* Every item is shown, one under another, and there is nothing to press */
+@media (scripting: none) {
+  .stepper {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'card'
+      'action';
+  }
+  .tabs,
+  .progress,
+  .controls {
+    display: none;
+  }
+  .panel {
+    grid-area: auto;
+  }
+  .panel + .panel {
+    border-top: 1px solid var(--line);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .progress span {
+    transition: transform 0.35s ease;
+  }
+  .panel[data-active] {
+    animation: panelIn 0.35s ease backwards;
+  }
+}
+
+@keyframes panelIn {
+  from {
+    opacity: 0;
+    transform: translateX(14px);
+  }
+}
+
+@media (max-width: 900px) {
+  .stepper {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    grid-template-areas:
+      'tabs'
+      'card'
+      'action';
+    row-gap: 16px;
+  }
+
+  /* Only the numbers, in one row; the title is in the card */
+  .tabs {
+    display: flex;
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+
+  .tabs li {
+    flex-shrink: 0;
+  }
+
+  .tabs li::after {
+    display: none;
+  }
+
+  .tab {
+    padding: 4px;
+  }
+
+  .name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .panel {
+    padding: 22px 18px;
+  }
+
+  /* No room beside the title */
+  .watermark {
+    display: none;
+  }
+
+  .controls {
+    padding: 14px 18px;
+  }
+}
+
+@media (max-width: 420px) {
+  .controls {
+    gap: 8px;
+    padding-inline: 12px;
+  }
+
+  .controls button {
+    padding-inline: 12px;
+  }
+}

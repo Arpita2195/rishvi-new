@@ -18,7 +18,7 @@ export function HyperLookPage() {
       <GuideIntro kicker={intro.kicker} heading={intro.heading} intro={intro.paragraphs} visual={<PhoneStage images={phones} />} />
       <FeatureCards id="why-heading" {...whyUs} icons />
       <ScreenGallery kicker={screens.kicker} heading={screens.heading} screens={screens.items} />
-      <ConfigureSteps kicker="Our App" heading={install.heading} lead={install.lead} steps={install.steps} plain />
+      <ConfigureSteps kicker="Setup Guide" heading={install.heading} lead={install.lead} steps={install.steps} plain />
       <HelpCards tinted />
       <Cta />
     </>

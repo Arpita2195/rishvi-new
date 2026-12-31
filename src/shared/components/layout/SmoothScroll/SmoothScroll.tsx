@@ -42,6 +42,8 @@ export function SmoothScroll() {
     gsap.matchMedia().add(media.motion, () => {
       const lenis = new Lenis({
         lerp: 0.12,
+        // Let overflowing inner boxes (like a long textarea message) scroll themselves without trapping the page when there is no overflow.
+        allowNestedScroll: true,
         // Links to a place on this page; the target's scroll-margin-top leaves room for the header
         anchors: true,
         // While a dialog is open the browser scrolls it itself; base.css holds the page behind still

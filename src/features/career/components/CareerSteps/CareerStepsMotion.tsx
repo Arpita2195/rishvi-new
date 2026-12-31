@@ -4,7 +4,10 @@ import { useRef, type CSSProperties, type ReactNode } from 'react'
 import { gsap, ScrollTrigger, useGSAP } from '@/shared/animation/gsap'
 import { media } from '@/shared/animation/media'
 import { motionTargets } from '@/shared/animation/targets'
-import { walkingPose, type Pose, type Spot } from './walk'
+import { standing, walkingPose, type Pose, type Spot } from './walk'
+
+/** On a lower screen the stairs would be cut off while they are held, so they stand still; the same height as in the CSS. */
+const WALK = `${media.motion} and (min-height: 500px)`
 
 /** The widths at which the sizes in the CSS change. */
 const SIZES = { wide: '(min-width: 1200px)', phone: '(max-width: 700px)' }
@@ -52,7 +55,7 @@ function figure(climber: HTMLElement) {
 
 /**
  * Follows the scroll position with a walk. `render` draws the scene at a beat (one beat is
- * one footstep). When scrolling stops, the person puts the raised foot down.
+ * one footstep). When scrolling stops, the person puts the raised foot down. Returns a function that stops it.
  */
 function walkWithScroll(
   climber: HTMLElement,
@@ -64,10 +67,10 @@ function walkWithScroll(
   const facing = climber.querySelector('[data-part="facing"]')
   let direction = 1
 
-  const turn = (next: number) => {
+  const turn = (next: number, delay = 0) => {
     if (next === direction) return
     direction = next
-    gsap.to(facing, { scaleX: next, svgOrigin: '0 0', duration: 0.2, overwrite: true })
+    gsap.to(facing, { scaleX: next, svgOrigin: '0 0', duration: 0.2, delay, overwrite: true })
   }
   /** 1 while scrolling down, -1 while scrolling up. */
   let way = 1
@@ -87,13 +90,14 @@ function walkWithScroll(
       ease: 'sine.out',
       overwrite: true,
       onUpdate: draw,
+      // Between two turns of the wheel the person keeps looking down the stairs
       onComplete: turn,
-      onCompleteParams: [1],
+      onCompleteParams: [1, 0.6],
     })
   }
 
   draw()
-  return ScrollTrigger.create({
+  ScrollTrigger.create({
     ...trigger,
     invalidateOnRefresh: true,
     onRefresh: draw,
@@ -102,7 +106,7 @@ function walkWithScroll(
       let beat = gsap.utils.interpolate(range.first, range.last, progress)
       // The last pause may have taken the person up to one footstep ahead: wait there for the scroll
       if ((beat - state.beat) * way < 0 && Math.abs(beat - state.beat) < 1) beat = state.beat
-      if (Math.abs(beat - state.beat) > 0.6) turn(beat > state.beat ? 1 : -1)
+      if (Math.abs(beat - state.beat) > 0.02) turn(beat > state.beat ? 1 : -1)
       // Fingers and keys can scroll in jumps; a short glide turns them into steps.
       gsap.to(state, {
         beat,
@@ -114,6 +118,12 @@ function walkWithScroll(
       })
     },
   })
+
+  // These tweens start while scrolling, so gsap.matchMedia does not know them
+  return () => {
+    gsap.killTweensOf([state, facing])
+    gsap.set(facing, { scaleX: 1, svgOrigin: '0 0' })
+  }
 }
 
 /** While the visitor scrolls, the levels rise one by one and a person walks up them. */
@@ -125,7 +135,7 @@ export function CareerStepsMotion({ trackClassName, className, style, children }
       const mm = gsap.matchMedia()
 
       // The widths rebuild the walk when the sizes change
-      mm.add({ motion: media.motion, ...SIZES }, ({ conditions }) => {
+      mm.add({ motion: WALK, ...SIZES }, ({ conditions }) => {
         if (!conditions?.motion) return
         const { all, one } = motionTargets(root)
         const container = root.current
@@ -149,6 +159,8 @@ export function CareerStepsMotion({ trackClassName, className, style, children }
         const render = (beat: number) => {
           // The walk is worked out in units of the drawing, in which the person is 80 wide
           const unit = climber.clientWidth / 80
+          // Not on the page at this moment
+          if (!unit) return
           const riseOnScreen = parseFloat(getComputedStyle(steps[0]!).marginTop) / topStep
           const rise = riseOnScreen / unit
           const stride = steps[0]!.offsetWidth / strides / unit
@@ -205,7 +217,7 @@ export function CareerStepsMotion({ trackClassName, className, style, children }
         const held = () => parseFloat(getComputedStyle(container.parentElement!, '::after').height) || 0
         hold()
         ScrollTrigger.addEventListener('refreshInit', hold)
-        walkWithScroll(
+        const stop = walkWithScroll(
           climber,
           {
             trigger: container.parentElement,
@@ -216,12 +228,16 @@ export function CareerStepsMotion({ trackClassName, className, style, children }
           render,
         )
 
+        // Back to how the server draws it: standing at the top, with the first reason to read
         return () => {
+          stop()
+          draw(standing)
+          gsap.set(climber, { clearProps: 'transform' })
           ScrollTrigger.removeEventListener('refreshInit', hold)
           container.style.removeProperty('--hold-at')
-          steps.forEach((step) => {
+          steps.forEach((step, i) => {
             step.removeAttribute('data-waiting')
-            step.removeAttribute('data-current')
+            step.toggleAttribute('data-current', i === 0)
             step.style.transform = ''
           })
           stairways.forEach((stairway) => (stairway.style.transform = ''))

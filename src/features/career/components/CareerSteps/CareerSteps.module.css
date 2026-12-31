@@ -63,7 +63,7 @@
 }
 
 /* A staircase. Every step reaches down to the floor. */
-@media (min-width: 1200px), (prefers-reduced-motion: no-preference) {
+@media (min-width: 1200px), (prefers-reduced-motion: no-preference) and (min-height: 500px) {
   .stairs {
     padding-top: var(--head);
     padding-right: var(--side);
@@ -214,7 +214,7 @@
  * Narrow screens: the same staircase, with an icon on each step. The steps are too narrow for their words,
  * so these stand above the stairs, for the step the person is on (data-current).
  */
-@media (max-width: 1199.98px) and (prefers-reduced-motion: no-preference) {
+@media (max-width: 1199.98px) and (prefers-reduced-motion: no-preference) and (min-height: 500px) {
   .stairs {
     --words: 212px;
     --rise: 28px;
@@ -266,13 +266,13 @@
   }
 }
 
-@media (min-width: 701px) and (max-width: 1199.98px) and (prefers-reduced-motion: no-preference) {
+@media (min-width: 701px) and (max-width: 1199.98px) and (prefers-reduced-motion: no-preference) and (min-height: 500px) {
   .stairs {
     --words: 150px;
   }
 }
 
-@media (max-width: 700px) and (prefers-reduced-motion: no-preference) {
+@media (max-width: 700px) and (prefers-reduced-motion: no-preference) and (min-height: 500px) {
   .stairs {
     --strides: 3;
     --climber: 60px;
@@ -288,7 +288,7 @@
   }
 }
 
-@media (max-width: 380px) and (prefers-reduced-motion: no-preference) {
+@media (max-width: 380px) and (prefers-reduced-motion: no-preference) and (min-height: 500px) {
   .stairs {
     --words: 236px;
   }
@@ -329,8 +329,9 @@
   }
 }
 
-/* Narrow screens without movement: a path down the left, with one reason after the other */
-@media (max-width: 1199.98px) and (prefers-reduced-motion: reduce) {
+/* Narrow screens without movement, or too low for the stairs: a path down the left, with one reason after the other */
+@media (max-width: 1199.98px) and (prefers-reduced-motion: reduce),
+  (max-width: 1199.98px) and (max-height: 499.98px) {
   .list {
     display: grid;
     gap: 18px;
@@ -398,11 +399,31 @@
   }
 }
 
+/* Low windows, as on small laptops: a flatter staircase, so the words are not cut off while it is held */
+@media (min-width: 1200px) and (max-height: 760px) {
+  .stairs {
+    --rise: 18px;
+  }
+
+  .front {
+    padding-top: 16px;
+    padding-inline: 16px 12px;
+  }
+
+  .title {
+    margin: 10px 0 6px;
+  }
+
+  .text {
+    line-height: 1.4;
+  }
+}
+
 /*
  * With movement: the stairs are held in place while the visitor scrolls the person up.
  * The empty block is the length of that scroll; CareerStepsMotion reads it, and sets --hold-at.
  */
-@media (min-width: 1200px) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+@media (min-width: 1200px) and (prefers-reduced-motion: no-preference) and (min-height: 500px) and (scripting: enabled) {
   .track::after {
     content: '';
     display: block;
@@ -415,7 +436,7 @@
   }
 }
 
-@media (max-width: 1199.98px) and (prefers-reduced-motion: no-preference) {
+@media (max-width: 1199.98px) and (prefers-reduced-motion: no-preference) and (min-height: 500px) and (scripting: enabled) {
   .track::after {
     content: '';
     display: block;
@@ -425,15 +446,5 @@
   .stairs {
     position: sticky;
     top: var(--hold-at, 88px);
-  }
-}
-
-@media (scripting: none) {
-  .track::after {
-    content: none;
-  }
-
-  .stairs {
-    position: relative;
   }
 }

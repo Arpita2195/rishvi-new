@@ -31,7 +31,7 @@
 .testimonialsDeck {
   position: relative;
   width: 100%;
-  height: 430px;
+  height: max(430px, calc(var(--card-height, 335px) + 90px));
   perspective: 1400px;
   transform-style: preserve-3d;
 }
@@ -49,6 +49,7 @@
   display: flex;
   flex-direction: column;
   width: 100%;
+  height: var(--card-height, auto);
   min-height: 335px;
   padding: 26px 26px 22px;
   border-radius: var(--radius-card);
@@ -133,7 +134,7 @@
 
 @media (max-width: 960px) {
   .testimonialsDeck {
-    height: 445px;
+    height: max(445px, calc(var(--card-height, 325px) + 90px));
   }
   .testimonialSlot {
     width: 340px;
@@ -147,7 +148,7 @@
 
 @media (max-width: 640px) {
   .testimonialsDeck {
-    height: 420px;
+    height: max(420px, calc(var(--card-height, 315px) + 80px));
   }
   .testimonialSlot {
     width: min(320px, calc(100vw - 48px));
@@ -198,6 +199,7 @@
 
   .testimonialCard,
   .testimonialSlot.isActive .testimonialCard {
+    height: auto;
     box-shadow: var(--shadow-card);
     cursor: auto;
     user-select: text;

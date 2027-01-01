@@ -65,6 +65,7 @@ export function Testimonials({ items, children }: TestimonialsProps) {
   const sectionRef = useRef<HTMLElement>(null)
   const introRef = useRef<HTMLDivElement>(null)
   const stageRef = useRef<HTMLDivElement>(null)
+  const deckRef = useRef<HTMLDivElement>(null)
   const slotRefs = useRef<(HTMLDivElement | null)[]>([])
 
   const total = items.length
@@ -227,19 +228,35 @@ export function Testimonials({ items, children }: TestimonialsProps) {
     }
   }, [reducedMotion, stepBy])
 
-  // Track stage width for responsive fan spacing
+  // Track stage width for responsive fan spacing and keep all cards as tall as the tallest quote
   useEffect(() => {
     const el = stageRef.current
-    if (!el) return
-    const syncWidth = () => {
+    const deck = deckRef.current
+    if (!el || !deck) return
+    let activeEffect = true
+    const syncLayout = () => {
+      if (!activeEffect) return
       animRef.current.stageWidth = el.clientWidth || window.innerWidth
       applyFan()
+
+      deck.style.removeProperty('--card-height')
+      let tallest = 0
+      for (const slot of slotRefs.current) {
+        const card = slot?.firstElementChild as HTMLElement | null
+        if (card) tallest = Math.max(tallest, card.offsetHeight)
+      }
+      if (tallest > 0) deck.style.setProperty('--card-height', `${tallest}px`)
     }
-    syncWidth()
-    const ro = new ResizeObserver(syncWidth)
+    syncLayout()
+    const ro = new ResizeObserver(syncLayout)
     ro.observe(el)
-    return () => ro.disconnect()
-  }, [applyFan])
+    document.fonts?.ready.then(syncLayout)
+    return () => {
+      activeEffect = false
+      ro.disconnect()
+      deck.style.removeProperty('--card-height')
+    }
+  }, [applyFan, items])
 
   // Initial scroll reveal for the header and the fan
   useGSAP(() => {
@@ -442,7 +459,7 @@ export function Testimonials({ items, children }: TestimonialsProps) {
         onPointerCancel={finishDrag}
         onPointerLeave={onPointerLeave}
       >
-        <div className={styles.testimonialsDeck}>
+        <div className={styles.testimonialsDeck} ref={deckRef}>
           {items.map(({ author, quote }, idx) => {
             const rel = continuousOffset(idx, active, total)
             const isActive = rel === 0

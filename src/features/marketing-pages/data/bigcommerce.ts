@@ -6,7 +6,7 @@ export const bigcommerce: MarketingPage = {
   seoTitle: 'BigCommerce Development & Customisation | Rishvi Ltd',
   description:
     "Boost your eCommerce sales with Rishvi Ltd's 5-star BigCommerce development services!",
-  title: 'Big-Commerce',
+  title: 'BigCommerce',
   parent: { label: 'Website Development', path: routes.websiteDevelopment },
   blocks: [
     {

@@ -5,6 +5,7 @@
 .grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
   gap: 24px;
   list-style: none;
 }
@@ -19,17 +20,6 @@
   background: #fff;
   box-shadow: var(--shadow-card);
   transition: var(--lift-transition);
-}
-
-/* Staggered editorial offset: drop the middle column on desktop */
-@media (min-width: 961px) {
-  .grid {
-    padding-bottom: 40px;
-  }
-
-  .card:nth-child(3n + 2) {
-    transform: translateY(40px);
-  }
 }
 
 .scene {

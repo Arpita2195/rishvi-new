@@ -181,7 +181,7 @@ export const ukEInvoicing: MarketingPage = {
     {
       type: 'corners',
       heading: 'How UK e-Invoicing Works',
-      lead: 'Instead of a PDF by email, the invoice travels as structured data from the seller’s system to the buyer’s system, through certified Access Points on the Peppol network. HMRC does not receive a copy of the invoices. Digital reporting to HMRC is under consultation, and nothing has been decided yet.',
+      lead: 'Electronic invoicing allows businesses to exchange structured invoice data digitally between accounting systems. Instead of sending PDFs by email, invoices are generated, transmitted, validated, and received automatically through compliant digital platforms.',
       model: 'uk',
     },
     {

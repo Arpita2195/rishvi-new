@@ -50,7 +50,7 @@ export function Stepper({ items, unit, action }: Props) {
 
   return (
     <div className={styles.stepper} data-motion="reveal">
-      <ol ref={list} className={styles.tabs} data-lenis-prevent>
+      <ol ref={list} className={styles.tabs}>
         {items.map(({ title }, i) => (
           <li key={`${i}-${title}`}>
             <button

@@ -93,8 +93,6 @@
 }
 
 .testimonialText {
-  /* All cards alike: straight edges, also where EvenText would choose a ragged one */
-  --straight: always;
   color: var(--navy);
   font-size: var(--text-card);
   line-height: var(--text-card-line);

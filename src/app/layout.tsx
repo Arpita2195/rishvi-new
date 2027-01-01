@@ -2,7 +2,6 @@ import type { Metadata } from 'next'
 import type { ReactNode } from 'react'
 import './globals.css'
 import { ContactCorner } from '@/shared/components/layout/ContactCorner'
-import { EvenText } from '@/shared/components/layout/EvenText'
 import { Footer } from '@/shared/components/layout/Footer'
 import { Header } from '@/shared/components/layout/Header'
 import { IdleImages } from '@/shared/components/layout/IdleImages'
@@ -43,7 +42,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <SmoothScroll />
           <ScrollProgress />
           <IdleImages />
-          <EvenText />
           <main id="content" tabIndex={-1}>
             {children}
           </main>

@@ -51,7 +51,7 @@
 
 .desc {
   /* Two straight edges; the last line stays in the middle */
-  --edges: justify;
+  --edges: initial;
   text-align-last: center;
   color: var(--text);
   font-size: var(--text-card);
@@ -61,11 +61,16 @@
 }
 
 .card .desc {
-  /* Also where EvenText would choose a ragged edge */
-  --straight: always;
-  text-align: justify;
+  text-align: var(--running);
   text-wrap: wrap;
   hyphens: auto;
+}
+
+@media (max-width: 600px) {
+  .card .desc {
+    text-align: center;
+    hyphens: manual;
+  }
 }
 
 .logosOnly .card {

@@ -28,7 +28,7 @@ export function ProductsScreen({ items }: Props) {
 
   return (
     <div ref={root} className={cx(styles.stage, plays && styles.plays)} data-motion="stage">
-      <ul className={styles.screen} data-folds style={{ '--folded': items.length - 1 } as CSSProperties}>
+      <ul className={styles.screen} style={{ '--folded': items.length - 1 } as CSSProperties}>
         {items.map(({ id, title, icon, photo, text }, i) => (
           <li key={id} className={cx(styles.part, i === active && styles.open)} style={{ '--lean': lean(i - active) } as CSSProperties}>
             <div className={styles.leaf}>

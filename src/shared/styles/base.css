@@ -73,10 +73,10 @@ p {
   color: var(--text);
 }
 
-/* Running text has two straight edges, on every page and screen. A block with centred words says
+/* Running text has two straight edges, but not on phones: narrow columns leave wide gaps. A block with centred words says
    `--edges: center`, and the words in it follow. Without weight, so a component can still differ */
 :where(main, footer) :where(p, li:not(:has(h2, h3, h4)), dd, blockquote) {
-  text-align: var(--edges, justify);
+  text-align: var(--edges, var(--running));
   text-wrap: wrap;
   hyphens: auto;
   hyphenate-limit-chars: 6 2 3;
@@ -90,13 +90,22 @@ p {
   }
 }
 
-:where(table, nav, address) {
-  --edges: start;
+:root {
+  --running: justify;
 }
 
-/* Set by EvenText when the words would stand too far apart */
-:is(p, li, dd, blockquote)[data-ragged] {
-  text-align: start;
+@media (max-width: 600px) {
+  :root {
+    --running: start;
+  }
+
+  :where(main, footer) :where(p, li, dd, blockquote) {
+    hyphens: manual;
+  }
+}
+
+:where(table, nav, address) {
+  --edges: start;
 }
 
 strong {

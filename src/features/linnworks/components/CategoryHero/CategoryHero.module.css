@@ -41,6 +41,7 @@
 }
 
 .text p {
+  --running: var(--straight);
   font-size: var(--text-body);
   line-height: var(--text-body-line);
   margin-bottom: 18px;

@@ -30,6 +30,7 @@
 
 .note,
 .text p {
+  --running: var(--straight);
   color: var(--text);
   font-size: var(--text-body);
   line-height: var(--text-body-line);

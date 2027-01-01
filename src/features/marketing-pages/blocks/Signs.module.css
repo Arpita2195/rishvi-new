@@ -81,7 +81,7 @@
 }
 
 .withButton p {
-  text-align: var(--running);
+  text-align: start;
 }
 
 .withButton a {
@@ -126,7 +126,7 @@
   }
 
   .result p {
-    text-align: var(--running);
+    text-align: start;
   }
 
   .withButton {

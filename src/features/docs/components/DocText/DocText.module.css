@@ -1,5 +1,6 @@
 .text,
 .text p {
+  --running: var(--straight);
   color: var(--text);
   font-size: var(--text-card);
   line-height: var(--text-card-line);
@@ -149,6 +150,10 @@
 
 .text .closing h2 {
   margin-bottom: 10px;
+}
+
+.text .action {
+  --running: start;
 }
 
 .action {

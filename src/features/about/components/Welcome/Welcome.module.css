@@ -10,6 +10,7 @@
 }
 
 .text p {
+  --running: var(--straight);
   max-width: 54ch;
   margin-bottom: 18px;
   font-size: var(--text-body);

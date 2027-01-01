@@ -12,6 +12,7 @@
 /* The text */
 
 .text {
+  --running: var(--straight);
   color: var(--text);
   font-size: var(--text-body);
   line-height: var(--text-body-line);
@@ -233,9 +234,10 @@
   left: 0;
 }
 
-/* Points with a title: rows in one frame */
+/* Points with a title: a table with the titles on a light column */
 
 .rows {
+  --label: 250px;
   list-style: none;
   overflow: hidden;
   margin-bottom: 20px;
@@ -247,15 +249,28 @@
 
 .rows li {
   display: grid;
-  grid-template-columns: 190px minmax(0, 1fr);
-  gap: 4px 24px;
-  padding: 18px 22px;
+  grid-template-columns: calc(var(--label) - 44px) minmax(0, 1fr);
+  gap: 4px 44px;
+  padding: 14px 22px;
+  background: linear-gradient(90deg, var(--light) var(--label), var(--line) var(--label) calc(var(--label) + 1px), #fff calc(var(--label) + 1px));
   font-size: var(--text-card);
   line-height: var(--text-card-line);
 }
 
-.rows .withIcon {
-  grid-template-columns: 108px minmax(0, 1fr);
+.rows strong {
+  hyphens: manual;
+}
+
+.brief {
+  --label: 62%;
+}
+
+.brief li {
+  grid-template-columns: calc((100% + 44px) * 0.62 - 44px) minmax(0, 1fr);
+}
+
+.rows:has(.withIcon) {
+  --label: 152px;
 }
 
 .rows li + li {
@@ -429,10 +444,10 @@
     align-content: center;
   }
 
-  .rows li,
-  .rows .withIcon {
+  .rows li {
     grid-template-columns: minmax(0, 1fr);
-    padding: 16px 18px;
+    padding: 14px 18px;
+    background: #fff;
   }
 
   .rows .withIcon {

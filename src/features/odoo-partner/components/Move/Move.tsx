@@ -7,7 +7,7 @@ import { move } from '../../data/journey'
 import styles from './Move.module.css'
 
 const logo = (file: string, width: number, height: number) => (
-  <img src={`/software-logos/${file}.webp`} alt="" width={width} height={height} loading="lazy" />
+  <img src={`/software-logos/${file}.webp`} alt="" width={width} height={height} loading="lazy" decoding="async" />
 )
 
 const sources: readonly { name: string; sign: ReactNode }[] = [
@@ -48,7 +48,7 @@ export function Move() {
               </svg>
             </BuildOnScroll>
             <div className={styles.goal}>
-              <img src="/odoo-partner/odoo-name.webp" alt="Odoo" width="184" height="61" loading="lazy" />
+              <img src="/odoo-partner/odoo-name.webp" alt="Odoo" width="184" height="61" loading="lazy" decoding="async" />
               <span className={styles.done} aria-hidden="true">
                 <Check size={18} strokeWidth={3} />
               </span>

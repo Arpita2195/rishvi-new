@@ -28,7 +28,7 @@ export function Certification({ intro = standardIntro, logosOnly }: Certificatio
           {certifications.map(({ image, width, height, alt, text }) => (
             <div className={styles.cardSlot} key={alt} data-motion="slot">
               <article className={styles.card}>
-                <img src={image} alt={alt} width={width} height={height} loading="lazy" className={styles.logo} />
+                <img src={image} alt={alt} width={width} height={height} loading="lazy" decoding="async" className={styles.logo} />
                 {!logosOnly && <p className={styles.desc}>{keepWhole(text)}</p>}
               </article>
             </div>

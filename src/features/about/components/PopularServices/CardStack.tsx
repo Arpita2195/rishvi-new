@@ -66,7 +66,7 @@ export function CardStack({ services, hint }: { services: readonly PopularServic
               data-taken={open?.index === i || undefined}
               onClick={event => take(event, i)}
             >
-              <img src={image} alt="" width="1500" height="1000" loading="lazy" style={{ objectPosition: focus }} />
+              <img src={image} alt="" width="1500" height="1000" loading="lazy" decoding="async" style={{ objectPosition: focus }} />
               <span className={styles.name}>{name}</span>
             </a>
           </li>

@@ -35,7 +35,7 @@ export function ReviewBadges() {
       {badges.map(({ href, label, image, width, height }) => (
         <li key={href}>
           <a href={href} className={styles.badge} {...externalLinkProps(href)}>
-            <img src={image} alt={label} width={width} height={height} loading="lazy" />
+            <img src={image} alt={label} width={width} height={height} loading="lazy" decoding="async" />
           </a>
         </li>
       ))}

@@ -60,5 +60,5 @@ export function Phone({ className, children }: { className?: string; children: R
 /** The one picture of a project without screenshots. */
 export function Picture({ project: { slug, image } }: { project: Project }) {
   if (!image) return null
-  return <img className={styles.app} src={`/portfolio/${slug}.webp`} alt={image.alt} width={1100} height={506} loading="lazy" />
+  return <img className={styles.app} src={`/portfolio/${slug}.webp`} alt={image.alt} width={1100} height={506} loading="lazy" decoding="async" />
 }

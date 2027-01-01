@@ -31,6 +31,7 @@ export function LinnworksPartner() {
             width="1536"
             height="1536"
             loading="lazy"
+            decoding="async"
           />
           <CertificateButton
             src="/uploads/linnworks-certificate.webp"

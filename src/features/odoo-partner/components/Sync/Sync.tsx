@@ -56,7 +56,7 @@ export function Sync() {
         <div className={styles.board}>
           <div className={cx(styles.hub, styles.first)}>
             <span className={styles.logo}>
-              <img src="/uploads/linnworks-certified-black.webp" alt="Linnworks Certified Partner" width="153" height="200" loading="lazy" />
+              <img src="/uploads/linnworks-certified-black.webp" alt="Linnworks Certified Partner" width="153" height="200" loading="lazy" decoding="async" />
             </span>
             <h3 className={styles.name}>{sync.linnworks.name}</h3>
             <p className={styles.text}>{sync.linnworks.text}</p>
@@ -79,7 +79,7 @@ export function Sync() {
           <Lines side="right" />
           <div className={cx(styles.hub, styles.second)}>
             <span className={styles.logo}>
-              <img src="/odoo-partner/odoo-name.webp" alt="" width="184" height="61" loading="lazy" />
+              <img src="/odoo-partner/odoo-name.webp" alt="" width="184" height="61" loading="lazy" decoding="async" />
             </span>
             <h3 className={styles.name}>{sync.odoo.name}</h3>
             <p className={styles.text}>{sync.odoo.text}</p>

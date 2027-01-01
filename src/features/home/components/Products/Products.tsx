@@ -40,7 +40,7 @@ export function Products() {
             id,
             title,
             icon: <Icon size={22} strokeWidth={1.9} aria-hidden="true" />,
-            photo: <img className={styles.photo} {...picture} style={{ '--focus': `${focus}%` } as CSSProperties} loading="lazy" />,
+            photo: <img className={styles.photo} {...picture} style={{ '--focus': `${focus}%` } as CSSProperties} loading="lazy" decoding="async" />,
             text: (
               <>
                 <div>

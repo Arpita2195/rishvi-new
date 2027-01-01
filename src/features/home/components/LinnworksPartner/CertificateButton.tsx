@@ -35,7 +35,7 @@ export function CertificateButton({ src, alt, caption }: CertificateButtonProps)
         aria-haspopup="dialog"
         onClick={() => setOpen(true)}
       >
-        <img className={styles.certificate} src={src} alt={alt} width={340} height={240} loading="lazy" />
+        <img className={styles.certificate} src={src} alt={alt} width={340} height={240} loading="lazy" decoding="async" />
         <span className={styles.zoomHint} aria-hidden="true">
           <Maximize2 size={14} />
         </span>
@@ -59,7 +59,7 @@ export function CertificateButton({ src, alt, caption }: CertificateButtonProps)
             >
               <X size={20} aria-hidden="true" />
             </button>
-            <img className={styles.dialogImage} src={src} alt={alt} width={340} height={240} />
+            <img className={styles.dialogImage} src={src} alt={alt} width={340} height={240} decoding="async" />
             <p className={styles.dialogCaption}>{caption}</p>
           </div>
         </dialog>

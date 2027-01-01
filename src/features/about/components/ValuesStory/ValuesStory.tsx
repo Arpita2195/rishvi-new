@@ -11,7 +11,7 @@ export function ValuesStory() {
     <div className={styles.story} data-motion="story" aria-hidden="true">
       <picture>
         <source srcSet={`${FILE}.webp`} type="image/webp" />
-        <img className={styles.still} src={`${FILE}.jpg`} alt="" width={1400} height={700} loading="lazy" />
+        <img className={styles.still} src={`${FILE}.jpg`} alt="" width={1400} height={700} loading="lazy" decoding="async" />
       </picture>
       <video
         className={styles.film}

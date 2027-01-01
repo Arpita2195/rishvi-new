@@ -57,6 +57,7 @@ export function AboutUs() {
                     width="1024"
                     height="576"
                     loading="lazy"
+                    decoding="async"
                     className={styles.posterImg}
                   />
                 </picture>

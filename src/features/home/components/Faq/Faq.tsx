@@ -39,6 +39,7 @@ export function Faq() {
                       width="1152"
                       height="864"
                       loading="lazy"
+                      decoding="async"
                       className={styles.visualImg}
                     />
                   </picture>

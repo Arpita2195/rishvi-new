@@ -19,6 +19,7 @@ export function Partner({ directional, badgeHref, lead = partner.lead }: { direc
       width="1536"
       height="1536"
       loading="lazy"
+      decoding="async"
       className={cx(styles.award, styles.badge)}
     />
   )
@@ -42,6 +43,7 @@ export function Partner({ directional, badgeHref, lead = partner.lead }: { direc
                 width="340"
                 height="240"
                 loading="lazy"
+                decoding="async"
                 className={cx(styles.award, styles.certificate)}
               />
             </div>

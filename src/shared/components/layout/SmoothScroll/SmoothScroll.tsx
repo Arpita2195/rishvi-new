@@ -34,12 +34,13 @@ function openAtHash(lenis: Lenis) {
 }
 
 /**
- * Lets the page glide after the mouse wheel instead of moving in steps. Touch and keyboard
- * scroll as the browser does. Give something that scrolls by itself data-lenis-prevent.
+ * Lets the page glide after the mouse wheel instead of moving in steps. Give something that
+ * scrolls by itself data-lenis-prevent. Not started without a mouse: Lenis listens to every
+ * touch in a way that makes the browser wait for the page before it scrolls.
  */
 export function SmoothScroll() {
   useGSAP(() => {
-    gsap.matchMedia().add(media.motion, () => {
+    gsap.matchMedia().add(`${media.motion} and ${media.finePointer}`, () => {
       const lenis = new Lenis({
         lerp: 0.12,
         // Let overflowing inner boxes (like a long textarea message) scroll themselves without trapping the page when there is no overflow.

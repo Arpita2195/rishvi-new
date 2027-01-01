@@ -26,7 +26,7 @@ export const powerAutomate: MarketingPage = {
     {
       type: 'line',
       kicker: 'Services',
-      heading: 'Website Development Services',
+      heading: 'Power Automate Services',
       group: 'powers',
     },
     { type: 'testimonials', items: serviceReviews },

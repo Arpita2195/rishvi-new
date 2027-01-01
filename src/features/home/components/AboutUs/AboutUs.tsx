@@ -26,12 +26,12 @@ export function AboutUs() {
           <SectionIntro
             id="about-us-heading"
             kicker="About us"
-            heading="We provide additional services that will grow your business"
-            lead="Provide Solutions to improve upon and exploit the weaknesses of businesses to assure increased productivity and efficiency in resources utilization hence a steady growth."
+            heading="Odoo, E-Invoicing and Software from One Team"
+            lead="Linnworks is only one part of an online business. We also set up Odoo, prepare companies for UK and UAE e-invoicing, and build the websites and software around them."
           />
           <div className={styles.actions} data-motion="cta">
             <Button href={pageHref(routes.aboutUs)}>
-              About Us
+              About Rishvi
             </Button>
           </div>
         </div>

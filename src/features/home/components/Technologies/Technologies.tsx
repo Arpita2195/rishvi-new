@@ -28,8 +28,8 @@ export function Technologies() {
         <SectionIntro
           id="technologies-heading"
           kicker="Technologies"
-          heading="Technologies we use"
-          lead="Building secure, scalable and high-performance digital solutions."
+          heading="Technologies We Use"
+          lead="The languages, frameworks and databases behind our apps, integrations and websites."
           centered
           ref={intro}
         />

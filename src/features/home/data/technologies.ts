@@ -9,18 +9,18 @@ export const technologies: TechnologyCategory[] = [
       { name: 'JavaScript', logo: '/uploads/tech-js.webp' },
       { name: 'React', logo: '/uploads/tech-react.webp' },
       { name: 'Bootstrap', logo: '/uploads/tech-bootstrap.webp' },
-      { name: 'Angular JS', logo: '/uploads/tech-angular.webp' },
+      { name: 'AngularJS', logo: '/uploads/tech-angular.webp' },
     ],
   },
   {
     name: 'Backend',
     items: [
-      { name: 'c#', logo: '/uploads/tech-csharp.webp' },
-      { name: 'Node JS', logo: '/uploads/tech-node.webp' },
+      { name: 'C#', logo: '/uploads/tech-csharp.webp' },
+      { name: 'Node.js', logo: '/uploads/tech-node.webp' },
       { name: 'PHP', logo: '/uploads/tech-php.webp' },
       { name: 'Python', logo: '/uploads/tech-python.webp' },
-      { name: 'java', logo: '/uploads/tech-java.webp' },
-      { name: 'wordpress', logo: '/uploads/tech-wordpress.webp' },
+      { name: 'Java', logo: '/uploads/tech-java.webp' },
+      { name: 'WordPress', logo: '/uploads/tech-wordpress.webp' },
     ],
   },
   {

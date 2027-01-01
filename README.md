@@ -51,7 +51,7 @@ These are in `public/services/`:
 4. `<CornerModel name="uae" />` shows the drawn 5-corner model (its words are in `src/shared/components/ui/CornerModel/models.ts`), and `<Video id="…" title="…" />` a YouTube video that loads after a click.
 5. Add the picture in `public/posts/[section]/`, 1200 by 675 pixels, as `.webp` and `.jpg`.
 
-The table of contents, the reading time, the cards on the homepage (the three newest of all) and on the Odoo Partner page (the three newest from `odoo`), and the two articles at the end (the same folder first) follow by themselves. Links to an article open it in this app as soon as its file exists.
+The table of contents, the reading time, the cards on the homepage (the newest each from Linnworks, Odoo and e-invoicing) and on the Odoo Partner page (the three newest from `odoo`), and the two articles at the end (the same folder first) follow by themselves. Links to an article open it in this app as soon as its file exists.
 
 ## Adding a documentation page
 

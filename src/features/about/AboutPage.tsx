@@ -8,23 +8,24 @@ import { PopularServices } from './components/PopularServices'
 import { Values } from './components/Values'
 import { VisionMission } from './components/VisionMission'
 import { Welcome } from './components/Welcome'
+import { partnerLead } from './data/content'
 import { WhyUs } from './components/WhyUs'
 
 /** The About Us sections, in page order. */
 export function AboutPage() {
   return (
     <>
-      <Banner title="About Us" />
+      <Banner title="About Us" heading="About Rishvi Ltd" />
       <Welcome />
       <Stats />
       <Founder />
       <VisionMission />
       <WhyUs />
       <PopularServices />
-      <Partner />
+      <Partner lead={partnerLead} />
       <OurWork />
       <Values />
-      <Cta />
+      <Cta heading="Tell Us What Slows Your Business Down" />
     </>
   )
 }

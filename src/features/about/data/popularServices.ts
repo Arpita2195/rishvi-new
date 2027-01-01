@@ -3,7 +3,7 @@ import { routes, type RoutePath } from '@/shared/config/routes'
 export const popular = {
   kicker: 'Linnworks Services',
   heading: 'Popular Linnworks Services',
-  lead: 'Offering tailored solutions to meet your unique needs with our featured services.',
+  lead: 'Seven ways we help Linnworks users, from a free audit to AI agents.',
   hint: 'Click a card to see more',
   button: 'Learn more about Linnworks',
 }
@@ -23,7 +23,7 @@ export interface PopularService {
 export const popularServices: readonly PopularService[] = [
   {
     name: 'Linnworks AI Agent',
-    text: 'AI-powered operational assistance for inventory monitoring, order management and business workflows.',
+    text: 'An agent that checks stock, spots blocked orders and drafts purchase orders for your approval. Coming soon, with custom agents available now.',
     fact: 'Approval before any change',
     image: '/home/products/linnworks-ai-agent.webp',
     href: routes.linnworksAiAgent,

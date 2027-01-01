@@ -11,7 +11,7 @@ const partner = {
 }
 
 /** The certificate and badge, on the About Us and Linnworks pages. */
-export function Partner({ directional, badgeHref }: { directional?: boolean; badgeHref?: string }) {
+export function Partner({ directional, badgeHref, lead = partner.lead }: { directional?: boolean; badgeHref?: string; lead?: string }) {
   const badge = (
     <img
       src="/uploads/linnworks-certified-shield.webp"
@@ -30,7 +30,7 @@ export function Partner({ directional, badgeHref }: { directional?: boolean; bad
           id="partner-heading"
           kicker={partner.kicker}
           heading={partner.heading}
-          lead={partner.lead}
+          lead={lead}
           centered
         />
         <div className={styles.grid}>
@@ -38,7 +38,7 @@ export function Partner({ directional, badgeHref }: { directional?: boolean; bad
             <div className={styles.tile}>
               <img
                 src="/uploads/linnworks-certificate.webp"
-                alt="Certificate"
+                alt="Linnworks Certified Partner certificate of Rishvi"
                 width="340"
                 height="240"
                 loading="lazy"

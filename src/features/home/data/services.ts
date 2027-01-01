@@ -5,14 +5,14 @@ export const services: Service[] = [
   {
     title: 'Linnworks',
     description:
-      'Linnworks automates and integrates your multichannel sales and inventory management seamlessly.',
+      'Connect your sales channels, stock and couriers in Linnworks, with a certified partner beside you.',
     linkLabel: 'Explore our Linnworks Services',
     href: routes.linnworks,
     drawing: 'stock',
   },
   {
     title: 'Macros',
-    description: 'Automate repetitive tasks and boost efficiency with custom macros tailored to your needs.',
+    description: 'Let Linnworks handle repeated steps such as order notes, labels and payment methods.',
     linkLabel: 'Explore our Linnworks Macros',
     href: routes.macros,
     drawing: 'automation',
@@ -20,7 +20,7 @@ export const services: Service[] = [
   {
     title: 'Odoo ERP Solutions',
     description:
-      'Implement and optimize Odoo ERP to streamline operations, finance, sales, and inventory in one system.',
+      'Run finance, sales, stock and operations in one Odoo system, set up by an Odoo partner.',
     linkLabel: 'Discover Odoo ERP Solutions',
     href: routes.odooPartner,
     drawing: 'apps',
@@ -28,7 +28,7 @@ export const services: Service[] = [
   {
     title: 'Digital Marketing',
     description:
-      "Boost your brand's online presence and drive growth with expert digital marketing strategies.",
+      "SEO, Google Ads, social media and email marketing for online shops.",
     linkLabel: 'Learn About Digital Marketing',
     href: routes.digitalMarketing,
     drawing: 'growth',
@@ -36,14 +36,14 @@ export const services: Service[] = [
   {
     title: 'Software Development',
     description:
-      'Transform your ideas into reality with innovative and custom software development solutions.',
+      'Web applications and business software, from the first design to launch and support.',
     linkLabel: 'Explore Software Development',
     href: routes.softwareDevelopment,
     drawing: 'laptop',
   },
   {
     title: 'Business Consultation',
-    description: 'Empowering your business with expert advice and strategic insights for sustainable growth.',
+    description: 'A review of your processes and systems, with practical next steps.',
     linkLabel: 'Get Expert Business Consultation',
     href: routes.businessConsultation,
     drawing: 'consultation',
@@ -51,7 +51,7 @@ export const services: Service[] = [
   {
     title: 'Website Development',
     description:
-      'Creating custom, responsive websites that enhance user experience and elevate your online presence.',
+      'Online shops and websites on Shopify, Magento, WooCommerce and more.',
     linkLabel: 'Discover Website Development',
     href: routes.websiteDevelopment,
     drawing: 'webShop',

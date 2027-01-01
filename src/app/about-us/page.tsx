@@ -2,9 +2,9 @@ import type { Metadata } from 'next'
 import { AboutPage } from '@/features/about'
 
 export const metadata: Metadata = {
-  title: 'About Rishvi Ltd | Linnworks Certified Partner',
+  title: 'About Rishvi Ltd | Linnworks & E-commerce Specialists',
   description:
-    'About Rishvi Ltd: a Linnworks Certified Partner delivering custom scripts, macros, integrations and automation for eCommerce businesses.',
+    'Meet Rishvi Ltd, a Linnworks Certified Partner with offices in London and Ahmedabad and more than 13 years of experience in e-commerce systems.',
 }
 
 export default function Page() {

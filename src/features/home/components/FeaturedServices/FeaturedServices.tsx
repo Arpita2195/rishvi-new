@@ -29,8 +29,8 @@ export function FeaturedServices() {
           <SectionIntro
             id="featured-services-heading"
             kicker="Featured Services"
-            heading="Build Audience and Grow Your Business"
-            lead="Offering tailored solutions to meet your unique needs with our featured services."
+            heading="Linnworks, Odoo and E-commerce Services"
+            lead="What we build, connect and support for online sellers."
             centered
           />
           <Button data-motion="button" href={pageHref(routes.services)}>

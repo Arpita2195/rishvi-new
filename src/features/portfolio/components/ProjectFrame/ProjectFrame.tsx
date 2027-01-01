@@ -29,6 +29,7 @@ export function Shot({ project: { slug, name, screens }, device = 'desktop', eag
       // A longer page glides for longer, so it never rushes past
       style={{ '--glide': `${Math.min(24, Math.max(7, screens[device] / 350)).toFixed(1)}s` } as CSSProperties}
       loading={eager ? 'eager' : 'lazy'}
+      decoding="async"
       onLoad={onLoad}
     />
   )

@@ -35,7 +35,7 @@
 
 @media (min-width: 1100px) {
   .tile:nth-child(1) {
-    grid-column: span 5;
+    grid-column: span 6;
     grid-row: span 2;
     align-content: center;
     grid-template-rows: auto auto;
@@ -47,14 +47,14 @@
   }
 
   .tile:nth-child(2) {
-    grid-column: span 7;
+    grid-column: span 6;
     grid-template-rows: none;
     grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
     align-items: center;
     background: linear-gradient(110deg, #e7f1fe, #fff 60%);
   }
 
-  .tile:nth-child(4) {
+  .tile:is(:nth-child(3), :nth-child(4)) {
     grid-column: span 3;
   }
 }

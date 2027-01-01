@@ -108,6 +108,29 @@
   color: var(--violet);
 }
 
+/* Cards across the page: the title on the left, the text on the right */
+.rows {
+  gap: 16px;
+}
+
+.grid.rows > .item {
+  flex: 1 1 100%;
+}
+
+@media (min-width: 761px) {
+  .rows .card {
+    display: grid;
+    grid-template-columns: auto minmax(0, 0.55fr) minmax(0, 1fr);
+    gap: 24px;
+    align-items: center;
+    padding: 22px 28px;
+  }
+
+  .rows :is(.number, .marker > *, h3) {
+    margin-bottom: 0;
+  }
+}
+
 @media (hover: hover) {
   .card:hover {
     translate: var(--lift);

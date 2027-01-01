@@ -26,23 +26,23 @@ export const linnacademy2025: MarketingPage = {
       items: [
         {
           title: 'Exclusive Insights',
-          text: 'We shared practical insights on how automation and e-commerce integrations streamline operations and support growth.',
+          text: 'Practical ideas on how automation and integrations streamline orders, stock, and growth.',
           drawing: 'analytics',
         },
         {
           title: 'Live Demos',
-          text: 'We ran live demos of our Linnworks integrations, showing how each solution can be tailored to fit specific business workflows.',
+          text: 'Live demos showing how our Linnworks integrations adapt to real business workflows.',
           drawing: 'codeToApp',
         },
         {
           title: 'Expert Advice',
-          text: 'Our team offered hands-on guidance on optimising e-commerce processes and improving day-to-day operational efficiency.',
+          text: 'Hands-on guidance on optimising e-commerce processes and day-to-day efficiency.',
           drawing: 'team',
         },
         {
           title: 'Partner Connections',
-          text: 'We connected with online sellers, partners, and the wider Linnworks community to discuss real operational challenges and solutions.',
-          drawing: 'trial',
+          text: 'Meaningful conversations with sellers and partners across the Linnworks community.',
+          drawing: 'connected',
         },
       ],
     },

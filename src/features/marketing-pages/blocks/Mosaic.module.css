@@ -9,7 +9,8 @@
 .tile {
   grid-column: span 3;
   display: grid;
-  align-content: start;
+  grid-template-rows: minmax(0, 1fr) auto;
+  align-items: center;
   gap: 16px;
   padding: 22px 28px 26px;
   border: 1px solid var(--line);
@@ -32,6 +33,16 @@
 .scene {
   width: min(100%, 410px);
   margin-inline: auto;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.scene > svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 240px;
 }
 
 .title {
@@ -55,10 +66,15 @@
   .six .tile:is(:nth-child(1), :nth-child(4), :nth-child(5)) {
     grid-column: span 4;
     grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    grid-template-rows: auto;
     align-content: center;
     align-items: center;
     gap: 32px;
     background: linear-gradient(100deg, #e4effd, #fff 72%);
+  }
+
+  .six .tile:is(:nth-child(1), :nth-child(4), :nth-child(5)) .scene > svg {
+    max-height: none;
   }
 
   .six .tile:nth-child(4) {

@@ -60,11 +60,13 @@ export const services: MarketingPage = {
     },
     {
       type: 'split',
-      kicker: "Let's Try! Get Free Support",
-      heading: 'Start Your 14-Day Free Trial',
-      paragraphs: ['We can help you to create your dream website for better business revenue.'],
-      points: ['Free 14-day trial', 'No credit card required', 'Support'],
-      button: { label: 'Contact With Us', href: routes.contactUs },
+      kicker: 'Free Consultation',
+      heading: 'Book a Free 30-Minute Review',
+      paragraphs: [
+        'Not sure which service fits your setup? We review your current workflows and suggest clear, practical next steps before any paid work begins.',
+      ],
+      points: ['Free 30-minute review', 'No obligation', 'Clear proposal and timeline'],
+      button: { label: 'Contact Us', href: routes.contactUs },
       drawing: 'trial',
     },
     { type: 'testimonials', items: serviceReviews },

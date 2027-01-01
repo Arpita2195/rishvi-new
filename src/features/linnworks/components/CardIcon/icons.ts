@@ -119,7 +119,7 @@ export const cardIcons: Record<string, LucideIcon> = {
   'Efficiency Through Integration': Zap,
   'Tailored Solutions for Automation': SlidersHorizontal,
   'Empowering Linnworks Users': Users,
-  'Streamlining Operations with Macros': Zap,
+  'Reports Without Manual Work': Zap,
   'Driving Efficiency and Productivity': TrendingUp,
   'Streamline with macros': Zap,
   'Custom automation': SlidersHorizontal,

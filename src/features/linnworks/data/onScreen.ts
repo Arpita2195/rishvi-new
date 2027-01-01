@@ -9,19 +9,19 @@ export const onScreenHub = {
   },
   "intro": {
     "kicker": "On Screen Automation",
-    "heading": "Introducing On-Screen Automation for Linnworks:",
+    "heading": "Introducing On-Screen Automation for Linnworks",
     "paragraphs": [
-      "Leverage the power of on-screen automation with the latest automationfor Linnworks. This innovative tool revolutionizes the way you interact with Linnworks, streamlining your workflows and boosting productivity like never before."
+      "On-screen automation adds buttons and small apps to the Linnworks screens your team already uses. A step that took several clicks, such as splitting a package or changing a despatch date, is done on the order itself."
     ]
   },
   "apps": {
     "kicker": "Our App",
-    "heading": "Build Audience and Grow Your Business",
-    "lead": "Offering tailored solutions to meet your unique needs with our Custom Scripts."
+    "heading": "Our On-Screen Apps for Linnworks",
+    "lead": "Apps we have already built. Open one to see how it works and how to set it up."
   },
   "about": {
     "paragraphs": [
-      "workflows that seamlessly align with our clients’ business objectives and operational preferences.With our proven track record and Linnworks certification, businesses can trust us to build robust solutions for channel integration. Our solution not only connect businesses to Linnworks but also facilitates collaboration and growth opportunities. By enabling businesses to open their channels for multiple users to join their selling platform, we foster a collaborative ecosystem that enhances reach and boost sales potential."
+      "We build on-screen apps around the way your team works in Linnworks. As a certified Linnworks partner, we look at the screen and the step that costs you time, build the app for it, and help you install and set it up."
     ]
   },
   "faq": {
@@ -49,15 +49,15 @@ export const onScreenHub = {
   "strengths": [
     {
       "title": "Efficiency Through Integration",
-      "text": "Our expertise lies in seamlessly integrating shipping carriers into Linnworks, enabling users to generate shipping labels directly from the Linnworks interface without manual intervention. With our custom solutions, users can automate the entire shipping process, from label creation to tracking details update, streamlining operations and saving valuable time."
+      "text": "The app sits inside the Linnworks screen, so your team does not have to switch to another program or enter the same details twice."
     },
     {
       "title": "Tailored Solutions for Automation",
-      "text": "We understand that every business has unique shipping requirements. That’s why we work closely with our clients to develop customized shipping integrations that align with their specific needs and workflows. Our solutions are designed to seamlessly connect Linnworks with the user’s preferred shipping carrier, ensuring a smooth and efficient shipping experience."
+      "text": "We build the app around your own step: the fields it shows, the checks it makes and what happens when someone clicks the button."
     },
     {
       "title": "Empowering Linnworks Users",
-      "text": "Our goal is to empower Linnworks users to optimize their shipping processes and drive efficiency. By leveraging our shipping integrations, businesses can reduce manual errors, improve order fulfillment speed, and enhance customer satisfaction. With our proven track record and commitment to delivering high-quality solutions, we’re dedicated to helping Linnworks users connect their shipping carriers seamlessly."
+      "text": "Your team needs fewer clicks for each order and makes fewer typing mistakes, which helps most on busy days."
     }
   ]
 }
@@ -201,7 +201,7 @@ export const onScreenPages: AppPageData[] = [
         "kind": "steps",
         "kicker": "Our App",
         "heading": "Configure the macro",
-        "lead": "Once the Assign Payment Method app is installed:",
+        "lead": "Once the Split Packaging Component app is installed:",
         "steps": [
           {
             "title": "In the Open Orders screen, find the order you need to process.",

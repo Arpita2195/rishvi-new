@@ -224,7 +224,7 @@ export const macroPages: MacroPageData[] = [
         "title": "Outcome",
         "points": [
           "Upon successful execution, the shipping label associated with the provided identifier is generated and saved onto the specified FTP server at the designated file path.",
-          "If any errors occur during the process, appropriate error handling mechanisms should be implemented to notify users or log issues for debugging purposes."
+          "If a label does not arrive on the FTP server, check the server address, login details and file path in the macro configuration first."
         ]
       }
     ]

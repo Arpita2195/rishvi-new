@@ -14,7 +14,7 @@ export const woocommerceDevelopment: MarketingPage = {
       kicker: 'WooCommerce Development',
       heading: 'WooCommerce Development Services',
       paragraphs: [
-        'WooCommerce is one the most powerful ecommerce platform empowering more than 1.5 active online stores. As technology is transforming the way we conduct business, more and more traditional brickandmortar stores are moving online. Increased reach and options to scale are the major factors that have led to an increased number of ecommerce businesses. When it comes to building a robust, fullfledged ecommerce store, there is no better option than WooCommerce. WooCommerce is an **opensource, scalable, and fully customizable** platform built for WordPress sites.',
+        'WooCommerce is one of the most widely used ecommerce platforms. As technology is transforming the way we conduct business, more and more traditional brick-and-mortar stores are moving online. Increased reach and options to scale are the major factors that have led to an increased number of ecommerce businesses. When it comes to building a robust, full-fledged ecommerce store, there is no better option than WooCommerce. WooCommerce is an **open-source, scalable, and fully customizable** platform built for WordPress sites.',
         'WooCommerce comes with a plethora of **legit extensions or accessories** along with fee gateways and transport calculators in your particular country, anti-fraud, club machine management, subscription management, superior tax calculators, and plenty of more.',
       ],
       drawing: 'woocommerce',

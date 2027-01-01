@@ -51,9 +51,9 @@ Inventory allows you to manage, sync, and update all inventory data between Rish
 
 ### 1.1 Linn Warehouse Details
 
-- This section syncs the list of warehouses from Linn works into Rishvi.
+- This section syncs the list of warehouses from Linnworks into Rishvi.
 - Clicking **“Sync Now”** will
-- Fetch all warehouses configured in Linn works
+- Fetch all warehouses configured in Linnworks
 - Update or create warehouse records in Rishvi
 - Ensure that warehouse IDs are mapped correctly for future operations
 
@@ -61,9 +61,9 @@ Inventory allows you to manage, sync, and update all inventory data between Rish
 
 ### 1.2 Linn Product Category Details
 
-- Allows syncing product categories from Linn works to Rishvi.
+- Allows syncing product categories from Linnworks to Rishvi.
 - On clicking **“Sync Now”**:
-- All categories/subcategories from Linn works get imported
+- All categories/subcategories from Linnworks get imported
 - System maps them to Rishvi product categories
 - Ensures product classification remains consistent on both systems
 
@@ -77,7 +77,7 @@ Inventory allows you to manage, sync, and update all inventory data between Rish
 1. Enter the Linn SKU in the input box
 2. Click **“Add Inventory”**
 
-- The system fetches inventory details for that SKU from Linn works and updates Rishvi.
+- The system fetches inventory details for that SKU from Linnworks and updates Rishvi.
 
 ✔ Useful for quick corrections or updating a single product without full bulk sync.
 
@@ -89,7 +89,7 @@ This section deals with large-scale inventory synchronization.
 
 - Number of product quantity records stored in Rishvi
 
-**Inventories in Linn works :**
+**Inventories in Linnworks :**
 
 - Total Product Quantity records available in Linn Works
 - Clicking **“Refresh Inventory”** will:
@@ -104,7 +104,7 @@ This section deals with large-scale inventory synchronization.
 This section is designed for **multi-page dynamic inventory imports**.
 
 - Start Page & End Page
-- Define how many pages to fetch from Linn works.
+- Define how many pages to fetch from Linnworks.
 
 Example: Pages 1 to 20(each page = 30 products)
 
@@ -127,14 +127,14 @@ On hand quantity represents the current Physical Inventory available for a produ
 
 ### 5.Pricelists
 
-The **Pricelists** menu allows you to manage product selling prices that come from Linn works or are maintained in Rishvi. It ensures that the correct pricing is applied during order creation, product syncing, and customer billing.
+The **Pricelists** menu allows you to manage product selling prices that come from Linnworks or are maintained in Rishvi. It ensures that the correct pricing is applied during order creation, product syncing, and customer billing.
 
 ## Purpose of the Pricelists Menu
 
 Pricelists help businesses maintain **flexible pricing rules** for products.<br />Here we ensure that:
 
-- Product prices coming from Linn works are synced properly
-- Rishvi and Linn works always reflect the same selling price
+- Product prices coming from Linnworks are synced properly
+- Rishvi and Linnworks always reflect the same selling price
 - Future orders use accurate pricing
 - Special prices or custom pricing rules are applied correctly
 
@@ -150,7 +150,7 @@ Useful when your business needs separate pricing structures.
 
 ### Automated Inventory Sync (Cron Job)
 
-The system includes a scheduled **cron job** that automatically synchronizes inventory updates from Linn works. This job fetches stock changes and quantity updates from the **last 2 days**, ensuring that inventory levels remain accurate and up to date.
+The system includes a scheduled **cron job** that automatically synchronizes inventory updates from Linnworks. This job fetches stock changes and quantity updates from the **last 2 days**, ensuring that inventory levels remain accurate and up to date.
 
 The cron job runs automatically **every 1 hour**, maintaining stock consistency between systems without requiring manual intervention. The interface also displays the **Next Execution Time**, so users can see when the next automatic inventory sync is scheduled.
 
@@ -185,19 +185,19 @@ A **Point of Sale (POS)** system is used to process sales transactions in retail
 
 ## POS with Linnworks Integration
 
-We integrated our Hyper Linn works POS system with Linn works to automate and synchronize key business data like shipping services, product categories, price lists, and discounts.
+We integrated our Hyper Linnworks POS system with Linnworks to automate and synchronize key business data like shipping services, product categories, price lists, and discounts.
 
-Instead of manually configuring these in POS, we fetch them directly from Linn works using APIs. This improves accuracy, reduces setup time, and ensures that whatever is updated in Linn works is reflected in the POS.
+Instead of manually configuring these in POS, we fetch them directly from Linnworks using APIs. This improves accuracy, reduces setup time, and ensures that whatever is updated in Linnworks is reflected in the POS.
 
 This integration helps the POS work with real-time business configuration and makes selling faster and more efficient at the billing counter.
 
-The dashboard gives a quick summary of all major POS features linked with Linn works. It is designed in a card-based layout where each card represents a key functionality like shipping services, discounts, pricelists, or product categories.
+The dashboard gives a quick summary of all major POS features linked with Linnworks. It is designed in a card-based layout where each card represents a key functionality like shipping services, discounts, pricelists, or product categories.
 
 From here, the user can directly perform actions like importing data or enabling features. This helps in managing POS configurations in one place without going into multiple settings. It improves usability and makes it easy for admins to trigger sync and configuration updates at any time.
 
 ### Import Shipping Services
 
-- This feature pulls shipping service details directly from Linn works using API.
+- This feature pulls shipping service details directly from Linnworks using API.
 - Once imported, these services are visible in the POS frontend.
 - We later converted the dropdown into clickable buttons for faster selection during billing.
 
@@ -209,29 +209,29 @@ From here, the user can directly perform actions like importing data or enabling
 
 ### Import Product Categories
 
-- Fetches product categories from Linn works and saves them in Odoo POS categories.
+- Fetches product categories from Linnworks and saves them in Odoo POS categories.
 - Helps organize products in POS by proper grouping.
-- Reduces manual setup and keeps categories consistent with Linn works.
+- Reduces manual setup and keeps categories consistent with Linnworks.
 
 ### POS Settings Configuration
 
 Make sure **POS categories are not restricted** to allow all product categories to be available in the POS.<br /> In the POS settings, **do not enable** the option **“Restrict Categories”** under *Product & POS categories*.<br /> This ensures all products linked to any category are visible and selectable during POS operations.
 
-### POS Sales Flow with Linn works Integration
+### POS Sales Flow with Linnworks Integration
 
 1. Linn Warehouse Selection
 
-You can select the required Linn works warehouse from the **Linn Warehouse** dropdown in the POS configuration screen.
+You can select the required Linnworks warehouse from the **Linn Warehouse** dropdown in the POS configuration screen.
 
-This selection determines where all POS session orders will be created in Linn works.
+This selection determines where all POS session orders will be created in Linnworks.
 
 The selected warehouse will control:
 
-- Where the order is pushed in Linn works
+- Where the order is pushed in Linnworks
 - From which warehouse stock is deducted
 - Which warehouse stock is shown as available in POS
 
-For example, if you select **Pre-Sales**, all orders created in that POS session will go to the Pre-Sales warehouse in Linn works and stock will be reduced from that warehouse only.
+For example, if you select **Pre-Sales**, all orders created in that POS session will go to the Pre-Sales warehouse in Linnworks and stock will be reduced from that warehouse only.
 
 If you select **Main Warehouse**, orders and stock deduction will happen only in Main Warehouse.
 
@@ -245,7 +245,7 @@ Stock from other warehouses will not be shown or combined.
 
 This ensures accurate warehouse-level stock control and prevents selling stock from the wrong location.
 
-3\. **Select/Add Customer**<br /> Before processing the order, a customer can be selected from existing records or added as a new customer. This helps in proper order tracking and syncing with Linn works.
+3\. **Select/Add Customer**<br /> Before processing the order, a customer can be selected from existing records or added as a new customer. This helps in proper order tracking and syncing with Linnworks.
 
 4\. **Add Products to Cart**<br /> The required products are added to the cart. Product details like price, stock, and category are fetched from Odoo.
 
@@ -253,17 +253,17 @@ This ensures accurate warehouse-level stock control and prevents selling stock f
 
 6\. **Add Internal Note**<br /> The cashier can enter internal notes or instructions if any additional information needs to be passed along with the order.
 
-7\. **Select Shipping Service**<br /> Shipping options imported from Linn works via API are displayed as selectable buttons. The cashier selects the appropriate service based on order requirements.
+7\. **Select Shipping Service**<br /> Shipping options imported from Linnworks via API are displayed as selectable buttons. The cashier selects the appropriate service based on order requirements.
 
 8\. **Validate the Order**<br /> Once all details are confirmed (customer, products, discount, internal note, and shipping), the order is validated through the POS.
 
-9\. **Automatic Order Sync to Linnworks**<br /> After validation, the order is automatically sent to Linn works.<br /> A **Linn works Order Number** is generated and stored in the POS backend order record.
+9\. **Automatic Order Sync to Linnworks**<br /> After validation, the order is automatically sent to Linnworks.<br /> A **Linnworks Order Number** is generated and stored in the POS backend order record.
 
-10\. **Order Verification**<br /> Using the Linn works Order Number:
+10\. **Order Verification**<br /> Using the Linnworks Order Number:
 
-1. The exact order can be located in Linn works.
+1. The exact order can be located in Linnworks.
 2. All details such as customer, products, discount, internal note, and shipping service can be verified.
-3. This ensures successful synchronization between POS and Linn works.
+3. This ensures successful synchronization between POS and Linnworks.
 
 ## Linnworks Mode
 
@@ -288,8 +288,8 @@ The **Linnworks Mode** toggle is accessible from the **top-right corner of the s
 
 ## Conclusion
 
-With this POS and Linn works integration, we have transformed the entire retail billing process into a smart, automated, and highly efficient workflow. From importing product categories and shipping services directly from Linn works to managing customers, discounts, notes, and validating POS orders; all actions are seamlessly synchronized in real time.
+With this POS and Linnworks integration, we have transformed the entire retail billing process into a smart, automated, and highly efficient workflow. From importing product categories and shipping services directly from Linnworks to managing customers, discounts, notes, and validating POS orders; all actions are seamlessly synchronized in real time.
 
-The system eliminates manual configuration, ensures data accuracy, and speeds up the checkout process. Most importantly, once a sale is validated, the backend automatically generates a Linn works Order Number, allowing the operations team to instantly track, verify, and process the order directly in Linn works.
+The system eliminates manual configuration, ensures data accuracy, and speeds up the checkout process. Most importantly, once a sale is validated, the backend automatically generates a Linnworks Order Number, allowing the operations team to instantly track, verify, and process the order directly in Linnworks.
 
-This integration not only improves operational transparency and order traceability but also enhances customer experience and reduces human errors. Overall, it provides a **fast, scalable, and reliable POS solution fully aligned with Linn works business operations**.
+This integration not only improves operational transparency and order traceability but also enhances customer experience and reduces human errors. Overall, it provides a **fast, scalable, and reliable POS solution fully aligned with Linnworks business operations**.

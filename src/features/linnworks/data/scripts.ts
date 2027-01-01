@@ -221,7 +221,7 @@ export const scriptPages: ScriptPageData[] = [
     ],
     "stepsHeading": "How to generate the report: a step-by-step guide",
     "steps": [
-      "Select the Amazon Channel Linking Report in the Query type drop-down menu.",
+      "Select the Stock Item Dimensions and Packaging Report in the Query type drop-down menu.",
       "Click the Generate Report button.",
       "Select the Time Zone and click the Download (CSV file) button when downloading the report."
     ],
@@ -500,7 +500,7 @@ export const scriptPages: ScriptPageData[] = [
     ],
     "parameters": [
       "Source: The source of the items (e.g., ‘Amazon’).",
-      "Subsource: The subsource of the items (e.g., ‘Trimming Shop’).",
+      "Subsource: The subsource of the items (e.g., the name of your Amazon shop).",
       "PrimeTemplate1: The name of the first Prime template.",
       "PrimeTemplate2: The name of the second Prime template.",
       "PrimeTemplate3: The name of the third Prime template."
@@ -603,7 +603,7 @@ export const scriptPages: ScriptPageData[] = [
       },
       {
         "column": "Subsource",
-        "description": "Subsource of the item (e.g., 'Trimming Shop', 'Wedding Decor - UK')."
+        "description": "Subsource of the item (e.g., the name of your shop on that channel)."
       },
       {
         "column": "rownum",
@@ -625,7 +625,7 @@ export const scriptPages: ScriptPageData[] = [
     "code": "RIS-SC-1013",
     "heading": "Ebay Channel Linking Report",
     "intro": [
-      "This query retrieves data related to stock items from the Stock_ChannelList table for two different subsources (‘Etsy-TS’ and ‘Etsy-WD’). It selects information such as the linked SKU custom label, channel title, listing ID, SKU, source, and subsource. The data is filtered based on specific conditions related to the source and subsource fields."
+      "This query retrieves data related to stock items from the Stock_ChannelList table for two different subsources. It selects information such as the linked SKU custom label, channel title, listing ID, SKU, source, and subsource. The data is filtered based on specific conditions related to the source and subsource fields."
     ],
     "stepsHeading": "How to generate the report: a step-by-step guide",
     "steps": [
@@ -652,11 +652,11 @@ export const scriptPages: ScriptPageData[] = [
       },
       {
         "column": "Source",
-        "description": "Source of the item (always 'ETSY' in this case)."
+        "description": "Source of the item, which is the sales channel."
       },
       {
         "column": "Subsource",
-        "description": "Subsource of the item (e.g., 'Etsy-TS', 'Etsy-WD')."
+        "description": "Subsource of the item, which is your shop on that channel."
       },
       {
         "column": "rownum",
@@ -667,7 +667,7 @@ export const scriptPages: ScriptPageData[] = [
       "@startDate: The start date of the order processing period.",
       "@endDate: The end date of the order processing period."
     ],
-    "summary": "This query fetches data from the Stock_ChannelList table for subsources ‘Etsy-TS’ and ‘Etsy-WD’, including information about linked SKU custom labels, channel titles, listing IDs, SKUs, sources, and subsources. The result set is combined using UNION ALL to include data for both subsources. Each row in the result set is assigned a row number ordered by NULL, effectively giving an arbitrary order."
+    "summary": "This query fetches data from the Stock_ChannelList table for two subsources, including information about linked SKU custom labels, channel titles, listing IDs, SKUs, sources, and subsources. The result set is combined using UNION ALL to include data for both subsources. Each row in the result set is assigned a row number ordered by NULL, effectively giving an arbitrary order."
   },
   {
     "slug": "channel-linking-report",
@@ -896,7 +896,7 @@ export const scriptPages: ScriptPageData[] = [
     "code": "RIS-SC-1021",
     "heading": "Retrieve Linked SKUs and Replace",
     "intro": [
-      "This query retrieves information about stock items, including their old SKU, linked SKU custom label, source, sub-source, and channel reference ID. It also modifies the SKU by replacing ‘CORG’ with ‘ORG’ in the SKU column for items with an ItemNumber starting with ‘oz-sh-corg%’."
+      "This query retrieves information about stock items, including their old SKU, linked SKU custom label, source, sub-source, and channel reference ID. It also creates a new SKU by replacing one part of the old SKU with another, for items whose SKU starts with the characters you choose."
     ],
     "stepsHeading": "How to generate the report: a step-by-step guide",
     "steps": [
@@ -931,7 +931,7 @@ export const scriptPages: ScriptPageData[] = [
       }
     ],
     "parameters": [],
-    "summary": "This SQL query retrieves information about stock items and their linked custom labels from the database. It also performs a transformation on the SKU by replacing ‘CORG’ with ‘ORG’ for items with a specific ItemNumber pattern. The query is designed to provide insights into stock items and their associated data, facilitating inventory management and tracking."
+    "summary": "This SQL query retrieves information about stock items and their linked custom labels from the database. It also performs a transformation on the SKU by replacing one part of it with another for items with a specific ItemNumber pattern. The query is designed to provide insights into stock items and their associated data, facilitating inventory management and tracking."
   },
   {
     "slug": "retrieve-linked-channel-skus",
@@ -941,7 +941,7 @@ export const scriptPages: ScriptPageData[] = [
     "code": "RIS-SC-1023",
     "heading": "Retrieve Linked Channel SKUs",
     "intro": [
-      "This query retrieves information about stock items based on a specified SKU prefix. It selects the SKU, linked SKU custom label, source, and sub-source from the StockItem table, while also generating a new SKU by replacing ‘LLC’ with ‘LLCPRP’ in the ItemNumber column. The search criteria limit results to items with an ItemNumber starting with ‘DB-RBN’ followed by ‘LLC-‘."
+      "This query retrieves information about stock items based on a specified SKU prefix. It selects the SKU, linked SKU custom label, source, and sub-source from the StockItem table, while also generating a new SKU by replacing one part of the ItemNumber with another. The search criteria limit the results to items with the SKU prefix you choose."
     ],
     "stepsHeading": "How to generate the report: a step-by-step guide",
     "steps": [
@@ -974,6 +974,6 @@ export const scriptPages: ScriptPageData[] = [
     "parameters": [
       "@SKU: The SKU prefix used as a filter criterion."
     ],
-    "summary": "This SQL query retrieves information about stock items with a specific SKU prefix from the database. It generates a new SKU by replacing ‘LLC’ with ‘LLCPRP’ in the ItemNumber column, facilitating data manipulation or updates. The query is designed to provide relevant details about stock items and their associated data, aiding in inventory management tasks."
+    "summary": "This SQL query retrieves information about stock items with a specific SKU prefix from the database. It generates a new SKU by replacing one part of the ItemNumber with another, facilitating data manipulation or updates. The query is designed to provide relevant details about stock items and their associated data, aiding in inventory management tasks."
   }
 ]

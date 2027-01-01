@@ -6,14 +6,14 @@ export const macrosIntro = {
   heading: 'Macro Automation Solutions by Rishvi Ltd: Over 13 Years of Expertise',
   paragraphs: [
     'At Rishvi Ltd, our proficiency as a certified Linnworks customization partner spans more than a decade, during which we’ve developed over 500 macros to streamline processes and enhance automation within Linnworks.',
-    'With our custom solutions, users can automate the entire shipping process, from label creation to tracking details update, streamlining operations and saving valuable time.',
+    'A macro takes over a step your team repeats for every order, such as adding a note, assigning a payment method or printing a label.',
   ],
 }
 
 export const apps = {
   kicker: 'Our App',
-  heading: 'Build Audience and Grow Your Business',
-  lead: 'Offering tailored solutions to meet your unique needs with our Macros App.',
+  heading: 'Ready-Made Linnworks Macros',
+  lead: 'Macros we have already built. Open one to see what it does and how to set it up.',
 }
 
 export const macroCards: { name: string; text: string; href: RoutePath }[] = [

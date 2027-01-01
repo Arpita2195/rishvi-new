@@ -17,7 +17,7 @@ export const virtualServices: MarketingPage = {
         {
           paragraphs: [
             '**Our virtual e-commerce assistant does all the “hard work” remotely** and gives you the freedom to “work” in the store.',
-            'Making crazy money from the e-commerce business wasn’t too difficult when the competition wasn’t that big. But there have been many changes today as huge competitors like Amazon and eBay dominate the world of e-commerce. Finding the right product to sell is a major challenge for the e-commerce business these days. Other challenges include driving targeted traffic, acquiring and transforming high-quality leads, engaging with subscribers, retaining customers, and building a useful technology foundation.',
+            'Selling online was easier when there was less competition. Today, large marketplaces like Amazon and eBay dominate e-commerce. Finding the right product to sell is a major challenge for the e-commerce business these days. Other challenges include driving targeted traffic, acquiring and transforming high-quality leads, engaging with subscribers, retaining customers, and building a useful technology foundation.',
           ],
           drawing: 'assistant',
         },

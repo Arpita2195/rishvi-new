@@ -7,13 +7,13 @@ export const customScripts = {
     "heading": "Harnessing Data Insights with Custom Scripts by Rishvi Ltd",
     "paragraphs": [
       "At Rishvi Ltd, our certified Linnworks customization expertise spans over a decade, during which we’ve developed over 850 custom scripts / Query Data tailored to empower Linnworks users with actionable insights.",
-      "Whether you’re looking to automate order processing, streamline inventory management, or enhance reporting capabilities, Rishvi Ltd is your trusted partner for macro automation solutions. With our proven track record and commitment to delivering high-quality solutions, we’re dedicated to helping you unlock the full potential of automation within Linnworks and achieve your business objectives with ease."
+      "A custom script is an SQL query that runs in Linnworks Query Data. It gives you the report you need about orders, stock or sales channels, ready to download as a CSV file."
     ]
   },
   "apps": {
     "kicker": "Our App",
-    "heading": "Build Audience and Grow Your Business",
-    "lead": "Offering tailored solutions to meet your unique needs with our Custom Scripts."
+    "heading": "Ready-Made Linnworks Reports",
+    "lead": "Reports we have already built. Open one to see its columns and how to run it."
   },
   "about": {
     "kicker": "Custom Scripts",
@@ -44,16 +44,16 @@ export const customScripts = {
   ],
   "strengths": [
     {
-      "title": "Streamlining Operations with Macros",
-      "text": "Empowering efficiency and productivity through automated macros tailored for Linnworks"
+      "title": "Reports Without Manual Work",
+      "text": "Get the same figures every time without copying them from several screens into a spreadsheet"
     },
     {
       "title": "Tailored Solutions for Automation",
-      "text": "Tailoring custom automation solutions in Linnworks to meet clients’ unique needs and drive tangible business outcomes"
+      "text": "Choose the columns, filters and date range that your team needs in the report"
     },
     {
       "title": "Driving Efficiency and Productivity",
-      "text": "Enhance operational efficiency and growth by leveraging macro-driven automation, reducing errors, and focusing on strategic development"
+      "text": "See sales, stock and linking errors early, so your team can act on them sooner"
     }
   ],
   "meta": {

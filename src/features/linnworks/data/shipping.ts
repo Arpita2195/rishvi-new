@@ -11,13 +11,13 @@ export const shippingHub = {
     "kicker": "Shipping Integration",
     "heading": "Seamless Shipping Integrations by Rishvi Ltd: Over 13 Years of Expertise",
     "paragraphs": [
-      "Shipping integration allows Linnworks to connect directly to a shippingservice provider to exchange shipment data with the courier This enables printing shipping labels and submitting consignment data to the courier via Linnworks. Below is a list of shipping integrations available in Linnworks. Each provider has its specifics, and the available features may differ by integration."
+      "Shipping integration allows Linnworks to connect directly to a shipping service provider to exchange shipment data with the courier. This enables printing shipping labels and submitting consignment data to the courier via Linnworks. Below are the shipping integrations that we have built. Each provider has its specifics, and the available features may differ by integration."
     ]
   },
   "apps": {
     "kicker": "Our App",
-    "heading": "Build Audience and Grow Your Business",
-    "lead": "Offering tailored solutions to meet your unique needs with our shipping integrations."
+    "heading": "Our Linnworks Shipping Integrations",
+    "lead": "Integrations we have already built. Open one to see how it works and how to set it up."
   },
   "about": {
     "kicker": "",

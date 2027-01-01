@@ -15,7 +15,7 @@ export const digitalMarketing: MarketingPage = {
       parts: [
         {
           paragraphs: [
-            'How do you **switch those on-line customers into paying customers**? With best net advertising and marketing offerings from an award-prevailing on-line advertising and marketing company. Your internet site is arguably your maximum essential advertising and marketing asset and have to function your on-line income representative. But how effortlessly can or not it’s found?',
+            'How do you **turn visitors into paying customers**? Your website is one of your most important marketing tools, and it should work like a good sales person. But that only helps if people can find it.',
             'We help you develop an online marketing strategy to drive more qualified visitors to your site and convert those visitors into leads and sales. What are you waiting for? [Contact Us](https://linnworkscustom.com/contact-us/) today and start dominating the web.',
           ],
           drawing: 'campaign',
@@ -68,7 +68,7 @@ export const digitalMarketing: MarketingPage = {
         },
         {
           title: 'SEO (Search Engine Optimization)',
-          text: '93% of on line reviews begin with seek engines, so in case your commercial enterprise desires to generate greater internet site traffic, leads, and income, you want search engine marketing services. search engine marketing generates better key-word scores on Google, ensuing in greater certified internet site traffic, leads, and income from the web.',
+          text: 'Many people start with a search engine when they look for a product or a service. Search engine optimisation helps your website appear higher in those results, so more of the right visitors find you without paying for each click.',
           drawing: 'keywords',
         },
         {

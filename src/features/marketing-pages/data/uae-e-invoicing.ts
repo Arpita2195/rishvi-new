@@ -1,11 +1,12 @@
 import { routes } from '@/shared/config/routes'
 import type { MarketingPage } from '../marketing-pages.types'
 
+/** Dates and rules from the Electronic Invoicing Guidelines of the UAE Ministry of Finance (October 2026), checked on 1 January 2027. */
 export const uaeEInvoicing: MarketingPage = {
   path: routes.uaeEInvoicing,
   seoTitle: 'UAE e-Invoicing Integration & Consulting Services | Rishvi Ltd',
   description:
-    'Prepare for UAE e-Invoicing with expert consulting and ERP integration services. Ensure compliance with Peppol and FTA regulations before the 2027 mandate.',
+    'UAE e-Invoicing is mandatory from 1 January 2027 for large businesses and 1 July 2027 for all others. Get help with ERP integration, ASP selection and testing.',
   title: 'UAE E-Invoicing',
   blocks: [
     {
@@ -13,8 +14,8 @@ export const uaeEInvoicing: MarketingPage = {
       kicker: 'ERP Integration Experts',
       heading: 'UAE E-Invoicing Readiness & Integration Services',
       paragraphs: [
-        'Prepare your business for the upcoming UAE e-Invoicing mandate.',
-        'We help companies implement compliant e-Invoicing workflows, integrate ERP systems with Peppol networks, and work with accredited providers to ensure a smooth transition before the 2027 deadline.',
+        'UAE e-Invoicing is mandatory since 1 January 2027 for businesses with annual revenue of AED 50 million or more. Smaller businesses follow on 1 July 2027.',
+        'We help companies implement compliant e-Invoicing workflows, integrate ERP systems with Peppol networks, and work with accredited providers, so you are ready for the date that applies to you.',
       ],
       button: { label: 'Get UAE e-Invoicing Consultation', href: routes.contactUs },
       drawing: 'softwareHub',
@@ -26,25 +27,25 @@ export const uaeEInvoicing: MarketingPage = {
       type: 'road',
       kicker: 'Timeline',
       heading: 'UAE e-Invoicing Implementation Timeline',
-      lead: 'The UAE e-Invoicing mandate will be introduced in a phased rollout starting from 2026.',
+      lead: 'The rollout started with a pilot in July 2026. The date that applies to you depends on your annual revenue.',
       stops: [
         {
-          title: 'Pilot Phase (Optional Participation)',
+          title: 'Pilot Phase (Voluntary)',
           mark: 'start',
           facts: [['Start Date:', 'July 1, 2026']],
-          text: 'Selected taxpayers will participate in a pilot program. Businesses may also voluntarily join to prepare early.',
+          text: 'Selected taxpayers joined a pilot program. Since this date, any business can also start e-Invoicing voluntarily.',
         },
         {
           title: 'Phase 1: Large Businesses',
           mark: 'large',
           facts: [
-            ['Annual Revenue:', 'Above AED 50 Million'],
-            ['ASP Appointment Deadline:', 'July 31, 2026'],
+            ['Annual Revenue:', 'AED 50 Million or more'],
+            ['ASP Appointment Deadline:', 'October 30, 2026'],
             ['Go-Live Date:', 'January 1, 2027'],
           ],
         },
         {
-          title: 'Phase 2: Small & Medium Enterprises',
+          title: 'Phase 2: All Other Businesses',
           mark: 'small',
           facts: [
             ['Annual Revenue:', 'Below AED 50 Million'],
@@ -62,7 +63,7 @@ export const uaeEInvoicing: MarketingPage = {
         },
       ],
       quote:
-        '“Businesses must appoint an Accredited Service Provider (ASP) before their respective deadlines to ensure compliance.”',
+        '“Businesses must appoint an Accredited Service Provider (ASP) by the deadline of their phase. Large businesses had to do so by October 30, 2026.”',
       button: { label: 'Book a Free Consultation', href: routes.contactUs },
     },
     {
@@ -123,7 +124,7 @@ export const uaeEInvoicing: MarketingPage = {
       type: 'corners',
       kicker: 'UAE e-Invoicing Workflow',
       heading: 'How UAE e-Invoicing Works',
-      lead: 'The UAE uses a Peppol-based 5-corner model to exchange invoices.',
+      lead: 'The UAE uses a Peppol-based 5-corner model. Invoices travel between the service providers of the seller and the buyer, and both report the tax data to the Federal Tax Authority.',
       model: 'uae',
     },
     {
@@ -153,17 +154,17 @@ export const uaeEInvoicing: MarketingPage = {
         {
           question: '1. What is UAE e-Invoicing and how does it work?',
           answer:
-            'UAE e-Invoicing is a system where invoices are generated, transmitted, and stored in a structured electronic format. Businesses must send invoices through Accredited Service Providers (ASPs) using a Peppol-based network, enabling real-time validation and reporting to the Federal Tax Authority.',
+            'UAE e-Invoicing is a system where invoices are generated, transmitted, and stored in a structured electronic format. Businesses must send invoices through Accredited Service Providers (ASPs) using a Peppol-based network. The providers validate each invoice and report its tax data to the Federal Tax Authority.',
         },
         {
-          question: '2. When will e-Invoicing become mandatory in the UAE?',
+          question: '2. When is e-Invoicing mandatory in the UAE?',
           answer:
-            'The UAE will roll out e-Invoicing starting with a pilot in July 2026. Mandatory compliance begins in 2027, with phased implementation for large businesses, SMEs, and government entities.',
+            'Since January 1, 2027 for businesses with annual revenue of AED 50 million or more. Businesses below AED 50 million must appoint an ASP by March 31, 2027 and start by July 1, 2027. Government entities must appoint an ASP by March 31, 2027 and start by October 1, 2027.',
         },
         {
           question: '3. Who needs to comply with UAE e-Invoicing regulations?',
           answer:
-            'All VAT-registered businesses in the UAE, including mainland and eligible free zone companies, will be required to comply. This includes both B2B and B2G transactions.',
+            'Anyone who makes business transactions in the UAE, whether or not they are registered for VAT. This covers transactions between businesses and with government entities. Sales to consumers are not in scope, and some activities are excluded, such as certain financial services and airline passenger tickets.',
         },
         {
           question: '4. Do I need an Accredited Service Provider (ASP) for UAE e-Invoicing?',
@@ -178,7 +179,7 @@ export const uaeEInvoicing: MarketingPage = {
         {
           question: '6. What is the Peppol 5-corner model in UAE e-Invoicing?',
           answer:
-            'The UAE uses a Peppol-based 5-corner model where invoices are exchanged between supplier and buyer through ASPs, while tax data is simultaneously reported to the Federal Tax Authority in near real-time.',
+            'The UAE uses a Peppol-based 5-corner model where invoices are exchanged between supplier and buyer through ASPs, while both ASPs report the tax data to the Federal Tax Authority. The five corners are the seller, the seller’s ASP, the buyer’s ASP, the buyer and the Federal Tax Authority.',
         },
         {
           question: '7. What is PINT AE format in UAE e-Invoicing?',
@@ -188,7 +189,7 @@ export const uaeEInvoicing: MarketingPage = {
         {
           question: '8. What happens if my business is not ready for e-Invoicing?',
           answer:
-            'Non-compliance may lead to invoice rejections, delays in payments, operational disruptions, and potential penalties from tax authorities.',
+            'Non-compliance may lead to invoice rejections, delays in payments, operational disruptions, and administrative penalties. The penalties for e-Invoicing are set out in Cabinet Decision No. 173 of 2026.',
         },
         {
           question: '9. How long does it take to implement UAE e-Invoicing?',

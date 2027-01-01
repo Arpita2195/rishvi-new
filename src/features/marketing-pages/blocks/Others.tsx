@@ -10,12 +10,12 @@ import styles from './Others.module.css'
 import { Section } from './Section'
 
 /** The way from one page of a group to the others. */
-export function Others({ group, current, ...place }: OthersBlock & Placement & { current: RoutePath }) {
-  const { heading, pages } = groups[group]
+export function Others({ group, heading, current, ...place }: OthersBlock & Placement & { current: RoutePath }) {
+  const { heading: name, pages } = groups[group]
   const others = pages.filter(({ path }) => path !== current)
   return (
     <Section {...place}>
-      <SectionIntro id={place.id} heading={heading} centered />
+      <SectionIntro id={place.id} heading={heading ?? name} centered />
       <ul className={cx(styles.row, others.length === 5 && styles.five)}>
         {others.map(({ title, path, drawing }) => {
           const Scene = drawings[drawing]

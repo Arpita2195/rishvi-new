@@ -4,18 +4,19 @@ import type { MarketingPage } from '../marketing-pages.types'
 /** The website that this text comes from. Its articles still open there. */
 const original = 'https://ukeinvoice.co.uk/'
 
+/** Dates and rules from the e-invoicing implementation roadmap on GOV.UK, checked on 1 January 2027. */
 export const ukEInvoicing: MarketingPage = {
   path: routes.ukEInvoicing,
   seoTitle: 'UK e-Invoicing Solutions for Businesses | Digital Invoices',
   description:
-    'UK e-Invoicing solutions for UK businesses. We provide consulting, implementation, and system integration services to support digital invoicing adoption.',
+    'UK e-Invoicing becomes mandatory for VAT-registered businesses on 1 April 2029. Get consulting, implementation and system integration to prepare in time.',
   title: 'UK E-Invoicing',
   // The same text is on both websites, so search engines are sent to that one. Remove this when it is switched off.
   canonical: original,
   hero: {
     label: 'UK E-Invoicing Mandate 2029',
     heading: 'UK E-Invoicing is Coming. Is Your Business Ready?',
-    lead: 'The UK is moving toward structured electronic invoicing as part of its digital tax transformation. We help businesses prepare their systems, workflows, and integrations to support compliant e-invoicing before upcoming regulatory changes.',
+    lead: 'From 1 April 2029, VAT-registered businesses in the UK must issue and receive VAT invoices between each other as e-invoices. We help businesses prepare their systems, workflows, and integrations before that date.',
     buttons: [
       { label: 'Book a Consultation', href: '#contact' },
       { label: 'Learn About UK e-Invoicing', href: '#about-ukeinvoicing' },
@@ -74,7 +75,7 @@ export const ukEInvoicing: MarketingPage = {
     {
       type: 'chart',
       heading: 'Why Businesses Are Moving to Electronic Invoicing',
-      lead: 'Electronic invoicing improves operational efficiency, reduces manual processes, and accelerates financial workflows.',
+      lead: 'Electronic invoicing improves operational efficiency, reduces manual processes, and accelerates financial workflows. The chart illustrates the difference on a scale from 0 to 10; it does not show measured results.',
       names: ['Traditional Invoices', 'Electronic Invoices'],
       // The live chart gives no unit and no source for these numbers
       measures: [
@@ -90,27 +91,27 @@ export const ukEInvoicing: MarketingPage = {
       type: 'climb',
       anchor: 'about-ukeinvoicing',
       heading: 'UK e-Invoicing Implementation Timeline',
-      lead: 'The United Kingdom is gradually moving toward structured electronic invoicing as part of its broader digital tax transformation strategy. Through consultation, policy development, and industry collaboration, the government is preparing businesses for a transition to modern digital invoicing frameworks.',
+      lead: 'The government has published its roadmap for mandatory e-invoicing. These are the steps until 1 April 2029. Dates before the start can still change, because the legislation has to pass Parliament first.',
       steps: [
         {
-          date: '2024–2025',
-          title: 'Government Consultation and Industry Feedback',
-          text: 'Government consultation begins to explore the adoption of electronic invoicing across UK businesses. Authorities gather industry feedback to design a modern digital invoicing framework.',
+          date: '2025',
+          title: 'Consultation and Decision',
+          text: 'The government asked businesses for their views on electronic invoicing. In the Autumn Budget 2025 it confirmed that e-invoicing becomes mandatory from April 2029.',
         },
         {
-          date: '2025–2026',
-          title: 'Policy Framework and Technical Roadmap',
-          text: 'Policy framework and technical standards are expected to be defined. This phase focuses on building the infrastructure and interoperability models for electronic invoice exchange systems and networks.',
+          date: '2026–2027',
+          title: 'Roadmap and Legislation',
+          text: 'The roadmap names Peppol as the network for exchanging invoices. The legislation and a technical consultation on standards are expected in spring 2027.',
         },
         {
-          date: '2026–2028',
-          title: 'Business Preparation and System Readiness',
-          text: 'Businesses begin preparing their financial systems for electronic invoicing. Organisations upgrade accounting software, automate workflows, and improve digital compliance readiness.',
+          date: '2027–2028',
+          title: 'Final Requirements and Testing',
+          text: 'The final requirements are due between October 2027 and April 2028. Testing with software providers is planned for summer 2028.',
         },
         {
           date: '1 April 2029',
-          title: 'Mandatory Electronic Invoicing Implementation',
-          text: 'Electronic invoicing becomes mandatory for VAT-related transactions in the UK. Businesses must issue and receive structured invoices through compliant digital systems to meet regulatory requirements.',
+          title: 'E-Invoicing Becomes Mandatory',
+          text: 'VAT-registered businesses and public bodies must issue and receive VAT invoices between each other as e-invoices. Sales to consumers and cross-border sales are not included.',
         },
       ],
     },
@@ -180,7 +181,7 @@ export const ukEInvoicing: MarketingPage = {
     {
       type: 'corners',
       heading: 'How UK e-Invoicing Works',
-      lead: 'Electronic invoicing allows businesses to exchange structured invoice data digitally between accounting systems. Instead of sending PDFs by email, invoices are generated, transmitted, validated, and received automatically through compliant digital platforms.',
+      lead: 'Instead of a PDF by email, the invoice travels as structured data from the seller’s system to the buyer’s system, through certified Access Points on the Peppol network. HMRC does not receive a copy of the invoices. Digital reporting to HMRC is under consultation, and nothing has been decided yet.',
       model: 'uk',
     },
     {
@@ -199,17 +200,17 @@ export const ukEInvoicing: MarketingPage = {
         {
           question: '2. Is e-invoicing mandatory in the UK?',
           answer:
-            'The UK government is moving toward mandatory electronic invoicing as part of its digital tax transformation strategy. Mandatory structured e-invoicing for VAT transactions is expected to be introduced from 1 April 2029, requiring businesses to exchange invoices through compliant digital systems.',
+            'Not yet. From 1 April 2029, VAT-registered businesses and public bodies must issue and receive VAT invoices between each other as e-invoices. Sales to consumers and cross-border transactions are not included. Until then, e-invoicing is voluntary.',
         },
         {
           question: '3. What is the difference between a PDF invoice and an e-invoice?',
           answer:
-            'A PDF invoice is a visual document that must be manually processed by accounting teams. An e-invoice contains structured data that accounting systems can automatically read, validate, and process without manual entry.',
+            'A PDF invoice is a visual document that must be manually processed by accounting teams. An e-invoice contains structured data that accounting systems can automatically read, validate, and process without manual entry. PDFs, Word documents, scanned images and invoices in an email do not count as e-invoices.',
         },
         {
           question: '4. Do small businesses need to adopt e-invoicing?',
           answer:
-            'Yes. Once the mandate is implemented, most VAT-registered businesses will need systems capable of sending and receiving structured electronic invoices. Preparing early helps businesses avoid last-minute system changes.',
+            'Yes, if they are registered for VAT. The size of the business makes no difference. There will be a limited exemption for people who cannot use digital tools, with details due in April 2028. Businesses that are not registered for VAT can use e-invoicing voluntarily.',
         },
         {
           question: '5. Can e-invoicing work with my existing accounting software?',

@@ -128,6 +128,8 @@ export interface PlatformsBlock extends Intro {
 export interface OthersBlock {
   type: 'others'
   group: GroupName
+  /** In place of the name of the group. */
+  heading?: string
 }
 
 /** A longer text in two parts: the first beside its drawing, the second in a light panel with its own. */
@@ -161,8 +163,8 @@ export interface FeaturedBlock extends Intro {
   type: 'featured'
   lead: string
   drawing: DrawingName
-  main: TextItem & { more: string; drawing: DrawingName; listTitle: string; points: readonly string[] }
-  items: readonly (TextItem & { drawing: DrawingName })[]
+  main: TextItem & { more: string; drawing: DrawingName; listTitle: string; points: readonly string[]; link: ButtonLink }
+  items: readonly (TextItem & { drawing: DrawingName; link: ButtonLink })[]
 }
 
 /** The pages of a group as stations on one line, each with a text and a link. Made for five. */

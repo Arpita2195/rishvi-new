@@ -54,10 +54,12 @@ export const questions: Question[] = [
     title: '1. What types of developers can I hire?',
     text: 'We offer developers specializing in various technologies, including:',
     points: [
+      'Linnworks (macros, scripts, custom apps, and integrations)',
+      'Odoo ERP (implementation, customisation, and integrations)',
       'Frontend (React, Angular, Vue.js)',
       'Backend (PHP, Laravel, Node.js, Python)',
       'Full-stack developers',
-      'E-commerce (Shopify, WooCommerce, Magento, Bigcommerce)',
+      'E-commerce (Shopify, WooCommerce, Magento, BigCommerce)',
     ],
   },
   {
@@ -79,16 +81,7 @@ export const questions: Question[] = [
     ],
   },
   {
-    title: '4. What is the process for hiring a developer?',
-    points: [
-      'Step 1: Share your project requirements and goals.',
-      'Step 2: We shortlist developers that match your needs.',
-      'Step 3: Conduct interviews to evaluate their skills.',
-      'Step 4: Select a developer and start your project.',
-    ],
-  },
-  {
-    title: '5. How do I monitor the progress of my project?',
+    title: '4. How do I monitor the progress of my project?',
     text: 'We ensure transparent communication through:',
     points: [
       'Daily or weekly updates.',
@@ -97,26 +90,26 @@ export const questions: Question[] = [
     ],
   },
   {
-    title: '6. Can I scale my team later?',
+    title: '5. Can I scale my team later?',
     text: 'Absolutely! You can scale up or down based on your project requirements. We make the process seamless and flexible.',
   },
   {
-    title: '7. What if I am not satisfied with the developer?',
+    title: '6. What if I am not satisfied with the developer?',
     text: 'Your satisfaction is our priority. If you’re not happy, we can replace the developer with someone more suited to your needs.',
   },
   {
-    title: '8. How do I get started?',
+    title: '7. How do I get started?',
     // The words "contact us" are a link
     text: 'Simply ',
     link: 'contact us',
     after: ' through our form, email, or phone. Share your requirements, and we’ll guide you through the hiring process step by step.',
   },
   {
-    title: '9. What is the cost of hiring a developer?',
+    title: '8. What is the cost of hiring a developer?',
     text: 'The cost varies depending on the developer’s expertise, technology, and the hiring model. Contact us for a customized quote tailored to your needs.',
   },
   {
-    title: '10. Do your developers work in my time zone?',
+    title: '9. Do your developers work in my time zone?',
     text: 'Yes, our developers can work in your preferred time zone to ensure seamless communication and collaboration, regardless of your location.',
   },
 ]

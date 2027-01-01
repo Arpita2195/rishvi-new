@@ -28,8 +28,8 @@ export function ClientsAndStats() {
               id="clients-heading"
               kicker="We work with"
               figure="550+"
-              heading="Ecommerce Companies Growing with Our Technical Solutions"
-              lead="We work with businesses to streamline processes and enhance efficiency through tailored solutions."
+              heading="E-commerce Companies Work with Rishvi"
+              lead="We connect their sales channels, stock and shipping, so their teams spend less time on manual work."
             />
           </div>
 

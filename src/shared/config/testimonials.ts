@@ -28,7 +28,7 @@ export const testimonials: Testimonial[] = [
   {
     author: 'Navik',
     quote:
-      'I get a lot of enquiries from SME and some from enterprises, who would like to expand their business but do not have the time, expertise or resources to scale up their operations. Often their operations are quite complex, I have always referrred them to Rishvi LTD and not one customer has been let down',
+      'I get a lot of enquiries from SME and some from enterprises, who would like to expand their business but do not have the time, expertise or resources to scale up their operations. Often their operations are quite complex, I have always referred them to Rishvi LTD and not one customer has been let down',
   },
   {
     author: 'Jay Burgess',

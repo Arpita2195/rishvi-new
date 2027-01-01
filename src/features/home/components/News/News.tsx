@@ -1,9 +1,10 @@
 import { News as NewsSection } from '@/shared/components/sections/News'
 import { getPosts, postCard } from '@/shared/lib/content'
-import { newsIntro } from '../../data/news'
+import { newsIntro, newsTopics } from '../../data/news'
 
-/** The three newest articles. */
+/** The newest article of each topic, newest first. */
 export async function News() {
   const posts = await getPosts()
-  return <NewsSection intro={newsIntro} items={posts.slice(0, 3).map(postCard)} />
+  const newest = newsTopics.map(sections => posts.find(({ section }) => sections.includes(section)))
+  return <NewsSection intro={newsIntro} items={posts.filter(post => newest.includes(post)).map(postCard)} />
 }

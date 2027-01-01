@@ -8,7 +8,7 @@ export const products: Product[] = [
     title: 'HyperStock Inventory Management',
     tag: 'Warehouse Suite',
     description:
-      'Simplify warehouse operations with smart inventory tracking, stock management and scanning capabilities.',
+      'Scan items, update stock levels, count stock and manage purchase orders for Linnworks from your phone.',
     href: routes.hyperstockInventoryManagement,
     icon: 'phone',
     focus: 50,
@@ -19,7 +19,7 @@ export const products: Product[] = [
     title: 'HyperShip AI',
     tag: 'Logistics AI',
     description:
-      'AI-powered shipping and packaging optimisation to improve shipping efficiency and reduce operational costs.',
+      'Checks the size and weight of every order and compares carriers to find the most cost-effective way to pack and ship it.',
     href: routes.hypershipAi,
     icon: 'ship',
     focus: 67,
@@ -30,7 +30,7 @@ export const products: Product[] = [
     title: 'HyperStock AI',
     tag: 'Inventory Copilot',
     description:
-      'An AI-powered inventory assistant that helps businesses understand stock, orders and inventory data.',
+      'Ask about stock, orders, sales and purchasing in plain English and get answers from your Linnworks data.',
     href: routes.hyperstockAiHai,
     icon: 'stock',
     focus: 78,
@@ -41,7 +41,7 @@ export const products: Product[] = [
     title: 'Hyper POS',
     tag: 'Omnichannel Retail',
     description:
-      'A smart point-of-sale solution that connects retail operations with inventory and order management.',
+      'Connects your shop till with Linnworks: stock is updated every 15 minutes and till orders are sent straight away.',
     href: routes.hyperPosForLinnworks,
     icon: 'shop',
     focus: 35,
@@ -52,7 +52,7 @@ export const products: Product[] = [
     title: 'Linnworks AI Agent',
     tag: 'Autonomous Ops',
     description:
-      'AI-powered operational assistance for inventory monitoring, order management and business workflows.',
+      'Coming soon: an agent that checks stock, spots blocked orders and drafts purchase orders for your approval.',
     href: routes.linnworksAiAgent,
     icon: 'agent',
     focus: 54,
@@ -63,7 +63,7 @@ export const products: Product[] = [
     title: 'Package Splitter',
     tag: 'On-screen Automation',
     description:
-      'Split packages efficiently for streamlined shipping and delivery.',
+      'Split one order into several packages from the Open Orders screen, with the items shared between them.',
     href: routes.packageSplitter,
     icon: 'split',
     focus: 50,
@@ -74,7 +74,7 @@ export const products: Product[] = [
     title: 'DHL DE Integration',
     tag: 'Shipping Integration',
     description:
-      'The DHL DE integration provides the capability to configure shipping services and print shipping labels through Linnworks.',
+      'Set up DHL shipping services for Germany and print the labels in Linnworks.',
     href: routes.dhlDeIntegration,
     icon: 'truck',
     focus: 63,
@@ -85,7 +85,7 @@ export const products: Product[] = [
     title: 'Volumetric Package Automation',
     tag: 'Linnworks Macro',
     description:
-      'Auto-verify size limits and assign courier-specific identifiers in Linnworks with ease.',
+      'Checks every package against the size limits of the courier and assigns the right identifier.',
     href: routes.volumetricPackage,
     icon: 'measure',
     focus: 50,
@@ -96,7 +96,7 @@ export const products: Product[] = [
     title: 'Linnworks Automation & Rules Engine',
     tag: 'Order Automation',
     description:
-      'Fix complex Linnworks Rules Engine setups and automate manual order work.',
+      'We repair Rules Engine setups that have become too complex and automate the order work still done by hand.',
     href: routes.linnworksAutomationRulesEngine,
     icon: 'rules',
     focus: 40,

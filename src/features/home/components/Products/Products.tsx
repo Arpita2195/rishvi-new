@@ -28,8 +28,8 @@ export function Products() {
         <SectionIntro
           id="products-heading"
           kicker="OUR PRODUCT ECOSYSTEM"
-          heading="Explore Our Powerful Products"
-          lead="Discover intelligent solutions designed to simplify operations, optimise workflows and accelerate business growth."
+          heading="Apps and Automation for Linnworks"
+          lead="Manage stock from a phone, compare shipping costs, run a shop till and ask questions about your orders, all with your Linnworks data."
           centered
         />
       </div>

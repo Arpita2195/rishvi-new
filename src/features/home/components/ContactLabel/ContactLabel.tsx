@@ -25,7 +25,7 @@ export function ContactLabel({ form }: { form: ReactNode }) {
           <span className={styles.tape} aria-hidden="true" />
           <div className={styles.label} data-motion="label">
             <div className={styles.from}>
-              <SectionIntro id="contact-label-heading" kicker="Contact Us" heading="Send Us Message" />
+              <SectionIntro id="contact-label-heading" kicker="Contact Us" heading="Send Us a Message" />
               {form}
             </div>
 

@@ -3,9 +3,9 @@ import { HomePage } from '@/features/home'
 import { ContactForm } from '@/features/lead-capture'
 
 export const metadata: Metadata = {
-  title: 'Rishvi Ltd-Linnworks Certified Partner & Integration Experts',
+  title: 'Linnworks Certified Partner: Integration & Automation | Rishvi',
   description:
-    'Rishvi Ltd, a Linnworks Certified Partner, builds custom scripts, macros, integrations and inventory solutions to streamline your eCommerce business.',
+    'Linnworks macros, custom scripts, integrations and apps for online sellers, with Odoo, e-invoicing and web development from the same team.',
 }
 
 export default function Page() {

@@ -2,18 +2,18 @@ import type { FaqItem } from '@/shared/types/common'
 
 export const faqs: FaqItem[] = [
   {
-    question: 'What services does Rishvi Ltd provide as a certified Linnworks customization partner?',
+    question: 'What does Rishvi do for Linnworks users?',
     answer:
-      'Rishvi Ltd: As a certified Linnworks customization partner, Rishvi Ltd offers a range of services including custom workflows, SQL custom scripts, macros, shipping integrations, and more. Our expertise spans over 13 years, during which we’ve developed tailored solutions to meet the diverse needs of Linnworks users.',
+      'We build macros, custom scripts, on-screen apps, and shipping and channel integrations for Linnworks. We also offer technical support and a free 30-minute efficiency audit that shows where your setup could save time.',
   },
   {
-    question: 'Can Rishvi Ltd assist with SQL custom scripts for Linnworks?',
+    question: 'Can you build a custom Linnworks report or script?',
     answer:
-      'Rishvi Ltd: Absolutely! We’ve developed over 850 SQL custom scripts for Linnworks users to generate customized reports, analyze data, and make informed business decisions. Our scripts are tailored to your specific reporting needs and designed to provide actionable insights to drive growth and efficiency.',
+      'Yes. We have developed more than 850 scripts for Linnworks users. Tell us which question the report should answer, and we build it from your stock, order or sales data.',
   },
   {
-    question: "What advantages do Rishvi Ltd's shipping integrations offer for Linnworks users?",
+    question: 'Do you only work with Linnworks?',
     answer:
-      'Rishvi Ltd: Our shipping integrations enable Linnworks users to generate shipping labels directly from the Linnworks interface without any manual work. We’ve developed more than 5 shipping integrations, allowing users to streamline the entire shipping process, from label creation to tracking details update, and achieve automation and efficiency in their operations.',
+      'No. We are also an Odoo partner, help businesses prepare for UK and UAE e-invoicing, and develop websites, online shops and custom software.',
   },
 ]

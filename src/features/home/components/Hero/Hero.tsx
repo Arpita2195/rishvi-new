@@ -17,15 +17,15 @@ export function Hero() {
             Linnworks Certified Partners
           </p>
           <h1 className={styles.title}>
-            Unlocking Potential with Advanced{' '}
-            <span className={styles.accent}>Linnworks &amp; IT Expertise</span>
+            Linnworks Integration and Automation for{' '}
+            <span className={styles.accent}>Online Sellers</span>
           </h1>
           <p className={styles.desc}>
-            Your trusted partner for custom Linnworks scripts
+            Custom macros, scripts, apps and integrations that take manual work out of your orders, stock and shipping
           </p>
           <div className={styles.actions}>
             <Button href={pageHref(routes.contactUs)}>
-              Request For Demo
+              Request a Demo
             </Button>
             <p className={styles.certified}>
               <img src="/uploads/linnworks-certified-shield-small.webp" alt="Linnworks Certified Partner" width="192" height="192" />

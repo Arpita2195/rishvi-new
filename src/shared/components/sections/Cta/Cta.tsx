@@ -5,7 +5,10 @@ import { cx } from '@/shared/lib/cx'
 import styles from './Cta.module.css'
 import { CtaMotion } from './CtaMotion'
 
-export function Cta() {
+const standardHeading = "Our experts can guide you on what's best for Your Business' Growth!"
+
+/** The closing banner. Pages can pass a heading that fits their subject. */
+export function Cta({ heading = standardHeading }: { heading?: string }) {
   return (
     <CtaMotion className={styles.section} aria-labelledby="cta-heading">
       <div className="wrap">
@@ -20,7 +23,7 @@ export function Cta() {
           <div className={styles.content}>
             <SectionIntro
               id="cta-heading"
-              heading="Our experts can guide you on what's best for Your Business' Growth!"
+              heading={heading}
               centered
             />
             <div className={styles.btnWrap} data-motion="btnWrap">

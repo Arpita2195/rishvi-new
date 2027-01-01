@@ -13,6 +13,7 @@ import { LinnworksPartner } from './components/LinnworksPartner'
 import { MessageCard } from './components/MessageCard'
 import { News } from './components/News'
 import { Products } from './components/Products'
+import { certificationIntro } from './data/certification'
 import { ReviewBadges } from './components/ReviewBadges'
 import { Technologies } from './components/Technologies'
 import styles from './HomePage.module.css'
@@ -34,9 +35,9 @@ export function HomePage({ form }: { form: ReactNode }) {
         </Testimonials>
         <Technologies />
         <News />
-        <Certification />
+        <Certification intro={certificationIntro} />
         <ContactLabel form={form} />
-        <Cta />
+        <Cta heading="Talk to a Linnworks Specialist About Your Setup" />
       </div>
       <MessageCard />
     </>

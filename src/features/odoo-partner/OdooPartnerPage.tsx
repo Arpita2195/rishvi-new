@@ -1,5 +1,7 @@
 import { Banner } from '@/shared/components/sections/Banner'
 import { Cta } from '@/shared/components/sections/Cta'
+import { RelatedPages } from '@/shared/components/sections/RelatedPages'
+import { routes } from '@/shared/config/routes'
 import { Stats } from '@/shared/components/sections/Stats'
 import { Apps } from './components/Apps'
 import { Faq } from './components/Faq'
@@ -29,7 +31,8 @@ export function OdooPartnerPage() {
       <Stats intro={experience} items={numbers} />
       <WhyChoose />
       <News />
-      <Cta />
+      <RelatedPages of={routes.odooPartner} />
+      <Cta heading="Talk to Our Odoo Team" />
     </>
   )
 }

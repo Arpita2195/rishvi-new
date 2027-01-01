@@ -18,7 +18,7 @@ export function OnScreenPage() {
       <CardGrid content={onScreenHub.apps} cards={onScreenCards} />
       <ScriptsAbout drawing={<ButtonScene />} about={onScreenHub.about} strengths={onScreenHub.strengths} />
       <CategoryFaq content={onScreenHub.faq} questions={onScreenHub.questions} />
-      <Cta />
+      <Cta heading="Which Clicks Would You Like to Save?" />
     </>
   )
 }

@@ -2,9 +2,9 @@ import type { Metadata } from 'next'
 import { MacrosPage } from '@/features/linnworks'
 
 export const metadata: Metadata = {
-  title: 'Linnworks Macros | Custom Automation | Rishvi Ltd',
+  title: 'Linnworks Macros for Orders, Labels and Stock | Rishvi',
   description:
-    'Rishvi Ltd offers expert macros development services to automate repetitive tasks and enhance productivity.',
+    'Ready-made and custom Linnworks macros that handle notes, labels, payment methods and archiving. Built by a Linnworks Certified Partner.',
 }
 
 export default function Page() {

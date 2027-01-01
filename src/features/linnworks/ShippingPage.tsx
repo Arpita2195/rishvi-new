@@ -18,7 +18,7 @@ export function ShippingPage() {
       <CardGrid content={shippingHub.apps} cards={integrationCards} />
       <ScriptsAbout drawing={<LabelPrintScene />} about={shippingHub.about} strengths={shippingHub.strengths} />
       <CategoryFaq content={shippingHub.faq} questions={shippingHub.questions} />
-      <Cta />
+      <Cta heading="Connect Your Courier to Linnworks" />
     </>
   )
 }

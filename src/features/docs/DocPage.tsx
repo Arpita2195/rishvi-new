@@ -84,7 +84,7 @@ export async function DocPage({ doc }: { doc: Doc }) {
           </div>
         </div>
       </RevealSection>
-      <Cta />
+      <Cta heading={doc.slug.startsWith('odoo') ? 'Talk to Our Odoo Team' : 'Need Help With a Step in This Guide?'} />
     </>
   )
 }

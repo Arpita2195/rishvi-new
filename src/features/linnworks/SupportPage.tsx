@@ -1,6 +1,8 @@
 import { Banner } from '@/shared/components/sections/Banner'
 import { Cta } from '@/shared/components/sections/Cta'
 import { Faq } from '@/shared/components/sections/Faq'
+import { RelatedPages } from '@/shared/components/sections/RelatedPages'
+import { routes } from '@/shared/config/routes'
 import { BuildOnLoad } from '@/shared/components/ui/BuildOnScroll'
 import { FeatureCards } from './components/FeatureCards'
 import { GuideIntro } from './components/GuideIntro'
@@ -40,7 +42,8 @@ export function SupportPage() {
         tinted
       />
       <Faq intro={faq.intro} items={faq.items} who="lena" plain />
-      <Cta />
+      <RelatedPages of={routes.linnworksTechnicalSupport} />
+      <Cta heading="Get Help With Your Linnworks Account" />
     </>
   )
 }

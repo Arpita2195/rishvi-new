@@ -8,6 +8,7 @@ export const multichannelSolutions: MarketingPage = {
     'Sell on several marketplaces and your own shop from one system. Rishvi connects your channels, keeps stock in sync and automates orders and shipping.',
   title: 'Multichannel Solutions',
   bannerDrawing: 'stock',
+  ctaHeading: 'Bring All Your Sales Channels Together',
   blocks: [
     {
       type: 'mosaic',

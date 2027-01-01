@@ -3,26 +3,28 @@ import type { MarketingPage } from '../marketing-pages.types'
 
 export const powerGovern: MarketingPage = {
   path: routes.powerGovern,
-  seoTitle: 'Power Govern Governance & Compliance | Rishvi Ltd',
-  description: 'Rishvi Ltd offers Power Govern solutions for advanced governance and compliance management.',
+  seoTitle: 'Power Govern: Power Platform Governance | Rishvi',
+  description:
+    'Clear rules for your Microsoft Power Platform: who may build what, which data apps can use, and how you keep control.',
   title: 'Power Govern',
   parent: { label: 'Power Automate', path: routes.powerAutomate },
+  ctaHeading: 'Bring Order to Your Power Platform',
   blocks: [
     {
       type: 'story',
       flip: true,
       kicker: 'Power Govern',
-      heading: 'Ensure compliance and data security with Power Govern.',
+      heading: 'Keep Control of Your Power Platform',
       parts: [
         {
           paragraphs: [
-            'Take control with Power Govern. We establish a **robust governance framework**, provide you with a Center of Excellence (COE) toolkit, and evaluate connectors and custom extensions. With our expertise, you can ensure that your Power Platform is not just powerful but also well-managed.',
+            'When many people build apps and workflows, you need rules. We set up a **clear framework for your Power Platform**, install the Center of Excellence (COE) toolkit and check which connectors and extensions are safe to use.',
           ],
           drawing: 'govern',
         },
         {
           paragraphs: [
-            'Power Govern is a comprehensive solution designed to enhance your organization’s governance and data management practices. It provides the tools needed to **ensure compliance with industry regulations, maintain data integrity, and safeguard sensitive information**. With Power Govern, you can automate policy enforcement, monitor data usage, and manage risks proactively. The platform’s robust reporting and auditing features offer transparency and accountability across all levels of your organization. Whether you’re managing internal data or dealing with external regulations, Power Govern helps you stay in control.',
+            'With these rules you **know which apps exist, who owns them and which data they use**. Policies stop sensitive data from leaving your company by mistake, and reports show what is used and what can be removed. This helps you meet your own rules and those of your industry without slowing down the people who build useful tools.',
           ],
           drawing: 'auditing',
         },

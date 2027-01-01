@@ -40,9 +40,9 @@ function AiPage({ page, facts, top, closing, children }: FrameProps) {
       />
       <Stats items={facts} label="Key Facts" />
       {children}
-      <CategoryFaq content={page.faq} questions={page.questions} prefix="" />
+      <CategoryFaq content={page.faq} questions={page.questions} />
       <PointList id="closing-heading" {...page.closing} drawing={closing} tinted />
-      <Cta />
+      <Cta heading="Ask Us How AI Can Help in Linnworks" />
     </>
   )
 }

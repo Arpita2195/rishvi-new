@@ -12,31 +12,31 @@ interface GroupPage extends TextItem {
 const powers: readonly GroupPage[] = [
   {
     title: 'Power AI',
-    text: 'Unlock insights and automation with Power AI.',
+    text: 'Let AI read documents and find patterns.',
     path: routes.powerAi,
     drawing: 'miniAi',
   },
   {
     title: 'Power Build',
-    text: "Accelerate development with Power Build's streamlined tools.",
+    text: 'Apps, workflows and dashboards for your team.',
     path: routes.powerBuild,
     drawing: 'miniBuild',
   },
   {
     title: 'Power Govern',
-    text: 'Ensure compliance and data integrity with Power Govern.',
+    text: 'Clear rules for apps, users and data.',
     path: routes.powerGovern,
     drawing: 'miniGovern',
   },
   {
     title: 'Power Migrate',
-    text: 'Efficiently migrate data across platforms with Power Migrate.',
+    text: 'Move workflows from older tools.',
     path: routes.powerMigrate,
     drawing: 'miniMigrate',
   },
   {
     title: 'Power Setup',
-    text: 'Quickly configure and optimize systems with Power Setup.',
+    text: 'A well-prepared start with the platform.',
     path: routes.powerSetup,
     drawing: 'miniSetup',
   },

@@ -1,5 +1,6 @@
 import { Banner } from '@/shared/components/sections/Banner'
 import { Cta } from '@/shared/components/sections/Cta'
+import { RelatedPages } from '@/shared/components/sections/RelatedPages'
 import { routes } from '@/shared/config/routes'
 import { CardGrid } from './components/CardGrid'
 import { CategoryHero } from './components/CategoryHero'
@@ -21,7 +22,8 @@ export function CustomScriptsPage() {
         strengths={customScripts.strengths}
       />
       <CategoryFaq content={customScripts.faq} questions={customScripts.questions} />
-      <Cta />
+      <RelatedPages of={routes.customScripts} />
+      <Cta heading="Tell Us Which Linnworks Report You Need" />
     </>
   )
 }

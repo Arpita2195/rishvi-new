@@ -5,11 +5,11 @@ import type { AppPageData } from '../linnworks.types'
 export const shippingHub = {
   "meta": {
     "title": "Linnworks Shipping Integrations | Rishvi Ltd",
-    "description": "Rishvi Ltd provides seamless shipping integrations to connect your shipping systems with various platforms."
+    "description": "Print courier labels in Linnworks and send tracking numbers back to your sales channels. See our integrations and how to set them up."
   },
   "intro": {
     "kicker": "Shipping Integration",
-    "heading": "Seamless Shipping Integrations by Rishvi Ltd: Over 13 Years of Expertise",
+    "heading": "Print Courier Labels Inside Linnworks",
     "paragraphs": [
       "Shipping integration allows Linnworks to connect directly to a shipping service provider to exchange shipment data with the courier. This enables printing shipping labels and submitting consignment data to the courier via Linnworks. Below are the shipping integrations that we have built. Each provider has its specifics, and the available features may differ by integration."
     ]
@@ -51,11 +51,11 @@ export const shippingHub = {
   ],
   "strengths": [
     {
-      "title": "Efficiency Through Integration",
+      "title": "One Screen for All Parcels",
       "text": "Our expertise lies in seamlessly integrating shipping carriers into Linnworks, enabling users to generate shipping labels directly from the Linnworks interface without manual intervention. With our custom solutions, users can automate the entire shipping process, from label creation to tracking details update, streamlining operations and saving valuable time."
     },
     {
-      "title": "Tailored Solutions for Automation",
+      "title": "Set Up for Your Courier",
       "text": "We understand that every business has unique shipping requirements. That’s why we work closely with our clients to develop customized shipping integrations that align with their specific needs and workflows. Our solutions are designed to seamlessly connect Linnworks with the user’s preferred shipping carrier, ensuring a smooth and efficient shipping experience."
     },
     {
@@ -76,8 +76,8 @@ export const integrationPages: AppPageData[] = [
   {
     "slug": "dhl-de-integration",
     "name": "DHL DE Integration",
-    "metaTitle": "DHL DE Integration | Seamless Integration Solutions by Rishvi Ltd",
-    "metaDescription": "Rishvi Ltd. offers comprehensive DHL DE integration services to streamline your logistics operations.",
+    "metaTitle": "DHL Germany Integration for Linnworks | Rishvi",
+    "metaDescription": "Create DHL Germany labels in Linnworks and send the tracking numbers back to your sales channels. See how the integration works.",
     "kicker": "DHL DE Integration",
     "heading": "Efficient shipping with DHL DE integration",
     "intro": [

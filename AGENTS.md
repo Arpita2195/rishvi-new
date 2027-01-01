@@ -2,7 +2,7 @@
 
 Read this file before you change any code. It says how the project is organised, which rules every change follows, and where new code goes. If a request breaks a rule here, say so and ask before you go on.
 
-This is the rebuild of rishvi.co.uk (WordPress) as one Next.js App Router application in TypeScript. Pages are moved over one at a time. The words stay the same as on the live page, except on the homepage, About Us and Services, which were rewritten for search at the owner's request, and the dates and rules on the two e-invoicing pages, which follow the official sources named in their data files. Texts that were wrong, such as template text or answers about another product, are corrected on any page; the design follows this project.
+This is the rebuild of rishvi.co.uk (WordPress) as one Next.js App Router application in TypeScript. Pages are moved over one at a time. The words stay the same as on the live page, except on the homepage, About Us, Services, the service pages and the Linnworks pages, which were rewritten for search at the owner's request, and the dates and rules on the two e-invoicing pages, which follow the official sources named in their data files. Texts that were wrong, such as template text or answers about another product, are corrected on any page; the design follows this project.
 
 ## 1. Architecture
 

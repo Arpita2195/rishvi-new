@@ -5,8 +5,8 @@ export const scriptPages: ScriptPageData[] = [
   {
     "slug": "order-invoice-printing-history",
     "name": "Order Invoice Printing History",
-    "metaTitle": "Order Invoice Printing History",
-    "metaDescription": "Rishvi Ltd provides a comprehensive overview of order invoice printing history, offering detailed records of all printed invoices.",
+    "metaTitle": "Linnworks Report: Invoice Printing History",
+    "metaDescription": "A Linnworks report that shows which order invoices were printed between two dates, when it happened and which user did it.",
     "code": "RIS-SC-1001",
     "heading": "Order Invoice Printing History",
     "intro": [
@@ -46,8 +46,8 @@ export const scriptPages: ScriptPageData[] = [
   {
     "slug": "sales-by-sub-source-channels",
     "name": "Sales By Sub Source Channels",
-    "metaTitle": "Sales by Sub Source Channels",
-    "metaDescription": "Rishvi Ltd provides detailed analysis of sales by sub source channels, offering insights into performance across different channels.",
+    "metaTitle": "Linnworks Report: Sales by Sub Source",
+    "metaDescription": "A Linnworks report that lists each item with picture, SKU and stock level and shows the figures of every sub source between two dates.",
     "code": "RIS-SC-1002",
     "heading": "Sales By Sub Source Channels",
     "intro": [
@@ -95,8 +95,8 @@ export const scriptPages: ScriptPageData[] = [
   {
     "slug": "channel-inventory-report-by-location",
     "name": "Channel Inventory Report by Location",
-    "metaTitle": "Channel Inventory Report by Location",
-    "metaDescription": "Rishvi Ltd's Channel Inventory Report by Location gives you precise data on how your inventory is distributed across locations.",
+    "metaTitle": "Linnworks Report: Channel Stock by Location",
+    "metaDescription": "See channel SKU, title, price and quantity of your items for one source, sub source and stock location in a Linnworks report.",
     "code": "RIS-SC-1004",
     "heading": "Channel Inventory Report by Location",
     "intro": [
@@ -153,8 +153,8 @@ export const scriptPages: ScriptPageData[] = [
   {
     "slug": "multi-channel-price-comparison-description",
     "name": "Multi-Channel Price Comparison",
-    "metaTitle": "Multi-Channel Price Comparison",
-    "metaDescription": "Rishvi Ltd offers multi-channel price comparison services to analyze and compare prices across various sales channels.",
+    "metaTitle": "Linnworks Report: Compare Prices by Channel",
+    "metaDescription": "Compare the price of each product on Amazon, eBay, Etsy and your website, and see which channel is the cheapest, in one Linnworks report.",
     "code": "RIS-SC-1005",
     "heading": "Multi-Channel Price Comparison",
     "intro": [
@@ -212,8 +212,8 @@ export const scriptPages: ScriptPageData[] = [
   {
     "slug": "stock-item-dimensions-and-packaging",
     "name": "Stock Item Dimensions and Packaging",
-    "metaTitle": "Stock Item Dimensions and Packaging",
-    "metaDescription": "Rishvi Ltd provides detailed information on stock item dimensions and packaging, ensuring accurate and efficient inventory management.",
+    "metaTitle": "Linnworks Report: Item Size and Packaging",
+    "metaDescription": "A Linnworks report with depth, width, height, weight, packaging group and bin rack of every active stock item.",
     "code": "RIS-SC-1006",
     "heading": "Stock Item Dimensions and Packaging",
     "intro": [
@@ -261,8 +261,8 @@ export const scriptPages: ScriptPageData[] = [
   {
     "slug": "ebay-orders-with-item-details",
     "name": "Ebay Orders with Item Details",
-    "metaTitle": "Ebay Orders with Item Details",
-    "metaDescription": "Rishvi Ltd provides detailed reports on eBay orders with item details, offering comprehensive insights into your order data.",
+    "metaTitle": "Linnworks Report: eBay Orders With Items",
+    "metaDescription": "Export your eBay orders between two dates from Linnworks, with buyer, address, shipping, tracking and every order line.",
     "code": "RIS-SC-1007",
     "heading": "Ebay Orders with Item Details",
     "intro": [
@@ -426,8 +426,8 @@ export const scriptPages: ScriptPageData[] = [
   {
     "slug": "product-commodity-codes",
     "name": "Product Commodity Codes",
-    "metaTitle": "Linnworks Product Commodity Codes Report | Rishvi Ltd",
-    "metaDescription": "Rishvi Ltd provides comprehensive solutions for managing and classifying product commodity codes.",
+    "metaTitle": "Linnworks Report: Product Commodity Codes",
+    "metaDescription": "List your active SKUs with their commodity codes in one Linnworks report, ready for your customs papers.",
     "code": "RIS-SC-1008",
     "heading": "Product Commodity Codes",
     "intro": [
@@ -455,8 +455,8 @@ export const scriptPages: ScriptPageData[] = [
   {
     "slug": "active-fba-inventory-analysis",
     "name": "Active FBA Inventory Analysis",
-    "metaTitle": "Active FBA Inventory Analysis",
-    "metaDescription": "Rishvi Ltd offers Active FBA Inventory Analysis to optimize fulfillment inventory management.",
+    "metaTitle": "Linnworks Report: Active FBA Inventory",
+    "metaDescription": "See which Amazon SKUs are active in FBA, with ASIN, Prime template and price, in one Linnworks report.",
     "code": "RIS-SC-1009",
     "heading": "Active FBA Inventory Analysis",
     "intro": [
@@ -510,8 +510,8 @@ export const scriptPages: ScriptPageData[] = [
   {
     "slug": "sales-analysis-of-processed-orders",
     "name": "Sales Analysis of Processed Orders",
-    "metaTitle": "Sales Analysis of Processed Orders",
-    "metaDescription": "Rishvi Ltd provides in-depth sales analysis of processed orders, offering detailed insights into sales performance and order processing.",
+    "metaTitle": "Linnworks Report: Sales of Processed Orders",
+    "metaDescription": "A Linnworks report with units sold, orders and total sales of the last six months, next to the current and minimum stock level.",
     "code": "RIS-SC-1010",
     "heading": "Sales Analysis of Processed Orders",
     "intro": [
@@ -567,8 +567,8 @@ export const scriptPages: ScriptPageData[] = [
   {
     "slug": "channel-inventory-aggregation-by-source-and-subsources",
     "name": "Channel Inventory Aggregation by Source and Subsources",
-    "metaTitle": "Channel Inventory Aggregation by Source and Subsources",
-    "metaDescription": "Discover Rishvi Ltd's channel inventory aggregation services, designed to unify and analyze inventory data from multiple sources and subsources.",
+    "metaTitle": "Linnworks Report: Listings by Source",
+    "metaDescription": "List every linked SKU, channel title and listing ID for the source and sub sources you choose in one Linnworks report.",
     "code": "RIS-SC-1012",
     "heading": "Channel Inventory Aggregation by Source and Subsources",
     "intro": [
@@ -620,8 +620,8 @@ export const scriptPages: ScriptPageData[] = [
   {
     "slug": "ebay-channel-linking-report",
     "name": "Ebay Channel Linking Report",
-    "metaTitle": "Ebay Channel Linking Report",
-    "metaDescription": "Rishvi Ltd provides comprehensive eBay channel linking reports, offering detailed insights into your eBay integration and channel connections.",
+    "metaTitle": "Linnworks Report: eBay Channel Linking",
+    "metaDescription": "Check which channel listings are linked to which Linnworks SKU for two sub sources, in one report.",
     "code": "RIS-SC-1013",
     "heading": "Ebay Channel Linking Report",
     "intro": [
@@ -672,8 +672,8 @@ export const scriptPages: ScriptPageData[] = [
   {
     "slug": "channel-linking-report",
     "name": "Channel Linking Report",
-    "metaTitle": "Linnworks Channel Linking Report | Rishvi Ltd",
-    "metaDescription": "Discover Rishvi Ltd's channel linking reports, designed to give you a clear view of how your sales channels are linked and interact.",
+    "metaTitle": "Linnworks Report: Channel Linking",
+    "metaDescription": "Check which Cdiscount and Magento listings are linked to which SKU in Linnworks, with listing ID, source and sub source.",
     "code": "RIS-SC-1015",
     "heading": "Channel Linking Report",
     "intro": [
@@ -721,8 +721,8 @@ export const scriptPages: ScriptPageData[] = [
   {
     "slug": "sku-details-size-colour-and-quantity",
     "name": "SKU Details: Size, Colour, and Quantity",
-    "metaTitle": "SKU Details: Size, Colour, and Quantity",
-    "metaDescription": "Rishvi Ltd offers detailed SKU Details including size, colour, and quantity.",
+    "metaTitle": "Linnworks SKU Report: Size, Colour, Quantity",
+    "metaDescription": "A Linnworks report that lists size, colour and pack quantity for the SKUs you search for.",
     "code": "RIS-SC-1016",
     "heading": "SKU Details: Size, Colour, and Quantity",
     "intro": [
@@ -764,8 +764,8 @@ export const scriptPages: ScriptPageData[] = [
   {
     "slug": "fba-shipment-task-details",
     "name": "FBA Shipment Task Details",
-    "metaTitle": "FBA Shipment Task Details",
-    "metaDescription": "Rishvi Ltd offers detailed reports on FBA shipment task details, providing comprehensive insights into your shipment processes.",
+    "metaTitle": "Linnworks Report: FBA Shipment Tasks",
+    "metaDescription": "Turn a warehouse transfer in Linnworks into a task list with name, due date, assignee and subtasks for your FBA shipment.",
     "code": "RIS-SC-1017",
     "heading": "FBA Shipment Task Details",
     "intro": [
@@ -809,8 +809,8 @@ export const scriptPages: ScriptPageData[] = [
   {
     "slug": "inventory-sales-analysis-by-category",
     "name": "Inventory Sales Analysis by Category",
-    "metaTitle": "Inventory Sales Analysis by Category",
-    "metaDescription": "Rishvi Ltd provides detailed inventory sales analysis by category, offering insights into sales performance across different inventory categories.",
+    "metaTitle": "Linnworks Report: Sales by Category",
+    "metaDescription": "A Linnworks report that shows stock level, units sold and sales of each item by product category.",
     "code": "RIS-SC-1019",
     "heading": "Inventory Sales Analysis by Category",
     "intro": [
@@ -862,8 +862,8 @@ export const scriptPages: ScriptPageData[] = [
   {
     "slug": "skus-with-invalid-bin-rack-in-aisle",
     "name": "SKUs with Invalid Bin Rack in Aisle",
-    "metaTitle": "SKUs with Invalid Bin Rack in Aisle",
-    "metaDescription": "Rishvi Ltd provides solutions for managing SKUs with invalid bin racks in aisles.",
+    "metaTitle": "Linnworks Report: SKUs With a Wrong Bin Rack",
+    "metaDescription": "Find Linnworks stock items whose bin rack does not follow the format of your warehouse aisles.",
     "code": "RIS-SC-1020",
     "heading": "SKUs with Invalid Bin Rack in Aisle",
     "intro": [
@@ -891,8 +891,8 @@ export const scriptPages: ScriptPageData[] = [
   {
     "slug": "retrieve-linked-skus-and-replace",
     "name": "Retrieve Linked SKUs and Replace",
-    "metaTitle": "Retrieve Linked SKUs and Replace",
-    "metaDescription": "Rishvi Ltd offers advanced solutions for Retrieve Linked SKUs and Replace.",
+    "metaTitle": "Linnworks Report: Find and Replace Linked SKUs",
+    "metaDescription": "Find the channel SKUs linked to your Linnworks items and see them with the replaced text in one report.",
     "code": "RIS-SC-1021",
     "heading": "Retrieve Linked SKUs and Replace",
     "intro": [
@@ -936,8 +936,8 @@ export const scriptPages: ScriptPageData[] = [
   {
     "slug": "retrieve-linked-channel-skus",
     "name": "Retrieve Linked Channel SKUs",
-    "metaTitle": "Retrieve Linked Channel SKUs",
-    "metaDescription": "Rishvi Ltd provides solutions for retrieve linked channel SKUs, streamlining your SKU management across various sales channels.",
+    "metaTitle": "Linnworks Report: Linked Channel SKUs",
+    "metaDescription": "Find Linnworks items by the start of their SKU and see the matching channel SKU for each of them in one report.",
     "code": "RIS-SC-1023",
     "heading": "Retrieve Linked Channel SKUs",
     "intro": [

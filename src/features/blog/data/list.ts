@@ -5,9 +5,9 @@ import { listPath } from './listPath'
 export const title = 'Blogs'
 
 export const intro = {
-  kicker: 'Our Latest Update',
-  heading: 'Read Our Latest News',
-  lead: 'Stay updated with the latest news and insights from our industry and beyond.',
+  kicker: 'All Articles',
+  heading: 'Guides for Online Sellers',
+  lead: 'Choose a topic or browse all articles, the newest first.',
 }
 
 export const hero = {

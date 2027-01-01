@@ -340,6 +340,8 @@ export interface MarketingPage {
   /** The page above this one, for the breadcrumb. */
   parent?: { label: string; path: RoutePath }
   blocks: readonly Block[]
+  /** The heading of the closing banner. */
+  ctaHeading?: string
   /** The live page does not end with the closing banner. */
   noCta?: boolean
 }

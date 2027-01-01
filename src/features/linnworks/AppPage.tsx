@@ -1,6 +1,7 @@
 import type { ComponentType, ReactNode } from 'react'
 import { Banner } from '@/shared/components/sections/Banner'
 import { Cta } from '@/shared/components/sections/Cta'
+import { RelatedPages } from '@/shared/components/sections/RelatedPages'
 import { RevealSection } from '@/shared/components/ui/RevealSection'
 import { SectionIntro } from '@/shared/components/ui/SectionIntro'
 import { routes, type RoutePath } from '@/shared/config/routes'
@@ -49,7 +50,8 @@ export function AppPage({ page, category }: Props) {
       {page.sections.map((section, i) => (
         <Section key={section.heading} section={section} id={`section-${i + 1}`} tinted={i % 2 === 1} drawing={hasPicture(section) ? own?.benefits : undefined} />
       ))}
-      <Cta />
+      <RelatedPages of={`/linnworks/${page.slug}/`} />
+      <Cta heading={`Ask Us About ${page.name}`} />
     </>
   )
 }

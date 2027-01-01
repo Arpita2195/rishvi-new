@@ -13,7 +13,7 @@ export function CareerPage({ form }: { form: ReactNode }) {
       <JobOpenings />
       <WhyJoin />
       <Application form={form} />
-      <Cta />
+      <Cta heading="Do You Have a Question Before You Apply?" />
     </>
   )
 }

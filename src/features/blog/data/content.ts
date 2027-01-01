@@ -7,7 +7,16 @@ export const contact = {
 }
 
 export const newsIntro = {
-  kicker: 'Latest Update',
-  heading: 'Read Our Latest News',
-  lead: 'Stay updated with the latest news and insights from our industry and beyond.',
+  kicker: 'Keep Reading',
+  heading: 'More Articles You May Like',
+}
+
+/** The closing banner, by section. */
+export const ctaHeadings: Record<string, string> = {
+  standard: 'Do You Have a Question About Your Own Shop?',
+  odoo: 'Talk to Our Odoo Team',
+  'odoo-vs-xero': 'Not Sure Whether Odoo or Xero Fits You?',
+  'uae-e-invoicing': 'Get Help With E-Invoicing in the UAE',
+  'uk-e-invoicing': 'Get Ready for E-Invoicing in the UK',
+  linnworks: 'Talk to a Linnworks Specialist',
 }

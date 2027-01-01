@@ -23,7 +23,7 @@ export async function BlogPage({ category, page = 1 }: { category?: string; page
           <PostList posts={shown} tabs={tabs} category={category} page={page} pages={pages} />
         </div>
       </RevealSection>
-      <Cta />
+      <Cta heading="Do You Have a Question About Your Own Shop?" />
     </>
   )
 }

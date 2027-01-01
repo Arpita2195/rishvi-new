@@ -3,7 +3,7 @@ import { routes, type RoutePath } from '@/shared/config/routes'
 /** The words of the Macros page, as on rishvi.co.uk/linnworks/macros/ */
 export const macrosIntro = {
   kicker: 'Macro',
-  heading: 'Macro Automation Solutions by Rishvi Ltd: Over 13 Years of Expertise',
+  heading: 'Linnworks Macros for Orders, Labels and Stock',
   paragraphs: [
     'At Rishvi Ltd, our proficiency as a certified Linnworks customization partner spans more than a decade, during which we’ve developed over 500 macros to streamline processes and enhance automation within Linnworks.',
     'A macro takes over a step your team repeats for every order, such as adding a note, assigning a payment method or printing a label.',
@@ -76,7 +76,7 @@ export const macroCards: { name: string; text: string; href: RoutePath }[] = [
 
 export const macroTypes = {
   kicker: 'Macro',
-  heading: 'Macro Automation Solutions',
+  heading: 'What Is a Linnworks Macro?',
   text: 'Linnworks macros are small snippets of code or scripts written in C# that automate tasks within the Linnworks system. Linnworks provides an API (Application Programming Interface) that allows developers to interact with and manipulate data within the Linnworks platform. Macros leverage this API to perform various actions such as updating orders, managing inventory, generating reports, and more.',
   lead: 'They are of two types:',
   types: [
@@ -114,7 +114,7 @@ export const questions = [
 
 export const video = {
   kicker: 'Watch Now',
-  heading: 'Get Amazon Custom / Personalisation information in linnworks orders',
+  heading: 'Get Amazon Personalisation Details Into Linnworks Orders',
   id: '-0fOul2ImxQ',
   poster: '/linnworks/macros/video-poster.webp',
 }

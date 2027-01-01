@@ -7,26 +7,27 @@ export const businessConsultation: MarketingPage = {
   description:
     'Business consultation for UK e-commerce businesses. We review your processes and systems and agree practical next steps with you. Book a free discussion.',
   title: 'Business Consultation',
+  ctaHeading: 'Tell Us What You Would Like to Improve',
   blocks: [
     {
       type: 'split',
       kicker: 'Services',
-      heading: 'Business Consultation',
+      heading: 'Advice for Your Processes and Systems',
       paragraphs: [
-        'Gain strategic insights and tailored solutions with our business consultation services, designed to optimize operations, drive growth, and achieve your goals effectively.',
-        'Business consultation provides the strategic insights and expert advice necessary to elevate your organization. Our tailored solutions are designed to drive growth, enhance efficiency, and ensure long-term success. Whether you’re navigating challenges or seeking new opportunities, our expertise will guide your business towards its goals.',
+        'Sometimes a business grows faster than the way it works. We look at your processes and systems with you and find the places where time, money or orders are lost.',
+        'We talk to the people who do the work, compare how things run today with how they could run, and agree the next steps with you. You receive a clear order: what to change first, what can wait and what is fine as it is.',
       ],
       drawing: 'audit',
     },
     {
       type: 'split',
       kicker: 'How We Can Help',
-      heading: 'What we provide',
-      paragraphs: ['Offering tailored solutions to meet your unique needs with our featured services.'],
+      heading: 'From Advice to a Working Solution',
+      paragraphs: ['If a step can be done by software, we can also build it for you. The same team knows Linnworks, Odoo and the other systems of an online shop.'],
       items: [
         {
           title: 'Automated Software',
-          text: 'Automated software enhances efficiency by streamlining repetitive tasks and reducing manual errors. It allows your team to focus on more strategic activities, boosting overall productivity.',
+          text: 'Software takes over repeated tasks, such as copying orders or checking stock. Your team makes fewer mistakes and has more time for customers.',
         },
       ],
       drawing: 'routine',

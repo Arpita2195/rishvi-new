@@ -116,8 +116,14 @@ export const cardIcons: Record<string, LucideIcon> = {
   'Order Address Character Replacement': MapPin,
 
   // The three highlights of a category page
-  'Efficiency Through Integration': Zap,
-  'Tailored Solutions for Automation': SlidersHorizontal,
+  'One Screen for All Parcels': Zap,
+  'Orders and Stock in One Place': Zap,
+  'Everything Inside Linnworks': Zap,
+  'No Second System': Zap,
+  'Columns You Choose': SlidersHorizontal,
+  'Set Up for Your Courier': SlidersHorizontal,
+  'Set Up for Your Shop': SlidersHorizontal,
+  'Built Around Your Step': SlidersHorizontal,
   'Empowering Linnworks Users': Users,
   'Reports Without Manual Work': Zap,
   'Driving Efficiency and Productivity': TrendingUp,

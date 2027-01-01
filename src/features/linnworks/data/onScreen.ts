@@ -4,8 +4,8 @@ import type { AppPageData } from '../linnworks.types'
 /** The words of the On Screen Automation page, as on rishvi.co.uk/linnworks/on-screen-automation/ */
 export const onScreenHub = {
   "meta": {
-    "title": "Linnworks On Screen Automation | Rishvi Ltd",
-    "description": "Rishvi Ltd provides on screen automation solutions to streamline and automate your on-screen processes."
+    "title": "Linnworks On-Screen Automation Apps | Rishvi",
+    "description": "Buttons and small apps inside the Linnworks screen that change dates, split packages, rename SKUs and start macros."
   },
   "intro": {
     "kicker": "On Screen Automation",
@@ -48,11 +48,11 @@ export const onScreenHub = {
   ],
   "strengths": [
     {
-      "title": "Efficiency Through Integration",
+      "title": "Everything Inside Linnworks",
       "text": "The app sits inside the Linnworks screen, so your team does not have to switch to another program or enter the same details twice."
     },
     {
-      "title": "Tailored Solutions for Automation",
+      "title": "Built Around Your Step",
       "text": "We build the app around your own step: the fields it shows, the checks it makes and what happens when someone clicks the button."
     },
     {
@@ -74,8 +74,8 @@ export const onScreenPages: AppPageData[] = [
   {
     "slug": "change-despatch-date",
     "name": "Change Despatch Date",
-    "metaTitle": "Change Despatch Date Linnworks Macro | Rishvi Ltd",
-    "metaDescription": "Rishvi Ltd offers a Change Despatch Date service, allowing businesses to easily modify despatch dates for their orders.",
+    "metaTitle": "Change Despatch Date in Linnworks | Rishvi",
+    "metaDescription": "Change the despatch date of one or many open orders in Linnworks with a few clicks. Setup steps included.",
     "kicker": "RIS-PG-1002",
     "heading": "Change Despatch Date",
     "intro": [
@@ -162,8 +162,8 @@ export const onScreenPages: AppPageData[] = [
   {
     "slug": "package-splitter",
     "name": "Package Splitter",
-    "metaTitle": "Package Splitter Linnworks Macro | Rishvi Ltd",
-    "metaDescription": "Rishvi Ltd offers a package splitter tool to manage and split orders into multiple packages efficiently.",
+    "metaTitle": "Package Splitter for Linnworks Orders | Rishvi",
+    "metaDescription": "Split one Linnworks order into several packages on the screen where you already work. Setup steps included.",
     "kicker": "RIS-PG-1001",
     "heading": "Package Splitter",
     "intro": [

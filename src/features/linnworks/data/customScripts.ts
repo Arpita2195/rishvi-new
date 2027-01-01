@@ -4,7 +4,7 @@ import { routes, type RoutePath } from '@/shared/config/routes'
 export const customScripts = {
   "intro": {
     "kicker": "Custom Scripts",
-    "heading": "Harnessing Data Insights with Custom Scripts by Rishvi Ltd",
+    "heading": "Linnworks Custom Scripts: Ready-Made Reports",
     "paragraphs": [
       "At Rishvi Ltd, our certified Linnworks customization expertise spans over a decade, during which we’ve developed over 850 custom scripts / Query Data tailored to empower Linnworks users with actionable insights.",
       "A custom script is an SQL query that runs in Linnworks Query Data. It gives you the report you need about orders, stock or sales channels, ready to download as a CSV file."
@@ -17,8 +17,8 @@ export const customScripts = {
   },
   "about": {
     "kicker": "Custom Scripts",
-    "heading": "Tailored automation with custom scripts",
-    "text": "Rishvi Ltd specializes in custom SQL scripts for Linnworks, extracting vital data for sales, inventory, and orders. Our scripts are finely tuned to deliver actionable insights, aiding strategic decision-making. Collaborating closely with clients, we tailor solutions for precise reporting needs. Trust our expertise to unlock your Linnworks data’s full potential, driving growth in the e-commerce landscape. Partner with Rishvi Ltd for high-quality, impactful solutions that fuel success."
+    "heading": "A Report for Every Question",
+    "text": "Rishvi Ltd specializes in custom SQL scripts for Linnworks, extracting vital data for sales, inventory, and orders. If one of our ready-made reports fits, you can use it right away. If not, we change the columns and filters or write a new one for the question you want to answer."
   },
   "faq": {
     "kicker": "FAQ’s",
@@ -48,7 +48,7 @@ export const customScripts = {
       "text": "Get the same figures every time without copying them from several screens into a spreadsheet"
     },
     {
-      "title": "Tailored Solutions for Automation",
+      "title": "Columns You Choose",
       "text": "Choose the columns, filters and date range that your team needs in the report"
     },
     {
@@ -57,8 +57,8 @@ export const customScripts = {
     }
   ],
   "meta": {
-    "title": "Custom Scripts | Tailored Script Solutions by Rishvi Ltd",
-    "description": "Rishvi Ltd specializes in developing custom scripts tailored to your unique business needs."
+    "title": "Linnworks Custom Scripts & Ready-Made Reports | Rishvi",
+    "description": "Ready-made Linnworks reports for stock, sales, channels and FBA that you can run in Query Data, and new SQL scripts on request."
   }
 }
 

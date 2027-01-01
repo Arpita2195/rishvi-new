@@ -3,18 +3,19 @@ import type { MarketingPage } from '../marketing-pages.types'
 
 export const shopifyDevelopment: MarketingPage = {
   path: routes.shopifyDevelopment,
-  seoTitle: 'Shopify Development | Expert E-Commerce Solutions by Rishvi Ltd',
+  seoTitle: 'Shopify Development, Migration and Apps | Rishvi',
   description:
-    'Rishvi Ltd offers expert Shopify development services to create and enhance your e-commerce store.',
+    'Shopify and Shopify Plus shop design, migration, apps, integrations and support from Rishvi. See what we do and how a project runs.',
   title: 'Shopify Development',
   parent: { label: 'Website Development', path: routes.websiteDevelopment },
+  ctaHeading: 'Plan Your Shopify Shop With Us',
   blocks: [
     {
       type: 'split',
       kicker: 'Shopify Development',
-      heading: 'We Offer Personalized Shopify Development Services',
+      heading: 'Shopify Shops Designed Around Your Products',
       paragraphs: [
-        'Launching e-trade save immediately while not having generation knowledge is less difficult stated than done. However, that is viable with the **ready-to-promote Shopify and Shopify Plus platforms**. Bringing an array of flexible functions out of the box, Shopify developers help to install a hit online save rapid and get it going. Whether you’ve got 10 merchandise or heaps of them, the CMS receives you taken care of out and permits excessive conversions too.',
+        'Opening an online shop is hard work if you have no technical knowledge. **Shopify and Shopify Plus** make it easier, because hosting, checkout and product management are already included. This works for a shop with 10 products as well as for one with thousands.',
         'We design and build online shops on Shopify and Shopify Plus that are made to sell. Our Shopify specialists in India set up your shop, adapt the theme to your brand and connect the apps and systems you need. We plan every shop around what your customers expect, so they find the right product quickly and can pay without detours. The result is a **fast, well-organised online shop** that you can manage yourself and that can grow with your business.',
       ],
       drawing: 'shopify',
@@ -23,66 +24,66 @@ export const shopifyDevelopment: MarketingPage = {
       type: 'spotlight',
       drawing: 'admin',
       kicker: 'Shopify Development',
-      heading: 'Why Invest in Shopify Development Store?',
-      lead: 'The maximum outstanding issue of Shopify that makes it a famous e-trade platform is its basic low renovation cost, simplicity in addition to user-friendliness. Some of its out-of-the-container capabilities include:',
+      heading: 'Why Choose Shopify for Your Online Shop?',
+      lead: 'Shopify is popular because it is easy to use and needs little maintenance. These functions are included or can be added with an app:',
       items: [
         {
-          title: 'Online Coupons Ability',
-          text: 'Online Coupons Ability lets you create, manage, and track digital coupons effortlessly.',
+          title: 'Discount Codes',
+          text: 'Create discount codes and see how often customers use them.',
         },
         {
-          title: 'Fully Hosted E-trade Platform',
-          text: 'A fully hosted e-trade platform offering seamless online selling and management.',
+          title: 'Hosting Included',
+          text: 'Shopify runs your shop on its own servers, so you do not need separate hosting.',
         },
         {
-          title: 'Smooth Customer Management System',
-          text: 'Effortlessly manage customers with a smooth, intuitive system.',
+          title: 'Customer Management',
+          text: 'See the details and past orders of every customer in one place.',
         },
         {
-          title: 'Easy Product Catalog Management',
-          text: 'Streamline operations with easy and efficient product catalog management.',
+          title: 'Product Management',
+          text: 'Add products with pictures, sizes and prices, and group them in collections.',
         },
         {
-          title: 'User-Friendly Order Management',
-          text: 'Optimize your workflow with a user-friendly order management system.',
+          title: 'Order Management',
+          text: 'See new, paid and sent orders at a glance and work through them.',
         },
         {
-          title: 'Mobile App to Manage Your Store',
-          text: 'Manage your store on-the-go with a dedicated mobile app.',
+          title: 'Mobile App',
+          text: 'Check orders and change products from your phone.',
         },
         {
-          title: 'Support Multiple Payment Gateways',
-          text: 'Seamlessly support multiple payment gateways for flexible transactions.',
+          title: 'Many Payment Methods',
+          text: 'Offer cards, PayPal and other payment methods at the checkout.',
         },
         {
-          title: 'Array of Extension Plug-ins',
-          text: 'Enhance functionality with a diverse array of extension plug-ins.',
+          title: 'Apps for Extra Functions',
+          text: 'Add functions such as reviews, subscriptions or bookings with apps.',
         },
       ],
     },
     {
       type: 'split',
-      kicker: 'Fulfill Requirements',
-      heading: 'Fulfill Your Requirements with Shopify Store Setup',
+      kicker: 'Shop Setup',
+      heading: 'Shopify Setup From the First Product to the Checkout',
       paragraphs: [
-        'Ecommerce selling is all about the way you present your products or services on your online store. The choice of the right ecommerce platform, thus, is one of the most important aspects of the business. With Shopify, you get the opportunity to **build a fully functional store** without spending too much. However, you need to make sure that it aligns with your brand`s image, which makes it necessary to have a custom made design that replicates your persona. Our team of Shopify setup experts starts by understanding your requirements and implementing them as a part of your Shopify setup. With our rich experience, the developer also provides proactive suggestions to improve your understanding of customization. Our team ensures that every aspect of setting up and configuring your Shopify store is done flawlessly.',
+        'Customers judge a shop by how it presents its products. Shopify lets you **build a complete shop** without a large budget, but it should still look like your brand and not like a template. We start with your products, your customers and your way of working. Then we set up the shop, suggest improvements and test every step, from the product page to the order confirmation.',
       ],
       drawing: 'storeSetup',
       flip: true,
     },
     {
       type: 'steps',
-      kicker: 'Work Process',
-      heading: 'Shopify Development Work Process',
+      kicker: 'Our Work',
+      heading: 'What We Do for Your Shopify Shop',
       items: [
         {
           title: 'Theme Design and Customization',
-          text: 'As a professional Shopify developer company, we follow Shopify standards when designing and developing themes from scratch. Check if the developed theme is suitable for your online store and customize it accordingly if necessary.',
+          text: 'We design your shop on the Shopify standards, either from scratch or with a ready-made theme that we adapt to your brand.',
           drawing: 'design',
         },
         {
           title: 'Shopify Integration',
-          text: 'Our dedicated Shopify experts in India can help you take your ecommerce store to the next level by integrating social login apps, third-party solutions including Amazon, eBay, QuickBooks, and shipping and payment gateways.',
+          text: 'We connect your shop with Amazon, eBay, QuickBooks, shipping and payment providers, and other systems you work with.',
           drawing: 'plugins',
         },
         {
@@ -92,17 +93,17 @@ export const shopifyDevelopment: MarketingPage = {
         },
         {
           title: 'Shopify App Development',
-          text: 'If your Shopify store has more options than what you need to do, we can help you build your Shopify app with custom features. Specializes in developing apps that display and integrate custom features in your Shopify store.',
+          text: 'If you need a function that no ready-made app offers, we build a Shopify app for your shop.',
           drawing: 'module',
         },
         {
           title: 'Shopify Plus Development',
-          text: 'Shopify Plus is the perfect choice to run your ecommerce store on the best time and budget. Whether you are a new or existing business, Shopify developers can help you develop a custom store.',
+          text: 'Shopify Plus is made for larger shops with many orders. We set it up for new shops or move your existing shop to it.',
           drawing: 'conversion',
         },
         {
-          title: 'Shopify Maintenance, and Support',
-          text: 'As a one-stop Shopify development agency, we update our ecommerce store as new versions are released. It also monitors them and provides all the support needed to keep your website running smoothly on the Internet throughout its entire lifecycle.',
+          title: 'Shopify Maintenance and Support',
+          text: 'After the launch we keep the theme and the apps up to date, watch for problems and help you with changes.',
           drawing: 'maintenance',
         },
       ],

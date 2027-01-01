@@ -1,5 +1,6 @@
 import { Banner } from '@/shared/components/sections/Banner'
 import { Cta } from '@/shared/components/sections/Cta'
+import { RelatedPages } from '@/shared/components/sections/RelatedPages'
 import { routes } from '@/shared/config/routes'
 import { CardGrid } from './components/CardGrid'
 import { CategoryHero } from './components/CategoryHero'
@@ -19,7 +20,8 @@ export function MacrosPage() {
       <MacroTypes />
       <CategoryFaq content={faq} questions={questions} />
       <WatchVideo />
-      <Cta />
+      <RelatedPages of={routes.macros} />
+      <Cta heading="Tell Us Which Step Takes Too Long" />
     </>
   )
 }

@@ -4,24 +4,25 @@ import { serviceReviews } from './service-reviews'
 
 export const websiteDevelopment: MarketingPage = {
   path: routes.websiteDevelopment,
-  seoTitle: 'Website Development | Custom Web Solutions by Rishvi Ltd',
+  seoTitle: 'Website and Online Shop Development | Rishvi',
   description:
-    'Rishvi Ltd offers comprehensive website development services, including custom design and robust functionality.',
+    'Websites and online shops on Shopify, Magento, WooCommerce, BigCommerce and WordPress, built and supported by Rishvi.',
   title: 'Website Development',
+  ctaHeading: 'Tell Us About Your New Website',
   blocks: [
     {
       type: 'split',
       kicker: 'Website Development',
-      heading: 'Custom, responsive website development.',
+      heading: 'Websites and Online Shops for Your Business',
       paragraphs: [
-        'Website development involves designing and creating custom websites that align with your business objectives. We focus on crafting **visually appealing, user-friendly sites** that provide a seamless experience across all devices. Our approach includes integrating robust features and functionality to enhance performance and drive engagement. From initial design concepts to final deployment, we ensure your website is optimized for both user experience and search engine visibility.',
+        'We design and build websites and online shops that fit your business goals. The result is **clear, good-looking and easy to use** on every device. We take care of the design, the functions, the connection to your other systems and the launch, and we prepare the site so that search engines can read it well.',
       ],
       drawing: 'website',
     },
     {
       type: 'platforms',
       kicker: 'Services',
-      heading: 'Website Development Services',
+      heading: 'Choose the Right Platform for Your Shop',
     },
     {
       type: 'testimonials',

@@ -23,7 +23,7 @@ const look = (name: string, width: number, height: number, alt: string) =>
 const whyUs = {
   kicker: 'Why Us',
   heading: 'Why Choose Us?',
-  lead: 'We are UK based company who have achieved experience in diversified areas of experience. We are a certified Linnworks partner, gained more than 13 years of experience in Linnworks by delivering 850+ custom scripts and 500 macros and 100+ customisation for our clients.',
+  lead: 'We are a UK-based company and a certified Linnworks partner. In more than 13 years with Linnworks we have delivered 850+ custom scripts, 500 macros and 100+ customisations for our clients.',
 }
 const titles = (...list: string[]): Feature[] => list.map(title => ({ title, points: [] }))
 
@@ -31,12 +31,12 @@ const titles = (...list: string[]): Feature[] => list.map(title => ({ title, poi
 export const hyperStock = {
   slug: 'hyperstock-inventory-management',
   name: 'HyperStock Inventory Management',
-  metaTitle: 'HyperStock Inventory Management',
+  metaTitle: 'HyperStock: Mobile Inventory App for Linnworks',
   metaDescription:
-    'Rishvi Ltd offers HyperStock Inventory Management solutions to streamline and optimize your inventory processes.',
+    'See and manage your Linnworks stock from a phone. Features, setup steps and how to get HyperStock from Rishvi.',
   intro: {
     kicker: 'Hyperstock',
-    heading: 'Features of Hyperstock',
+    heading: 'HyperStock: the Stock App for Linnworks',
     list: [
       'Dashboard (Locations, Suppliers, and Categories)',
       'Inventory and their data management',
@@ -95,14 +95,14 @@ const phoneSizes = (wide: number, laptop: number, part: number) =>
 export const hyperLook = {
   slug: 'hyperlook-for-linnworks',
   name: 'HyperLook For Linnworks',
-  metaTitle: 'HyperLook for Linnworks | Rishvi Ltd',
+  metaTitle: 'HyperLook: Sales Dashboard App for Linnworks',
   metaDescription:
-    'Rishvi Ltd offers HyperLook for Linnworks, providing advanced data integration and visualization solutions.',
+    'See Linnworks sales, orders and revenue by channel and country on your phone. Screens, functions and setup steps.',
   intro: {
     kicker: 'HyperLook For Linnworks',
-    heading: 'Optimize insights with HyperLook for Linnworks',
+    heading: 'Your Linnworks Sales and Orders on Your Phone',
     paragraphs: [
-      'Hyperlook, an app that allows you to view analytical data on a mobile device, is a valuable tool for individuals and businesses looking to access and make informed decisions based on data while on the go. We don’t cost the earth; we charge very minimal based on the criteria for your fixes you want. We are open to face any challenge and give you the best.',
+      'HyperLook shows your Linnworks sales and order figures on your phone, so you can decide on facts when you are not at your desk. We don’t cost the earth. The price depends on what you want us to fix, and we are open to difficult tasks.',
     ],
   },
   whyUs: {
@@ -125,14 +125,14 @@ export const hyperLook = {
     items: [
       {
         title: 'Dashboard',
-        text: 'Graphical Representation of AOV, Revenue by day, week, month Hyperlook allows users to create their own dashboards.',
+        text: 'See average order value and revenue by day, week and month, and create your own dashboards.',
         image: screen('dashboard', 'HyperLook dashboard'),
       },
-      { title: 'Open Order', text: 'Overview of open Orders Users can perform various actions in Open Orders section.', image: screen('open-order', 'Open Order') },
-      { title: 'Process Order', text: 'Overview of Processed Orders Users can perform various actions in the Processed Orders section.', image: screen('process-order', 'Process Order') },
-      { title: 'Total Orders', text: 'It offers key insights into which sales channels are driving the highest number of total orders.', image: screen('total-orders', 'Total Orders') },
-      { title: 'Total Sales', text: 'It provides valuable insights into which sales channels are generating the most revenue.', image: screen('total-sales', 'Total Sales') },
-      { title: 'Sales by Location', text: 'Valuable insights into which countries are generating the most orders and revenue.', image: screen('sales-by-location', 'Order by Country') },
+      { title: 'Open Order', text: 'See all open orders and work on them directly in the app.', image: screen('open-order', 'Open Order') },
+      { title: 'Process Order', text: 'See all processed orders and open their details.', image: screen('process-order', 'Process Order') },
+      { title: 'Total Orders', text: 'See which sales channels bring the most orders.', image: screen('total-orders', 'Total Orders') },
+      { title: 'Total Sales', text: 'See which sales channels bring the most revenue.', image: screen('total-sales', 'Total Sales') },
+      { title: 'Sales by Location', text: 'See which countries bring the most orders and revenue.', image: screen('sales-by-location', 'Order by Country') },
     ],
   },
   install: {
@@ -157,40 +157,40 @@ export const hyperLook = {
 export const revolutionizing = {
   slug: 'revolutionizing-inventory-management',
   name: 'Revolutionizing Inventory Management',
-  metaTitle: 'Revolutionizing Inventory Management',
+  metaTitle: 'Manage Stock in Several Locations | Rishvi',
   metaDescription:
-    'Rishvi Ltd is at the forefront of revolutionizing inventory management with advanced solutions that streamline processes and enhance efficiency.',
+    'How one dashboard for all locations and sales channels helps you avoid empty shelves and too much stock, with HyperStock for Linnworks.',
   intro: {
     kicker: 'Hyperstock',
-    heading: 'Revolutionizing Inventory Management',
+    heading: 'One View of Your Stock in Every Location',
     paragraphs: [
-      'Hyperstock, which helps you maximize your warehouse efficiency through an app where you can track entire inventory in a single dashboard and can see real time analytics which helps you manage inventory levels and make concrete decisions out of it.',
-      'Streamline Your Operations: Managing inventory across multiple online sales channels can quickly become a complex and challenging task. Each e-commerce platform, marketplace, or physical store may have different inventory levels and requirements. This is where a single inventory dashboard comes into play.',
+      'HyperStock is an app that shows your whole stock in one dashboard. You see current figures for every location and can decide what to order, move or count.',
+      'This matters most when you sell on several channels. Every marketplace, online shop and store takes items from the same stock, and it is easy to lose track. One dashboard keeps the figures together.',
     ],
   },
   efficient: {
     kicker: 'Our App',
-    heading: 'Efficient Inventory Management:',
-    lead: 'As businesses expand and grow, tracking inventory across multiple locations becomes increasingly challenging yet crucial.',
+    heading: 'What You Gain With Several Locations',
+    lead: 'The more places you store goods, the more a clear overview is worth.',
     items: [
       { title: 'Optimized Supply Chain', points: ['When your business operates from multiple locations, understanding the inventory at each site allows you to optimize your supply chain, reduce lead times, and efficiently meet customer demands.'] },
       { title: 'Reduced Stockouts', points: ['By having real-time visibility into stock levels across all locations, you can minimize the risk of running out of popular products, which can result in lost sales and frustrated customers.'] },
       { title: 'Improved Customer Service', points: ['Accurate tracking enables you to fulfil orders from the nearest location, reducing shipping costs and delivery times, which leads to improved customer satisfaction.'] },
       { title: 'Cost Efficiency', points: ['Efficiently managing inventory across multiple locations can reduce storage and carrying costs, ensuring that you only stock what’s necessary where it’s needed.'] },
       { title: 'Data-Driven Decisions', points: ['Access to consolidated data across locations empowers you to make data-driven decisions, optimize restocking schedules, and plan for seasonal demand fluctuations.'] },
-      { title: 'Adding and Updating Item Details', points: ['One of the most effective ways to achieve this is by adding and regularly updating item details, including high-quality images.'] },
+      { title: 'Adding and Updating Item Details', points: ['Add and update item details and pictures in the app, so your team recognises every item at once.'] },
     ],
   },
   about: {
-    kicker: 'Inventory Management',
-    heading: 'Revolutionizing Inventory Management',
+    kicker: 'Our Service',
+    heading: 'How We Work With You',
     paragraphs: [
-      'Work within 1 day SLA providing quick responses. We create a solution that addresses important problems for the benefit of your organisation while considering the perspectives of your end users and their areas of pain. We’ve been there and done for it, we maintain communication with consumers using media and methods that provide performance, accuracy, and transparency while being practical for all time zones worldwide.',
-      'We’re chosen by professionals based on our past work history and the results we have delivered.',
-      'We know Digital, we have upgraded ourselves with the trends and ideology which works with the market.',
-      'We don’t cost the earth; we charge very minimal based on the criteria for your fixes you want. We are open to face any challenge and give you the best.',
-      'We understand brand, currently we are working with multiple brands into different categories, and we are delivering our best. So far, none of our clients are disappointed with the type of services we provide.',
-      'We’re extremely easy to work with, we believe in Trustability, Efficiency & Transparency.',
+      'We answer within one working day. We look at the problem from the side of the people who use the system every day and keep you informed in a way that suits your time zone.',
+      'Our clients choose us because of our past work and the results we have delivered.',
+      'We keep up with new tools and with changes in the market.',
+      'We don’t cost the earth. The price depends on what you want us to fix, and we are open to difficult tasks.',
+      'We understand brands. At present we work with several brands in different product categories.',
+      'We are easy to work with: reliable, efficient and open.',
     ],
   },
   whyUs: {

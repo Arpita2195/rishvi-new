@@ -7,12 +7,10 @@ import styles from './CategoryFaq.module.css'
 interface Props {
   content: { kicker: string; heading: string }
   questions: { title: string; text: string }[]
-  /** Said before every answer. */
-  prefix?: string
   tinted?: boolean
 }
 
-export function CategoryFaq({ content, questions, prefix = 'Rishvi Ltd: ', tinted }: Props) {
+export function CategoryFaq({ content, questions, tinted }: Props) {
   return (
     <RevealSection style={tinted ? { background: 'var(--light)' } : undefined} aria-labelledby="faq-heading">
       <div className="wrap">
@@ -23,7 +21,7 @@ export function CategoryFaq({ content, questions, prefix = 'Rishvi Ltd: ', tinte
             items={questions.map(({ title, text }, i) => ({
               // Every question shows its number
               title: /^\d+\. /.test(title) ? title : `${i + 1}. ${title}`,
-              content: <p>{prefix + text}</p>,
+              content: <p>{text}</p>,
             }))}
           />
         </QuestionsMotion>

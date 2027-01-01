@@ -1,0 +1,55 @@
+.section {
+  padding-block: calc(var(--section-space) * 0.8);
+}
+
+.heading {
+  margin-bottom: 20px;
+  font-size: var(--title-large);
+  line-height: var(--title-line);
+}
+
+.list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: 18px;
+}
+
+.list li {
+  display: grid;
+}
+
+.list a {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  padding: 20px 22px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-small);
+  background: #fff;
+  box-shadow: var(--shadow-card);
+  color: var(--text);
+  font-size: var(--text-card);
+  line-height: var(--text-card-line);
+  transition: var(--lift-transition);
+}
+
+.list a:hover {
+  translate: var(--lift);
+  border-color: var(--lilac-line);
+  box-shadow: var(--shadow-raised);
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--navy);
+  font: 700 var(--title-small)/var(--title-line) Sora, 'Sora Fallback', sans-serif;
+}
+
+.title svg {
+  flex-shrink: 0;
+  color: var(--violet);
+}

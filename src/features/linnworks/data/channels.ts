@@ -9,9 +9,9 @@ export const channelHub = {
   },
   "intro": {
     "kicker": "Channel Integrations",
-    "heading": "Customizing Channel Integrations with Linnworks: Enhancing Multichannel Selling",
+    "heading": "Connect More Sales Channels to Linnworks",
     "paragraphs": [
-      "Linnworks, renowned for its robust customization capabilities, extends its prowess to channel integrations, offering businesses unparalleled flexibility and control over their multichannel selling strategies. Let’s explore how Linnworks enables customizations tailored to the unique needs of each channel integration."
+      "You already use Linnworks and want to sell in one more place? A channel integration brings the orders of that shop or marketplace into Linnworks and sends stock levels and despatch details back. We have built our own integrations for channels that Linnworks does not connect by itself."
     ]
   },
   "apps": {
@@ -21,8 +21,8 @@ export const channelHub = {
   },
   "about": {
     "paragraphs": [
-      "Linnworks allows businesses to create custom workflows for each channel integration, accommodating specific requirements and optimizing processes. Whether it’s automating order processing, synchronizing inventory updates, or managing product listings, Linnworks empowers users to design workflows that align with their business objectives and operational preferences.",
-      "Partner with Rishvi Ltd today to unlock new opportunities, streamline operations, and drive growth in the competitive e-commerce landscape."
+      "Each channel can have its own way of working. You decide which orders are downloaded, which stock location is used, how payment and shipping methods are named and what happens when an order is cancelled.",
+      "We set this up with you, test it with real orders and explain the settings to your team."
     ]
   },
   "faq": {
@@ -53,11 +53,11 @@ export const channelHub = {
   ],
   "strengths": [
     {
-      "title": "Efficiency Through Integration",
+      "title": "Orders and Stock in One Place",
       "text": "Orders from every connected channel arrive in Linnworks by themselves. Stock levels and despatch details go back to the channel, so nobody has to type them in twice."
     },
     {
-      "title": "Tailored Solutions for Automation",
+      "title": "Set Up for Your Shop",
       "text": "Every shop has its own rules. We set up how prices, taxes, shipping methods and cancelled orders are handled, so the integration fits the way you work."
     },
     {
@@ -78,10 +78,10 @@ export const channelPages: AppPageData[] = [
   {
     "slug": "bandcamp-channel-integration",
     "name": "Bandcamp Channel Integration",
-    "metaTitle": "Bandcamp Channel Integration | Rishvi Ltd E-Commerce Solutions",
-    "metaDescription": "Integrate your Bandcamp channel seamlessly with Rishvi Ltd's solutions.",
+    "metaTitle": "Bandcamp Integration for Linnworks | Rishvi",
+    "metaDescription": "Connect your Bandcamp shop to Linnworks and manage its orders and stock with your other channels. Setup steps included.",
     "kicker": "Start using the Bandcamp",
-    "heading": "Streamline Your Bandcamp Operations with Rishvi Ltd’s Linnworks Integration",
+    "heading": "Manage Your Bandcamp Orders and Stock in Linnworks",
     "intro": [
       "Simplify your e-commerce workflow with Rishvi Ltd’s Bandcamp Channel Integration on Linnworks. From one central platform, seamlessly manage orders, pricing, inventory, and shipping. With features like real-time inventory updates, location and payment mapping, automated order downloads and dispatches, and easy price adjustments, this integration keeps your Bandcamp store running smoothly and efficiently.",
       "Empower your business with Rishvi Ltd’s expertise as a Linnworks Certified Partner, keeping everything in sync so you can focus on growth."
@@ -255,10 +255,10 @@ export const channelPages: AppPageData[] = [
   {
     "slug": "ecwid-channel-integration",
     "name": "Ecwid Channel Integration",
-    "metaTitle": "Ecwid Channel Integration with Linnworks | Rishvi Ltd",
-    "metaDescription": "Streamline your e-commerce operations with Rishvi Ltd's Ecwid Channel Integration on Linnworks.",
+    "metaTitle": "Ecwid Integration for Linnworks | Rishvi",
+    "metaDescription": "Connect your Ecwid shop to Linnworks and manage its orders and stock with your other channels. Setup steps included.",
     "kicker": "Start using the Ecwid",
-    "heading": "Streamline Your Ecwid Operations with Rishvi Ltd’s Linnworks Integration",
+    "heading": "Manage Your Ecwid Orders and Stock in Linnworks",
     "intro": [
       "Simplify your e-commerce workflow with Rishvi Ltd’s Ecwid Channel Integration on Linnworks. From one central platform, seamlessly manage orders, pricing, inventory, and shipping. With features like real-time inventory updates, location and payment mapping, automated order downloads and dispatches, and easy price adjustments, this integration keeps your Ecwid store running smoothly and efficiently.",
       "Empower your business with Rishvi Ltd’s expertise as a Linnworks Certified Partner, keeping everything in sync so you can focus on growth."
@@ -644,8 +644,8 @@ export const channelPages: AppPageData[] = [
   {
     "slug": "webflow-integration",
     "name": "Webflow Channel Integration",
-    "metaTitle": "Linnworks Webflow Integration | Seamless Webflow + Linnworks Sync",
-    "metaDescription": "Webflow Integration with Linnworks effortlessly. Automate product sync, order flow, inventory & more - powered by Rishvi’s Linnworks-Webflow integration expertise.",
+    "metaTitle": "Webflow Integration for Linnworks | Rishvi",
+    "metaDescription": "Connect your Webflow shop to Linnworks: products, orders and stock stay the same in both systems.",
     "kicker": "Webflow Integration",
     "heading": "Webflow Channel Integration for Linnworks",
     "intro": [

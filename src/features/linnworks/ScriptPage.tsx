@@ -17,7 +17,7 @@ export function ScriptPage({ page }: { page: ScriptPageData }) {
       <Banner title={page.name} trail={parents} />
       <ScriptIntro page={page} visual={<ScriptReportVisual page={page} />} />
       <ScriptReport page={page} />
-      <Cta />
+      <Cta heading="Need This Linnworks Report With Other Columns?" />
     </>
   )
 }

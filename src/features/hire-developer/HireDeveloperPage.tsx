@@ -1,5 +1,7 @@
 import { Banner } from '@/shared/components/sections/Banner'
 import { Cta } from '@/shared/components/sections/Cta'
+import { RelatedPages } from '@/shared/components/sections/RelatedPages'
+import { routes } from '@/shared/config/routes'
 import { Faq } from './components/Faq'
 import { Journey } from './components/Journey'
 import { WhyHire } from './components/WhyHire'
@@ -12,7 +14,8 @@ export function HireDeveloperPage() {
       <WhyHire />
       <Journey />
       <Faq />
-      <Cta />
+      <RelatedPages of={routes.hireDeveloper} />
+      <Cta heading="Tell Us Which Developer You Need" />
     </>
   )
 }

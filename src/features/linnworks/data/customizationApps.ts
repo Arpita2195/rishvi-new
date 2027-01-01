@@ -3,13 +3,13 @@ import { routes, type RoutePath } from '@/shared/config/routes'
 /** The words of the Customization Apps page, as on rishvi.co.uk/linnworks/customization-apps/ */
 export const customizationHub = {
   meta: {
-    title: 'Customization Apps | Tailored App Solutions by Rishvi Ltd',
+    title: 'Linnworks Customisation Apps | Rishvi Ltd',
     description:
-      'Rishvi Ltd offers expert customization apps to tailor applications to your specific business needs.',
+      'Apps that add a missing function to Linnworks, built around the way your team works. See examples and how to install them.',
   },
   intro: {
     kicker: 'Customization Apps',
-    heading: 'Customization Solutions by Rishvi Ltd: Over 13 Years of Expertise',
+    heading: 'Apps That Add Functions to Linnworks',
     paragraphs: [
       'Third-party apps or customization apps in Linnworks refer to software extensions developed by external parties to enhance the functionality and customization options of the Linnworks platform. At Rishvi Ltd, our experience as a certified Linnworks customization partner spans more than a decade, during which we’ve crafted over 150 tailored solutions to meet the diverse needs of Linnworks users.',
       'Customization apps allow you to tailor software and platforms to meet your specific business needs. These apps enhance functionality, streamline processes, and provide a personalized user experience, ensuring that your tools work exactly how you need them to.',
@@ -28,11 +28,11 @@ export const customizationHub = {
   },
   strengths: [
     {
-      title: 'Efficiency Through Integration',
+      title: 'No Second System',
       text: 'The app works with the orders and stock you already have in Linnworks, so there is no second system to keep up to date.',
     },
     {
-      title: 'Tailored Solutions for Automation',
+      title: 'Built Around Your Step',
       text: 'We start from the step your team does by hand today and build the app around it, with your own rules and exceptions.',
     },
     {

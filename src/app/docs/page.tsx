@@ -2,9 +2,9 @@ import type { Metadata } from 'next'
 import { DocsPage } from '@/features/docs'
 
 export const metadata: Metadata = {
-  title: 'Docs - RISHVI LTD',
+  title: 'Guides for Linnworks, Odoo and Our Apps | Rishvi',
   description:
-    'Rishvi Ltd documentation: setup guides and user manuals for our Linnworks macros, integrations, apps, Odoo services and ecommerce development.',
+    'Setup guides and user manuals for our Linnworks macros, integrations and apps, and for Odoo services and ecommerce development.',
 }
 
 export default function Page() {

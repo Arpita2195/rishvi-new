@@ -4,17 +4,18 @@ import { serviceReviews } from './service-reviews'
 
 export const powerAutomate: MarketingPage = {
   path: routes.powerAutomate,
-  seoTitle: 'Power Automate Workflow Automation | Rishvi Ltd',
+  seoTitle: 'Microsoft Power Automate Services | Rishvi',
   description:
-    'Rishvi Ltd provides expert solutions using Power Automate to streamline and automate your business workflows.',
+    'We build Power Automate workflows that replace repeated manual tasks between your business systems.',
   title: 'Power Automate',
+  ctaHeading: 'Which Task Should Run by Itself?',
   blocks: [
     {
       type: 'split',
       kicker: 'Power Automate',
-      heading: 'Streamline workflows and automate tasks with Power Automate.',
+      heading: 'Let Power Automate Do the Repeated Work',
       paragraphs: [
-        'Power Automate enables you to streamline workflows by **automating repetitive tasks and integrating various applications**. With its intuitive interface and powerful automation capabilities, you can improve efficiency and reduce manual effort. Set up automated processes across different platforms to save time and enhance productivity.',
+        'Microsoft Power Automate **connects your programs and takes over repeated tasks**, such as copying data, asking for approval or sending a confirmation. We find the steps that cost your team the most time and build reliable workflows for them.',
       ],
       drawing: {
         src: '/services/automated-flow.webp',

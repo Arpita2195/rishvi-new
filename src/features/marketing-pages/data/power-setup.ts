@@ -3,26 +3,27 @@ import type { MarketingPage } from '../marketing-pages.types'
 
 export const powerSetup: MarketingPage = {
   path: routes.powerSetup,
-  seoTitle: 'Power Setup System Configuration | Rishvi Ltd',
+  seoTitle: 'Power Setup: Start With the Power Platform | Rishvi',
   description:
-    'Rishvi Ltd offers Power Setup solutions for comprehensive system configuration and installation.',
+    'Start with the Microsoft Power Platform: workshop, first use cases, setup and a small working example from Rishvi.',
   title: 'Power Setup',
   parent: { label: 'Power Automate', path: routes.powerAutomate },
+  ctaHeading: 'Plan Your Start With the Power Platform',
   blocks: [
     {
       type: 'story',
       kicker: 'Power Setup',
-      heading: 'Streamline and optimize your system setup',
+      heading: 'A Good Start With the Power Platform',
       parts: [
         {
           paragraphs: [
-            'Kickstart your journey with our Power Setup services. We offer an **Envisioning Workshop to shape your vision, identify use cases, set up the Power Platform, and create proof-of-concepts**. With a roadmap in hand, we guide you on a transformation journey that harnesses the full potential of Power Platform.',
+            'We help you start with the Microsoft Power Platform. In an **Envisioning Workshop we find your first use cases, set up the platform and build a small working example**. You leave with a plan for the next steps.',
           ],
           drawing: 'roadmap',
         },
         {
           paragraphs: [
-            'Power Setup streamlines the configuration process, ensuring a smooth and efficient system deployment. Whether you’re implementing new software, hardware, or cloud solutions, Power Setup provides the tools needed to **customize and optimize settings for your specific needs**. With guided workflows and automation features, it reduces setup time and minimizes errors. Power Setup is designed to handle complex environments, allowing for scalable and flexible configurations that grow with your business. By simplifying the setup process, Power Setup ensures that your systems are up and running quickly, enabling you to focus on achieving your goals without unnecessary delays.',
+            'A good start saves work later. We set up **environments, user rights and connections for your company**, so apps and data are separated properly from the beginning. We also explain the settings to your team, so you can manage the platform yourselves and add more apps when you need them.',
           ],
           drawing: 'switches',
         },

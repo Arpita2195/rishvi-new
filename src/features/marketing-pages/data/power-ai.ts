@@ -3,23 +3,24 @@ import type { MarketingPage } from '../marketing-pages.types'
 
 export const powerAi: MarketingPage = {
   path: routes.powerAi,
-  seoTitle: 'Power AI Solutions | Rishvi Ltd',
+  seoTitle: 'Power AI: AI Builder and Azure AI Services | Rishvi',
   description:
-    'Rishvi Ltd offers cutting-edge Power AI solutions, leveraging advanced artificial intelligence technology to drive innovation and efficiency.',
+    'We add AI to your business processes with AI Builder, Azure AI models and your own models, for example to read documents or find patterns.',
   title: 'Power AI',
   parent: { label: 'Power Automate', path: routes.powerAutomate },
+  ctaHeading: 'Where Could AI Save You Time?',
   blocks: [
     {
       type: 'duo',
       kicker: 'Power AI',
-      heading: 'Leverage AI to unlock insights and drive innovation with Power AI solutions.',
+      heading: 'AI for Documents, Data and Daily Decisions',
       items: [
         {
-          text: 'Experience the future with Power AI. We’re experts in **AI Builder, Azure AI models, and custom AI model integrations**. With our solutions, your business can harness the transformative power of artificial intelligence to make smarter, data-driven decisions.',
+          text: 'We add AI to the processes you already have, with **AI Builder, Azure AI models and your own AI models**. A typical start is a task where someone reads and types data all day, such as invoices, forms or emails.',
           drawing: 'aiReader',
         },
         {
-          text: 'Power AI harnesses the potential of artificial intelligence to **transform data into actionable insights**. It enables businesses to automate processes, make data-driven decisions, and drive innovation. With advanced machine learning algorithms and predictive analytics, Power AI enhances efficiency and offers a competitive edge. Embrace Power AI to unlock new opportunities and optimize your operations.',
+          text: 'AI can also **find patterns in your data**: which products sell together, which orders look unusual, or how demand may change. We start with one clear question, test the result with your real data and only then build it into your daily work.',
           drawing: 'aiInsights',
         },
       ],

@@ -1,5 +1,6 @@
 import { Banner } from '@/shared/components/sections/Banner'
 import { Cta } from '@/shared/components/sections/Cta'
+import { RelatedPages } from '@/shared/components/sections/RelatedPages'
 import { routes } from '@/shared/config/routes'
 import { ConfigureSteps } from './components/ConfigureSteps'
 import { FeatureCards } from './components/FeatureCards'
@@ -72,7 +73,8 @@ export function MacroPage({ page, parents = macroParents }: Props) {
           />
         </>
       )}
-      <Cta />
+      <RelatedPages of={`/linnworks/${page.slug}/`} />
+      <Cta heading="Need Help Setting Up This Macro?" />
     </>
   )
 }

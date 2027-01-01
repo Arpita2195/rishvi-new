@@ -3,7 +3,7 @@ import type { TextItem } from '@/shared/types/content'
 /** The page's words, as on rishvi.co.uk/hire-developer/ */
 export const whyHire = {
   kicker: 'Hire Developer',
-  heading: 'Why Hire Developers from Us?',
+  heading: 'Linnworks, Odoo and Web Developers for Your Team',
   // The live page shows this paragraph twice
   text: 'At Rishvi, we provide talented and experienced developers to help you turn your ideas into reality. Whether you’re a startup, small business, or an enterprise, our developers are equipped to deliver tailored solutions that align with your business objectives.',
   button: 'Contact Us',
@@ -11,8 +11,8 @@ export const whyHire = {
 
 export const journey = {
   kicker: 'How It Works',
-  heading: 'Hire Skilled Developers for Your Projects',
-  lead: 'Offering tailored solutions to meet your unique needs with our featured services.',
+  heading: 'How to Hire a Developer',
+  lead: 'Four steps from your first message to a running project.',
 }
 
 export const steps: TextItem[] = [
@@ -37,7 +37,7 @@ export const steps: TextItem[] = [
 export const faq = {
   kicker: 'FAQ',
   heading: 'Frequently Asked Questions',
-  lead: 'Offering tailored solutions to meet your unique needs with our featured services.',
+  lead: 'Hiring models, cost, quality and how to follow the progress.',
 }
 
 export interface Question {

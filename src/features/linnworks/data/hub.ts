@@ -14,7 +14,7 @@ export const hub = {
   },
   intro: {
     kicker: 'Linnworks App',
-    heading: 'Linnworks Certified Partner',
+    heading: 'Linnworks Integration, Automation and Support',
     paragraphs: [
       'Rishvi Ltd is proud to be recognized as a Linnworks Certified Partner, demonstrating our expertise and commitment to excellence in providing tailored solutions for Linnworks users.',
     ],
@@ -23,8 +23,8 @@ export const hub = {
   },
   services: {
     kicker: 'Linnworks Services',
-    heading: 'Linnworks Solutions by Us\u00a0: Over 13 Years of Expertise',
-    lead: 'Offering tailored solutions to meet your unique needs with our featured services.',
+    heading: 'Linnworks Services Built on Over 13 Years of Experience',
+    lead: 'From a single macro to a complete integration. Open a card to see what each service does.',
   },
   cards: [
     card('Macros', 'Automate repetitive tasks and boost efficiency with custom macros tailored to your needs.', routes.macros),
@@ -34,7 +34,7 @@ export const hub = {
     card('Channel Integrations', 'Unify your sales channels with seamless and efficient channel integrations.', routes.channelIntegrations),
     card('Customization Apps', 'Enhance your systems with tailored customization apps for unique business needs.', routes.customizationApps),
     card('HyperStock Inventory Management', 'Optimize stock levels and prevent shortages with HyperStock Inventory Management.', routes.hyperstockInventoryManagement),
-    card('Revolutionizing Inventory Management', 'Transform your inventory control with revolutionary solutions for efficiency and accuracy.', routes.revolutionizingInventoryManagement),
+    card('Revolutionizing Inventory Management', 'See the stock of all your locations and sales channels in one place.', routes.revolutionizingInventoryManagement),
     card('HyperLook For Linnworks', 'Gain deep insights and optimize performance with HyperLook for Linnworks.', routes.hyperlookForLinnworks),
     card('DHL DE Integration', 'Streamline your shipping with seamless DHL DE integration for efficient delivery management.', routes.dhlDeIntegration),
     card('Convert Channel Notes to External Notes', 'Effortlessly convert channel notes to external notes for consistent communication.', routes.convertChannelNotesToExternalNotes),
@@ -44,7 +44,7 @@ export const hub = {
     { title: 'What services does Rishvi Ltd provide as a certified Linnworks customization partner?', text: 'As a certified Linnworks customization partner, Rishvi Ltd offers a range of services including custom workflows, SQL custom scripts, macros, shipping integrations, and more. Our expertise spans over 13 years, during which we’ve developed tailored solutions to meet the diverse needs of Linnworks users.' },
     { title: 'Can Rishvi Ltd assist with SQL custom scripts for Linnworks?', text: 'Absolutely! We’ve developed over 850 SQL custom scripts for Linnworks users to generate customized reports, analyze data, and make informed business decisions. Our scripts are tailored to your specific reporting needs and designed to provide actionable insights to drive growth and efficiency.' },
     { title: "What advantages do Rishvi Ltd's shipping integrations offer for Linnworks users?", text: 'Our shipping integrations enable Linnworks users to generate shipping labels directly from the Linnworks interface without any manual work. We’ve developed more than 5 shipping integrations, allowing users to streamline the entire shipping process, from label creation to tracking details update, and achieve automation and efficiency in their operations.' },
-    { title: 'How can custom workflows benefit my business within Linnworks?', text: 'Custom workflows in Linnworks allow businesses to automate processes, synchronize data, and optimize operations to align with their specific requirements and objectives. Whether it’s automating order processing, managing inventory, or generating custom reports, we can design workflows that streamline your workflows and enhance efficiency' },
+    { title: 'How can custom workflows benefit my business within Linnworks?', text: 'Custom workflows in Linnworks allow businesses to automate processes, synchronize data, and optimize operations to align with their specific requirements and objectives. Whether it’s automating order processing, managing inventory, or generating custom reports, we can design workflows that save your team time.' },
     { title: 'How can macros developed by Rishvi Ltd benefit my business within Linnworks?', text: 'Macros developed by Rishvi Ltd are designed to automate repetitive tasks, streamline processes, and enhance efficiency within Linnworks. With over 500 macros developed, we can help you achieve automation and efficiency gains, allowing you to focus on strategic initiatives and driving business growth.' },
     { title: "How can I get started with Rishvi Ltd's services for Linnworks customization?", text: 'Getting started is easy! Simply reach out to us for a consultation, and we’ll work with you to assess your needs and develop tailored solutions to meet your specific requirements. Our team is here to answer any questions you may have and guide you through the process from start to finish.' },
   ],

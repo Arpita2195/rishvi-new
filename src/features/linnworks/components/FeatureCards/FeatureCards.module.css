@@ -81,7 +81,8 @@
 .card p,
 .points {
   color: var(--text);
-  font-size: var(--text-small);
+  font-size: var(--text-card);
+  line-height: var(--text-card-line);
 }
 
 .points {

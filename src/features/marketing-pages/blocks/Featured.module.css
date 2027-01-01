@@ -31,7 +31,7 @@
 
 .main p,
 .copy p {
-  color: var(--navy);
+  color: var(--text);
   font-size: var(--text-card);
   line-height: var(--text-card-line);
 }

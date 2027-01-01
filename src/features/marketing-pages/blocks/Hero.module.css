@@ -1,7 +1,7 @@
 .lead {
   max-width: 60em;
   margin: 0 auto 18px;
-  color: var(--navy);
+  color: var(--text);
   font-size: var(--text-body);
   line-height: var(--text-body-line);
   text-wrap: balance;

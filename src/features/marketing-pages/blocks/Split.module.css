@@ -30,7 +30,7 @@
 
 .note,
 .text p {
-  color: var(--navy);
+  color: var(--text);
   font-size: var(--text-body);
   line-height: var(--text-body-line);
 }

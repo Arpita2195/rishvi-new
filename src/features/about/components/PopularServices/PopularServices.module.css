@@ -18,7 +18,7 @@
 .copy { display: grid; gap: 22px; justify-items: start; }
 .copy a { padding-inline: 20px; }
 /* The column is too narrow for two straight edges */
-.section .copy p { text-align: start; }
+.section .copy p { text-align: var(--running); }
 
 /* The fan: each card covers a part of the one before it */
 .stack {
@@ -135,7 +135,7 @@
 
 .info { padding: 20px 10px 12px; text-align: start; }
 .info h3 { margin: 0 0 8px; font-size: 1.4rem; line-height: 1.2; }
-.info p { margin: 0 0 14px; font-size: var(--text-card); line-height: 1.5; text-align: start; }
+.info p { margin: 0 0 14px; font-size: var(--text-card); line-height: 1.5; text-align: var(--running); }
 .info .fact {
   display: flex;
   align-items: center;

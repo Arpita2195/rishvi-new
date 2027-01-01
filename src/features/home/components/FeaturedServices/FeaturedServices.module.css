@@ -67,7 +67,7 @@
   flex-direction: column;
   align-items: center;
   width: 100%;
-  min-height: 424px;
+  min-height: 388px;
   overflow: hidden;
   padding: 0 12px 20px;
   border: 1px solid var(--line);
@@ -102,25 +102,15 @@
 
 .name { margin: 0 0 8px; color: var(--fg); font-size: 1.1rem; }
 
+/* Centred under the title, with lines of about the same length: the cards are too narrow for two straight edges */
 .desc {
-  /* Two straight edges under a centred title; the last line stays in the middle */
-  --edges: justify;
-  text-align-last: center;
   margin: 0 0 14px;
   color: var(--text);
   font-size: var(--text-small);
   line-height: var(--text-small-line);
 }
 
-/* The columns are narrow: words are split, so that the edges stay straight without wide spaces */
-.section .desc {
-  /* Also where EvenText would choose a ragged edge */
-  --straight: always;
-  text-align: justify;
-  text-wrap: wrap;
-  hyphens: auto;
-  hyphenate-limit-chars: 5 2 2;
-}
+.section .desc { text-wrap: balance; }
 
 .cta {
   display: inline-flex;

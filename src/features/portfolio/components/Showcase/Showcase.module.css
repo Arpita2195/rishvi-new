@@ -198,7 +198,7 @@
     opacity: 1;
     translate: 0;
   }
-  .card:hover .screen img {
+  .card[data-full]:hover .screen img {
     translate: 0 min(0px, calc(100cqh - 100%));
     transition: translate var(--glide, 7s) linear;
   }
@@ -224,7 +224,7 @@
 }
 
 @media (hover: none) and (prefers-reduced-motion: no-preference) {
-  .card[data-active] .screen img {
+  .card[data-full][data-active] .screen img {
     translate: 0 min(0px, calc(100cqh - 100%));
     transition: translate var(--glide, 7s) linear;
   }
@@ -250,7 +250,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .card:hover .screen img {
+  .card[data-full]:hover .screen img {
     translate: none;
   }
   .cue {

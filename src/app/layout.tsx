@@ -4,7 +4,6 @@ import './globals.css'
 import { ContactCorner } from '@/shared/components/layout/ContactCorner'
 import { Footer } from '@/shared/components/layout/Footer'
 import { Header } from '@/shared/components/layout/Header'
-import { IdleImages } from '@/shared/components/layout/IdleImages'
 import { NetworkBar } from '@/shared/components/layout/NetworkBar'
 import { ScrollProgress } from '@/shared/components/layout/ScrollProgress'
 import { SkipLink } from '@/shared/components/layout/SkipLink'
@@ -41,7 +40,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <Header />
           <SmoothScroll />
           <ScrollProgress />
-          <IdleImages />
           <main id="content" tabIndex={-1}>
             {children}
           </main>

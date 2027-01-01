@@ -76,7 +76,8 @@ export interface SpotlightBlock extends Intro {
 export interface StepsBlock extends Intro {
   type: 'steps'
   items: readonly (TextItem & { drawing: DrawingName })[]
-  row?: boolean
+  /** low: with small drawings. */
+  row?: true | 'low'
 }
 
 /** Short reasons and a drawing in a dark panel. */
@@ -212,6 +213,8 @@ export interface CompareBlock extends Intro {
 
 export interface FaqBlock {
   type: 'faq'
+  /** On white, where the section before or after it is light. */
+  plain?: true
   intro: { kicker?: string; heading: string; lead?: string }
   items: readonly FaqItem[]
   /** The person who asks. */

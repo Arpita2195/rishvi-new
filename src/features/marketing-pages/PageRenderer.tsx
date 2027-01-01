@@ -119,6 +119,7 @@ function PageBlock({ block, place, page, form }: PageProps & { block: Block; pla
         <Faq
           intro={block.intro}
           who={block.who}
+          plain={block.plain}
           items={block.items.map(({ question, answer, points }) => ({
             title: question,
             content: (

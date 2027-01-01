@@ -29,6 +29,51 @@ export const powerSetup: MarketingPage = {
         },
       ],
     },
+    {
+      type: 'steps',
+      row: 'low',
+      kicker: 'Your start',
+      heading: 'What Happens in the Envisioning Workshop',
+      items: [
+        {
+          title: 'Talk About Your Work',
+          text: 'We look at the tasks that cost your team the most time.',
+          drawing: 'consultation',
+        },
+        {
+          title: 'Choose First Use Cases',
+          text: 'We pick the ideas that are useful and can be built quickly.',
+          drawing: 'goals',
+        },
+        {
+          title: 'Build a Small Example',
+          text: 'You see a working app or flow for one of your own tasks.',
+          drawing: 'prototype',
+        },
+        {
+          title: 'Plan the Next Steps',
+          text: 'You get a plan that shows what to build next and who does it.',
+          drawing: 'phases',
+        },
+      ],
+    },
+    {
+      type: 'split',
+      flip: true,
+      kicker: 'The foundation',
+      heading: 'What Is Ready After the Setup',
+      paragraphs: [
+        'The workshop shows what is possible. The setup makes sure **the platform is ready for daily use in your company**, so the first app does not have to be built again later.',
+      ],
+      points: [
+        'Environments for building, testing and daily work',
+        'User rights for the people who build and the people who use apps',
+        'Connections to the programs and data you already use',
+        'Basic data policies, so information stays in your company',
+        'An introduction for the team that manages the platform',
+      ],
+      drawing: 'training',
+    },
     { type: 'others', group: 'powers' },
   ],
 }

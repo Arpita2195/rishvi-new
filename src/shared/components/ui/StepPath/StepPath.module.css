@@ -137,6 +137,10 @@
     --scene: 270px;
   }
 
+  .row.low {
+    --scene: 150px;
+  }
+
   .row .steps {
     display: grid;
     grid-auto-columns: minmax(0, 1fr);

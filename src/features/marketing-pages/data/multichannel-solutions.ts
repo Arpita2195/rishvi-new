@@ -12,6 +12,8 @@ export const multichannelSolutions: MarketingPage = {
   blocks: [
     {
       type: 'mosaic',
+      kicker: 'What we do',
+      heading: 'One System for All Your Sales Channels',
       items: [
         {
           title: 'Channel Integration',

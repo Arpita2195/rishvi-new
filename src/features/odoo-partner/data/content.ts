@@ -32,12 +32,12 @@ export const services = {
 export const serviceItems: (TextItem & { href: RoutePath })[] = [
   {
     title: 'Odoo Implementation',
-    text: 'Seamless deployment of Odoo ERP customized to your workflows. We ensure minimal downtime and maximum ROI.',
+    text: 'Structured deployment of Odoo ERP customised to your workflows, with minimal downtime and clear handover.',
     href: routes.docsOdooImplementation,
   },
   {
-    title: 'Odoo Customization',
-    text: 'Every module, report, and process can be tailored to fit your business operations perfectly.',
+    title: 'Odoo Customisation',
+    text: 'Every module, report, and process can be tailored to fit your business operations.',
     href: routes.docsOdooCustomization,
   },
   {
@@ -57,7 +57,7 @@ export const serviceItems: (TextItem & { href: RoutePath })[] = [
   },
   {
     title: 'Odoo Consulting',
-    text: 'Our experts help you identify business bottlenecks and design optimized workflows powered by Odoo.',
+    text: 'Our experts help you identify business bottlenecks and design optimised workflows powered by Odoo.',
     href: routes.docsOdooConsulting,
   },
 ]
@@ -65,7 +65,7 @@ export const serviceItems: (TextItem & { href: RoutePath })[] = [
 export const partner = {
   kicker: 'Partner',
   heading: 'Your Trusted Odoo Partner for Digital Transformation',
-  lead: 'We specialize in Odoo implementation, customization, and support - helping businesses streamline operations with powerful open-source solutions',
+  lead: 'We specialise in Odoo implementation, customisation, and support — helping businesses streamline operations with open-source ERP.',
 }
 
 /** Odoo's own film. The title is the one on YouTube, for screen readers. */

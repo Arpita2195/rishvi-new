@@ -29,6 +29,15 @@ export const redirects = [
   { source: '/docs/:slug([\\w-]+)\\.md', destination: `${routes.docs}:slug/` },
   { source: '/contact', destination: routes.contactUs },
   { source: '/sitemap_index.xml', destination: '/sitemap.xml' },
+  // Duplicate republished articles removed; keep the original clean URLs
+  {
+    source: '/ecommerce-system-integrations/tips-to-take-control-of-your-customer-service-2',
+    destination: '/ecommerce-system-integrations/tips-to-take-control-of-your-customer-service/',
+  },
+  {
+    source: '/ecommerce-system-integrations/customer-service-statistics-you-must-know-2',
+    destination: '/ecommerce-system-integrations/customer-service-statistics-you-must-know/',
+  },
   ...Object.entries(moved).flatMap(([section, slugs]) =>
     slugs.map(slug => ({ source: `/${slug}`, destination: `/${section}/${slug}/` })),
   ),

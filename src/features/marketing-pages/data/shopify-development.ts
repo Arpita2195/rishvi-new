@@ -15,7 +15,7 @@ export const shopifyDevelopment: MarketingPage = {
       heading: 'We Offer Personalized Shopify Development Services',
       paragraphs: [
         'Launching e-trade save immediately while not having generation knowledge is less difficult stated than done. However, that is viable with the **ready-to-promote Shopify and Shopify Plus platforms**. Bringing an array of flexible functions out of the box, Shopify developers help to install a hit online save rapid and get it going. Whether you’ve got 10 merchandise or heaps of them, the CMS receives you taken care of out and permits excessive conversions too.',
-        'We design and build online shops on Shopify and Shopify Plus that are made to sell. Our Shopify developers set up your shop, adapt the theme to your brand and connect the apps and systems you need. We plan every shop around what your customers expect, so they find the right product quickly and can pay without detours. The result is a **fast, well-organised online shop** that you can manage yourself and that can grow with your business.',
+        'We design and build online shops on Shopify and Shopify Plus that are made to sell. Our Shopify specialists in India set up your shop, adapt the theme to your brand and connect the apps and systems you need. We plan every shop around what your customers expect, so they find the right product quickly and can pay without detours. The result is a **fast, well-organised online shop** that you can manage yourself and that can grow with your business.',
       ],
       drawing: 'shopify',
     },

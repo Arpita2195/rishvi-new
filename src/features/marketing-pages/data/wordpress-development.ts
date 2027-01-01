@@ -14,7 +14,7 @@ export const wordpressDevelopment: MarketingPage = {
       kicker: 'WordPress Development',
       heading: 'We provide tailored WordPress Development Services',
       paragraphs: [
-        'We build WordPress websites for businesses, from a small company site to an online shop with WooCommerce. You get a complete service from one team: design, development, testing and support, with a **quick turnaround time**. Our developers build the site so that you can change texts and pictures yourself.',
+        'We have been building WordPress websites for two decades, from small company sites to online shops with WooCommerce. You get a complete service from one team: design, development, testing and support, with a **quick turnaround time**. Our developers build the site so that you can change texts and pictures yourself.',
         'WordPress is one of the simplest and maximum effective content material control structures that include several capabilities to make your revel in captivating and appealing. It continues **a global network that will help you** 24*7. Numerous plug-in are to be had to feature capabilities in your site. We provide WordPress improvement and answers at cost-powerful costs and high-stop answers.',
       ],
       drawing: 'wordpress',

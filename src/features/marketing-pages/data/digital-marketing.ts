@@ -15,7 +15,7 @@ export const digitalMarketing: MarketingPage = {
       parts: [
         {
           paragraphs: [
-            'How do you **turn visitors into paying customers**? Your website is one of your most important marketing tools, and it should work like a good sales person. But that only helps if people can find it.',
+            'How do you **turn visitors into paying customers**? With the services of an award-winning digital marketing company. Your website is one of your most important marketing tools, and it should work like a good sales person. But that only helps if people can find it.',
             'We help you develop an online marketing strategy to drive more qualified visitors to your site and convert those visitors into leads and sales. What are you waiting for? [Contact Us](https://linnworkscustom.com/contact-us/) today and start dominating the web.',
           ],
           drawing: 'campaign',
@@ -68,7 +68,7 @@ export const digitalMarketing: MarketingPage = {
         },
         {
           title: 'SEO (Search Engine Optimization)',
-          text: 'Many people start with a search engine when they look for a product or a service. Search engine optimisation helps your website appear higher in those results, so more of the right visitors find you without paying for each click.',
+          text: '93% of online experiences begin with a search engine. Search engine optimisation helps your website appear higher in those results, so more of the right visitors find you without paying for each click.',
           drawing: 'keywords',
         },
         {

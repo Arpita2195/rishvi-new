@@ -28,31 +28,42 @@ export function CardStack({ services, hint }: { services: readonly PopularServic
         const stack = one('stack')
         if (!conditions!.desktop) {
           gsap.from(all('service'), {
-            opacity: 0,
-            duration: 0.4,
+            y: 14,
+            duration: 0.45,
             stagger: 0.04,
             ease: 'power2.out',
-            clearProps: 'opacity',
+            clearProps: 'transform',
             scrollTrigger: { trigger: stack, start: 'top 92%', once: true },
           })
           return
         }
-        const middle = stack.getBoundingClientRect()
+        // If already scrolled into view on mount, leave cards fanned instead of snapping them inward.
+        const initialBox = stack.getBoundingClientRect()
+        if (initialBox.top < window.innerHeight * 0.85) return
+
+        const offset = (card: HTMLElement) => {
+          const middle = stack.getBoundingClientRect()
+          const box = card.getBoundingClientRect()
+          const dx = middle.left + middle.width / 2 - (box.left + box.width / 2)
+          const dy = middle.top + middle.height / 2 - (box.top + box.height / 2)
+          // Transform runs inside the slot's CSS rotate, so counter-rotate the delta.
+          const rawRotate = getComputedStyle(card).rotate
+          const deg = rawRotate && rawRotate !== 'none' ? (rawRotate.endsWith('rad') ? (parseFloat(rawRotate) * 180) / Math.PI : parseFloat(rawRotate) || 0) : 0
+          const rad = (-deg * Math.PI) / 180
+          return {
+            x: dx * Math.cos(rad) - dy * Math.sin(rad),
+            y: dx * Math.sin(rad) + dy * Math.cos(rad),
+          }
+        }
+
         gsap.from(all('service'), {
-          x: (_, card: HTMLElement) => {
-            const box = card.getBoundingClientRect()
-            return middle.left + middle.width / 2 - (box.left + box.width / 2)
-          },
-          y: (_, card: HTMLElement) => {
-            const box = card.getBoundingClientRect()
-            return middle.top + middle.height / 2 - (box.top + box.height / 2)
-          },
+          x: (_, card: HTMLElement) => offset(card).x,
+          y: (_, card: HTMLElement) => offset(card).y,
           duration: 0.8,
           stagger: 0.05,
           ease: 'power3.out',
-          // Back to the places in the CSS, which change with the width of the window
-          clearProps: 'transform,translate,rotate,scale',
-          scrollTrigger: { trigger: stack, start: 'top 85%', once: true },
+          clearProps: 'transform',
+          scrollTrigger: { trigger: stack, start: 'top 85%', once: true, invalidateOnRefresh: true },
         })
       })
     },

@@ -20,22 +20,31 @@ interface ServiceDialogProps {
 export function ServiceDialog({ service, card, onClose }: ServiceDialogProps) {
   const ref = useRef<HTMLDialogElement>(null)
   const closing = useRef(false)
+  const resting = useRef<DOMRect | null>(null)
+
+  const readRotation = (el: HTMLElement | null) => {
+    const raw = el ? getComputedStyle(el).rotate : 'none'
+    if (!raw || raw === 'none') return 0
+    return raw.endsWith('rad') ? (parseFloat(raw) * 180) / Math.PI : parseFloat(raw) || 0
+  }
 
   /** From the large card to the small one, which lies turned in the fan. */
   const place = () => {
-    const large = ref.current!.getBoundingClientRect()
+    const large = resting.current ?? ref.current!.getBoundingClientRect()
     const small = card.getBoundingClientRect()
     return {
       x: small.left + small.width / 2 - (large.left + large.width / 2),
       y: small.top + small.height / 2 - (large.top + large.height / 2),
       scale: card.offsetWidth / large.width,
-      rotation: parseFloat(getComputedStyle(card.parentElement!).rotate) || 0,
+      rotation: readRotation(card.parentElement),
     }
   }
 
   const { contextSafe } = useGSAP(() => {
     const dialog = ref.current!
     dialog.showModal()
+    // Capture resting center before gsap.from() moves it, so mid-open close never snaps.
+    resting.current = dialog.getBoundingClientRect()
     if (matchMedia(media.motion).matches) gsap.from(dialog, { ...place(), duration: 0.5, ease: 'power3.out', clearProps: 'transform' })
     return () => {
       dialog.close()
@@ -50,7 +59,6 @@ export function ServiceDialog({ service, card, onClose }: ServiceDialogProps) {
     if (!matchMedia(media.motion).matches) return onClose()
     dialog.toggleAttribute('data-closing', true)
     gsap.killTweensOf(dialog)
-    gsap.set(dialog, { clearProps: 'transform' })
     gsap.to(dialog, { ...place(), duration: 0.4, ease: 'power2.inOut', onComplete: onClose })
   })
 

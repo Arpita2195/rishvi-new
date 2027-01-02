@@ -29,11 +29,15 @@
 }
 
 .slot {
+  position: relative;
   flex: 0 1 104px;
   min-width: 0;
   rotate: calc(var(--turn) * 2deg);
   /* The outer cards lie a little lower */
   translate: 0 calc(var(--turn) * var(--turn) * 2px);
+}
+.slot:is(:hover, :focus-within) {
+  z-index: 2;
 }
 .slot:last-child { flex: 0 0 168px; }
 
@@ -103,7 +107,13 @@
 }
 .dialog::backdrop {
   background: rgba(32, 34, 61, 0.62);
+  opacity: 1;
   transition: opacity 0.4s ease;
+}
+@starting-style {
+  .dialog[open]::backdrop {
+    opacity: 0;
+  }
 }
 .dialog[data-closing]::backdrop { opacity: 0; }
 
@@ -150,7 +160,7 @@
 
 /* Rows of two, three and two, each over the feet of the one before */
 @media (max-width: 760px) {
-  .panel { gap: 16px; padding: 24px 16px 24px; border-radius: 26px; overflow: hidden; }
+  .panel { gap: 16px; padding: 24px 16px 24px; border-radius: 26px; overflow-x: clip; }
   .copy { gap: 14px; }
   .stack { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0; padding: 8px 0 0; }
   .slot { grid-column: span 2; translate: none; }

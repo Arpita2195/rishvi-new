@@ -42,8 +42,8 @@ export async function getBlogList() {
   return { posts, categories: used.sort((a, b) => newest(a.id) - newest(b.id)) }
 }
 
-/** The articles of one list: a category, or without one all but the newest, which is shown at the top of /blog/. */
-const listed = (posts: ListedPost[], category?: string) => (category ? posts.filter(post => post.section === category) : posts.slice(1))
+/** The articles of one list: a category, or all articles newest first. */
+const listed = (posts: ListedPost[], category?: string) => (category ? posts.filter(post => post.section === category) : posts)
 
 /** What one page of a list shows. */
 export async function getListPage(category?: string, page = 1) {

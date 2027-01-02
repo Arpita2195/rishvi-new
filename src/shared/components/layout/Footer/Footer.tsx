@@ -136,7 +136,7 @@ export function Footer() {
 
       <div className={styles.bottom}>
         <div className={cx('wrap', styles.legalBar)}>
-          <span>© Copyright 2026 Rishvi LTD, All Rights Reserved.</span>
+          <span>© Copyright 2027 Rishvi LTD, All Rights Reserved.</span>
           <div className={styles.legalLinks} aria-label="Legal">
             {legalLinks.map(({ label, href }) => (
               <a key={label} href={linkHref(href)} {...externalLinkProps(href)}>

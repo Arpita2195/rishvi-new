@@ -31,14 +31,13 @@
   background: var(--lilac);
 }
 
-/* The picture has wide empty edges; the shadow makes the white shield stand out */
+/* The picture has wide empty edges */
 .badge {
   display: block;
   width: 122%;
   max-width: none;
   height: auto;
   margin: -11% -11% -7%;
-  filter: drop-shadow(0 8px 16px rgba(32, 34, 61, 0.14));
 }
 
 .certificateButton {

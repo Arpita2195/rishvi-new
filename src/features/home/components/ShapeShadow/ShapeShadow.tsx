@@ -8,16 +8,9 @@ interface ShapeShadowProps {
 }
 
 /**
- * The soft shadow under a picture with an organic outline. It is drawn once, behind the picture;
- * a CSS drop-shadow around a moving picture would be drawn again in every frame.
+ * Soft shadow under a picture with an organic outline, rendered with a pure CSS radial gradient
+ * to avoid expensive SVG <feGaussianBlur> GPU filter passes while scrolling.
  */
-export function ShapeShadow({ id, path }: ShapeShadowProps) {
-  return (
-    <svg className={styles.shadow} viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-      <filter id={id} x="-0.3" y="-0.3" width="1.6" height="1.6" primitiveUnits="objectBoundingBox">
-        <feGaussianBlur stdDeviation="0.028 0.04" />
-      </filter>
-      <path d={path} filter={`url(#${id})`} />
-    </svg>
-  )
+export function ShapeShadow({ id: _id, path: _path }: ShapeShadowProps) {
+  return <span className={styles.shadow} aria-hidden="true" />
 }

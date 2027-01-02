@@ -55,7 +55,7 @@ export function SmoothScroll() {
         ([{ default: LenisCtor }, { gsap, ScrollTrigger }]) => {
           if (cancelled || !query.matches || destroy) return
           const lenis = new LenisCtor({
-            lerp: 0.12,
+            lerp: 0.22,
             // Let overflowing inner boxes (like a long textarea message) scroll themselves without trapping the page when there is no overflow.
             allowNestedScroll: true,
             // Links to a place on this page; the target's scroll-margin-top leaves room for the header
@@ -68,10 +68,13 @@ export function SmoothScroll() {
           lenis.on('scroll', ScrollTrigger.update)
           // Before the other animations, so they use the new position in the same frame
           gsap.ticker.add(run, false, true)
-          gsap.ticker.lagSmoothing(0)
 
           const stopOpening = openAtHash(lenis)
-          const refresh = () => ScrollTrigger.refresh()
+          let refreshTimer: ReturnType<typeof setTimeout> | undefined
+          const refresh = () => {
+            clearTimeout(refreshTimer)
+            refreshTimer = setTimeout(() => ScrollTrigger.refresh(), 120)
+          }
           window.addEventListener('load', refresh)
           document.fonts?.ready.then(() => {
             if (!cancelled) refresh()
@@ -79,9 +82,9 @@ export function SmoothScroll() {
 
           destroy = () => {
             stopOpening()
+            clearTimeout(refreshTimer)
             window.removeEventListener('load', refresh)
             gsap.ticker.remove(run)
-            gsap.ticker.lagSmoothing(500, 33)
             lenis.destroy()
           }
         },

@@ -57,6 +57,8 @@ export function SmoothScroll() {
           const dialogs = document.getElementsByTagName('dialog')
           const lenis = new LenisCtor({
             lerp: 0.1,
+            // Only let overflowing inner boxes (like a long textarea message) scroll themselves; never trap the page when there is no overflow.
+            allowNestedScroll: true,
             // Links to a place on this page; the target's scroll-margin-top leaves room for the header
             anchors: true,
             // While a dialog is open the browser scrolls it itself; base.css holds the page behind still

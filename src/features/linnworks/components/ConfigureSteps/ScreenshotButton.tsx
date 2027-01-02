@@ -35,6 +35,7 @@ export function ScreenshotButton({ image, label }: { image: Picture; label: stri
           {...image}
           alt={image.alt}
           loading="lazy"
+          decoding="async"
           data-tall={image.height > image.width || undefined}
           style={{ '--width': image.width, '--height': image.height } as CSSProperties}
         />
@@ -61,7 +62,7 @@ export function ScreenshotButton({ image, label }: { image: Picture; label: stri
             >
               <X size={22} strokeWidth={2.2} aria-hidden="true" />
             </button>
-            <img {...image} alt={image.alt} className={styles.fullImage} />
+            <img {...image} alt={image.alt} decoding="async" className={styles.fullImage} />
           </div>
         </dialog>
       )}

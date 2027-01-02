@@ -242,7 +242,7 @@
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 3;
   color: var(--navy);
-  font-family: Sora, 'Sora Fallback', sans-serif;
+  font-family: var(--font-sora), 'Sora Fallback', sans-serif;
   font-size: var(--title-small);
   font-weight: 700;
   line-height: var(--title-line);

@@ -127,7 +127,7 @@ function walkWithScroll(
 }
 
 /** While the visitor scrolls, the levels rise one by one and a person walks up them. */
-export function CareerStepsMotion({ trackClassName, className, style, children }: Props) {
+export function CareerStepsMotion({ trackClassName, className, style, children }: Readonly<Props>) {
   const root = useRef<HTMLDivElement>(null)
 
   useGSAP(
@@ -156,16 +156,47 @@ export function CareerStepsMotion({ trackClassName, className, style, children }
         const lastBeat = topStep * strides + 1
         const finalBeat = lastBeat + 0.5
 
-        const render = (beat: number) => {
-          // The walk is worked out in units of the drawing, in which the person is 80 wide
+        // Cache layout geometry outside render() so scroll frames never trigger forced synchronous reflows
+        let metrics = {
+          unit: 0,
+          riseOnScreen: 0,
+          rise: 0,
+          stride: 0,
+          depth: 0,
+          edge: 0,
+          groundTop: 0,
+          climberHalfW: 0,
+          climberLeft: 0,
+          climberTop: 0,
+        }
+        const measure = () => {
           const unit = climber.clientWidth / 80
+          if (!unit) {
+            metrics.unit = 0
+            return
+          }
+          const riseOnScreen = Number.parseFloat(getComputedStyle(steps[0]!).marginTop) / topStep
+          const depth = (steps[0]!.firstElementChild as HTMLElement).offsetHeight
+          const climberStyle = getComputedStyle(climber)
+          metrics = {
+            unit,
+            riseOnScreen,
+            rise: riseOnScreen / unit,
+            stride: steps[0]!.offsetWidth / strides / unit,
+            depth,
+            edge: (depth * EDGE) / unit,
+            groundTop: steps[topStep]!.offsetTop + topStep * riseOnScreen + depth * GROUND,
+            climberHalfW: climber.clientWidth / 2,
+            climberLeft: Number.parseFloat(climberStyle.left),
+            climberTop: Number.parseFloat(climberStyle.top),
+          }
+        }
+        measure()
+
+        const render = (beat: number) => {
+          const { unit, riseOnScreen, rise, stride, edge, groundTop, climberHalfW, climberLeft, climberTop } = metrics
           // Not on the page at this moment
           if (!unit) return
-          const riseOnScreen = parseFloat(getComputedStyle(steps[0]!).marginTop) / topStep
-          const rise = riseOnScreen / unit
-          const stride = steps[0]!.offsetWidth / strides / unit
-          const depth = (steps[0]!.firstElementChild as HTMLElement).offsetHeight
-          const edge = (depth * EDGE) / unit
 
           /** Height above the first level at a footstep, small stairs included. */
           const footstep = (index: number): Spot => {
@@ -199,10 +230,9 @@ export function CareerStepsMotion({ trackClassName, className, style, children }
           flag.style.transform = `scaleY(${open})`
           markSteps(steps, Math.floor((beat + startStride + 0.6) / strides))
 
-          const groundTop = steps[topStep]!.offsetTop + topStep * riseOnScreen + depth * GROUND
           gsap.set(climber, {
-            x: body.x * unit - climber.clientWidth / 2 - parseFloat(getComputedStyle(climber).left),
-            y: groundTop + (body.y - 112) * unit - parseFloat(getComputedStyle(climber).top),
+            x: body.x * unit - climberHalfW - climberLeft,
+            y: groundTop + (body.y - 112) * unit - climberTop,
           })
           draw(walkingPose(beat, body, footstep))
         }
@@ -213,8 +243,11 @@ export function CareerStepsMotion({ trackClassName, className, style, children }
           const room = window.innerHeight - container.offsetHeight
           return Math.max(HEADER, conditions.wide ? room - window.innerHeight * 0.03 : (room + HEADER) / 2)
         }
-        const hold = () => container.style.setProperty('--hold-at', `${holdAt()}px`)
-        const held = () => parseFloat(getComputedStyle(container.parentElement!, '::after').height) || 0
+        const hold = () => {
+          container.style.setProperty('--hold-at', `${holdAt()}px`)
+          measure()
+        }
+        const held = () => Number.parseFloat(getComputedStyle(container.parentElement!, '::after').height) || 0
         hold()
         ScrollTrigger.addEventListener('refreshInit', hold)
         const stop = walkWithScroll(
@@ -236,7 +269,7 @@ export function CareerStepsMotion({ trackClassName, className, style, children }
           ScrollTrigger.removeEventListener('refreshInit', hold)
           container.style.removeProperty('--hold-at')
           steps.forEach((step, i) => {
-            step.removeAttribute('data-waiting')
+            delete step.dataset.waiting
             step.toggleAttribute('data-current', i === 0)
             step.style.transform = ''
           })

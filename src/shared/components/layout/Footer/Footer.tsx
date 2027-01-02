@@ -54,7 +54,7 @@ export function Footer() {
     <footer className={styles.footer}>
       <div className={cx('wrap', styles.main)}>
         <div className={styles.brand}>
-          <img src={site.logoWhite} alt="Rishvi Ltd" width="281" height="93" className={styles.logo} loading="lazy" />
+          <img src={site.logoWhite} alt="Rishvi Ltd" width="281" height="93" className={styles.logo} loading="lazy" decoding="async" />
           <p className={styles.tagline}>Thank you for visiting our website and we hope it interests you.</p>
           <div className={styles.socials}>
             {site.socials.map(({ label, href, icon }) => (
@@ -118,6 +118,7 @@ export function Footer() {
             height="192"
             className={styles.badgeShield}
             loading="lazy"
+            decoding="async"
           />
           <div className={styles.badgeOdooCard}>
             <img
@@ -127,6 +128,7 @@ export function Footer() {
               height="128"
               className={styles.badgeOdoo}
               loading="lazy"
+              decoding="async"
             />
           </div>
         </div>

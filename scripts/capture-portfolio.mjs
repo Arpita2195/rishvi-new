@@ -119,6 +119,16 @@ for (const { slug, url } of sites) {
       })
       const picture = Buffer.from(data, 'base64')
       await writeFile(path.join(out, `${slug}-${device}.webp`), picture)
+      // The card shows only the top, so it does not have to load the whole page
+      if (device === 'desktop') {
+        const top = await send('Page.captureScreenshot', {
+          format: 'webp',
+          quality: 80,
+          captureBeyondViewport: true,
+          clip: { x: 0, y: 0, width, height: width * 0.75, scale: saved / width },
+        })
+        await writeFile(path.join(out, `${slug}-card.webp`), Buffer.from(top.data, 'base64'))
+      }
       // The height at the usual width, so the page keeps its shape
       heights[slug] = { ...heights[slug], [device]: Math.round((full * saved) / width) }
       console.log(`${slug} ${device}: ${saved} x ${heights[slug][device]}, ${Math.round(picture.length / 1024)} KB`)

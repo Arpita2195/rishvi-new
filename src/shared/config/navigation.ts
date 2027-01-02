@@ -183,12 +183,12 @@ export const networkSites = [
   {
     name: 'Hyperstock',
     href: 'https://hyperstock.app/',
-    logo: { src: '/uploads/hyperstock-circle.webp', width: 165, height: 165 },
+    logo: { src: '/uploads/hyperstock-circle.webp', width: 72, height: 72 },
   },
   {
     name: 'Linnworks Custom',
     href: site.linnworksCustomUrl,
-    logo: { src: '/uploads/linnworkscustom-circle.webp', width: 165, height: 165 },
+    logo: { src: '/uploads/linnworkscustom-circle.webp', width: 72, height: 72 },
   },
 ]
 

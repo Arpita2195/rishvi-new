@@ -14,7 +14,15 @@ export function Photo({ src, alt, width, height, loading = 'lazy', className, im
   return (
     <picture className={className}>
       <source srcSet={`${src}.webp`} type="image/webp" />
-      <img src={`${src}.jpg`} alt={alt} width={width} height={height} loading={loading} className={imgClassName} />
+      <img
+        src={`${src}.jpg`}
+        alt={alt}
+        width={width}
+        height={height}
+        loading={loading}
+        decoding={loading === 'lazy' ? 'async' : undefined}
+        className={imgClassName}
+      />
     </picture>
   )
 }

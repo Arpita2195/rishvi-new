@@ -37,7 +37,7 @@ export function SupportPage() {
         id="why-heading"
         heading={why.heading}
         items={why.items}
-        wideDrawing={<img {...why.image} alt={why.image.alt} className={styles.team} loading="lazy" />}
+        wideDrawing={<img {...why.image} alt={why.image.alt} className={styles.team} loading="lazy" decoding="async" />}
         icons
         tinted
       />

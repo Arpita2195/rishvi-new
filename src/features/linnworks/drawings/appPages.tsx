@@ -32,6 +32,7 @@ export const appDrawings: Record<string, { top?: ReactNode; benefits?: ReactNode
           height="1000"
           alt="Shop assistant using a digital point-of-sale system"
           loading="lazy"
+          decoding="async"
           data-motion="reveal-left"
         />
       </Drift>

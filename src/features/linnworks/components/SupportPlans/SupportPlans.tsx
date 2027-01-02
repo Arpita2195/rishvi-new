@@ -31,7 +31,7 @@ export function SupportPlans({ kicker, heading, lead, note, action, cards, image
       <div className="wrap">
         <SectionIntro id="plans-heading" kicker={kicker} heading={heading} lead={lead} centered />
         <Unveil>
-          <img {...picture} alt={alt} className={styles.photo} loading="lazy" />
+          <img {...picture} alt={alt} className={styles.photo} loading="lazy" decoding="async" />
         </Unveil>
         <GlowList className={styles.plans}>
           {cards.map(({ title, text, Icon, items }, i) => (

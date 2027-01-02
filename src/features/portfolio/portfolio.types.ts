@@ -15,7 +15,7 @@ export interface Project {
   tags: readonly string[]
   /** For websites: in the words of the site itself. */
   description?: string
-  /** Screenshots in public/portfolio/sites/, 1000 and 360 pixels wide; these are their heights. */
+  /** Screenshots in public/portfolio/sites/, 1000 and 360 pixels wide, with these heights, and the top of the wide one for the card. */
   screens?: { desktop: number; mobile: number }
   /** Without screenshots: public/portfolio/[slug].webp, 1100 pixels wide. */
   image?: { alt: string }

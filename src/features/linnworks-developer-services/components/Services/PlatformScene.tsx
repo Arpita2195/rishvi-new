@@ -87,10 +87,20 @@ export function PlatformScene({ icons }: { icons: readonly LucideIcon[] }) {
       aria-hidden="true"
       focusable="false"
     >
+      <defs>
+        <radialGradient id="platform-ground-glow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stopColor="#6b3fd6" stopOpacity="0.18" />
+          <stop offset="65%" stopColor="#6b3fd6" stopOpacity="0.06" />
+          <stop offset="100%" stopColor="#6b3fd6" stopOpacity="0" />
+        </radialGradient>
+      </defs>
       <g transform={`translate(${(-middle.x).toFixed(1)} ${(-middle.y).toFixed(1)})`}>
-        <Face
-          className={styles.ground}
-          points={[[near, near, -1], [right, near, -1], [right, front, -1], [near, front, -1]]}
+        <ellipse
+          cx={toPixels([WIDTH / 2, DEPTH / 2, -1]).x}
+          cy={toPixels([WIDTH / 2, DEPTH / 2, -1]).y}
+          rx="185"
+          ry="118"
+          fill="url(#platform-ground-glow)"
         />
         <Box
           at={[near, near, -THICK]}

@@ -51,7 +51,7 @@ export function Technologies() {
                   {items.map(({ name: item, logo }, place) => (
                     <li key={item} className={styles.slot} style={{ '--place': place } as CSSProperties}>
                       <div className={styles.tile}>
-                        <img src={logo} alt={item} width={126} height={104} loading="lazy" />
+                        <img src={logo} alt={item} width={126} height={104} loading="lazy" decoding="async" />
                       </div>
                     </li>
                   ))}

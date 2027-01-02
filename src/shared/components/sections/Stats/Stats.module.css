@@ -40,7 +40,7 @@
 
 .value {
   display: block;
-  font-family: Sora, 'Sora Fallback', sans-serif;
+  font-family: var(--font-sora), 'Sora Fallback', sans-serif;
   font-size: clamp(2.15rem, 3.6vw, 3rem);
   font-weight: 700;
   line-height: 1.1;

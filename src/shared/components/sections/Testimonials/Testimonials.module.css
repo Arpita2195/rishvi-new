@@ -117,14 +117,14 @@
   place-items: center;
   background: var(--violet);
   color: #fff;
-  font-family: Sora, 'Sora Fallback', sans-serif;
+  font-family: var(--font-sora), 'Sora Fallback', sans-serif;
   font-size: 0.82rem;
   font-weight: 700;
   flex-shrink: 0;
 }
 
 .testimonialName {
-  font-family: Sora, 'Sora Fallback', sans-serif;
+  font-family: var(--font-sora), 'Sora Fallback', sans-serif;
   font-size: var(--text-control);
   font-weight: 700;
   color: var(--navy);

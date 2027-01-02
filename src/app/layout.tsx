@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { Manrope, Sora } from 'next/font/google'
 import type { ReactNode } from 'react'
 import './globals.css'
 import { ContactCorner } from '@/shared/components/layout/ContactCorner'
@@ -21,17 +22,26 @@ export const metadata: Metadata = {
   twitter: { card: 'summary_large_image' },
 }
 
+const manrope = Manrope({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  display: 'swap',
+  variable: '--font-manrope',
+  adjustFontFallback: false,
+})
+
+const sora = Sora({
+  subsets: ['latin'],
+  weight: ['600', '700'],
+  display: 'swap',
+  variable: '--font-sora',
+  adjustFontFallback: false,
+})
+
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en-GB" data-scroll-behavior="smooth">
-      <head>
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        {/* A range of weights is one file for all of them, so bold words do not change later than the rest */}
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..700&family=Sora:wght@600..700&display=swap"
-        />
-      </head>
+    <html lang="en-GB" data-scroll-behavior="smooth" className={`${manrope.variable} ${sora.variable}`}>
+      <head />
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(organization) }} />
         <div id="top">

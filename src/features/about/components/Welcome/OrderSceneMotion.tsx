@@ -1,9 +1,12 @@
 'use client'
 
+import { MotionPathPlugin } from 'gsap/MotionPathPlugin'
 import { useRef, type ComponentPropsWithoutRef } from 'react'
 import { gsap, useGSAP } from '@/shared/animation/gsap'
 import { media } from '@/shared/animation/media'
 import { motionTargets } from '@/shared/animation/targets'
+
+gsap.registerPlugin(MotionPathPlugin)
 
 /** Where the shop tiles lie before the scroll tidies them up, relative to their own size. */
 const SCATTER = [

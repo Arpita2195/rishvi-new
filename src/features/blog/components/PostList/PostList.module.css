@@ -30,7 +30,7 @@
   border-radius: var(--radius-icon);
   background: #fff;
   color: var(--navy);
-  font: 600 var(--text-small) Manrope, 'Manrope Fallback', sans-serif;
+  font: 600 var(--text-small) var(--font-manrope), 'Manrope Fallback', sans-serif;
   transition: var(--lift-transition), background-color 0.25s ease, color 0.25s ease;
 }
 

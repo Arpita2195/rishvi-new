@@ -17,11 +17,22 @@ import styles from './Showcase.module.css'
 
 type Filter = CategoryId | 'all'
 
+/** A card has to stay in the middle of a touch screen this long, so flicking past loads nothing. */
+const SETTLE = 600
+
 /** The filter and the grid of projects; each opens in a drawer. */
 export function Showcase() {
   const panelRef = useRef<HTMLDivElement>(null)
   const [filter, setFilter] = useState<Filter>('all')
   const [open, setOpen] = useState<number>()
+  // The cards that may glide, and so need their whole page
+  const [wanted, setWanted] = useState<ReadonlySet<string>>(new Set())
+
+  const want = (slug: string) => {
+    // Without movement there is no glide, and the top of the page is all that shows
+    if (!window.matchMedia('(prefers-reduced-motion: no-preference)').matches) return
+    setWanted(slugs => (slugs.has(slug) ? slugs : new Set(slugs).add(slug)))
+  }
 
   const inFilter = (project: Project, id: Filter) => id === 'all' || project.category === id
   const shown = projects.filter(project => inFilter(project, filter))
@@ -39,9 +50,15 @@ export function Showcase() {
     if (!panel) return
 
     const cards = Array.from(panel.querySelectorAll<HTMLElement>('[data-motion="card"]'))
+    const timers = new Map<Element, number>()
     const observer = new IntersectionObserver(
       entries => {
-        entries.forEach(({ target, isIntersecting }) => target.toggleAttribute('data-active', isIntersecting))
+        entries.forEach(({ target, isIntersecting }) => {
+          target.toggleAttribute('data-active', isIntersecting)
+          window.clearTimeout(timers.get(target))
+          const { slug } = (target as HTMLElement).dataset
+          if (isIntersecting && slug) timers.set(target, window.setTimeout(() => want(slug), SETTLE))
+        })
       },
       // A line across the middle of the screen
       { rootMargin: '-50% 0px -50% 0px' },
@@ -50,6 +67,7 @@ export function Showcase() {
     const touch = window.matchMedia('(hover: none)')
     const stop = () => {
       observer.disconnect()
+      timers.forEach(timer => window.clearTimeout(timer))
       cards.forEach(card => card.removeAttribute('data-active'))
     }
     // Follows a change too, such as a browser switched to its phone view without reloading
@@ -87,7 +105,12 @@ export function Showcase() {
                 hidden={!shown.includes(project)}
                 data-motion={index % 2 ? 'reveal-right' : 'reveal-left'}
               >
-                <ProjectCard project={project} onOpen={() => setOpen(shown.indexOf(project))} />
+                <ProjectCard
+                  project={project}
+                  wanted={wanted.has(project.slug)}
+                  onWant={() => want(project.slug)}
+                  onOpen={() => setOpen(shown.indexOf(project))}
+                />
               </li>
             ))}
           </GlowList>
@@ -101,16 +124,32 @@ export function Showcase() {
   )
 }
 
-function ProjectCard({ project, onOpen }: { project: Project; onOpen: () => void }) {
-  const { name, category, href, description, screens } = project
+interface ProjectCardProps {
+  project: Project
+  wanted: boolean
+  onWant: () => void
+  onOpen: () => void
+}
+
+function ProjectCard({ project, wanted, onWant, onOpen }: ProjectCardProps) {
+  const { slug, name, category, href, description, screens } = project
+  // Only then does it glide: before, there is nothing below the top to move to
+  const [full, setFull] = useState(false)
 
   return (
-    <article className={cx(glowStyles.card, styles.card)} data-motion="card">
+    <article
+      className={cx(glowStyles.card, styles.card)}
+      data-motion="card"
+      data-slug={slug}
+      data-full={full || undefined}
+      // A finger touching the card to scroll is not a hover
+      onPointerEnter={event => event.pointerType === 'mouse' && onWant()}
+    >
       <span className={glowStyles.glow} data-motion="glow" aria-hidden="true" />
       <div className={cx(styles.stage, screens && styles.site)}>
         {screens ? (
           <BrowserWindow name={name} className={styles.screen}>
-            <Shot project={project} />
+            <Shot project={project} top={!wanted} onLoad={() => wanted && setFull(true)} />
           </BrowserWindow>
         ) : (
           <Picture project={project} />

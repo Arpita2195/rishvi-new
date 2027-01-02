@@ -1,10 +1,13 @@
 'use client'
 
+import { MotionPathPlugin } from 'gsap/MotionPathPlugin'
 import { useRef, type ReactNode } from 'react'
 import { gsap, useGSAP } from '@/shared/animation/gsap'
 import { media } from '@/shared/animation/media'
 import { whileVisible } from '@/shared/animation/presets'
 import { motionTargets } from '@/shared/animation/targets'
+
+gsap.registerPlugin(MotionPathPlugin)
 
 /** Sends a document along the ways in their order and lights up where it is. Rests while it is off the screen. */
 export function CornerModelMotion({ className, children }: { className?: string; children: ReactNode }) {

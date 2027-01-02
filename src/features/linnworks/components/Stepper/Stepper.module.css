@@ -153,7 +153,7 @@
   line-height: 1.2;
   color: transparent;
   font:
-    700 2.8rem Sora, 'Sora Fallback', sans-serif;
+    700 2.8rem var(--font-sora), 'Sora Fallback', sans-serif;
   -webkit-text-stroke: 1px var(--violet-soft);
 }
 

@@ -68,7 +68,7 @@ export function ServiceDialog({ service, card, onClose }: ServiceDialogProps) {
       onClick={event => event.target === event.currentTarget && goBack()}
     >
       <div className={styles.large}>
-        <img src={service.image} alt="" width="1500" height="1000" style={{ objectPosition: service.focus }} />
+        <img src={service.image} alt="" width="1500" height="1000" decoding="async" style={{ objectPosition: service.focus }} />
         <button type="button" className={styles.close} onClick={goBack} aria-label="Close">
           <X size={20} strokeWidth={2.2} aria-hidden="true" />
         </button>

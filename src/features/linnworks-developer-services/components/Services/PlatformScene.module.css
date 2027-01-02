@@ -5,12 +5,6 @@
   overflow: visible;
 }
 
-.ground {
-  fill: var(--violet);
-  opacity: 0.16;
-  filter: blur(14px);
-}
-
 .platform {
   --box-top: #fbfaff;
   --box-left: #dcd2f6;

@@ -31,7 +31,7 @@
   background-clip: text;
   color: transparent;
   font:
-    700 1.6rem Sora, 'Sora Fallback', sans-serif;
+    700 1.6rem var(--font-sora), 'Sora Fallback', sans-serif;
 }
 
 .body {

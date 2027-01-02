@@ -19,7 +19,7 @@ export function VideoPlayer({ id, poster, title }: { id: string; poster: string;
         />
       ) : (
         <button type="button" onClick={() => setPlaying(true)} aria-label={`Play video: ${title}`}>
-          <img src={poster} alt="" width="1280" height="720" loading="lazy" />
+          <img src={poster} alt="" width="1280" height="720" loading="lazy" decoding="async" />
           <PlayMark />
         </button>
       )}

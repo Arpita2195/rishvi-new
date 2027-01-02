@@ -1,29 +1,37 @@
 'use client'
 
-import { useRef } from 'react'
-import { gsap, ScrollTrigger, useGSAP } from '@/shared/animation/gsap'
+import { useEffect, useRef } from 'react'
 import { media } from '@/shared/animation/media'
 import styles from './ScrollProgress.module.css'
 
-/** Reading progress bar. Also re-measures scroll animations once fonts and images are in. */
+/** Reading progress bar driven by a lightweight rAF-throttled scroll listener (no GSAP dependency). */
 export function ScrollProgress() {
   const bar = useRef<HTMLElement>(null)
 
-  useGSAP(() => {
-    gsap.matchMedia().add(media.motion, () => {
-      gsap.fromTo(
-        bar.current,
-        { scaleX: 0 },
-        { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: true } },
-      )
-    })
+  useEffect(() => {
+    const el = bar.current
+    if (!el || !window.matchMedia(media.motion).matches) return
 
-    // The load event may already have fired before hydration, so wait for the fonts as well
-    const refresh = () => ScrollTrigger.refresh()
-    window.addEventListener('load', refresh)
-    document.fonts?.ready.then(refresh)
-    return () => window.removeEventListener('load', refresh)
-  })
+    let frame = 0
+    const update = () => {
+      frame = 0
+      const max = document.documentElement.scrollHeight - window.innerHeight
+      const progress = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0
+      el.style.transform = `scaleX(${progress})`
+    }
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(update)
+    }
+
+    update()
+    window.addEventListener('scroll', schedule, { passive: true })
+    window.addEventListener('resize', schedule, { passive: true })
+    return () => {
+      if (frame) cancelAnimationFrame(frame)
+      window.removeEventListener('scroll', schedule)
+      window.removeEventListener('resize', schedule)
+    }
+  }, [])
 
   return <i ref={bar} className={styles.progress} aria-hidden="true" />
 }

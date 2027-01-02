@@ -16,9 +16,10 @@ export function Partner({ directional, badgeHref, lead = partner.lead }: { direc
     <img
       src="/uploads/linnworks-certified-shield.webp"
       alt="Linnworks Certified Partner"
-      width="1536"
-      height="1536"
+      width="512"
+      height="512"
       loading="lazy"
+      decoding="async"
       className={cx(styles.award, styles.badge)}
     />
   )
@@ -42,6 +43,7 @@ export function Partner({ directional, badgeHref, lead = partner.lead }: { direc
                 width="340"
                 height="240"
                 loading="lazy"
+                decoding="async"
                 className={cx(styles.award, styles.certificate)}
               />
             </div>

@@ -235,7 +235,7 @@
   width: 100%;
   text-align: left;
   cursor: pointer;
-  font-family: Sora, 'Sora Fallback', sans-serif;
+  font-family: var(--font-sora), 'Sora Fallback', sans-serif;
   font-size: var(--title-large);
   font-weight: 700;
   line-height: var(--title-line);

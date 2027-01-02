@@ -196,6 +196,11 @@ section {
   padding: var(--section-space) 0;
 }
 
+/* Smoothly fade any tinted section immediately before the closing CTA banner into white (zero hard seam) */
+main > section:has(+ section[aria-labelledby='cta-heading']) {
+  background-image: linear-gradient(180deg, transparent 0%, transparent calc(100% - 140px), #fff 100%);
+}
+
 h1 {
   font-size: clamp(2.4rem, 5.6vw, 4.6rem);
   letter-spacing: -0.03em;

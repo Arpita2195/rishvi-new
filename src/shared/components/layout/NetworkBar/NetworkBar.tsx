@@ -1,5 +1,4 @@
 import { networkSites } from '@/shared/config/navigation'
-import { pageHref, routes } from '@/shared/config/routes'
 import { externalLinkProps } from '@/shared/lib/externalLink'
 import styles from './NetworkBar.module.css'
 
@@ -14,9 +13,6 @@ export function NetworkBar() {
               <img {...logo} alt={name} />
             </a>
           ))}
-          <a className={styles.linn} href={pageHref(routes.linnacademy2025)}>
-            Discover Us at Linnacademy
-          </a>
         </div>
       </div>
     </div>

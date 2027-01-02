@@ -10,7 +10,7 @@ const ways = [
   {
     Icon: Mail,
     title: 'Email Us',
-    text: "Simple drop us an email at info@rishvi.co.uk and you'll receive a reply within 24 hours",
+    text: "Simply drop us an email at info@rishvi.co.uk and you'll receive a reply within 24 hours",
     label: 'Email Us',
     href: 'mailto:info@rishvi.co.uk',
   },

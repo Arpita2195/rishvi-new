@@ -28,11 +28,26 @@ export function ValuesStoryMotion({ className, children }: Props) {
         const steps = all('step')
         const position = { value: 0 }
 
+        const targetTime = () => {
+          if (!Number.isFinite(film.duration) || film.duration <= 0) return 0
+          const endTime = Math.max(0, film.duration - 0.03)
+          return Math.min(endTime, Math.max(0, position.value * endTime))
+        }
+
+        const updateSteps = () => {
+          const done = position.value >= 0.995
+          steps.forEach((step, i) => step.toggleAttribute('data-active', done || position.value >= (STEP_AT[i] ?? 1)))
+        }
+
         const showFrame = () => {
           // A new seek waits for the last one, so fast scrolling cannot pile them up.
           if (film.readyState < HTMLMediaElement.HAVE_METADATA || film.seeking) return
-          const time = position.value * Math.max(0, film.duration - 0.05)
-          if (Math.abs(film.currentTime - time) > 0.02) film.currentTime = time
+          const time = targetTime()
+          if (Math.abs(film.currentTime - time) > 0.02) {
+            film.currentTime = time
+          } else if (film.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA) {
+            film.toggleAttribute('data-ready', true)
+          }
         }
 
         const onSeeked = () => {
@@ -47,8 +62,16 @@ export function ValuesStoryMotion({ className, children }: Props) {
             .then(() => film.pause())
             .catch(() => undefined)
             .finally(() => {
-              film.currentTime = 0.001
-              showFrame()
+              // Seek directly to the current scroll position instead of resetting to frame 0.
+              const time = targetTime()
+              if (Math.abs(film.currentTime - time) > 0.02) {
+                film.currentTime = time
+              } else {
+                film.currentTime = time || 0.001
+              }
+              if (film.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA) {
+                film.toggleAttribute('data-ready', true)
+              }
             })
         }
 
@@ -56,25 +79,45 @@ export function ValuesStoryMotion({ className, children }: Props) {
         film.addEventListener('loadeddata', onLoaded, { once: true })
 
         // The film is only downloaded when the visitor comes near it.
+        const loadFilm = () => {
+          if (film.getAttribute('src')) return
+          const small = story.clientWidth * window.devicePixelRatio <= 800 || window.innerWidth <= 600
+          film.src = (small ? film.dataset.srcSmall : film.dataset.src) ?? ''
+          film.preload = 'auto'
+          film.load()
+        }
+
         ScrollTrigger.create({
           trigger: story,
           start: 'top bottom+=1200',
           once: true,
-          onEnter: () => {
-            const small = story.clientWidth * window.devicePixelRatio <= 800 || window.innerWidth <= 600
-            film.src = (small ? film.dataset.srcSmall : film.dataset.src) ?? ''
-            film.preload = 'auto'
-            film.load()
-          },
+          onEnter: loadFilm,
         })
 
+        // Finish while Values is comfortably in view, and never past the bottom of the page.
         gsap.to(position, {
           value: 1,
           ease: 'none',
-          scrollTrigger: { trigger: story, start: 'top 90%', end: 'bottom 30%', scrub: 0.5 },
+          scrollTrigger: {
+            trigger: story,
+            start: 'top 92%',
+            end: (self) => {
+              const naturalEnd = (self.start ?? 0) + story.offsetHeight * 0.9 + window.innerHeight * 0.34
+              const maxEnd = Math.max((self.start ?? 0) + 1, ScrollTrigger.maxScroll(window) - 4)
+              return Math.min(naturalEnd, maxEnd)
+            },
+            scrub: 0.2,
+            invalidateOnRefresh: true,
+            onEnter: loadFilm,
+            onRefresh: (self) => {
+              position.value = self.progress
+              updateSteps()
+              showFrame()
+            },
+          },
           onUpdate: () => {
             showFrame()
-            steps.forEach((step, i) => step.toggleAttribute('data-active', position.value > (STEP_AT[i] ?? 1)))
+            updateSteps()
           },
         })
 

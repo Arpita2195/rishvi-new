@@ -2,7 +2,7 @@
 
 import { ArrowUpRight } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
-import { ScrollTrigger } from '@/shared/animation/gsap'
+import { scheduleRefresh } from '@/shared/animation/gsap'
 import { FilterTabs } from '@/shared/components/ui/FilterTabs'
 import { GlowList, glowStyles } from '@/shared/components/ui/GlowList'
 import { RevealSection } from '@/shared/components/ui/RevealSection'
@@ -42,7 +42,7 @@ export function Showcase() {
   }))
 
   // The page has a new height, so the entrances start at new places
-  useEffect(() => ScrollTrigger.refresh(), [filter])
+  useEffect(() => scheduleRefresh(), [filter])
 
   // Touch screens have no hover: the card crossing the middle of the screen does what a hovered one does
   useEffect(() => {

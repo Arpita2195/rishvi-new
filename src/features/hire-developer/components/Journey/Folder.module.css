@@ -2,9 +2,7 @@
   display: block;
   width: 100%;
   height: auto;
-  overflow: visible;
-  filter: drop-shadow(0 8px 10px rgba(32, 34, 61, 0.2));
-}
+  overflow: visible;}
 
 .back {
   fill: var(--violet-dark);

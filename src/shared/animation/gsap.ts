@@ -30,4 +30,12 @@ triggers.init = function (...args) {
   init.apply(this, args)
 }
 
+let refreshTimer: ReturnType<typeof setTimeout> | undefined
+
+/** Coalesces rapid UI/font/tab layout changes into one ScrollTrigger.refresh() pass. */
+export function scheduleRefresh(delay = 120) {
+  clearTimeout(refreshTimer)
+  refreshTimer = setTimeout(() => ScrollTrigger.refresh(), delay)
+}
+
 export { gsap, ScrollTrigger, SplitText, useGSAP }

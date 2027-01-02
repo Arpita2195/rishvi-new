@@ -105,15 +105,11 @@
 }
 
 .pin {
-  fill: #fff;
-  filter: drop-shadow(0 6px 8px rgba(32, 34, 61, 0.18));
-}
+  fill: #fff;}
 
 .badge {
   fill: #fff;
-  stroke: var(--line);
-  filter: drop-shadow(0 8px 10px rgba(32, 34, 61, 0.12));
-}
+  stroke: var(--line);}
 
 .icon {
   color: var(--violet);

@@ -19,13 +19,9 @@
 
 .paper {
   fill: #fff;
-  stroke: var(--line);
-  filter: drop-shadow(0 6px 8px rgba(32, 34, 61, 0.1));
-}
+  stroke: var(--line);}
 
-.raised {
-  filter: drop-shadow(0 8px 10px rgba(107, 63, 214, 0.26));
-}
+.raised {}
 
 .line {
   fill: var(--violet-tint);
@@ -66,9 +62,7 @@
 }
 
 .phone {
-  fill: var(--navy);
-  filter: drop-shadow(0 8px 10px rgba(32, 34, 61, 0.2));
-}
+  fill: var(--navy);}
 
 .screen {
   fill: #fff;

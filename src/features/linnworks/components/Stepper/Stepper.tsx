@@ -2,7 +2,7 @@
 
 import { ArrowLeft, ArrowRight } from 'lucide-react'
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react'
-import { ScrollTrigger } from '@/shared/animation/gsap'
+import { scheduleRefresh } from '@/shared/animation/gsap'
 import { keepWhole } from '@/shared/lib/keepWhole'
 import styles from './Stepper.module.css'
 
@@ -43,7 +43,7 @@ export function Stepper({ items, unit, action }: Props) {
 
   // The card changes height, which moves where the sections below start their animations
   useEffect(() => {
-    ScrollTrigger.refresh()
+    scheduleRefresh()
   }, [active])
 
   const go = (to: number) => setActive(Math.min(Math.max(to, 0), total - 1))

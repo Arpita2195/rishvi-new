@@ -2,7 +2,7 @@
 
 import { Check, ChevronDown } from 'lucide-react'
 import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type KeyboardEvent } from 'react'
-import { ScrollTrigger } from '@/shared/animation/gsap'
+import { scheduleRefresh } from '@/shared/animation/gsap'
 import { cx } from '@/shared/lib/cx'
 import { keepWhole } from '@/shared/lib/keepWhole'
 import type { Job } from '../../career.types'
@@ -145,7 +145,7 @@ export function JobTabs({ jobs, listTitle }: JobTabsProps) {
                 className={styles.fold}
                 // The page gets longer or shorter, so the scroll animations below it have to measure again
                 onTransitionEnd={event => {
-                  if (event.target === event.currentTarget) ScrollTrigger.refresh()
+                  if (event.target === event.currentTarget) scheduleRefresh()
                 }}
               >
                 <div className={styles.text}>

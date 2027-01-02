@@ -25,9 +25,7 @@
 .screen {
   fill: #fff;
   stroke: var(--line);
-  stroke-width: 1.5;
-  filter: drop-shadow(0 16px 22px rgba(32, 34, 61, 0.2));
-}
+  stroke-width: 1.5;}
 
 .bar {
   fill: var(--navy);
@@ -151,9 +149,7 @@
 
 .tile {
   fill: #fff;
-  stroke: var(--line);
-  filter: drop-shadow(0 10px 14px rgba(32, 34, 61, 0.12));
-}
+  stroke: var(--line);}
 
 .tileTick {
   fill: url(#team-tick);

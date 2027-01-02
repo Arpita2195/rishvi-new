@@ -17,9 +17,7 @@
 /* Screen */
 
 .frame {
-  fill: #2c2f52;
-  filter: drop-shadow(0 14px 18px rgba(32, 34, 61, 0.18));
-}
+  fill: #2c2f52;}
 
 .display {
   fill: #e9e4f9;

@@ -44,9 +44,7 @@
 .card {
   fill: #fff;
   stroke: var(--line);
-  stroke-width: 1.5;
-  filter: drop-shadow(0 8px 12px rgba(32, 34, 61, 0.09));
-  transition: stroke 0.3s ease;
+  stroke-width: 1.5;  transition: stroke 0.3s ease;
 }
 
 .tinted { fill: #f1f0fd; }

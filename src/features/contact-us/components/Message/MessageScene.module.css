@@ -29,9 +29,7 @@
 .card {
   fill: #fff;
   stroke: var(--line);
-  stroke-width: 1.5;
-  filter: drop-shadow(0 12px 16px rgba(32, 34, 61, 0.14));
-}
+  stroke-width: 1.5;}
 
 .violet {
   fill: var(--violet-tint);
@@ -120,9 +118,7 @@
   stroke-linecap: round;
 }
 
-.answer {
-  filter: drop-shadow(0 12px 16px rgba(107, 63, 214, 0.28));
-}
+.answer {}
 
 .tick {
   fill: none;

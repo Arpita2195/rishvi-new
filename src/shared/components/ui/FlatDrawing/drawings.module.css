@@ -89,9 +89,7 @@
 
 .paper {
   fill: #fff;
-  stroke: var(--line);
-  filter: drop-shadow(0 8px 12px rgba(32, 34, 61, 0.1));
-}
+  stroke: var(--line);}
 
 .frame { fill: var(--navy); }
 
@@ -328,9 +326,7 @@
 .ring {
   fill: #fff;
   stroke: var(--violet);
-  stroke-width: 5;
-  filter: drop-shadow(0 8px 14px rgba(32, 34, 61, 0.14));
-}
+  stroke-width: 5;}
 
 .ringLine {
   fill: none;

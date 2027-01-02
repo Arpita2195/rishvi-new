@@ -6,14 +6,10 @@
 
 .paper {
   fill: #fff;
-  stroke: var(--line);
-  filter: drop-shadow(0 8px 10px rgba(32, 34, 61, 0.1));
-}
+  stroke: var(--line);}
 
 .strong {
-  fill: var(--violet);
-  filter: drop-shadow(0 8px 10px rgba(107, 63, 214, 0.28));
-}
+  fill: var(--violet);}
 
 .icon {
   color: var(--violet);

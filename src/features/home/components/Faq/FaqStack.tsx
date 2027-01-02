@@ -2,7 +2,7 @@
 
 import { ChevronDown } from 'lucide-react'
 import { useState, type CSSProperties } from 'react'
-import { ScrollTrigger } from '@/shared/animation/gsap'
+import { scheduleRefresh } from '@/shared/animation/gsap'
 import { cx } from '@/shared/lib/cx'
 import { keepWhole } from '@/shared/lib/keepWhole'
 import { faqs } from '../../data/faqs'
@@ -15,7 +15,7 @@ export function FaqStack() {
   const toggleCard = (idx: number) => {
     setOpenMap(prev => prev.map((v, i) => (i === idx ? !v : v)))
     // The page height changed, so re-measure the scroll animations below
-    requestAnimationFrame(() => ScrollTrigger.refresh())
+    scheduleRefresh()
   }
 
   return (

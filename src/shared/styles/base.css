@@ -80,7 +80,7 @@ p {
 :where(main, footer) :where(p, li:not(:has(h2, h3, h4)), dd, blockquote) {
   text-align: var(--edges, start);
   text-wrap: wrap;
-  hyphens: auto;
+  hyphens: manual;
   hyphenate-limit-chars: 6 2 3;
 }
 

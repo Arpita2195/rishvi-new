@@ -108,8 +108,9 @@ interface HeadingRevealOptions {
   then?: Target[]
 }
 
-/** The section intro: kicker fades up, heading lines slide up, the rest follows. */
+/** The section intro: kicker fades up, heading lines slide up, the rest follows. Phones show text immediately. */
 export function headingReveal({ trigger, kicker, heading, then = [] }: HeadingRevealOptions) {
+  if (typeof window !== 'undefined' && window.matchMedia('(pointer: coarse), (max-width: 768px)').matches) return
   revealLines(heading, trigger)
 
   const timeline = gsap.timeline({ scrollTrigger: { trigger, start: ENTER, once: true } })

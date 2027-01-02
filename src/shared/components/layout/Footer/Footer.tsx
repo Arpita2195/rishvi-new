@@ -104,7 +104,7 @@ export function Footer() {
             <li>
               <a href={`tel:${site.phone}`}>
                 <Phone size={16} strokeWidth={2} aria-hidden="true" />
-                <span>{site.phone}</span>
+                <span>{site.phone.replace(/^(\d{3})(\d{4})(\d{4})$/, '$1 $2 $3')}</span>
               </a>
             </li>
           </ul>
@@ -136,7 +136,7 @@ export function Footer() {
 
       <div className={styles.bottom}>
         <div className={cx('wrap', styles.legalBar)}>
-          <span>© Copyright 2027 Rishvi LTD, All Rights Reserved.</span>
+          <span>© Copyright {new Date().getFullYear()} Rishvi LTD, All Rights Reserved.</span>
           <div className={styles.legalLinks} aria-label="Legal">
             {legalLinks.map(({ label, href }) => (
               <a key={label} href={linkHref(href)} {...externalLinkProps(href)}>

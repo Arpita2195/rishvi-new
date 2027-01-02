@@ -32,7 +32,8 @@ export function FeaturedServicesMotion({ children, ...props }: Readonly<Componen
     const { one, all } = motionTargets(root)
     const mm = gsap.matchMedia()
 
-    mm.add(media.motion, () => {
+    mm.add({ motion: media.motion, desktop: '(min-width: 1281px)' }, ({ conditions }) => {
+      if (!conditions!.motion) return
       const stage = one('stage')
       const cards = all('card')
 
@@ -61,8 +62,8 @@ export function FeaturedServicesMotion({ children, ...props }: Readonly<Componen
         }
       })
 
-      // Desktop: the arc draws itself while the cards rise into place, centre first
-      mm.add('(min-width: 1281px)', () => {
+      if (conditions!.desktop) {
+        // Desktop: the arc draws itself while the cards rise into place, centre first
         const arcLine = one('arcLine')
         gsap.set(arcLine, { strokeDasharray: 1, strokeDashoffset: 1 })
         gsap
@@ -83,32 +84,19 @@ export function FeaturedServicesMotion({ children, ...props }: Readonly<Componen
             },
             0.1,
           )
-      })
-
-      // Tablet and mobile: the same line and the same rise, card by card because they are below each other
-      mm.add('(max-width: 1280px)', () => {
-        const drawn = { strokeDasharray: 1, strokeDashoffset: 1 }
-        gsap.from(one('arcLine'), {
-          ...drawn,
-          ease: 'none',
-          scrollTrigger: { trigger: stage, start: 'top 96%', end: 'top 60%', scrub: 0.3 },
-        })
-        gsap.from(one('arcDown'), {
-          ...drawn,
-          ease: 'none',
-          scrollTrigger: { trigger: stage, start: 'top 80%', end: 'bottom 80%', scrub: 0.3 },
-        })
+      } else {
+        // Tablet and mobile: lightweight one-time fade-up (no continuous scrubbed SVG stroke on touch)
         cards.forEach(card => {
           gsap.from(card, {
-            y: 60,
+            y: 36,
             opacity: 0,
-            scale: 0.96,
-            duration: 0.6,
-            ease: 'power3.out',
-            scrollTrigger: { trigger: card, start: 'top 98%', once: true },
+            duration: 0.45,
+            ease: 'power2.out',
+            clearProps: 'transform,opacity',
+            scrollTrigger: { trigger: card, start: 'top 96%', once: true },
           })
         })
-      })
+      }
 
       return () => {
         pending.forEach(call => call.kill())

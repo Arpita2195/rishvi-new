@@ -137,7 +137,7 @@ export const support = {
     kicker: 'Our Plans',
     heading: 'Tailored Monthly and Hourly Support Plans',
     lead: 'We understand that every business is unique. Whether you need consistent support or occasional assistance, our flexible plans are designed to meet your specific needs:',
-    note: 'Call for Discuss',
+    note: 'Call to discuss',
     action: { label: 'Book Now', href: booking },
     cards: [
       {

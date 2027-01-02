@@ -52,7 +52,7 @@ export function SmoothScroll() {
       }
       if (destroy) return
       void Promise.all([import('lenis'), import('@/shared/animation/gsap')]).then(
-        ([{ default: LenisCtor }, { gsap, ScrollTrigger }]) => {
+        ([{ default: LenisCtor }, { gsap, ScrollTrigger, scheduleRefresh }]) => {
           if (cancelled || !query.matches || destroy) return
           const dialogs = document.getElementsByTagName('dialog')
           const lenis = new LenisCtor({
@@ -76,11 +76,7 @@ export function SmoothScroll() {
           gsap.ticker.add(run, false, true)
 
           const stopOpening = openAtHash(lenis)
-          let refreshTimer: ReturnType<typeof setTimeout> | undefined
-          const refresh = () => {
-            clearTimeout(refreshTimer)
-            refreshTimer = setTimeout(() => ScrollTrigger.refresh(), 120)
-          }
+          const refresh = () => scheduleRefresh()
           window.addEventListener('load', refresh)
           document.fonts?.ready.then(() => {
             if (!cancelled) refresh()
@@ -88,7 +84,6 @@ export function SmoothScroll() {
 
           destroy = () => {
             stopOpening()
-            clearTimeout(refreshTimer)
             window.removeEventListener('load', refresh)
             gsap.ticker.remove(run)
             lenis.destroy()

@@ -1,1 +1,0 @@
-export { HeroScreens } from './HeroScreens'

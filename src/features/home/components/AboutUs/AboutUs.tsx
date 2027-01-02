@@ -1,4 +1,3 @@
-import { BackgroundVideo } from '@/shared/components/ui/BackgroundVideo'
 import { Button } from '@/shared/components/ui/Button'
 import { SectionIntro } from '@/shared/components/ui/SectionIntro'
 import { pageHref, routes } from '@/shared/config/routes'
@@ -42,27 +41,17 @@ export function AboutUs() {
           <div className={styles.videoFrame} data-motion="videoReveal">
             <ShapeShadow id="about-shadow" path={ORGANIC_PATH} />
             <div className={styles.videoStage}>
-              <BackgroundVideo
-                className={styles.videoParallax}
-                data-motion="videoParallax"
-                src="/about-team.mp4"
-                poster="/about-poster.webp"
-                videoClassName={styles.video}
-              >
-                <picture>
-                  <source srcSet="/about-poster.webp" type="image/webp" />
-                  <img
-                    src="/about-poster.jpg"
-                    alt="Team collaborating around a laptop in an office"
-                    width="1024"
-                    height="576"
-                    loading="lazy"
-                    decoding="async"
-                    className={styles.posterImg}
-                  />
-                </picture>
-              </BackgroundVideo>
-              <div className={styles.videoScrim} aria-hidden="true" />
+              <div className={styles.videoParallax} data-motion="videoParallax">
+                <img
+                  src="/home/about-office.jpg"
+                  alt="Rishvi team collaborating around a laptop in the office"
+                  width={2000}
+                  height={1125}
+                  loading="lazy"
+                  decoding="async"
+                  className={styles.posterImg}
+                />
+              </div>
             </div>
           </div>
         </div>

@@ -1,5 +1,6 @@
 import { Banner } from '@/shared/components/sections/Banner'
 import { Cta } from '@/shared/components/sections/Cta'
+import { RelatedPages } from '@/shared/components/sections/RelatedPages'
 import { Stats } from '@/shared/components/sections/Stats'
 import { auditRequestHref } from '@/shared/config/auditTopics'
 import { AuditRequest } from './components/AuditRequest'
@@ -58,7 +59,8 @@ export function ServicePage({ page }: { page: ServicePageData }) {
         drawing={drawings?.team}
         note={note}
       />
-      <Cta />
+      <RelatedPages of={page.path} />
+      <Cta heading={page.ctaHeading} />
     </>
   )
 }

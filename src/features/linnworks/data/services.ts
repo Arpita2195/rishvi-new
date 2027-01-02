@@ -16,6 +16,8 @@ export interface ServicePageData {
   outcomesHeading: string
   outcomes: Feature[]
   unsure: { heading: string; text: string }
+  /** The heading of the closing banner. */
+  ctaHeading: string
 }
 
 const steps = (review: string, diagnose: string, fix: string, confirm: string) => [
@@ -34,10 +36,10 @@ export const optimisation: ServicePageData = {
     description:
       'Get more from the Linnworks setup you already have. We fix workflows, rules, and reporting that have drifted out of sync before any new development begins.',
   },
-  heading: 'Get more from the setup you already have.',
+  heading: 'Get More From the Linnworks Setup You Already Have',
   intro: [
-    'Not every Linnworks problem needs a rebuild. Often, the setup you already have is capable of far more than it’s currently delivering it just hasn’t been configured, cleaned up, or adjusted as your business has grown. Linnworks Optimisation is about correcting and improving what’s already in place: fixing workflows that have drifted out of sync, resolving rules that no longer match how you operate, and removing the manual workarounds that have built up over time.',
-    'This is usually the first conversation we have with a new client before any new development, integration, or automation work begins, we make sure the existing foundation is solid.',
+    'Not every Linnworks problem needs a rebuild. Often, the setup you already have is capable of far more than it’s currently delivering; it just hasn’t been configured, cleaned up, or adjusted as your business has grown. Linnworks Optimisation is about correcting and improving what’s already in place: fixing workflows that have drifted out of sync, resolving rules that no longer match how you operate, and removing the manual workarounds that have built up over time.',
+    'This is usually the first conversation we have with a new client: before any new development, integration, or automation work begins, we make sure the existing foundation is solid.',
   ],
   steps: steps(
     'We audit your current Linnworks configuration: order flow, stock rules, channel mappings, and reporting setup.',
@@ -46,7 +48,7 @@ export const optimisation: ServicePageData = {
     'We test the changes against real order/stock data to confirm the fix holds before handing back.',
   ),
   examplesLead:
-    'Real friction points we regularly fix in existing Linnworks setups the kind of issues that build up quietly as a business grows.',
+    'Real friction points we regularly fix in existing Linnworks setups: the kind of issues that build up quietly as a business grows.',
   examples: [
     card('Manual order routing', "Staff routed orders by hand because the Rules Engine hadn't been updated for new channels. Rules now route orders automatically."),
     card('Hours spent on manual reporting', 'Reports were built once and never revisited. They now run on a schedule.'),
@@ -63,9 +65,10 @@ export const optimisation: ServicePageData = {
     card('Clearer, More Reliable Reporting', 'Clearer, more reliable reporting'),
     card('A Setup That Scales With You', 'A setup that scales with order volume instead of restricting it'),
   ],
+  ctaHeading: 'Get More From Your Linnworks Setup',
   unsure: {
     heading: 'Not Sure If Your Setup Needs Optimising?',
-    text: 'The best way to know is a quick, no-obligation review. Our Linnworks Efficiency Audit shows you exactly where your current setup is losing time or accuracy before any work begins.',
+    text: 'The best way to know is a quick, no-obligation review. Our Linnworks Efficiency Audit shows you exactly where your current setup is losing time or accuracy, before any work begins.',
   },
 }
 
@@ -74,13 +77,13 @@ export const automation: ServicePageData = {
   path: routes.linnworksAutomationRulesEngine,
   name: 'Linnworks Automation & Rules Engine',
   meta: {
-    title: 'Linnworks Automation & Rules Engine Support | Rishvi Ltd',
+    title: 'Linnworks Rules Engine Support & Automation | Rishvi',
     description:
       'Fix complex Linnworks Rules Engine setups and automate manual order work. Certified Linnworks partner, 13+ years. Book a free efficiency review.',
   },
-  heading: "Automate the Work That's Slowing You Down",
+  heading: 'Linnworks Rules Engine: Rules That Work Together',
   intro: [
-    'The Linnworks Rules Engine and macros are powerful but only when they’re built correctly. Complex, half-finished or conflicting rules are one of the most common problems power users bring to us. As a Linnworks Certified Partner with 13+ years’ experience, we review, rebuild and extend your automation so the right thing happens to every order, automatically with no daily manual intervention.',
+    'The Linnworks Rules Engine and macros are powerful, but only when they’re built correctly. Complex, half-finished or conflicting rules are one of the most common problems power users bring to us. As a Linnworks Certified Partner with 13+ years’ experience, we review, rebuild and extend your automation so the right thing happens to every order, automatically, with no daily manual intervention.',
   ],
   steps: steps(
     "We audit your current Rules Engine, macros and on-screen automations to see what's actually running.",
@@ -90,24 +93,25 @@ export const automation: ServicePageData = {
   ),
   examplesLead: 'Real Rules Engine and macro problems we fix, and how each one is resolved.',
   examples: [
-    card('Conflicting rules', 'Rules fired in the wrong order and contradicted each other rebuilt so every order routes correctly the first time.'),
-    card('Manual payment assignment', 'Staff assigned payment methods by hand every day automated with an Assign Payment Method by Source & Sub-Source macro.'),
-    card('Manual manifest filing', 'Manifests were filed manually each day automated with an Auto File Manifest routine.'),
-    card('Problem orders slipping through', 'Orders needing holds or flags were checked by eye rules now flag and hold them automatically.'),
-    card('Repetitive on-screen actions', 'Despatch dates and package splits were done manually replaced with one-click on-screen automations.'),
-    card('Wrong shipping service picked', 'Service was chosen manually per order, rules now assign it by channel, weight or value.'),
+    card('Conflicting rules', 'Rules fired in the wrong order and contradicted each other. We rebuilt them, so every order routes correctly the first time.'),
+    card('Manual payment assignment', 'Staff assigned payment methods by hand every day. This now runs with an Assign Payment Method by Source & Sub-Source macro.'),
+    card('Manual manifest filing', 'Manifests were filed manually each day. This now runs with an Auto File Manifest routine.'),
+    card('Problem orders slipping through', 'Orders needing holds or flags were checked by eye. Rules now flag and hold them automatically.'),
+    card('Repetitive on-screen actions', 'Despatch dates and package splits were done manually. They are now one-click on-screen automations.'),
+    card('Wrong shipping service picked', 'Service was chosen manually per order. Rules now assign it by channel, weight or value.'),
   ],
   outcomesHeading: 'What Better Automation Looks Like',
   outcomes: [
     card('Less Manual Processing', 'Hours handed back to your team every week'),
-    card('Fewer Errors', 'Automation removes the mistakes. manual steps create'),
+    card('Fewer Errors', 'Automation removes the mistakes manual steps create'),
     card('Rules You Can Trust', 'No more second-guessing what the engine will do'),
     card('Faster, Consistent Dispatch', 'Orders processed the same way every time'),
     card('Automation That Scales', 'A setup that copes as volume and channels grow'),
   ],
+  ctaHeading: 'Let Us Untangle Your Linnworks Rules',
   unsure: {
     heading: 'Not Sure Which Rules Are Costing You Time?',
-    text: 'The best way to find out is a quick, no-obligation review. Our Linnworks Efficiency Audit shows exactly where a rebuilt Rules Engine or new automation would save you hours before any work begins.',
+    text: 'The best way to find out is a quick, no-obligation review. Our Linnworks Efficiency Audit shows exactly where a rebuilt Rules Engine or new automation would save you hours, before any work begins.',
   },
 }
 
@@ -120,13 +124,13 @@ export const apiIntegration: ServicePageData = {
     description:
       'Custom Linnworks API integrations for marketplaces, ERP/accounting and couriers. Certified Linnworks partner, 13+ years. Book a free Efficiency Review.',
   },
-  heading: 'Connect Linnworks to Everything You Run On',
+  heading: 'Connect Linnworks to Your ERP, Courier or Marketplace',
   intro: [
-    "When the standard connectors aren’t enough, we work directly with the Linnworks API to connect the systems you rely on marketplaces, accounting and ERP, and couriers. This is often the highest-value work we do: reliable, supported integrations built by certified developers, including channels Linnworks doesn’t support out of the box. As a Linnworks Certified Partner with 13+ years’ experience and 5+ shipping integrations already built, we make your tools talk to each other so nothing gets re-keyed by hand.",
+    "When the standard connectors aren’t enough, we work directly with the Linnworks API to connect the systems you rely on: marketplaces, accounting and ERP, and couriers. This is often the highest-value work we do: reliable, supported integrations built by certified developers, including channels Linnworks doesn’t support out of the box. As a Linnworks Certified Partner with 13+ years’ experience and 5+ shipping integrations already built, we make your tools talk to each other so nothing gets re-keyed by hand.",
   ],
   steps: steps(
     'We map the systems you need connected and how data should flow.',
-    'We identify the gaps unsupported channels, manual re-keying, mismatched data.',
+    'We identify the gaps: unsupported channels, manual re-keying, mismatched data.',
     'We build the integration against the Linnworks API and test it end to end.',
     'We confirm it holds against real data and keep it maintained.',
   ),
@@ -139,7 +143,7 @@ export const apiIntegration: ServicePageData = {
     card('Stock out of sync', 'Stock figures differed between Linnworks and the ERP. A scheduled stock sync keeps them aligned.'),
     card('Failed syncs unnoticed', 'Errors were found when customers complained. Alerts and monitoring now flag failures straight away.'),
   ],
-  outcomesHeading: 'What Better Automation Looks Like',
+  outcomesHeading: 'What a Good Integration Changes',
   outcomes: [
     card('No Re-Keying', 'Data moves between systems automatically'),
     card('Fewer Sync Errors', 'Orders, stock and tracking stay consistent'),
@@ -147,6 +151,7 @@ export const apiIntegration: ServicePageData = {
     card('Integrations You Can Trust', 'Errors are flagged and fixed, not found by customers'),
     card('Room to Add Channels', 'New channels and systems connect without starting over'),
   ],
+  ctaHeading: 'Tell Us Which Systems Linnworks Should Talk To',
   unsure: {
     heading: 'Not Sure Which Systems Should Be Talking?',
     text: 'The best way to find out is a quick, no-obligation review. Our Linnworks Efficiency Audit shows exactly where manual re-keying or missing integrations are costing you time, before any work begins.',

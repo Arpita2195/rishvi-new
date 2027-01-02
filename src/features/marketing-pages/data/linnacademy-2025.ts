@@ -5,15 +5,15 @@ export const linnacademy2025: MarketingPage = {
   path: routes.linnacademy2025,
   seoTitle: 'Rishvi Ltd at Linnacademy 2025',
   description:
-    'Join Rishvi Ltd at Linnacademy 2025 to discover innovative e-commerce automation solutions and Linnworks integrations.',
+    'Rishvi Ltd exhibited at Linnacademy 2025, showcasing e-commerce automation solutions and custom Linnworks integrations.',
   title: 'Linnacademy 2025',
   blocks: [
     {
       type: 'split',
       kicker: 'Rishvi Ltd at Linnacademy',
-      heading: 'Join Us at Linnacademy 2025!',
+      heading: 'Rishvi Ltd at Linnacademy 2025',
       paragraphs: [
-        'We are thrilled to announce that Rishvi Ltd will be exhibiting at [Linnacademy 2025](https://www.linnworks.com/linnacademy), the premier event for Linnworks users and e-commerce professionals. As an official Linnworks Certified Partner, we’ll be showcasing our cutting-edge solutions for inventory management, order processing, and custom integrations with Linnworks.',
+        'Rishvi Ltd was proud to exhibit at [Linnacademy 2025](https://www.linnworks.com/linnacademy), the premier event for Linnworks users and e-commerce professionals. As a Linnworks Certified Partner, we showcased our solutions for inventory management, order processing, and custom Linnworks integrations.',
       ],
       button: { label: 'Contact Us', href: routes.contactUs },
       drawing: { src: '/linnacademy/sponsor.webp', alt: 'Linnacademy', width: 1280, height: 720 },
@@ -21,37 +21,37 @@ export const linnacademy2025: MarketingPage = {
     },
     {
       type: 'mosaic',
-      kicker: 'Why Us',
-      heading: 'Why Visit Our Booth?',
+      kicker: 'Event Highlights',
+      heading: 'Highlights From Linnacademy 2025',
       items: [
         {
           title: 'Exclusive Insights',
-          text: 'Gain valuable knowledge on how automation and e-commerce integrations can streamline your operations. Learn about the latest best practices to enhance efficiency and drive growth.',
+          text: 'Practical ideas on how automation and integrations streamline orders, stock, and growth.',
           drawing: 'analytics',
         },
         {
           title: 'Live Demos',
-          text: 'See our cutting-edge Linnworks integrations in action. We’ll show you how our solutions can be tailored to fit your specific business needs and improve your workflow.',
+          text: 'Live demos showing how our Linnworks integrations adapt to real business workflows.',
           drawing: 'codeToApp',
         },
         {
           title: 'Expert Advice',
-          text: 'Our team of experts will be on hand to provide personalized guidance on optimizing your e-commerce processes. Discover ways to enhance your operational efficiency and accelerate growth.',
+          text: 'Hands-on guidance on optimising e-commerce processes and day-to-day efficiency.',
           drawing: 'team',
         },
         {
-          title: 'Special Offers',
-          text: 'Take advantage of exclusive offers available only to event attendees. Enjoy discounts and promotions on our solutions and services when you visit our booth.',
-          drawing: 'trial',
+          title: 'Partner Connections',
+          text: 'Meaningful conversations with sellers and partners across the Linnworks community.',
+          drawing: 'connected',
         },
       ],
     },
     {
       type: 'band',
-      kicker: 'Join Us',
-      heading: 'We Look Forward to Connecting with You!',
-      text: 'Don’t miss this opportunity to transform your e-commerce experience. Visit our booth at Linnacademy to learn how Rishvi Ltd’s solutions can help you achieve operational excellence and drive business growth. Our team is eager to discuss how we can tailor our services to meet your unique challenges and help you stay ahead in the competitive e-commerce landscape. Join us and explore how our innovative solutions can empower your business for long-term success!',
-      button: { label: 'Linnworks Technical Support', href: routes.linnworksTechnicalSupport },
+      kicker: 'Connect With Us',
+      heading: 'Missed Us at Linnacademy 2025?',
+      text: 'If we didn’t get the chance to speak at Linnacademy 2025, we’d still love to connect. Reach out to discuss how our Linnworks automation, integrations, and custom solutions can help streamline your operations and support your growth.',
+      button: { label: 'Explore Linnworks Services', href: routes.linnworks },
     },
   ],
 }

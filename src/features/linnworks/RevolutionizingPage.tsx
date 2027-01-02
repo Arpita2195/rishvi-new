@@ -1,5 +1,6 @@
 import { Banner } from '@/shared/components/sections/Banner'
 import { Cta } from '@/shared/components/sections/Cta'
+import { RelatedPages } from '@/shared/components/sections/RelatedPages'
 import { routes } from '@/shared/config/routes'
 import { FeatureCards } from './components/FeatureCards'
 import { GuideIntro } from './components/GuideIntro'
@@ -19,8 +20,9 @@ export function RevolutionizingPage() {
       <FeatureCards id="efficient-heading" {...efficient} wideDrawing={<SitesScene />} />
       <ScriptsAbout drawing={<CloseContactScene />} about={about} strengths={[]} />
       <FeatureCards id="why-heading" {...whyUs} icons />
-      <CategoryFaq content={benefits.content} questions={benefits.items} prefix="" tinted />
-      <Cta />
+      <CategoryFaq content={benefits.content} questions={benefits.items} tinted />
+      <RelatedPages of={routes.revolutionizingInventoryManagement} />
+      <Cta heading="See All Your Stock in One Place" />
     </>
   )
 }

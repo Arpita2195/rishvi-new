@@ -16,7 +16,7 @@ export function Steps({ kicker, heading, items, row, ...place }: StepsBlock & Pl
   return (
     <Section {...place}>
       <SectionIntro id={place.id} kicker={kicker} heading={heading} centered />
-      <StepPath steps={steps} layout={row ? 'row' : 'columns'} />
+      <StepPath steps={steps} layout={row ? 'row' : 'columns'} low={row === 'low'} />
     </Section>
   )
 }

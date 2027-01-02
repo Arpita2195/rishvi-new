@@ -70,7 +70,7 @@ The table of contents, the reading time, the cards on the homepage (the newest e
 ## Conventions
 
 - Components are Server Components unless they need the browser. An animated section keeps its content in `Section.tsx` and its GSAP code in `SectionMotion.tsx`.
-- `SmoothScroll` (Lenis) lets the page glide after the mouse wheel. Give an element that scrolls by itself `data-lenis-prevent`.
+- `SmoothScroll` (Lenis) lets the page glide after the mouse wheel; it is not started on touch screens. Give an element that scrolls by itself `data-lenis-prevent`.
 - Import GSAP from `@/shared/animation/gsap`. Animations find their elements by `data-motion`, not by class name.
 - Each component has its own CSS Module. Colours, sizes, corners and shadows come from `src/shared/styles/tokens.css`.
 - Every section starts with `SectionIntro`; `base.css` already gives it the space above and below. `Button` brings its own arrow, and sliders use `SliderControls`.

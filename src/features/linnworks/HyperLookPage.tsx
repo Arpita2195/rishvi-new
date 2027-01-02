@@ -20,7 +20,7 @@ export function HyperLookPage() {
       <ScreenGallery kicker={screens.kicker} heading={screens.heading} screens={screens.items} />
       <ConfigureSteps kicker="Setup Guide" heading={install.heading} lead={install.lead} steps={install.steps} plain />
       <HelpCards tinted />
-      <Cta />
+      <Cta heading="See Your Linnworks Sales on Your Phone" />
     </>
   )
 }

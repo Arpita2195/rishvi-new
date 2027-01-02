@@ -22,13 +22,12 @@
   border-radius: var(--radius-card);
   background: #fff;
   box-shadow: var(--shadow-card);
-  --edges: center;
-  text-align: center;
 }
 
 .card p {
   margin: 8px 0 18px;
-  font-size: var(--text-small);
+  font-size: var(--text-card);
+  line-height: var(--text-card-line);
 }
 
 .card button {

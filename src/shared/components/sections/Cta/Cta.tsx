@@ -5,10 +5,8 @@ import { cx } from '@/shared/lib/cx'
 import styles from './Cta.module.css'
 import { CtaMotion } from './CtaMotion'
 
-const standardHeading = "Our experts can guide you on what's best for Your Business' Growth!"
-
-/** The closing banner. Pages can pass a heading that fits their subject. */
-export function Cta({ heading = standardHeading }: { heading?: string }) {
+/** The closing banner. Its heading names the subject of the page. */
+export function Cta({ heading }: { heading: string }) {
   return (
     <CtaMotion className={styles.section} aria-labelledby="cta-heading">
       <div className="wrap">

@@ -3,44 +3,47 @@ import type { MarketingPage } from '../marketing-pages.types'
 
 export const multichannelSolutions: MarketingPage = {
   path: routes.multichannelSolutions,
-  seoTitle: 'Multichannel Solutions | Comprehensive Integration by Rishvi Ltd',
+  seoTitle: 'Multichannel Selling Solutions & Integrations | Rishvi',
   description:
-    'Rishvi Ltd offers comprehensive multichannel solutions to streamline and integrate your sales channels.',
+    'Sell on several marketplaces and your own shop from one system. Rishvi connects your channels, keeps stock in sync and automates orders and shipping.',
   title: 'Multichannel Solutions',
   bannerDrawing: 'stock',
+  ctaHeading: 'Bring All Your Sales Channels Together',
   blocks: [
     {
       type: 'mosaic',
+      kicker: 'What we do',
+      heading: 'One System for All Your Sales Channels',
       items: [
         {
-          title: 'Services For Non Profit Organisation',
-          text: 'Empower your mission with tailored services designed for non-profit organizations.',
-          drawing: 'nonProfit',
+          title: 'Channel Integration',
+          text: 'Connect your marketplaces and your own online shop to one system, so all orders arrive in the same place.',
+          drawing: 'connected',
         },
         {
-          title: 'Strategic Human Resource Management',
-          text: 'Align your workforce with business goals through strategic human resource management.',
-          drawing: 'workforce',
+          title: 'Stock Synchronisation',
+          text: 'Keep stock levels the same on every channel, so you do not sell items you no longer have.',
+          drawing: 'shelves',
         },
         {
-          title: 'Appraising Organizational Performance',
-          text: 'Assess and enhance efficiency by appraising organizational performance effectively.',
-          drawing: 'appraisal',
+          title: 'Order Automation',
+          text: 'Let rules and macros assign payment methods, notes and shipping services to each order.',
+          drawing: 'rules',
         },
         {
-          title: 'Change Management',
-          text: 'Guide your organization through transitions smoothly with effective change management strategies.',
-          drawing: 'change',
+          title: 'Shipping Integration',
+          text: 'Print shipping labels and send tracking numbers back to the sales channel from one screen.',
+          drawing: 'label',
         },
         {
-          title: 'Strategic Marketing',
-          text: 'Drive growth and market presence with targeted and strategic marketing initiatives.',
-          drawing: 'strategy',
+          title: 'Sales and Stock Reports',
+          text: 'See what sells on which channel with reports made for your business.',
+          drawing: 'sql',
         },
         {
-          title: 'Training',
-          text: 'Enhance skills and knowledge with comprehensive, tailored training programs.',
-          drawing: 'training',
+          title: 'Support and Training',
+          text: 'Get help from a certified Linnworks partner when you add a channel or change how you work.',
+          drawing: 'ongoing',
         },
       ],
     },

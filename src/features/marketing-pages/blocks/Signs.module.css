@@ -29,7 +29,7 @@
   gap: 14px;
   padding: 9px 12px;
   border-radius: var(--radius-icon);
-  color: var(--navy);
+  color: var(--text);
   font-size: var(--text-card);
   line-height: 28px;
   transition: background-color 0.25s ease;
@@ -81,7 +81,7 @@
 }
 
 .withButton p {
-  text-align: var(--running);
+  text-align: start;
 }
 
 .withButton a {
@@ -126,7 +126,7 @@
   }
 
   .result p {
-    text-align: var(--running);
+    text-align: start;
   }
 
   .withButton {

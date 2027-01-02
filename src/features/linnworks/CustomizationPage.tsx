@@ -18,8 +18,8 @@ export function CustomizationPage() {
       <CategoryHero content={customizationHub.intro} drawing={<AppsScene />} />
       <CardGrid content={customizationHub.apps} cards={customizationCards} drawings={{ [routes.reduceItemsDiscount]: DiscountScene }} />
       <ScriptsAbout drawing={<OwnAppScene />} about={customizationHub.about} strengths={customizationHub.strengths} />
-      <CategoryFaq content={customizationHub.faq} questions={customizationHub.questions} prefix="" />
-      <Cta />
+      <CategoryFaq content={customizationHub.faq} questions={customizationHub.questions} />
+      <Cta heading="Tell Us Which Function Linnworks Is Missing" />
     </>
   )
 }

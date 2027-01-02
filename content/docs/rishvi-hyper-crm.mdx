@@ -9,22 +9,22 @@ order: 1
 
 ## Introduction
 
-HYPER LINNWORKS CRM is integrated with Linn works to enable centralized management of products, inventory, warehouses, pricing, and order synchronization.
+HYPER LINNWORKS CRM is integrated with Linnworks to enable centralized management of products, inventory, warehouses, pricing, and order synchronization.
 
-This integration ensures seamless data flow between the CRM system and Linn works, allowing businesses to maintain accurate stock levels, structured product categorization, and controlled warehouse-level operations.
+This integration ensures seamless data flow between the CRM system and Linnworks, allowing businesses to maintain accurate stock levels, structured product categorization, and controlled warehouse-level operations.
 
 The objective of this integration is to:
 
-- Synchronize products from Linn works into CRM
+- Synchronize products from Linnworks into CRM
 - Maintain real-time inventory visibility
 - Map and manage multiple warehouses
 - Apply pricing rules through pricelists
 - Ensure accurate stock deduction at warehouse level
-- Synchronize Orders from Linn works into CRM
+- Synchronize Orders from Linnworks into CRM
 
 ### 1. System Installation Overview
 
-Hyper Linnworks CRM can be installed and configured directly from the **Application Store** inside your Linn works.
+Hyper Linnworks CRM can be installed and configured directly from the **Application Store** inside your Linnworks.
 
 During installation, the system prepares all modules such as Sales, POS, CRM, Inventory, and Dashboards.
 
@@ -156,15 +156,15 @@ Ensure all values are correctly set to avoid integration issues.
 
 ## Inventory Operations
 
-Inventory allows you to manage, sync, and update all inventory data between Rishvi and Linn works. It provides tools to import warehouses, categories, product quantities, and bulk inventory in a structured and automated way.
+Inventory allows you to manage, sync, and update all inventory data between Rishvi and Linnworks. It provides tools to import warehouses, categories, product quantities, and bulk inventory in a structured and automated way.
 
 ### 1. Product Import Section
 
 ### 1.1 Linn Warehouse Details
 
-- This section syncs the list of warehouses from Linn works into Rishvi.
+- This section syncs the list of warehouses from Linnworks into Rishvi.
 - Clicking **“Sync Now”** will
-- Fetch all warehouses configured in Linn works
+- Fetch all warehouses configured in Linnworks
 - Update or create warehouse records in Rishvi
 - Ensure that warehouse IDs are mapped correctly for future operations
 
@@ -172,9 +172,9 @@ Inventory allows you to manage, sync, and update all inventory data between Rish
 
 ### 1.2 Linn Product Category Details
 
-- Allows syncing product categories from Linn works to Rishvi.
+- Allows syncing product categories from Linnworks to Rishvi.
 - On clicking **“Sync Now”**:
-- All categories/subcategories from Linn works get imported
+- All categories/subcategories from Linnworks get imported
 - System maps them to Rishvi product categories
 - Ensures product classification remains consistent on both systems
 
@@ -189,7 +189,7 @@ Inventory allows you to manage, sync, and update all inventory data between Rish
 
 2.Click **“Add Inventory”**
 
-- The system fetches inventory details for that SKU from Linn works and updates Rishvi.
+- The system fetches inventory details for that SKU from Linnworks and updates Rishvi.
 
 ✔ Useful for quick corrections or updating a single product without full bulk sync.
 
@@ -203,9 +203,9 @@ This section deals with large-scale inventory synchronization.
 
 - Number of product quantity records stored in Rishvi
 
-**Inventories in Linn works :**
+**Inventories in Linnworks :**
 
-- Total Product Quantity records available in Linn Works
+- Total Product Quantity records available in Linnworks
 - Clicking **“Refresh Inventory”** will:
 
 1. Recalculate counts
@@ -218,7 +218,7 @@ This section deals with large-scale inventory synchronization.
 This section is designed for **multi-page dynamic inventory imports**.
 
 - Start Page & End Page
-- Define how many pages to fetch from Linn works.
+- Define how many pages to fetch from Linnworks.
 - Example: Pages 1 to 20 (each page = 30 products)
 - System calculates:
 
@@ -241,14 +241,14 @@ Use.
 
 ### 5.Pricelists
 
-The **Pricelists** menu allows you to manage product selling prices that come from Linn works or are maintained in Rishvi. It ensures that the correct pricing is applied during order creation, product syncing, and customer billing.
+The **Pricelists** menu allows you to manage product selling prices that come from Linnworks or are maintained in Rishvi. It ensures that the correct pricing is applied during order creation, product syncing, and customer billing.
 
 ### Purpose of the Pricelists Menu
 
 Pricelists help businesses maintain **flexible pricing rules** for products. <br />Here we ensure that:
 
-- Product prices coming from Linn works are synced properly
-- Rishvi and Linn works always reflect the same selling price
+- Product prices coming from Linnworks are synced properly
+- Rishvi and Linnworks always reflect the same selling price
 - Future orders use accurate pricing
 - Special prices or custom pricing rules are applied correctly
 
@@ -264,7 +264,7 @@ Useful when your business needs separate pricing structures.
 
 ### Automated Inventory Sync (Cron Job)
 
-The system includes a scheduled **cron job** that automatically synchronizes inventory updates from Linn works. This job fetches stock changes and quantity updates from the **last 2 days**, ensuring that inventory levels remain accurate and up to date.
+The system includes a scheduled **cron job** that automatically synchronizes inventory updates from Linnworks. This job fetches stock changes and quantity updates from the **last 2 days**, ensuring that inventory levels remain accurate and up to date.
 
 The cron job runs automatically **every 1 hour**, maintaining stock consistency between systems without requiring manual intervention. The interface also displays the **Next Execution Time**, so users can see when the next automatic inventory sync is scheduled.
 
@@ -272,7 +272,7 @@ Additionally, a **Manual Sync** option is available, allowing users to trigger t
 
 ## ORDER MANAGEMENT
 
-The **Order Management Dashboard** in Hyper Linn works CRM provides a centralized interface to manage orders between **Linn works** and **Rishvi**. It supports both **single order operations** and **bulk order processing**, making it efficient for daily synchronization, testing, and monitoring order flow.
+The **Order Management Dashboard** in Hyper Linnworks CRM provides a centralized interface to manage orders between **Linnworks** and **Rishvi**. It supports both **single order operations** and **bulk order processing**, making it efficient for daily synchronization, testing, and monitoring order flow.
 
 ### Prerequisites / Initial Configuration
 
@@ -296,7 +296,7 @@ Before using the Order Management Dashboard, ensure the following features are e
 
 ### Objectives of the Dashboard
 
-- Import and sync orders from Linn works to Rishvi
+- Import and sync orders from Linnworks to Rishvi
 - Track order status across both platforms
 - Import supporting data like shipping services and country details
 - Monitor synced, pending, cancelled, and returned orders
@@ -306,7 +306,7 @@ Before using the Order Management Dashboard, ensure the following features are e
 
 ### Import Orders by Order Number
 
-The **Import Orders by Order Number** feature enables users to retrieve and process a specific order instantly by entering its Linn works order number.
+The **Import Orders by Order Number** feature enables users to retrieve and process a specific order instantly by entering its Linnworks order number.
 
 This functionality is particularly useful in scenarios such as:
 
@@ -314,21 +314,21 @@ This functionality is particularly useful in scenarios such as:
 - Reprocessing or synchronizing an individual order
 - Resolving order-related discrepancies
 
-To use this feature, enter the relevant Linn works order number in the provided field and click on **Import**. The system will then:
+To use this feature, enter the relevant Linnworks order number in the provided field and click on **Import**. The system will then:
 
-1. Fetch the corresponding order from Linn works
+1. Fetch the corresponding order from Linnworks
 2. Process the order based on configured integration rules
 3. Create a new record or update the existing record in Rishvi accordingly
 
 ### Import Shipping Services
 
-The **Import Shipping Services** button allows users to synchronize shipping service records directly from Linn works into Rishvi.
+The **Import Shipping Services** button allows users to synchronize shipping service records directly from Linnworks into Rishvi.
 
-When this button is clicked, the system sends an request to Linn works and retrieves the complete list of configured shipping services. The fetched data is then processed and automatically created inside Rishvi as shipping service records.
+When this button is clicked, the system sends an request to Linnworks and retrieves the complete list of configured shipping services. The fetched data is then processed and automatically created inside Rishvi as shipping service records.
 
 ### Import Countries
 
-Syncs country master data (billing/shipping countries) from Linn works, ensuring consistent address mapping and validation.
+Syncs country master data (billing/shipping countries) from Linnworks, ensuring consistent address mapping and validation.
 
 ### Similar Partner Comparison
 
@@ -340,14 +340,14 @@ When this button is clicked, the system automatically scans and compares custome
 
 ### Sync Open Orders
 
-The **Sync Open Orders** feature allows users to import open orders from Linn works into Rishvi based on a selected page range and a specific warehouse.
+The **Sync Open Orders** feature allows users to import open orders from Linnworks into Rishvi based on a selected page range and a specific warehouse.
 
 This functionality is especially useful when handling large volumes of orders and when synchronization needs to be controlled in batches.
 
 🔹 **How It Works:**
 
-1. **Warehouse Selection** <br />The user selects the desired warehouse from which open orders need to be fetched. <br />Only orders assigned to the selected warehouse in Linn works will be retrieved.
-2. **Page Range Selection** <br />Since Linn works returns orders in paginated format via API, the user can specify:
+1. **Warehouse Selection** <br />The user selects the desired warehouse from which open orders need to be fetched. <br />Only orders assigned to the selected warehouse in Linnworks will be retrieved.
+2. **Page Range Selection** <br />Since Linnworks returns orders in paginated format via API, the user can specify:
 3. Start Page
 4. End Page
 
@@ -355,13 +355,13 @@ The system will fetch orders only within this defined range.
 
 ### Sync Processed Orders
 
-The **Sync Processed Orders** feature enables users to import processed (completed/fulfilled) orders from Linn works into Rishvi based on a selected date range and warehouse.
+The **Sync Processed Orders** feature enables users to import processed (completed/fulfilled) orders from Linnworks into Rishvi based on a selected date range and warehouse.
 
 This functionality provides controlled synchronization of historical or completed orders while ensuring warehouse-specific filtering.
 
 🔹 **How It Works:**
 
-1. **Warehouse Selection** <br />The user selects the specific warehouse from which processed orders need to be fetched. <br />Only orders assigned to the selected warehouse in Linn works will be considered.
+1. **Warehouse Selection** <br />The user selects the specific warehouse from which processed orders need to be fetched. <br />Only orders assigned to the selected warehouse in Linnworks will be considered.
 2. **Date Range Selection** <br />The user specifies:
 3. Start Date
 4. End Date
@@ -370,7 +370,7 @@ The system will retrieve only those processed orders whose processed/completed d
 
 ### Sync Open Orders
 
-The **Sync Open Orders** feature allows users to import open (unprocessed/pending) orders from Linn works into Rishvi based on a selected date range and specific warehouse.
+The **Sync Open Orders** feature allows users to import open (unprocessed/pending) orders from Linnworks into Rishvi based on a selected date range and specific warehouse.
 
 This functionality ensures controlled synchronization of active orders while filtering data according to operational requirements.
 
@@ -380,7 +380,7 @@ This functionality ensures controlled synchronization of active orders while fil
 
 The user selects the warehouse from which open orders should be fetched.
 
-Only orders assigned to the selected warehouse in Linn works will be retrieved. This ensures warehouse-specific accuracy in stock and order management.
+Only orders assigned to the selected warehouse in Linnworks will be retrieved. This ensures warehouse-specific accuracy in stock and order management.
 
 ### 2. Date Range Selection
 
@@ -395,7 +395,7 @@ This allows partial syncing instead of importing all open orders at once.
 
 ### Refresh Orders
 
-The **Refresh Orders** feature retrieves and display the total number of orders from both Rishvi and Linn works based on selected warehouse and order statuses.
+The **Refresh Orders** feature retrieves and display the total number of orders from both Rishvi and Linnworks based on selected warehouse and order statuses.
 
 This feature is designed to provide a quick statistical overview of orders in each system without performing a comparison or reconciliation.
 
@@ -405,7 +405,7 @@ The system displays the total count of orders in Rishvi based on:
 - Cancelled
 - Sale Order (Confirmed Orders)
 
-The system displays the total count of orders in Linn works based on:
+The system displays the total count of orders in Linnworks based on:
 
 - Paid
 - Unpaid
@@ -418,15 +418,15 @@ Before refreshing, the user selects a specific warehouse.
 Only orders associated with the selected warehouse are considered in:
 
 - Rishvi
-- Linn works
+- Linnworks
 
 This ensures that the displayed data is warehouse-specific and operationally accurate.
 
-### Create and Sync Order with Linn works
+### Create and Sync Order with Linnworks
 
-When a new order is created in CRM and confirmed as a **Sale Order**, the system generates a **Sync with Linn works** button. This button becomes available only after confirmation, ensuring that only finalized orders are pushed to Linn works.
+When a new order is created in CRM and confirmed as a **Sale Order**, the system generates a **Sync with Linnworks** button. This button becomes available only after confirmation, ensuring that only finalized orders are pushed to Linnworks.
 
-Once the user clicks **Sync with Linn works**, the order details are sent to Linn works via API, and a Linn works Order Number is generated. This Linn works Order Number is stored in the order record, allowing the user to directly search and verify the order inside Linn works using that reference number. This ensures smooth traceability between both systems
+Once the user clicks **Sync with Linnworks**, the order details are sent to Linnworks via API, and a Linnworks Order Number is generated. This Linnworks Order Number is stored in the order record, allowing the user to directly search and verify the order inside Linnworks using that reference number. This ensures smooth traceability between both systems
 
 ### Quick Sale Feature
 
@@ -436,7 +436,7 @@ Once the user clicks **Confirm**, the system automatically generates the **Deliv
 
 ### Automated Order Sync (Cron Job)
 
-The system includes a scheduled **cron job** that automatically synchronizes order updates from Linn works. This job fetches and updates all orders modified within the **last 2 days**, ensuring that recent changes such as status updates, payments, or processing updates are reflected accurately in the system.
+The system includes a scheduled **cron job** that automatically synchronizes order updates from Linnworks. This job fetches and updates all orders modified within the **last 2 days**, ensuring that recent changes such as status updates, payments, or processing updates are reflected accurately in the system.
 
 The cron job runs automatically **every 1 hour**, keeping both platforms up to date without manual intervention. The interface also displays the **Next Execution Time**, allowing users to see when the next automatic sync will occur.
 

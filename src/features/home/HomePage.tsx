@@ -10,6 +10,7 @@ import { Faq } from './components/Faq'
 import { FeaturedServices } from './components/FeaturedServices'
 import { Hero } from './components/Hero'
 import { LinnworksPartner } from './components/LinnworksPartner'
+import { MeetTeam } from './components/MeetTeam'
 import { MessageCard } from './components/MessageCard'
 import { News } from './components/News'
 import { Products } from './components/Products'
@@ -28,6 +29,7 @@ export function HomePage({ form }: { form: ReactNode }) {
         <FeaturedServices />
         <LinnworksPartner />
         <AboutUs />
+        <MeetTeam />
         <Products />
         <Faq />
         <Testimonials items={testimonials}>

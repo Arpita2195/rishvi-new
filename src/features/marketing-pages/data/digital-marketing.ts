@@ -7,24 +7,25 @@ export const digitalMarketing: MarketingPage = {
   description:
     'SEO, PPC, Google Ads, social media, email marketing, remarketing and display advertising for e-commerce businesses. Talk to Rishvi Ltd about your goals.',
   title: 'Digital Marketing',
+  ctaHeading: 'Bring More Visitors to Your Online Shop',
   blocks: [
     {
       type: 'story',
       kicker: 'Services',
-      heading: 'Digital Marketing',
+      heading: 'Digital Marketing for Online Shops',
       parts: [
         {
           paragraphs: [
-            'How do you **switch those on-line customers into paying customers**? With best net advertising and marketing offerings from an award-prevailing on-line advertising and marketing company. Your internet site is arguably your maximum essential advertising and marketing asset and have to function your on-line income representative. But how effortlessly can or not it’s found?',
-            'We help you develop an online marketing strategy to drive more qualified visitors to your site and convert those visitors into leads and sales. What are you waiting for? [Contact Us](https://linnworkscustom.com/contact-us/) today and start dominating the web.',
+            'How do you **turn visitors into paying customers**? Your website is one of your most important marketing tools, and it should work like a good sales person. But that only helps if people can find it. As an award-winning online marketing company, we help you with both.',
+            'We develop an online marketing plan with you that brings the right visitors to your site and turns more of them into customers. [Contact us](/contact-us/) and tell us what you want to achieve.',
           ],
           drawing: 'campaign',
         },
         {
           paragraphs: [
-            'Looking to **boost your online presence and climb the search engine rankings**? Our SEO services are tailored to optimize your website for maximum visibility and organic traffic. With a dedicated team of experts, we employ cutting-edge strategies to enhance your website’s performance, from keyword research and on-page optimization to link building and content creation.',
-            'By staying ahead of the curve with the latest SEO trends and algorithms, we ensure that your website not only ranks higher but also maintains its position in the long run.',
-            'Let us help you unlock the full potential of your online business with our comprehensive and results-driven SEO solutions tailored to your needs.',
+            'Our SEO work helps your website **appear higher in the search results**. We find the words your customers use, improve your page titles and texts, make the site faster and add useful content.',
+            'Search engines change often, so this work is never finished in one go. We check your positions regularly and adjust the pages that lose visitors.',
+            'You receive clear reports, so you can see which pages bring visitors and enquiries.',
           ],
           drawing: {
             src: '/services/search-results.webp',
@@ -38,42 +39,42 @@ export const digitalMarketing: MarketingPage = {
     {
       type: 'mosaic',
       kicker: 'How We Can Help',
-      heading: 'We offer a range of SEO service options to suit your specific needs and goals:',
-      lead: 'Offering tailored solutions to meet your unique needs with our featured services.',
+      heading: 'SEO, Advertising and Email Services',
+      lead: 'Choose one service or combine several. We start with the one that helps your shop most.',
       items: [
         {
           title: 'Email Marketing',
-          text: 'Our expert electronic mail entrepreneurs assist your enterprise live top-of-thoughts together along with your possibilities and present clients via way of means of sending custom electronic mail newsletters each month. Our crew handles the design, copywriting, and your client listing segmentation even as you generate extra leads and sales.',
+          text: 'We help you stay in touch with your customers through regular newsletters. We design the email, write the text and divide your list into groups, so people receive offers that suit them.',
           drawing: 'newsletter',
         },
         {
           title: 'Remarketing Advertising',
-          text: 'After you search for a product online, have you ever wondered why you see that product and company wherever you search? This is remarketing in action. Target site visitors who don’t convert 7, 45, or even 90 days after visiting your site with remarketing ads and convert them to paying customers.',
+          text: 'Most visitors do not buy on their first visit. Remarketing shows them your products again on other websites, for example 7, 45 or 90 days later, and brings some of them back to your shop.',
           drawing: 'remarketing',
         },
         {
           title: 'Pay Per Click Advertising (PPC)',
-          text: 'Pay-per-click (PPC) marketing and marketing is each a short-time period and long-time period virtual advertising approach to place your organization on the pinnacle of seek engine results. No ready to develop rankings; you get immediate visibility and leads. You get a PPC crew sponsored with the aid of using Google and Microsoft optimizing your campaigns, reducing your cost-per-lead from PPC.',
+          text: 'With pay-per-click advertising you appear at the top of the search results right away and pay only when someone clicks. We set up your campaigns on Google and Microsoft and improve them step by step to lower the cost of each enquiry.',
           drawing: 'payPerClick',
         },
         {
           title: 'Social Media Marketing',
-          text: 'Social media users spend an average of three hours a day browsing their preferred platforms, making social media marketing an effective advertising strategy for generating leads and engaging with the local community. Get more likes and followers for your Page on popular channels like Facebook, Instagram, LinkedIn, Twitter and more!',
+          text: 'Your customers spend time on Facebook, Instagram and LinkedIn every day. We plan posts and adverts that show your products, answer questions and lead people to your shop.',
           drawing: 'social',
         },
         {
           title: 'Display Advertising',
-          text: 'Display marketing and marketing is a shape of PPC advertising and marketing those objectives unsuspecting customers primarily based totally at the demographics of your present day clients. Create enticing advertisements that develop emblem recognition and resonate with clients earlier than they want you.',
+          text: 'Display adverts are pictures on other websites. They reach people who are similar to your present customers but do not know you yet, so they remember your brand when they need your product.',
           drawing: 'displayAds',
         },
         {
           title: 'SEO (Search Engine Optimization)',
-          text: '93% of on line reviews begin with seek engines, so in case your commercial enterprise desires to generate greater internet site traffic, leads, and income, you want search engine marketing services. search engine marketing generates better key-word scores on Google, ensuing in greater certified internet site traffic, leads, and income from the web.',
+          text: '93% of online experiences begin with a search engine. Search engine optimisation helps your website appear higher in those results, so more of the right visitors find you without paying for each click.',
           drawing: 'keywords',
         },
         {
           title: 'Google Advertising',
-          text: 'Google advertisements are the maximum low cost domestic offerings advertising strategy. Found on the very pinnacle of Google on each cell seeks and computer seeks, Local Services connects your commercial enterprise with certified clients seeking out your precise offerings proper now.',
+          text: 'Google Ads put your offer in front of people who are searching for it at that moment, on a phone or a computer. We choose the search words, write the adverts and watch the budget.',
           drawing: 'localAds',
         },
       ],

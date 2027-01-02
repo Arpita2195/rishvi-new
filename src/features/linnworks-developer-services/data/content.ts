@@ -3,7 +3,7 @@ import type { TextItem } from '@/shared/types/content'
 /** The page's words, exactly as on rishvi.co.uk/linnworks-developer-services/ */
 export const intro = {
   kicker: 'Linnworks Developer Services',
-  heading: 'Linnworks Developer Services by Rishvi Ltd',
+  heading: 'Linnworks Developers for Your Whole Project',
   paragraphs: [
     'Unlock the full potential of Linnworks with Rishvi Ltd’s dedicated Linnworks Developer Services. As a trusted Linnworks Certified Partner, we specialize in creating tailored solutions to streamline your e-commerce operations, boost efficiency, and drive growth.',
     'Rishvi Ltd is a trusted name in e-commerce solutions, offering expertise in Linnworks, inventory management, and integration services. Our team of experienced developers is committed to helping businesses streamline their operations and achieve their growth goals.',
@@ -49,9 +49,9 @@ export const whyChoose: CardSection = {
 }
 
 export const howWeWork = {
-  kicker: 'FAQ',
+  kicker: 'Our Process',
   heading: 'How We Work',
-  lead: 'Offering tailored solutions to meet your unique needs with our featured services.',
+  lead: 'Every project follows the same five steps, so you always know what happens next.',
 }
 
 export const steps: TextItem[] = [

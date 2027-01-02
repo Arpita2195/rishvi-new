@@ -3,30 +3,76 @@ import type { MarketingPage } from '../marketing-pages.types'
 
 export const powerSetup: MarketingPage = {
   path: routes.powerSetup,
-  seoTitle: 'Power Setup System Configuration | Rishvi Ltd',
+  seoTitle: 'Power Setup: Start With the Power Platform | Rishvi',
   description:
-    'Rishvi Ltd offers Power Setup solutions for comprehensive system configuration and installation.',
+    'Start with the Microsoft Power Platform: workshop, first use cases, setup and a small working example from Rishvi.',
   title: 'Power Setup',
   parent: { label: 'Power Automate', path: routes.powerAutomate },
+  ctaHeading: 'Plan Your Start With the Power Platform',
   blocks: [
     {
       type: 'story',
       kicker: 'Power Setup',
-      heading: 'Streamline and optimize your system setup',
+      heading: 'A Good Start With the Power Platform',
       parts: [
         {
           paragraphs: [
-            'Kickstart your journey with our Power Setup services. We offer an **Envisioning Workshop to shape your vision, identify use cases, set up the Power Platform, and create proof-of-concepts**. With a roadmap in hand, we guide you on a transformation journey that harnesses the full potential of Power Platform.',
+            'We help you start with the Microsoft Power Platform. In an **Envisioning Workshop we find your first use cases, set up the platform and build a small working example**. You leave with a plan for the next steps.',
           ],
           drawing: 'roadmap',
         },
         {
           paragraphs: [
-            'Power Setup streamlines the configuration process, ensuring a smooth and efficient system deployment. Whether you’re implementing new software, hardware, or cloud solutions, Power Setup provides the tools needed to **customize and optimize settings for your specific needs**. With guided workflows and automation features, it reduces setup time and minimizes errors. Power Setup is designed to handle complex environments, allowing for scalable and flexible configurations that grow with your business. By simplifying the setup process, Power Setup ensures that your systems are up and running quickly, enabling you to focus on achieving your goals without unnecessary delays.',
+            'A good start saves work later. We set up **environments, user rights and connections for your company**, so apps and data are separated properly from the beginning. We also explain the settings to your team, so you can manage the platform yourselves and add more apps when you need them.',
           ],
           drawing: 'switches',
         },
       ],
+    },
+    {
+      type: 'steps',
+      row: 'low',
+      kicker: 'Your start',
+      heading: 'What Happens in the Envisioning Workshop',
+      items: [
+        {
+          title: 'Talk About Your Work',
+          text: 'We look at the tasks that cost your team the most time.',
+          drawing: 'consultation',
+        },
+        {
+          title: 'Choose First Use Cases',
+          text: 'We pick the ideas that are useful and can be built quickly.',
+          drawing: 'goals',
+        },
+        {
+          title: 'Build a Small Example',
+          text: 'You see a working app or flow for one of your own tasks.',
+          drawing: 'prototype',
+        },
+        {
+          title: 'Plan the Next Steps',
+          text: 'You get a plan that shows what to build next and who does it.',
+          drawing: 'phases',
+        },
+      ],
+    },
+    {
+      type: 'split',
+      flip: true,
+      kicker: 'The foundation',
+      heading: 'What Is Ready After the Setup',
+      paragraphs: [
+        'The workshop shows what is possible. The setup makes sure **the platform is ready for daily use in your company**, so the first app does not have to be built again later.',
+      ],
+      points: [
+        'Environments for building, testing and daily work',
+        'User rights for the people who build and the people who use apps',
+        'Connections to the programs and data you already use',
+        'Basic data policies, so information stays in your company',
+        'An introduction for the team that manages the platform',
+      ],
+      drawing: 'training',
     },
     { type: 'others', group: 'powers' },
   ],

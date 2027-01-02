@@ -11,7 +11,7 @@ export interface Channel extends TextItem {
 export const channels: Channel[] = [
   {
     drawing: 'chat',
-    title: 'Chat With US',
+    title: 'Chat With Us',
     text: "We've got live experts waiting to help you Monday to Friday from 9am to 6pm UK time.",
     action: 'Chat With Us',
     href: site.whatsapp.href,
@@ -19,14 +19,14 @@ export const channels: Channel[] = [
   {
     drawing: 'email',
     title: 'Email Us',
-    text: "Simply drop us an email at info@rishvi.co.uk and you'll receive a reply within 24 hours",
+    text: "Simply drop us an email at info@rishvi.co.uk and you'll receive a reply within one working day.",
     action: 'Email Us',
     href: `mailto:${site.email}`,
   },
   {
     drawing: 'phone',
     title: 'Give us a call',
-    text: 'Our Experts are standing by Monday to Friday from 9am to 6pm UK time.',
+    text: 'Our experts are standing by Monday to Friday from 9am to 6pm UK time.',
     // Not the number in the footer (site.phone); the live page has both
     action: '07536677692',
     href: 'tel:07536677692',

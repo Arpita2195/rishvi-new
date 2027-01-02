@@ -184,14 +184,10 @@ The integration architecture is designed to:
 
 The integration consists of four main components that work together to process and manage shipments.
 
-**Flowchart TD**
-
-- A \[Linnworks Order Management System\] -> B \[Stream Integration Layer\]
-- B -> C \[Stream API Platform\]
-- C -> D \[Depots & Delivery Network\]
-- C -> E \[Tracking & Shipment Status\]
-- E -> B
-- B -> A
+1. The Linnworks Order Management System passes orders to the Stream Integration Layer.
+2. The Stream Integration Layer sends them to the Stream API Platform.
+3. The Stream API Platform works with the depots and the delivery network, and creates the tracking and shipment status.
+4. The tracking and shipment status goes back through the Stream Integration Layer to Linnworks.
 
 ### Core Components
 
@@ -292,19 +288,10 @@ The integration architecture supports two primary data flows:
 
 The first flow occurs when orders are sent from Linnworks to Stream.
 
-**sequenceDiagram**
-
-- participant L as Linnworks
-- participant I as Integration Layer
-- participant S as Stream Platform
-
-```text
-L->>I: Order Ready for Shipment
-I->>S: Send Shipment Request
-S->>S: Validate Order
-S->>I: Shipment Accepted
-I->>L: Apply "Sent to Stream" Identifier
-```
+1. Linnworks marks the order as ready for shipment.
+2. The integration layer sends a shipment request to Stream.
+3. Stream validates the order and accepts the shipment.
+4. The integration layer applies the "Sent to Stream" identifier in Linnworks.
 
 If validation fails, the system instead returns an error response.
 
@@ -314,21 +301,10 @@ The integration then applies the Error from Stream identifier and records the va
 
 The second flow occurs when Stream returns shipment updates to Linnworks.
 
-**sequenceDiagram**
-
-participant S as Stream Platform<br />participant I as Integration Layer<br />participant L as Linnworks
-
-```text
-S->>I: Shipment Created
-S->>I: Tracking Number Generated
-I->>L: Update Order Tracking Number
-
-S->>I: Delivery Run Assigned
-I->>L: Apply Run Identifier
-
-S->>I: Sequence Assigned
-I->>L: Apply Sequence Identifier
-```
+1. Stream creates the shipment and generates the tracking number.
+2. The integration layer updates the tracking number of the order in Linnworks.
+3. Stream assigns the delivery run, and the run identifier is applied in Linnworks.
+4. Stream assigns the sequence, and the sequence identifier is applied in Linnworks.
 
 This ensures that Linnworks always contains the most up-to-date shipment information.
 
@@ -761,13 +737,12 @@ Shipping labels are generated as part of the shipment creation process. When an 
 
 The typical workflow for label generation is shown below:
 
-**flowchart TD**
-
-- A \[Order Created in Linnworks\] -> B \[Service Assigned\]
-- B -> C \[Order Sent to Stream\]
-- C -> D \[Shipment Created in Stream\]
-- D -> E \[Shipping Label Generated\]
-- E -> F \[Label Available in Linnworks\]
+1. Order Created in Linnworks
+2. Service Assigned
+3. Order Sent to Stream
+4. Shipment Created in Stream
+5. Shipping Label Generated
+6. Label Available in Linnworks
 
 Once the shipment is accepted by Stream, the system generates the shipping label and makes it available in Linnworks for printing.
 
@@ -791,15 +766,14 @@ This feature allows warehouse users to process shipments faster and begin dispat
 
 The on-demand shipment process follows this workflow:
 
-**flowchart TD**
-
-- A \[Order Created in Linnworks\] -> B \[Shipping Service Assigned\]
-- B -> C \[Order Sent Instantly to Stream\]
-- C -> D \[Stream Validates Shipment\]
-- D -> E \[Shipment Created\]
-- E -> F \[Tracking Number Generated\]
-- F -> G \[Tracking Number Synced to Linnworks\]
-- G -> H \[Shipping Label Generated\]
+1. Order Created in Linnworks
+2. Shipping Service Assigned
+3. Order Sent Instantly to Stream
+4. Stream Validates Shipment
+5. Shipment Created
+6. Tracking Number Generated
+7. Tracking Number Synced to Linnworks
+8. Shipping Label Generated
 
 This process enables rapid shipment processing directly from the Linnworks interface.
 
@@ -951,14 +925,13 @@ When an eligible order is identified, the integration sends the order informatio
 
 The basic synchronization workflow is illustrated below:
 
-**flowchart TD**
-
-- A \[Order Created in Linnworks\] -> B \[Service Assigned\]
-- B -> C \[Order Eligible for Synchronization\]
-- C -> D \[Order Sent to Stream\]
-- D -> E \[Shipment Created\]
-- E -> F \[Tracking Number Generated\]
-- F -> G \[Tracking Synced to Linnworks\]
+1. Order Created in Linnworks
+2. Service Assigned
+3. Order Eligible for Synchronization
+4. Order Sent to Stream
+5. Shipment Created
+6. Tracking Number Generated
+7. Tracking Synced to Linnworks
 
 This process ensures that orders created in Linnworks can be quickly converted into shipments within the Stream platform.
 
@@ -1227,21 +1200,18 @@ Sequence identifiers may be applied when the sequence configuration option is en
 
 **Identifier Workflow**
 
-The following diagram illustrates how identifiers are applied during the shipment lifecycle.
+The following steps show how identifiers are applied during the shipment lifecycle.
 
-**flowchart TD**
-
-- A \[Order Created in Linnworks\] -> B \[Service Assigned\]
-- B -> C \[Order Sent to Stream\]
-- C -> D \{Validation Successful?\}
-- D ->\|Yes\| E \[Sent to Stream Identifier\]
-- D ->\|No\| F \[Error from Stream Identifier\]
-- E -> G \[Shipment Created\]
-- G -> H \[Tracking Generated\]
-- H -> I \[Run Assigned\]
-- I -> J \[Run Identifier Applied\]
-- J -> K \[Day Identifier Applied\]
-- K -> L \[Sequence Identifier Applied\]
+1. Order Created in Linnworks
+2. Service Assigned
+3. Order Sent to Stream
+4. Order Validated by Stream: the order gets the Sent to Stream identifier, or the Error from Stream identifier if the validation fails
+5. Shipment Created
+6. Tracking Generated
+7. Run Assigned
+8. Run Identifier Applied
+9. Day Identifier Applied
+10. Sequence Identifier Applied
 
 This process ensures that Linnworks always reflects the current shipment status based on the latest information received from the Stream platform.
 
@@ -1388,17 +1358,16 @@ This allows administrators to choose whether sequence information should be visi
 
 ### Run, Day & Sequence Workflow
 
-The following diagram illustrates how run, day, and sequence identifiers are applied during the shipment lifecycle.
+The following steps show how run, day, and sequence identifiers are applied during the shipment lifecycle.
 
-**flowchart TD**
-
-- A \[Order Sent to Stream\] -> B \[Shipment Created\]
-- B -> C \[Shipment Assigned to Run\]
-- C -> D \[Run Identifier Applied\]
-- D -> E \[Delivery Day Retrieved\]
-- E -> F \[Day Identifier Applied\]
-- F -> G \[Sequence Assigned\]
-- G -> H \[Sequence Identifier Applied\]
+1. Order Sent to Stream
+2. Shipment Created
+3. Shipment Assigned to Run
+4. Run Identifier Applied
+5. Delivery Day Retrieved
+6. Day Identifier Applied
+7. Sequence Assigned
+8. Sequence Identifier Applied
 
 This process ensures that Linnworks reflects the latest delivery planning information generated by the Stream platform.
 
@@ -1479,13 +1448,12 @@ This tracking number becomes visible within the order record and can be used for
 
 The tracking synchronization process follows this sequence:
 
-**flowchart TD**
-
-- A \[Order Sent to Stream\] -> B \[Stream Validates Shipment\]
-- B -> C \[Shipment Created\]
-- C -> D \[Tracking Number Generated\]
-- D -> E \[Tracking Number Synced to Linnworks\]
-- E -> F \[Tracking Visible on Order\]
+1. Order Sent to Stream
+2. Stream Validates Shipment
+3. Shipment Created
+4. Tracking Number Generated
+5. Tracking Number Synced to Linnworks
+6. Tracking Visible on Order
 
 This automated process ensures that shipment tracking information is available immediately after the shipment is confirmed.
 
@@ -1537,14 +1505,13 @@ This allows shipment completion to automatically update order status within Linn
 
 The delivery update process typically follows this workflow:
 
-**flowchart TD**
-
-- A \[Shipment Created\] -> B \[Shipment Assigned to Run\]
-- B -> C \[Shipment Dispatched\]
-- C -> D \[Shipment Delivered\]
-- D -> E \[Delivery Status Sent to Integration\]
-- E -> F \[Order Updated in Linnworks\]
-- F -> G \[Order Marked as Processed\]
+1. Shipment Created
+2. Shipment Assigned to Run
+3. Shipment Dispatched
+4. Shipment Delivered
+5. Delivery Status Sent to Integration
+6. Order Updated in Linnworks
+7. Order Marked as Processed
 
 This ensures that Linnworks accurately reflects the final delivery state of each shipment.
 

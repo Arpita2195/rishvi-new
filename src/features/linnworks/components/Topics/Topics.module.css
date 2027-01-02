@@ -60,7 +60,8 @@
   margin-bottom: 12px;
   padding-left: 20px;
   color: var(--text);
-  font-size: var(--text-small);
+  font-size: var(--text-card);
+  line-height: var(--text-card-line);
 }
 
 .list li::marker {

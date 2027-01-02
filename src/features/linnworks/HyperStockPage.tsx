@@ -1,5 +1,6 @@
 import { Banner } from '@/shared/components/sections/Banner'
 import { Cta } from '@/shared/components/sections/Cta'
+import { RelatedPages } from '@/shared/components/sections/RelatedPages'
 import { routes } from '@/shared/config/routes'
 import { ConfigureSteps } from './components/ConfigureSteps'
 import { GuideIntro } from './components/GuideIntro'
@@ -21,7 +22,8 @@ export function HyperStockPage() {
       </div>
       <ConfigureSteps kicker="Setup Guide" heading={install.heading} lead={install.lead} steps={install.steps} installUrl={install.url} />
       <HelpCards />
-      <Cta />
+      <RelatedPages of={routes.hyperstockInventoryManagement} />
+      <Cta heading="Manage Your Linnworks Stock From Your Phone" />
     </>
   )
 }

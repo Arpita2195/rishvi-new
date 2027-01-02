@@ -1,5 +1,7 @@
 import { Banner } from '@/shared/components/sections/Banner'
 import { Cta } from '@/shared/components/sections/Cta'
+import { RelatedPages } from '@/shared/components/sections/RelatedPages'
+import { routes } from '@/shared/config/routes'
 import { HowWeWork } from './components/HowWeWork'
 import { Intro } from './components/Intro'
 import { Services } from './components/Services'
@@ -14,7 +16,8 @@ export function LinnworksDeveloperServicesPage() {
       <WhyChoose />
       <HowWeWork />
       <Services />
-      <Cta />
+      <RelatedPages of={routes.linnworksDeveloperServices} />
+      <Cta heading="Tell Us About Your Linnworks Project" />
     </>
   )
 }

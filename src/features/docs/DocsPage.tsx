@@ -69,7 +69,7 @@ export async function DocsPage() {
           ))}
         </ul>
       </RevealSection>
-      <Cta />
+      <Cta heading="Did You Not Find Your Answer?" />
     </>
   )
 }

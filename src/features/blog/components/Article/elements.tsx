@@ -9,6 +9,9 @@ import styles from './Article.module.css'
 /** Up to this many letters the points of a list fit side by side. */
 const SHORT = 42
 
+/** Up to this many letters a text of a row needs little room. */
+const BRIEF = 26
+
 /** Many articles say what a problem costs under these three titles. */
 const icons: Partial<Record<string, LucideIcon>> = { 'Time:': Clock, 'Cost:': PoundSterling, 'Risk:': ShieldAlert }
 
@@ -19,8 +22,10 @@ export function ArticleList({ children }: { children?: ReactNode }) {
   const items = readItems(children)
 
   if (items.every(({ title }) => title)) {
+    // Long names beside a date or a word or two get the larger half
+    const brief = items.every(({ text }) => textOf(text).trim().length <= BRIEF) && items.some(({ title }) => textOf(title).length > BRIEF)
     return (
-      <ul className={styles.rows}>
+      <ul className={cx(styles.rows, brief && styles.brief)}>
         {items.map(({ key, title, mark, text }) => {
           const Icon = icons[textOf(title)]
           return (

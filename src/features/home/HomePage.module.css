@@ -2,7 +2,7 @@
 .sections {
   --section-space: 76px;
   /* How far the last section reaches over the footer (Cta.module.css) */
-  --over-footer: 108px;
+  --over-footer: 92px;
   background: #fff;
 }
 .sections > section:nth-of-type(odd) { background: var(--lilac); }
@@ -14,8 +14,8 @@
 }
 
 @media (max-width: 960px) {
-  .sections { --section-space: 60px; --over-footer: 90px; }
+  .sections { --section-space: 60px; --over-footer: 80px; }
 }
 @media (max-width: 640px) {
-  .sections { --section-space: 52px; --over-footer: 68px; }
+  .sections { --section-space: 52px; --over-footer: 62px; }
 }

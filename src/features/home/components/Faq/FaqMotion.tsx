@@ -36,7 +36,6 @@ export function FaqMotion({ children, ...props }: Readonly<ComponentPropsWithout
             opacity: 1,
             duration: FADE_UP.duration,
             ease: FADE_UP.ease,
-            force3D: false,
             clearProps: 'opacity',
             scrollTrigger: { trigger: slots[i], start: ENTER, once: true },
           },
@@ -59,7 +58,7 @@ export function FaqMotion({ children, ...props }: Readonly<ComponentPropsWithout
           {
             scale: targetScale,
             ease: 'none',
-            force3D: false,
+            force3D: true,
             transformOrigin: 'top center',
             scrollTrigger: {
               trigger: nextSlot,
@@ -67,7 +66,6 @@ export function FaqMotion({ children, ...props }: Readonly<ComponentPropsWithout
               endTrigger: lastSlot,
               end: 'top 160px',
               scrub: 0.3,
-              invalidateOnRefresh: true,
             },
           },
         )

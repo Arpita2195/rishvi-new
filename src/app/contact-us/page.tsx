@@ -5,7 +5,7 @@ import { ContactForm } from '@/features/lead-capture'
 export const metadata: Metadata = {
   title: 'Contact Rishvi Ltd | Linnworks Experts & Support',
   description:
-    'Contact Rishvi Ltd, a Linnworks Certified Partner, for custom scripts, macros, integrations and support. Our team is available Monday to Friday, 9am to 6pm UK time.',
+    'Contact Rishvi Ltd, a Linnworks Certified Partner, for custom scripts, macros, integrations and support. Mon–Fri, 9am–6pm UK time.',
 }
 
 export default function Page() {

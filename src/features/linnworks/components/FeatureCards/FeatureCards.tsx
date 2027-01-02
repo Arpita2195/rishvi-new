@@ -27,8 +27,19 @@ interface Props {
   action?: { label: string; href: string }
 }
 
+/** All letters of a card below its title. */
+const lengthOf = ({ points, lead = '', after = '' }: Feature) => [lead, ...points, after].join('').length
+
+/** A short text beside a long one would leave its card half empty. */
+function isUneven(items: readonly Feature[]) {
+  const lengths = items.map(lengthOf)
+  return Math.max(...lengths) > 200 && Math.max(...lengths) > 2.2 * Math.min(...lengths)
+}
+
 /** A section of numbered cards, each with a sentence or a short list. */
 export function FeatureCards({ id, kicker, heading, lead, items, drawing, wideDrawing, tinted, icons, action }: Props) {
+  // Cards across the page, one below the other, are each as high as their own text
+  const rows = !drawing && isUneven(items)
   return (
     <RevealSection className={cx(tinted && styles.tinted)} aria-labelledby={id}>
       <div className="wrap">
@@ -37,7 +48,7 @@ export function FeatureCards({ id, kicker, heading, lead, items, drawing, wideDr
         <div className={cx(drawing ? styles.beside : undefined)}>
           {drawing}
           <FeatureCardsMotion>
-            <GlowList className={cx(styles.grid, items.length === 4 && !drawing && styles.pair)}>
+            <GlowList className={cx(styles.grid, items.length === 4 && !drawing && !rows && styles.pair, rows && styles.rows)}>
               {items.map(({ title, points, lead: before, after }, i) => (
                 <li
                   key={title}
@@ -57,27 +68,29 @@ export function FeatureCards({ id, kicker, heading, lead, items, drawing, wideDr
                       )}
                     </span>
                     <h3 data-motion="point">{title}</h3>
-                    {before && (
-                      <p className={styles.before} data-motion="point">
-                        {before}
-                      </p>
-                    )}
-                    {points.length === 0 ? null : points.length > 1 ? (
-                      <ul className={styles.points}>
-                        {points.map(point => (
-                          <li key={point} data-motion="point">
-                            {point}
-                          </li>
-                        ))}
-                      </ul>
-                    ) : (
-                      <p data-motion="point">{points[0]}</p>
-                    )}
-                    {after && (
-                      <p className={styles.after} data-motion="point">
-                        {after}
-                      </p>
-                    )}
+                    <div className={styles.words}>
+                      {before && (
+                        <p className={styles.before} data-motion="point">
+                          {before}
+                        </p>
+                      )}
+                      {points.length === 0 ? null : points.length > 1 ? (
+                        <ul className={styles.points}>
+                          {points.map(point => (
+                            <li key={point} data-motion="point">
+                              {point}
+                            </li>
+                          ))}
+                        </ul>
+                      ) : (
+                        <p data-motion="point">{points[0]}</p>
+                      )}
+                      {after && (
+                        <p className={styles.after} data-motion="point">
+                          {after}
+                        </p>
+                      )}
+                    </div>
                   </div>
                 </li>
               ))}

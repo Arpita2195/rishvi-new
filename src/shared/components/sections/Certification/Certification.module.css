@@ -61,7 +61,7 @@
 }
 
 .card .desc {
-  text-align: var(--running);
+  text-align: start;
   text-wrap: wrap;
   hyphens: auto;
 }

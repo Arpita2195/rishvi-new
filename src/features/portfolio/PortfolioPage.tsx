@@ -8,7 +8,7 @@ export function PortfolioPage() {
     <>
       <Banner title={title} />
       <Showcase />
-      <Cta />
+      <Cta heading="Tell Us About Your Own Project" />
     </>
   )
 }

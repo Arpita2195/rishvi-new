@@ -79,7 +79,7 @@
 }
 
 .words p {
-  color: var(--navy);
+  color: var(--text);
   font-size: var(--text-card);
   line-height: var(--text-card-line);
 }
@@ -135,6 +135,10 @@
 @media (min-width: 961px) {
   .row {
     --scene: 270px;
+  }
+
+  .row.low {
+    --scene: 150px;
   }
 
   .row .steps {

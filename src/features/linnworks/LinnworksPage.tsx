@@ -30,7 +30,7 @@ export function LinnworksPage() {
       </RevealSection>
       <Stats items={experience.facts} label="Our experience" />
       <FeatureCards id="achievements-heading" {...achievements} icons />
-      <Cta />
+      <Cta heading="Tell Us What Your Linnworks Should Do" />
     </>
   )
 }

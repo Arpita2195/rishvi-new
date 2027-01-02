@@ -1,6 +1,7 @@
 import { Banner } from '@/shared/components/sections/Banner'
 import { Certification } from '@/shared/components/sections/Certification'
 import { Cta } from '@/shared/components/sections/Cta'
+import { RelatedPages } from '@/shared/components/sections/RelatedPages'
 import { Faq } from '@/shared/components/sections/Faq'
 import { Stats } from '@/shared/components/sections/Stats'
 import { Testimonials } from '@/shared/components/sections/Testimonials'
@@ -118,6 +119,7 @@ function PageBlock({ block, place, page, form }: PageProps & { block: Block; pla
         <Faq
           intro={block.intro}
           who={block.who}
+          plain={block.plain}
           items={block.items.map(({ question, answer, points }) => ({
             title: question,
             content: (
@@ -136,7 +138,7 @@ function PageBlock({ block, place, page, form }: PageProps & { block: Block; pla
 
 /** A service page made from standard blocks. White and tinted sections take turns. */
 export function PageRenderer({ page, form }: PageProps) {
-  const { title, parent, hero, bannerDrawing, blocks, noCta } = page
+  const { title, parent, hero, bannerDrawing, blocks, noCta, ctaHeading = `Talk to Us About ${title}` } = page
   return (
     <>
       {hero ? (
@@ -151,7 +153,8 @@ export function PageRenderer({ page, form }: PageProps) {
       {blocks.map((block, i) => (
         <PageBlock key={i} block={block} page={page} form={form} place={{ id: `section-${i + 1}`, tint: i % 2 === 1 && !('plain' in block && block.plain), first: !i && !hero }} />
       ))}
-      {!noCta && <Cta />}
+      <RelatedPages of={page.path} />
+      {!noCta && <Cta heading={ctaHeading} />}
     </>
   )
 }

@@ -2,7 +2,7 @@ import { routes, type RoutePath } from '@/shared/config/routes'
 import type { TextItem } from '@/shared/types/content'
 import type { DrawingName } from '../drawings'
 
-export const platformsHeading = 'Website Development Services'
+export const platformsHeading = 'Other Platforms We Work With'
 export const platformLink = 'Read More'
 
 export const platforms: readonly (TextItem & { path: RoutePath; drawing: DrawingName })[] = [
@@ -14,7 +14,7 @@ export const platforms: readonly (TextItem & { path: RoutePath; drawing: Drawing
   },
   {
     title: 'Magento Services',
-    text: 'Customized Magento services for scalable eCommerce solutions.',
+    text: 'Customised Magento services for scalable eCommerce solutions.',
     path: routes.magentoServices,
     drawing: 'magento',
   },
@@ -25,13 +25,13 @@ export const platforms: readonly (TextItem & { path: RoutePath; drawing: Drawing
     drawing: 'woocommerce',
   },
   {
-    title: 'Big-Commerce',
+    title: 'BigCommerce',
     text: 'Robust BigCommerce solutions for scalable and growth-driven online businesses.',
     path: routes.bigcommerce,
     drawing: 'bigcommerce',
   },
   {
-    title: 'Wordpress Development',
+    title: 'WordPress Development',
     text: 'Custom WordPress development for dynamic, user-friendly websites.',
     path: routes.wordpressDevelopment,
     drawing: 'wordpress',

@@ -3,19 +3,20 @@ import type { MarketingPage } from '../marketing-pages.types'
 
 export const woocommerceDevelopment: MarketingPage = {
   path: routes.woocommerceDevelopment,
-  seoTitle: 'WooCommerce Development | Rishvi Ltd',
+  seoTitle: 'WooCommerce Development and Migration | Rishvi',
   description:
-    'Rishvi Ltd specializes in WooCommerce development, offering custom e-commerce solutions to enhance your online store.',
+    'WooCommerce shops for WordPress websites: design, plugins, migration, payment, shipping and support. Tell Rishvi about your shop.',
   title: 'WooCommerce Development',
   parent: { label: 'Website Development', path: routes.websiteDevelopment },
+  ctaHeading: 'Plan Your WooCommerce Shop With Us',
   blocks: [
     {
       type: 'split',
       kicker: 'WooCommerce Development',
-      heading: 'WooCommerce Development Services',
+      heading: 'WooCommerce Shops for WordPress Websites',
       paragraphs: [
-        'WooCommerce is one the most powerful ecommerce platform empowering more than 1.5 active online stores. As technology is transforming the way we conduct business, more and more traditional brickandmortar stores are moving online. Increased reach and options to scale are the major factors that have led to an increased number of ecommerce businesses. When it comes to building a robust, fullfledged ecommerce store, there is no better option than WooCommerce. WooCommerce is an **opensource, scalable, and fully customizable** platform built for WordPress sites.',
-        'WooCommerce comes with a plethora of **legit extensions or accessories** along with fee gateways and transport calculators in your particular country, anti-fraud, club machine management, subscription management, superior tax calculators, and plenty of more.',
+        'WooCommerce turns a WordPress website into an online shop. It is **open-source and can be adapted to almost any business**, which makes it one of the most widely used ecommerce platforms. We plan, design and build your WooCommerce shop and stay with you after the launch.',
+        'There are **extensions for almost every need**: payment methods, shipping costs for each country, fraud protection, memberships, subscriptions and taxes. We help you choose the right ones, because every extra plugin also has to be kept up to date.',
       ],
       drawing: 'woocommerce',
     },
@@ -23,13 +24,13 @@ export const woocommerceDevelopment: MarketingPage = {
       type: 'split',
       heading: 'Why WooCommerce?',
       paragraphs: [
-        '**WooCommerce is a great desire** for organizations and those who need to construct their on-line keep both from scratch and from the present Word Press internet site or blog. Here are a number of the blessings WooCommerce gives to its users.',
+        '**WooCommerce is a good choice** if you already have a WordPress website or want full control over your shop. These are its main advantages.',
       ],
       points: [
-        'WooCommerce is a unfastened e-trade plugin this is empowered with a **strong set of equipment and functions** had to get started.',
-        'WooCommerce has an **open-supply code base** this means that the code is loose to view, use, modify, and make contributions towards.',
-        'Since WooCommerce is **powered with the aid of using WordPress**, it permits WordPress internet site proprietors to promote on-line thru a platform they already realize and love.',
-        'WooCommerce goals at making the system of launching an internet keep as brief and smooth as possible. It gives a **smooth on boarding wizard** that courses you all through the complete setup in much less than 5 minutes.',
+        'The basic plugin is free and already has the **tools and functions** you need to start selling.',
+        'The **code is open**, so developers can check it, change it and add functions.',
+        'It **runs on WordPress**, so you sell through a system you may already know.',
+        'A **setup wizard** takes you through the first settings, such as currency, payment and shipping.',
       ],
       drawing: 'wizard',
       flip: true,
@@ -44,7 +45,7 @@ export const woocommerceDevelopment: MarketingPage = {
         'Pre-installed payment gateways',
         'Geo-location Support',
         'Automatic Taxes',
-        'Cart Behavior',
+        'Cart Settings',
         'Fast Page Loading Speed',
         'Add/Manage Products',
         'Product Types',
@@ -52,10 +53,10 @@ export const woocommerceDevelopment: MarketingPage = {
         'Flexible Shipping Destinations',
         'Multiple Shipping Methods',
         'Select Customer Address',
-        'Search Engine Optimization',
+        'Search Engine Optimisation',
         'Simplified Coupon System',
         'Product Reviews',
-        'Owner Verification',
+        'Verified Buyer Reviews',
         'Reporting',
       ],
       drawing: 'features',
@@ -63,30 +64,30 @@ export const woocommerceDevelopment: MarketingPage = {
     {
       type: 'pictures',
       kicker: 'Services',
-      heading: 'Explore WooCommerce Services',
+      heading: 'Our WooCommerce Services',
       items: [
         {
-          text: 'We comprise custom functionalities for the web shops to suit the client`s necessities to perfection. Avail our WooCommerce internet site customization offerings for **themes, modules, and plugins** to increase the competencies and functionalities in addition to get the preferred appearance and sense of your e-trade store.',
+          text: '**Themes, modules and plugins:** we adapt the look and the functions of your shop to your brand and your products.',
           drawing: 'theme',
         },
         {
-          text: 'We are extending all the features you need to develop a successful online store. We handle **all aspects of WooCommerce ecommerce development**, from attractive design to integration of features such as one-click payments, social networks, shipping methods, payment gateways, and more.',
+          text: '**Complete WooCommerce shops:** we build everything from the design to one-click payment, social networks, shipping methods and payment providers.',
           drawing: 'fullShop',
         },
         {
-          text: 'Our WooCommerce developers are adept on the artwork of designing distinguished e-trade websites. Leveraging the bendy nature of WooCommerce, our **innovative UX/UI designer’s layout** custom designed WooCommerce issues that upload a visible enchantment to the web keep and fee to the business.',
+          text: '**Shop design:** our designers plan pages that are clear, match your brand and lead customers to the checkout without detours.',
           drawing: 'designer',
         },
         {
-          text: 'As WooCommerce experts, we understand the importance of providing customer-centric solutions that meet customer needs and expectations. We are specialized in developing **custom extensions and plugins** that are bug-free and enrich your online store with desired features.',
+          text: '**Your own extensions:** if no ready-made plugin does what you need, we develop and test one for your shop.',
           drawing: 'extension',
         },
         {
-          text: 'We offer **steady and clean migration** in your current e-trade keep from every other platform to WooCommerce. We make certain that the whole manner is accomplished in a glitch-unfastened way preserving your current products, orders, and clients steady, and in the shortest time-frame.',
+          text: '**Migration:** we move your products, orders and customers from another platform to WooCommerce and test the new shop before it goes live.',
           drawing: 'moving',
         },
         {
-          text: 'Our professional group provides dependable **ongoing upkeep and support services** for your WooCommerce store. We make certain that its miles constantly up and running, with instantaneously decision of insects and overall performance issues, in order that it constantly supplies the excellent consumer studies in any respect times.',
+          text: '**Maintenance and support:** we keep your shop up to date, fix errors quickly and watch its speed.',
           drawing: 'care',
         },
       ],

@@ -11,12 +11,14 @@ const picture = (path: string, width: number, height: number, alt: string): Pict
 export const amazonNotes: AppPageData = {
   slug: 'amazon-custom-information-to-notes',
   name: 'Amazon Custom Information to Notes',
-  metaTitle: 'Amazon Custom Information to Notes',
+  metaTitle: 'Amazon Custom Information to Linnworks Notes',
   metaDescription:
-    "Add Amazon Custom information to Linnworks order notes automatically with Rishvi Ltd's macro, for accurate, organised order handling.",
-  kicker: 'Description',
-  heading: 'Amazon Custom Information to Notes',
-  intro: [],
+    'The eight steps that bring the text of a personalised Amazon item into the notes of the Linnworks order.',
+  kicker: 'How It Works',
+  heading: 'From the Amazon File to the Order Note in Eight Steps',
+  intro: [
+    'When a customer personalises an item on Amazon, the name, date or text is stored in a separate file. This automation reads the file and writes the details into the Linnworks order, where your team needs them.',
+  ],
   list: [
     'Check Open Orders: Start by reviewing all open orders in the system.',
     'Identify Orders with Source Equal to Amazon: Filter out orders that have "Amazon" as the source.',
@@ -24,7 +26,7 @@ export const amazonNotes: AppPageData = {
     'Retrieve URL from XML: Extract the URL from the XML that contains the customization details.',
     'Extract Data from URL (like name, date, age, etc.): Access the URL to obtain the customer-specific information, such as their name, date, or other requested customizations.',
     'Remove Any Extra Code within the Details: Clean up the retrieved data by removing any unnecessary or irrelevant code that may be included.',
-    'Save Customization Details as a Note in the Open Order: Record the cleanedup customization details as a note within the open order.',
+    'Save Customization Details as a Note in the Open Order: Record the cleaned-up customisation details as a note within the open order.',
     'Mark the Note as an External Note: Ensure the note is marked as an external note, making it accessible for further processing.',
   ],
   sections: [],
@@ -133,9 +135,9 @@ const note = (name: string, width: number, height: number, alt: string) =>
 export const convertNotes: MacroPageData = {
   slug: 'convert-channel-notes-to-external-notes',
   name: 'Convert Channel Notes to External Notes',
-  metaTitle: 'Convert Channel Notes to External Notes',
+  metaTitle: 'Linnworks Macro: Channel Notes to External Notes',
   metaDescription:
-    "Convert channel notes to external notes in Linnworks automatically with Rishvi Ltd's macro, making notes easy to transfer and find.",
+    'A Linnworks macro that turns internal channel notes into external notes, so everyone who needs them can read them.',
   layout: 'guide',
   code: 'Convert Channel Notes',
   heading: 'Convert Channel Notes to External Notes',

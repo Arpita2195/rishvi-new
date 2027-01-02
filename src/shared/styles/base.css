@@ -73,13 +73,19 @@ p {
   color: var(--text);
 }
 
-/* Running text has two straight edges, but not on phones: narrow columns leave wide gaps. A block with centred words says
-   `--edges: center`, and the words in it follow. Without weight, so a component can still differ */
+/* Short lines pulled to two straight edges leave wide gaps between the words. So text starts at the left, in lists, cards
+   and narrow columns, and only the paragraphs of a wide column (`--running: var(--straight)`) have two straight edges.
+   A block with centred words says `--edges: center`, and the words in it follow. Without weight, so a component can
+   still differ */
 :where(main, footer) :where(p, li:not(:has(h2, h3, h4)), dd, blockquote) {
-  text-align: var(--edges, var(--running));
+  text-align: var(--edges, start);
   text-wrap: wrap;
   hyphens: auto;
   hyphenate-limit-chars: 6 2 3;
+}
+
+:where(main) :where(p:not(li p)) {
+  text-align: var(--edges, var(--running, start));
 }
 
 /* Centred words are not split, and no single word stands on the last line */
@@ -91,12 +97,12 @@ p {
 }
 
 :root {
-  --running: justify;
+  --straight: justify;
 }
 
 @media (max-width: 600px) {
   :root {
-    --running: start;
+    --straight: start;
   }
 
   :where(main, footer) :where(p, li, dd, blockquote) {

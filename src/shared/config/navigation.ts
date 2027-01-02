@@ -181,11 +181,6 @@ export const headerMenu: NavItem[] = [
 
 export const networkSites = [
   {
-    name: 'Rishvi Hyper Commerce',
-    href: routes.home,
-    logo: { src: '/uploads/rishvi-3d-tile.webp', width: 704, height: 151 },
-  },
-  {
     name: 'Hyperstock',
     href: 'https://hyperstock.app/',
     logo: { src: '/uploads/hyperstock-circle.webp', width: 72, height: 72 },
@@ -194,11 +189,6 @@ export const networkSites = [
     name: 'Linnworks Custom',
     href: site.linnworksCustomUrl,
     logo: { src: '/uploads/linnworkscustom-circle.webp', width: 72, height: 72 },
-  },
-  {
-    name: 'Effective Accountancy',
-    href: 'https://effectiveaccountancy.com/',
-    logo: { src: '/uploads/effective-accountancy.webp', width: 165, height: 165 },
   },
 ]
 

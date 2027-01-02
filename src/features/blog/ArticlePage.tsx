@@ -1,11 +1,13 @@
 import { Banner } from '@/shared/components/sections/Banner'
 import { Cta } from '@/shared/components/sections/Cta'
 import { News } from '@/shared/components/sections/News'
+import { RelatedPages } from '@/shared/components/sections/RelatedPages'
 import { routes } from '@/shared/config/routes'
 import { getPosts, postCard, type Post } from '@/shared/lib/content'
 import { Article } from './components/Article'
 import { Details } from './components/Details'
-import { newsIntro } from './data/content'
+import { ctaHeadings, newsIntro } from './data/content'
+import { servicesHeading, servicesOf } from './data/services'
 import { structuredData } from './structuredData'
 
 /** One article: its title area, the text, two other articles and the closing banner. */
@@ -23,8 +25,9 @@ export async function ArticlePage({ post }: { post: Post }) {
         <Details post={post} />
       </Banner>
       <Article post={post} />
+      <RelatedPages pages={servicesOf(post)} heading={servicesHeading} />
       {others.length > 0 && <News intro={newsIntro} items={others.map(postCard)} />}
-      <Cta />
+      <Cta heading={ctaHeadings[post.section] ?? ctaHeadings.standard} />
     </>
   )
 }

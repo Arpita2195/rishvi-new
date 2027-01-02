@@ -3,19 +3,20 @@ import type { MarketingPage } from '../marketing-pages.types'
 
 export const wordpressDevelopment: MarketingPage = {
   path: routes.wordpressDevelopment,
-  seoTitle: 'WordPress Development | Custom Website Solutions by Rishvi Ltd',
+  seoTitle: 'WordPress Development for Business Websites | Rishvi',
   description:
-    'Rishvi Ltd offers expert WordPress development services, providing custom website design and development tailored to your business needs.',
+    'WordPress design, development, migration, updates and support for company websites and online shops. Tell Rishvi what your site should do.',
   title: 'WordPress Development',
   parent: { label: 'Website Development', path: routes.websiteDevelopment },
+  ctaHeading: 'Plan Your WordPress Website With Us',
   blocks: [
     {
       type: 'split',
       kicker: 'WordPress Development',
-      heading: 'We provide tailored WordPress Development Services',
+      heading: 'WordPress Websites Built for Your Business',
       paragraphs: [
-        'We are one of the identified WordPress improvement corporations around the world and had been on this commercial enterprise for two decades. We delight ourselves in furnishing a one-forestall answer with higher than common WordPress improvement administrations at a **quick turnaround time**. Our professional organization of WordPress builders has the instinct of handing over out-of-the-container internet answers using modern day WordPress innovation.',
-        'WordPress is one of the simplest and maximum effective content material control structures that include several capabilities to make your revel in captivating and appealing. It continues **a global network that will help you** 24*7. Numerous plug-in are to be had to feature capabilities in your site. We provide WordPress improvement and answers at cost-powerful costs and high-stop answers.',
+        'We have been building WordPress websites for two decades, from a small company site to an online shop with WooCommerce. You get a complete service from one team: design, development, testing and support, with a **quick turnaround time**. Our developers build the site so that you can change texts and pictures yourself.',
+        'WordPress is easy to use and can grow with you. Thousands of plugins add functions such as forms, bookings or a shop, and **a large worldwide community** keeps improving it. We help you choose what you need and leave out what would only slow the site down.',
       ],
       drawing: 'wordpress',
     },
@@ -23,41 +24,41 @@ export const wordpressDevelopment: MarketingPage = {
       type: 'mosaic',
       kicker: 'Services',
       heading: 'WordPress Services We Offer',
-      lead: 'We give all viable wordpress offerings starting from custom wordpress subject matter development , plugin customization, wordpress pace optimization, SEO, and integration with third party modules and alertness like Facebook Apps to your WordPress website.',
+      lead: 'From a new design to plugins, speed and search engine optimisation: these are the WordPress tasks we take on for you.',
       items: [
         {
           title: 'WordPress SEO',
-          text: 'Follow the latest strategies and best practices to improve your web index website. We are working to increase the rank of our website through on-page and off-page SEO. Handles relevant keywords, valuable content, website load times, competitive searches, website backlinks, and more.',
+          text: 'We help search engines understand your site: clear page titles, useful texts, fast loading and a clean structure. We also check which searches your customers use and where your competitors appear.',
           drawing: 'seo',
         },
         {
           title: 'WordPress Support',
-          text: 'We provide high quality WordPress support services. Our services include website design customization, plugins, updates, migrations, staging, maintenance and troubleshooting. Our developers have many years of experience in technical support and keeping websites updates.',
+          text: 'We take care of plugins, updates, migrations, staging sites and troubleshooting. You have a contact who knows your website when something stops working.',
           drawing: 'support',
         },
         {
           title: 'WordPress Design',
-          text: 'Design stays our essential focus. We provide WordPress complete provider that consists of a easy blog, brochure, static internet site to a complicated solution. We preserve aesthetic cost and capability of the internet site together with forte to face out from the crowd.',
+          text: 'From a simple blog or brochure site to a large website, we design pages that fit your brand and are easy to use on a phone as well as on a laptop.',
           drawing: 'design',
         },
         {
           title: 'WordPress Customization',
-          text: 'WordPress customization is achieved in keeping with our client’s requirements. Our developers do it like a chunk of artwork and seamlessly integrates 3rd party plugin and module for your web website online certainly and perfectionally.',
+          text: 'We adapt your theme and connect plugins and modules from other providers, so the website works the way your business needs it to.',
           drawing: 'customization',
         },
         {
           title: 'Module Development',
-          text: 'We create web sites wherein content material flows in from WordPress and Products get seamlessly incorporated from the Magento Store giving your internet site a superb blend of technologies.',
+          text: 'We build your own WordPress modules. One example is a website whose texts come from WordPress while the products come from a Magento shop.',
           drawing: 'module',
         },
         {
-          title: 'Upgradation Services',
-          text: 'A web page without protection is existence without breath for us. So we recognize its significance and we offer excessive user-cease protection ranges on your web page. From maintaining web page unfastened from virus attack hire us for all wordpress and plug-in upgradation.',
+          title: 'Updates and Security',
+          text: 'An old version of WordPress or a plugin is an open door for attacks. We update both safely, test the site afterwards and help you keep it clean.',
           drawing: 'upgrade',
         },
         {
-          title: 'WordPress Maintenance and Support',
-          text: 'For all the errors and problems related to your existing wordpress website, our team of experts is always ready to help you with their experience to help you out of your trap. Hire us and we’ll fix your WordPress site and get it working properly.',
+          title: 'WordPress Repair and Maintenance',
+          text: 'Does your website show errors, load slowly or no longer open? We find the cause, repair it and keep the site in good condition afterwards.',
           drawing: 'maintenance',
         },
       ],

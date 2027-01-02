@@ -49,6 +49,7 @@
 }
 
 .text p {
+  --running: var(--straight);
   font-size: var(--text-body);
   line-height: var(--text-body-line);
   margin-bottom: 16px;
@@ -93,7 +94,8 @@
   background: #fff;
   box-shadow: var(--shadow-small);
   color: var(--text);
-  font-size: var(--text-small);
+  font-size: var(--text-card);
+  line-height: var(--text-card-line);
   counter-increment: setup;
   transition: var(--lift-transition);
 }

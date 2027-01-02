@@ -4,6 +4,7 @@ import path from 'node:path'
 import type { MDXContent } from 'mdx/types'
 import { z } from 'zod'
 import type { NewsItem } from '@/shared/components/sections/News'
+import { replacedArticles } from '@/shared/config/redirects'
 import { formatDate } from './formatDate'
 
 /** What the header of every file in content/posts/ must hold. A mistake there stops the build. */
@@ -57,7 +58,7 @@ async function loadPosts(): Promise<Post[]> {
   const entries = await readdir(folder, { recursive: true, withFileTypes: true })
   const posts = await Promise.all(
     entries
-      .filter(entry => entry.isFile() && entry.name.endsWith('.mdx'))
+      .filter(entry => entry.isFile() && entry.name.endsWith('.mdx') && !(entry.name.slice(0, -'.mdx'.length) in replacedArticles))
       .map(entry => loadPost(path.basename(entry.parentPath), entry.name.slice(0, -'.mdx'.length))),
   )
   return posts.sort((a, b) => b.date.localeCompare(a.date))

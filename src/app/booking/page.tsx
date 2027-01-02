@@ -2,9 +2,9 @@ import type { Metadata } from 'next'
 import { BookingPage } from '@/features/booking'
 
 export const metadata: Metadata = {
-  title: 'Book Linnworks Technical Support | Rishvi Ltd',
+  title: 'Book a Free Linnworks Consultation | Rishvi Ltd',
   description:
-    "Book Linnworks technical support with Rishvi Ltd's certified experts for integration, troubleshooting and inventory management help.",
+    'Choose a time to talk with a Linnworks specialist about integration, automation, support or stock control.',
 }
 
 export default function Page() {

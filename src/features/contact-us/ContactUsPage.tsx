@@ -10,7 +10,7 @@ import { Support } from './components/Support'
 export function ContactUsPage({ form }: { form: ReactNode }) {
   return (
     <>
-      <Banner title="Contact Us" />
+      <Banner title="Contact Us" heading="Contact Rishvi Ltd — Linnworks & Odoo Experts" />
       <Channels />
       <Message form={form} />
       <NextSteps />

@@ -29,8 +29,11 @@ export function RevealSection({ className, children, upWhenNarrow, ...props }: R
 
       mm.add(media.motion, () => {
         const narrow = upWhenNarrow && window.matchMedia('(max-width: 960px)').matches
+        const mobile = window.matchMedia('(pointer: coarse), (max-width: 768px)').matches
 
-        all('heading').forEach(heading => revealLines(heading))
+        if (!mobile) {
+          all('heading').forEach(heading => revealLines(heading))
+        }
 
         const directional = [
           ['reveal', FADE_UP],

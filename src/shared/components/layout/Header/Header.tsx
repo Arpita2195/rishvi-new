@@ -253,10 +253,20 @@ export function Header() {
   }
 
   useEffect(() => {
-    const updateHeader = () => setStuck(window.scrollY > 12)
+    let frame = 0
+    const updateHeader = () => {
+      frame = 0
+      setStuck(window.scrollY > 12)
+    }
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(updateHeader)
+    }
     updateHeader()
-    window.addEventListener('scroll', updateHeader, { passive: true })
-    return () => window.removeEventListener('scroll', updateHeader)
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => {
+      if (frame) cancelAnimationFrame(frame)
+      window.removeEventListener('scroll', onScroll)
+    }
   }, [])
 
   const dropdown = ({ label, children = [], layout }: NavItem) => {

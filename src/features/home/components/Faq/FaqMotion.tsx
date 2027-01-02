@@ -68,7 +68,7 @@ export function FaqMotion({ children, ...props }: Readonly<ComponentPropsWithout
                 start: 'top 85%',
                 endTrigger: lastSlot,
                 end: 'top 160px',
-                scrub: 0.3,
+                scrub: true,
               },
             },
           )

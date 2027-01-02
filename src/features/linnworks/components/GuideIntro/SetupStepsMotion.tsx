@@ -33,7 +33,7 @@ export function SetupStepsMotion({ children }: { children: ReactNode }) {
             {
               scaleY: 1,
               ease: 'none',
-              scrollTrigger: { trigger: root.current, start: 'top 80%', end: 'bottom 55%', scrub: 0.3 },
+              scrollTrigger: { trigger: root.current, start: 'top 80%', end: 'bottom 55%', scrub: true },
             },
           )
         }

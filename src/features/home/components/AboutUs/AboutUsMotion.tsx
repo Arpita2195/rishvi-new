@@ -12,10 +12,7 @@ export function AboutUsMotion({ children, ...props }: ComponentPropsWithoutRef<'
   useGSAP(() => {
     const { one } = motionTargets(root)
 
-    // The width condition rebuilds the animations when the layout switches
-    gsap.matchMedia().add({ motion: media.motion, desktop: '(min-width: 769px)' }, ({ conditions }) => {
-      if (!conditions!.motion) return
-
+    gsap.matchMedia().add(media.motion, () => {
       introReveal(one('intro'), [one('cta')])
 
       gsap.from(one('videoReveal'), {
@@ -26,20 +23,6 @@ export function AboutUsMotion({ children, ...props }: ComponentPropsWithoutRef<'
         clearProps: CLEAR_REVEAL,
         scrollTrigger: { trigger: one('videoReveal'), start: ENTER, once: true },
       })
-
-      // Subtle scroll parallax on desktop only (SVG clip-path + scrub is heavy on mobile)
-      if (conditions!.desktop) {
-        gsap.fromTo(
-          one('videoParallax'),
-          { yPercent: -3, scale: 1.05 },
-          {
-            yPercent: 3,
-            scale: 1.08,
-            ease: 'none',
-            scrollTrigger: { trigger: root.current, start: 'top bottom', end: 'bottom top', scrub: 0.3 },
-          },
-        )
-      }
     })
   })
 

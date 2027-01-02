@@ -69,7 +69,7 @@ export function FeaturedServicesMotion({ children, ...props }: Readonly<Componen
         gsap
           .timeline({
             defaults: { ease: 'none' },
-            scrollTrigger: { trigger: stage, start: 'top 96%', end: 'top 80%', scrub: 0.3 },
+            scrollTrigger: { trigger: stage, start: 'top 96%', end: 'top 80%', scrub: true },
           })
           .to(arcLine, { strokeDashoffset: 0, duration: 1 }, 0)
           .from(

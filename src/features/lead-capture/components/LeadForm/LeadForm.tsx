@@ -134,7 +134,7 @@ export function LeadForm({ id, endpoint, loadCheck, text, nameRequired, upload, 
       </Field>
       {children(fields)}
       <Field name="message" label={leadText.message} state={fields} wide>
-        {input => <textarea {...input} rows={4} maxLength={5000} />}
+        {input => <textarea {...input} rows={4} maxLength={5000} data-lenis-prevent />}
       </Field>
       {/* For programs only: people do not see it (server/guard.ts) */}
       <div className={styles.trap} aria-hidden="true">

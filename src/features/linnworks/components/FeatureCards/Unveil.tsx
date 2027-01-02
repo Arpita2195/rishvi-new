@@ -16,7 +16,7 @@ export function Unveil({ children }: { children: ReactNode }) {
         {
           clipPath: 'inset(0% 0% 0% 0%)',
           ease: 'none',
-          scrollTrigger: { trigger: root.current, start: 'top bottom', end: 'center 96%', scrub: 0.3 },
+          scrollTrigger: { trigger: root.current, start: 'top bottom', end: 'center 96%', scrub: true },
         },
       )
     })

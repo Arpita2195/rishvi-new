@@ -26,7 +26,7 @@ export function PathMotion({ className, children }: { className?: string; childr
           trigger: root.current,
           start: conditions.wide ? 'top 84%' : 'top 72%',
           end: conditions.wide ? 'center 56%' : 'bottom 66%',
-          scrub: 0.3,
+          scrub: true,
         },
       })
       // The timeline lasts as long without a line, so the dates still light up one by one

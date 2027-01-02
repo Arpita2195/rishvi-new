@@ -42,7 +42,7 @@ export function StepPathMotion({ className, row, children }: StepPathMotionProps
           trigger: root.current,
           start: across ? 'top 82%' : 'top 72%',
           end: across ? 'center 52%' : 'bottom 62%',
-          scrub: 0.3,
+          scrub: true,
         },
       })
       light()

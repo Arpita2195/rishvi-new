@@ -31,7 +31,7 @@ export function RowsMotion({ className, children }: { className?: string; childr
             {
               scaleX: 1,
               ease: 'none',
-              scrollTrigger: { trigger: root.current, start: 'top 75%', end: 'bottom 60%', scrub: 0.3 },
+              scrollTrigger: { trigger: root.current, start: 'top 75%', end: 'bottom 60%', scrub: true },
             },
           )
         }

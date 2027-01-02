@@ -19,7 +19,7 @@ export function Drift({ distance, className, children }: { distance: number; cla
         {
           y: -distance,
           ease: 'none',
-          scrollTrigger: { trigger: root.current, start: 'top bottom', end: 'bottom top', scrub: 0.3 },
+          scrollTrigger: { trigger: root.current, start: 'top bottom', end: 'bottom top', scrub: true },
         },
       )
     })

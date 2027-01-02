@@ -100,7 +100,7 @@ export function OrderSceneMotion({ children, ...props }: ComponentPropsWithoutRe
         scroll: 1,
         ease: 'none',
         onUpdate: show,
-        scrollTrigger: { start: storyStart, end: () => storyStart() + STORY_LENGTH, scrub: 0.3 },
+        scrollTrigger: { start: storyStart, end: () => storyStart() + STORY_LENGTH, scrub: true },
       })
     })
   })

@@ -54,14 +54,18 @@ export function SmoothScroll() {
       void Promise.all([import('lenis'), import('@/shared/animation/gsap')]).then(
         ([{ default: LenisCtor }, { gsap, ScrollTrigger }]) => {
           if (cancelled || !query.matches || destroy) return
+          const dialogs = document.getElementsByTagName('dialog')
           const lenis = new LenisCtor({
-            lerp: 0.22,
-            // Let overflowing inner boxes (like a long textarea message) scroll themselves without trapping the page when there is no overflow.
-            allowNestedScroll: true,
+            lerp: 0.1,
             // Links to a place on this page; the target's scroll-margin-top leaves room for the header
             anchors: true,
             // While a dialog is open the browser scrolls it itself; base.css holds the page behind still
-            virtualScroll: () => !document.querySelector('dialog[open]'),
+            virtualScroll: () => {
+              for (let i = 0; i < dialogs.length; i++) {
+                if (dialogs[i].open) return false
+              }
+              return true
+            },
           })
           const run = (seconds: number) => lenis.raf(seconds * 1000)
 

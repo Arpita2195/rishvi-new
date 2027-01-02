@@ -11,7 +11,7 @@
 .table th {
   padding: 16px 28px;
   color: var(--navy);
-  font: 700 var(--title-small) / var(--title-line) Sora, 'Sora Fallback', sans-serif;
+  font: 700 var(--title-small) / var(--title-line) var(--font-sora), 'Sora Fallback', sans-serif;
 }
 
 .table td {

@@ -28,8 +28,8 @@ export function LinnworksPartner() {
             className={styles.badge}
             src="/uploads/linnworks-certified-shield.webp"
             alt="Linnworks Certified Partner badge"
-            width="1536"
-            height="1536"
+            width="512"
+            height="512"
             loading="lazy"
             decoding="async"
           />

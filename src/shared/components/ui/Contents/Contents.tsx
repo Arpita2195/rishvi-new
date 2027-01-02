@@ -15,20 +15,41 @@ interface ContentsProps {
 }
 
 /** Links to the headings of the text. The one being read is marked. */
-export function Contents({ headings, foldSubs }: ContentsProps) {
+export function Contents({ headings, foldSubs }: Readonly<ContentsProps>) {
   const list = useRef<HTMLOListElement>(null)
   const [current, setCurrent] = useState<string>()
 
   useEffect(() => {
     const targets = headings.map(({ id }) => document.getElementById(id)).filter(el => el !== null)
-    // Empty above the first heading; undefined only before this runs, so the server shows every link
-    const mark = () => setCurrent(targets.findLast(el => el.getBoundingClientRect().top <= READING_LINE)?.id ?? '')
-    mark()
-    window.addEventListener('scroll', mark, { passive: true })
-    window.addEventListener('resize', mark)
+    if (!targets.length) return
+    // Track which headings have crossed above READING_LINE without per-frame getBoundingClientRect() calls
+    const passed = new Set<string>()
+    const syncPassed = () => {
+      passed.clear()
+      for (const el of targets) {
+        if (el.getBoundingClientRect().top <= READING_LINE) passed.add(el.id)
+      }
+      const last = targets.findLast(el => passed.has(el.id))?.id ?? ''
+      setCurrent(last)
+    }
+
+    syncPassed()
+    const observer = new IntersectionObserver(
+      entries => {
+        for (const entry of entries) {
+          if (entry.boundingClientRect.top <= READING_LINE) passed.add(entry.target.id)
+          else passed.delete(entry.target.id)
+        }
+        const last = targets.findLast(el => passed.has(el.id))?.id ?? ''
+        setCurrent(last)
+      },
+      { rootMargin: `-${READING_LINE}px 0px 0px 0px`, threshold: 0 },
+    )
+    for (const el of targets) observer.observe(el)
+    window.addEventListener('resize', syncPassed, { passive: true })
     return () => {
-      window.removeEventListener('scroll', mark)
-      window.removeEventListener('resize', mark)
+      observer.disconnect()
+      window.removeEventListener('resize', syncPassed)
     }
   }, [headings])
 
@@ -45,7 +66,10 @@ export function Contents({ headings, foldSubs }: ContentsProps) {
 
   // The big heading each link belongs to
   let part = ''
-  const parts = headings.map(({ id, level }) => (level === 2 ? (part = id) : part))
+  const parts = headings.map(({ id, level }) => {
+    if (level === 2) part = id
+    return part
+  })
   const openPart = parts[headings.findIndex(({ id }) => id === current)]
 
   return (

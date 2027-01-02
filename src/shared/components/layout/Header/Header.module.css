@@ -507,7 +507,7 @@
 
   .title {
     color: var(--navy);
-    font-family: Sora, 'Sora Fallback', sans-serif;
+    font-family: var(--font-sora), 'Sora Fallback', sans-serif;
     font-size: var(--title-small);
     font-weight: 700;
   }
@@ -597,7 +597,7 @@
   .columns .groupLink,
   .columns .heading {
     color: var(--violet-dark);
-    font-family: Sora, 'Sora Fallback', sans-serif;
+    font-family: var(--font-sora), 'Sora Fallback', sans-serif;
     font-size: 0.95rem;
     font-weight: 700;
     line-height: 1.4;

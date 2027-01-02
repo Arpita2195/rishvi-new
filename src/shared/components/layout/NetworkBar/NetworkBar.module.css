@@ -36,7 +36,7 @@
 }
 
 .label {
-  font-family: Sora, 'Sora Fallback', sans-serif;
+  font-family: var(--font-sora), 'Sora Fallback', sans-serif;
   font-weight: 700;
   font-size: 0.92rem;
   color: var(--navy);

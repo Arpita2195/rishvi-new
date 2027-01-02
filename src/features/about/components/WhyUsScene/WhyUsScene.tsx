@@ -180,7 +180,14 @@ export function WhyUsScene() {
   const middle = PLATFORM / 2
   return (
     <svg viewBox="-190 -105 640 640" className={styles.scene} data-motion="scene" aria-hidden="true" focusable="false">
-      <ellipse cx="130" cy="270" rx="280" ry="230" className={styles.glow} />
+      <defs>
+        <radialGradient id="why-us-glow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stopColor="#b9a5ee" stopOpacity="0.28" />
+          <stop offset="65%" stopColor="#b9a5ee" stopOpacity="0.1" />
+          <stop offset="100%" stopColor="#b9a5ee" stopOpacity="0" />
+        </radialGradient>
+      </defs>
+      <ellipse cx="130" cy="270" rx="310" ry="250" fill="url(#why-us-glow)" />
       <ChangeManagement />
       <Track from={[PLATFORM, middle]} to={[STEP, middle]} />
       <StrategicMarketing />

@@ -61,7 +61,7 @@ interface TestimonialsProps {
 }
 
 /** Reviews of clients as a fan of cards. */
-export function Testimonials({ items, children }: TestimonialsProps) {
+export function Testimonials({ items, children }: Readonly<TestimonialsProps>) {
   const sectionRef = useRef<HTMLElement>(null)
   const introRef = useRef<HTMLDivElement>(null)
   const stageRef = useRef<HTMLDivElement>(null)
@@ -234,23 +234,34 @@ export function Testimonials({ items, children }: TestimonialsProps) {
     const deck = deckRef.current
     if (!el || !deck) return
     let activeEffect = true
+    let lastHeight = ''
+    let lastWidth = 0
     const syncLayout = () => {
       if (!activeEffect) return
-      animRef.current.stageWidth = el.clientWidth || window.innerWidth
+      const width = el.clientWidth || window.innerWidth
+      animRef.current.stageWidth = width
       applyFan()
 
-      deck.style.removeProperty('--card-height')
+      // Only reset --card-height when container width actually changes (avoids forced reflow on identical resize ticks)
+      if (width !== lastWidth) {
+        lastWidth = width
+        deck.style.removeProperty('--card-height')
+      }
       let tallest = 0
       for (const slot of slotRefs.current) {
         const card = slot?.firstElementChild as HTMLElement | null
         if (card) tallest = Math.max(tallest, card.offsetHeight)
       }
-      if (tallest > 0) deck.style.setProperty('--card-height', `${tallest}px`)
+      const nextHeight = tallest > 0 ? `${tallest}px` : ''
+      if (nextHeight && nextHeight !== lastHeight) {
+        lastHeight = nextHeight
+        deck.style.setProperty('--card-height', nextHeight)
+      }
     }
     syncLayout()
     const ro = new ResizeObserver(syncLayout)
     ro.observe(el)
-    document.fonts?.ready.then(syncLayout)
+    void document.fonts?.ready.then(syncLayout)
     return () => {
       activeEffect = false
       ro.disconnect()

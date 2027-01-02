@@ -62,7 +62,7 @@ main:not(:has([id='cta-heading'])) ~ .footer {
 }
 
 .col h2 {
-  font-family: Sora, 'Sora Fallback', sans-serif;
+  font-family: var(--font-sora), 'Sora Fallback', sans-serif;
   font-size: 1.12rem;
   font-weight: 700;
   color: #fff;

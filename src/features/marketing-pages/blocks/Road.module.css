@@ -105,7 +105,7 @@
 
 .card dl > :last-child dd {
   color: var(--violet);
-  font: 700 1.5rem / 1.3 Sora, 'Sora Fallback', sans-serif;
+  font: 700 1.5rem / 1.3 var(--font-sora), 'Sora Fallback', sans-serif;
   white-space: nowrap;
 }
 

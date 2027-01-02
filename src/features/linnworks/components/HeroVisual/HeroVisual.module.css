@@ -16,13 +16,12 @@
 .frame::before {
   content: '';
   position: absolute;
-  inset: -16px;
+  inset: -24px;
   z-index: -1;
-  border-radius: 40px;
+  border-radius: 48px;
   background:
-    radial-gradient(circle at 20% 20%, rgba(107, 63, 214, 0.14), transparent 55%),
-    radial-gradient(circle at 80% 80%, rgba(64, 142, 227, 0.14), transparent 55%);
-  filter: blur(18px);
+    radial-gradient(circle at 20% 20%, rgba(107, 63, 214, 0.16), transparent 68%),
+    radial-gradient(circle at 80% 80%, rgba(64, 142, 227, 0.16), transparent 68%);
   pointer-events: none;
 }
 
@@ -56,7 +55,7 @@
 
 .title {
   color: var(--navy);
-  font-family: Sora, 'Sora Fallback', sans-serif;
+  font-family: var(--font-sora), 'Sora Fallback', sans-serif;
   font-weight: 600;
   line-height: 1.35;
 }

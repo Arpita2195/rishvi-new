@@ -19,10 +19,14 @@ interface ShotProps {
 /** The screenshot of one website. */
 export function Shot({ project: { slug, name, screens }, device = 'desktop', eager, top, onLoad }: ShotProps) {
   if (!screens) return null
+  const src = `/portfolio/sites/${slug}-${top ? 'card' : device}.webp`
+  const responsive = !top && device === 'desktop'
   return (
     <img
       className={styles.shot}
-      src={`/portfolio/sites/${slug}-${top ? 'card' : device}.webp`}
+      src={src}
+      srcSet={responsive ? `/portfolio/sites/${slug}-desktop-640.webp 640w, ${src} 1000w` : undefined}
+      sizes={responsive ? '(max-width: 768px) 320px, 640px' : undefined}
       alt={`The home page of ${name} on a ${device === 'desktop' ? 'computer' : 'phone'}`}
       width={WIDTHS[device]}
       height={top ? 750 : screens[device]}

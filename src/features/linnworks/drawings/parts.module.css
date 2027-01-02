@@ -1,13 +1,13 @@
 .text {
   fill: var(--navy);
-  font-family: Manrope, 'Manrope Fallback', sans-serif;
+  font-family: var(--font-manrope), 'Manrope Fallback', sans-serif;
   font-weight: 700;
   /* A drawing can ask for larger letters on phones */
   font-size: calc(var(--size) * var(--letters, 1));
 }
 
 .head {
-  font-family: Sora, 'Sora Fallback', sans-serif;
+  font-family: var(--font-sora), 'Sora Fallback', sans-serif;
 }
 
 .soft { fill: var(--text); font-weight: 600; }

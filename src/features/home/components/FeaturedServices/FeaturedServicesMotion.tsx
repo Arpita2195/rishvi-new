@@ -25,7 +25,7 @@ function act(card: Element) {
   return timeline
 }
 
-export function FeaturedServicesMotion({ children, ...props }: ComponentPropsWithoutRef<'section'>) {
+export function FeaturedServicesMotion({ children, ...props }: Readonly<ComponentPropsWithoutRef<'section'>>) {
   const root = useRef<HTMLElement>(null)
 
   useGSAP(() => {
@@ -39,12 +39,20 @@ export function FeaturedServicesMotion({ children, ...props }: ComponentPropsWit
       introReveal(one('intro'), [one('button')])
 
       // Each drawing moves for a moment when its card has arrived, and again when a visitor points at the card
+      const pending: gsap.core.Tween[] = []
       const stops = cards.map((card, i) => {
         const drawing = act(card)
         const play = () => {
           if (!drawing.isActive()) drawing.restart()
         }
-        ScrollTrigger.create({ trigger: card, start: 'center 80%', once: true, onEnter: () => gsap.delayedCall(0.3 + (i % 4) * 0.15, play) })
+        ScrollTrigger.create({
+          trigger: card,
+          start: 'center 80%',
+          once: true,
+          onEnter: () => {
+            pending.push(gsap.delayedCall(0.3 + (i % 4) * 0.15, play))
+          },
+        })
         card.addEventListener('pointerenter', play)
         card.addEventListener('focusin', play)
         return () => {
@@ -102,7 +110,10 @@ export function FeaturedServicesMotion({ children, ...props }: ComponentPropsWit
         })
       })
 
-      return () => stops.forEach(stop => stop())
+      return () => {
+        pending.forEach(call => call.kill())
+        stops.forEach(stop => stop())
+      }
     })
   })
 

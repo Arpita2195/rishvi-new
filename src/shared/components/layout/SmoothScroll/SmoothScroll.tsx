@@ -1,7 +1,7 @@
 'use client'
 
-import Lenis from 'lenis'
-import { gsap, ScrollTrigger, useGSAP } from '@/shared/animation/gsap'
+import type Lenis from 'lenis'
+import { useEffect } from 'react'
 import { media } from '@/shared/animation/media'
 
 /**
@@ -38,34 +38,63 @@ function openAtHash(lenis: Lenis) {
  * scroll as the browser does. Give something that scrolls by itself data-lenis-prevent.
  */
 export function SmoothScroll() {
-  useGSAP(() => {
-    gsap.matchMedia().add(media.motion, () => {
-      const lenis = new Lenis({
-        lerp: 0.12,
-        // Let overflowing inner boxes (like a long textarea message) scroll themselves without trapping the page when there is no overflow.
-        allowNestedScroll: true,
-        // Links to a place on this page; the target's scroll-margin-top leaves room for the header
-        anchors: true,
-        // While a dialog is open the browser scrolls it itself; base.css holds the page behind still
-        virtualScroll: () => !document.querySelector('dialog[open]'),
-      })
-      const run = (seconds: number) => lenis.raf(seconds * 1000)
+  useEffect(() => {
+    const query = window.matchMedia(media.motion)
+    let cancelled = false
+    let destroy: (() => void) | undefined
 
-      lenis.on('scroll', ScrollTrigger.update)
-      // Before the other animations, so they use the new position in the same frame
-      gsap.ticker.add(run, false, true)
-      gsap.ticker.lagSmoothing(0)
-
-      const stopOpening = openAtHash(lenis)
-
-      return () => {
-        stopOpening()
-        gsap.ticker.remove(run)
-        gsap.ticker.lagSmoothing(500, 33)
-        lenis.destroy()
+    const sync = () => {
+      if (!query.matches) {
+        destroy?.()
+        destroy = undefined
+        return
       }
-    })
-  })
+      if (destroy) return
+      void Promise.all([import('lenis'), import('@/shared/animation/gsap')]).then(
+        ([{ default: LenisCtor }, { gsap, ScrollTrigger }]) => {
+          if (cancelled || !query.matches || destroy) return
+          const lenis = new LenisCtor({
+            lerp: 0.12,
+            // Let overflowing inner boxes (like a long textarea message) scroll themselves without trapping the page when there is no overflow.
+            allowNestedScroll: true,
+            // Links to a place on this page; the target's scroll-margin-top leaves room for the header
+            anchors: true,
+            // While a dialog is open the browser scrolls it itself; base.css holds the page behind still
+            virtualScroll: () => !document.querySelector('dialog[open]'),
+          })
+          const run = (seconds: number) => lenis.raf(seconds * 1000)
+
+          lenis.on('scroll', ScrollTrigger.update)
+          // Before the other animations, so they use the new position in the same frame
+          gsap.ticker.add(run, false, true)
+          gsap.ticker.lagSmoothing(0)
+
+          const stopOpening = openAtHash(lenis)
+          const refresh = () => ScrollTrigger.refresh()
+          window.addEventListener('load', refresh)
+          document.fonts?.ready.then(() => {
+            if (!cancelled) refresh()
+          })
+
+          destroy = () => {
+            stopOpening()
+            window.removeEventListener('load', refresh)
+            gsap.ticker.remove(run)
+            gsap.ticker.lagSmoothing(500, 33)
+            lenis.destroy()
+          }
+        },
+      )
+    }
+
+    sync()
+    query.addEventListener('change', sync)
+    return () => {
+      cancelled = true
+      query.removeEventListener('change', sync)
+      destroy?.()
+    }
+  }, [])
 
   return null
 }

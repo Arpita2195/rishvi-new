@@ -67,7 +67,7 @@
 
 .panel .date {
   color: #fff;
-  font: 700 1.6rem / 1.25 Sora, 'Sora Fallback', sans-serif;
+  font: 700 1.6rem / 1.25 var(--font-sora), 'Sora Fallback', sans-serif;
   white-space: nowrap;
 }
 

@@ -49,7 +49,7 @@ html:has(dialog[open]) {
 
 body {
   font:
-    500 17px/1.65 Manrope, 'Manrope Fallback', sans-serif;
+    500 17px/1.65 var(--font-manrope), 'Manrope Fallback', sans-serif;
   color: var(--navy);
   overflow-x: clip;
 }
@@ -58,7 +58,7 @@ h1,
 h2,
 h3,
 h4 {
-  font-family: Sora, 'Sora Fallback', sans-serif;
+  font-family: var(--font-sora), 'Sora Fallback', sans-serif;
   line-height: var(--title-line);
 }
 

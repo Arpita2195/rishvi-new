@@ -6,15 +6,13 @@ import { media } from '@/shared/animation/media'
 import { ENTER, FADE_UP, float, introReveal } from '@/shared/animation/presets'
 import { motionTargets } from '@/shared/animation/targets'
 
-export function FaqMotion({ children, ...props }: ComponentPropsWithoutRef<'section'>) {
+export function FaqMotion({ children, ...props }: Readonly<ComponentPropsWithoutRef<'section'>>) {
   const root = useRef<HTMLElement>(null)
 
   useGSAP(() => {
     const { one, all } = motionTargets(root)
 
-    // The width condition rebuilds the animations when the layout switches
-    gsap.matchMedia().add({ motion: media.motion, stackable: '(min-width: 641px)' }, ({ conditions }) => {
-      if (!conditions!.motion) return
+    gsap.matchMedia().add(media.motion, () => {
 
       introReveal(one('intro'), [one('imageWrap')])
 
@@ -53,7 +51,7 @@ export function FaqMotion({ children, ...props }: ComponentPropsWithoutRef<'sect
 
         const targetScale = 1 - laterCount * 0.02
         const nextSlot = slots[i + 1]
-        const lastSlot = slots[slots.length - 1]
+        const lastSlot = slots.at(-1)
 
         gsap.fromTo(
           card,

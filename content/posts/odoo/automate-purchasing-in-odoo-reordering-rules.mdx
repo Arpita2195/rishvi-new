@@ -1,0 +1,82 @@
+---
+title: "How to Automate Purchasing and Reordering in Odoo"
+seoTitle: "How to Automate Purchasing and Reordering in Odoo | Rishvi"
+description: "Learn how to automate purchasing in Odoo with reordering rules: set min and max levels, choose auto or manual and avoid common mistakes."
+date: 2026-12-31
+category: Odoo
+excerpt: "Learn how to automate purchasing in Odoo with reordering rules: set min and max levels, choose auto or manual and avoid common mistakes."
+image: /posts/odoo/automate-purchasing-in-odoo-reordering-rules
+---
+
+Buying stock by memory or spreadsheet works while the product range is small. As orders grow, items run out before anyone notices, while other lines sit on the shelf tying up cash. Odoo reordering rules solve this by watching your forecasted stock and preparing purchase requests for you.
+
+This guide shows how to automate purchasing in Odoo and keep reordering on track: what to set up first, how to create a rule, and how to choose between automatic and manual replenishment.
+
+## What are Odoo reordering rules?
+
+A reordering rule sets a minimum and a maximum quantity for a product. When the forecasted stock falls below the minimum, Odoo creates a replenishment order to bring it back up to the maximum. For bought-in goods, that order is a request for quotation (RFQ). For goods you make, it is a manufacturing order.
+
+## Before you automate purchasing in Odoo
+
+A rule is only as good as the data behind it. Check these first:
+
+- The product type is **Goods** and **Track Inventory** is ticked.
+- The Purchase app is installed and **Purchase** is enabled on the product.
+- At least one vendor is listed in the product’s **Purchase** tab. Odoo uses the vendor at the top of the list.
+- The **Buy** route is ticked in the **Inventory** tab.
+- Vendor lead times are realistic, and your stock counts are accurate.
+
+## How to automate purchasing in Odoo with a reordering rule
+
+1. Go to **Inventory → Operations → Replenishment** and click **New**.
+2. Choose the **Product** and the **Location**.
+3. Enter the **Min** and **Max** quantities.
+4. Add a **Multiple Quantity** if your vendor sells in packs or cartons.
+5. Use the column settings icon to show **Trigger**, **Route** and **Vendor**, then set them.
+
+**A simple example**
+
+Suppose a product has a minimum of 20, a maximum of 100 and a multiple of 25. If the forecast drops to 15, Odoo needs 85 units to reach the maximum, and rounds the order up to 100.
+
+## Automatic or manual reordering?
+
+**Automatic**
+
+Odoo creates the RFQ itself, either when the scheduler runs or when a confirmed sales order takes the forecast below the minimum. It suits steady, predictable sellers. You still review the RFQ under **Purchase → Orders → Requests for Quotation** before confirming it.
+
+**Manual**
+
+The product appears on the Replenishment screen when it needs reordering, and nothing is ordered until you click **Order**. It suits seasonal, expensive or slow-moving items.
+
+The scheduler runs once a day by default. These steps follow [Odoo’s reordering rules documentation](https://www.odoo.com/documentation/18.0/applications/inventory_and_mrp/inventory/warehouses_storage/replenishment/reordering_rules.html) for version 18, so labels may differ in other versions.
+
+## Common mistakes to avoid
+
+- **Guessing the minimum.** Base it on how much you sell while waiting for the vendor, plus a safety margin.
+- **Ignoring lead times.** Wrong lead times make orders arrive late.
+- **Automating everything at once.** Start with your best sellers and check the results.
+- **Never reviewing the rules.** Revisit them when demand, prices or vendors change.
+
+Reordering works best alongside good warehouse habits. See our guide on [improving warehouse efficiency with Odoo Inventory](/odoo/how-to-improve-warehouse-efficiency-with-odoo-inventory-management/). If you manufacture your own products, read about [managing manufacturing with Odoo MRP](/odoo/how-to-manage-manufacturing-operations-efficiently-using-odoo-mrp/).
+
+## Frequently asked questions
+
+**Does Odoo send purchase orders to vendors automatically?**
+
+A reordering rule creates a request for quotation. Your team reviews it, sends it and confirms it.
+
+**Why was no RFQ created?**
+
+Check that the forecast is below the minimum, the Buy route is ticked, a vendor is listed on the product and the scheduler has run.
+
+**Can I use reordering rules for manufactured items?**
+
+Yes. With the Manufacture route and a bill of materials, Odoo creates a manufacturing order.
+
+## Need help setting up Odoo purchasing?
+
+We can help you review your product and vendor data, set sensible minimum and maximum levels and connect Odoo with your sales channels.
+
+[Talk to us about your Odoo setup](/contact-us/)
+
+To see how we support Odoo users, visit our [Odoo partner](/odoo-partner/) page.

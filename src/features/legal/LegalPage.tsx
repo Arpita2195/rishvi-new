@@ -27,7 +27,7 @@ export function LegalPage({ page }: { page: LegalSlug }) {
               <p id="contents-heading" className={styles.sideTitle}>
                 {contentsTitle}
               </p>
-              <div className={styles.scroll} data-lenis-prevent>
+              <div className={styles.scroll}>
                 <Contents headings={headings} />
               </div>
             </nav>

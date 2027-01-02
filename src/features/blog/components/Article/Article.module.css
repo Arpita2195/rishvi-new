@@ -354,7 +354,6 @@
 .scroll {
   max-height: max(150px, calc(100vh - var(--header-h) - 290px));
   overflow-y: auto;
-  overscroll-behavior: contain;
   scrollbar-width: thin;
 }
 

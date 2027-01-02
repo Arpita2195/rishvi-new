@@ -55,7 +55,7 @@ export async function DocPage({ doc }: { doc: Doc }) {
           </FoldBox>
           {long && (
             <FoldBox className={styles.smallNav} title={contentsTitle}>
-              <div className={styles.smallScroll} data-lenis-prevent>
+              <div className={styles.smallScroll}>
                 <Contents headings={headings} />
               </div>
             </FoldBox>
@@ -72,7 +72,7 @@ export async function DocPage({ doc }: { doc: Doc }) {
                 <p id="contents-heading" className={styles.sideTitle}>
                   {contentsTitle}
                 </p>
-                <div className={styles.scroll} data-lenis-prevent>
+                <div className={styles.scroll}>
                   <Contents headings={headings} foldSubs />
                 </div>
               </nav>

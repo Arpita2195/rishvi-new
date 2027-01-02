@@ -54,7 +54,7 @@ export function Article({ post: { Content } }: { post: Post }) {
               <p id="contents-heading" className={styles.sideTitle}>
                 {contentsTitle}
               </p>
-              <div className={styles.scroll} data-lenis-prevent>
+              <div className={styles.scroll}>
                 <Contents headings={headings} />
               </div>
             </nav>

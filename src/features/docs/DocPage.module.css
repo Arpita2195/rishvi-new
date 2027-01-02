@@ -53,14 +53,12 @@
 .scroll {
   min-height: 0;
   overflow-y: auto;
-  overscroll-behavior: contain;
   scrollbar-width: thin;
 }
 
 .smallScroll {
   max-height: 60vh;
   overflow-y: auto;
-  overscroll-behavior: contain;
 }
 
 .smallNav {

@@ -26,7 +26,6 @@
 .scroll {
   max-height: calc(100vh - var(--header-h) - 130px);
   overflow-y: auto;
-  overscroll-behavior: contain;
 }
 
 .smallContents {

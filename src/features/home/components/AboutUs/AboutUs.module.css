@@ -6,8 +6,8 @@
 
 .grid {
   display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.2fr);
-  gap: 36px;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: 48px;
   align-items: center;
 }
 
@@ -23,91 +23,10 @@
   align-items: center;
 }
 
-.clipDefs {
-  position: absolute;
-  width: 0;
-  height: 0;
-  overflow: hidden;
-  pointer-events: none;
-}
-
 .visual {
   position: relative;
   min-width: 0;
-}
-
-.glow {
-  position: absolute;
-  inset: calc(-6% - 56px) calc(-4% - 56px);
-  background: radial-gradient(
-    closest-side,
-    rgba(185, 165, 238, 0.42) 0%,
-    rgba(185, 165, 238, 0.36) 45%,
-    rgba(185, 165, 238, 0.25) 65%,
-    rgba(185, 165, 238, 0.1) 82%,
-    transparent 100%
-  );
-  pointer-events: none;
-  z-index: 0;
-}
-
-.shapeEcho {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  transform: translate(14px, 14px) scale(0.99);
-  background: linear-gradient(135deg, rgba(185, 165, 238, 0.5) 0%, rgba(185, 165, 238, 0.5) 100%);
-  -webkit-clip-path: url(#about-organic-clip);
-  clip-path: url(#about-organic-clip);
-  pointer-events: none;
-}
-
-.videoFrame {
-  position: relative;
-  z-index: 1;
-}
-
-.videoStage {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 16/11;
-  overflow: hidden;
-  background: var(--light);
-  -webkit-clip-path: url(#about-organic-clip);
-  clip-path: url(#about-organic-clip);
-}
-
-.videoParallax {
-  position: absolute;
-  inset: -5% -2%;
-}
-
-.videoParallax picture {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
-.posterImg,
-.video {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 68% center;
-  display: block;
-}
-
-.videoScrim {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 2;
-  background:
-    radial-gradient(circle at 84% 18%, rgba(185, 165, 238, 0.22), transparent 46%),
-    radial-gradient(circle at 76% 86%, rgba(185, 165, 238, 0.2), transparent 48%),
-    linear-gradient(100deg, rgba(255, 255, 255, 0.26) 0%, rgba(248, 246, 254, 0.1) 28%, transparent 56%);
+  padding-block: 16px;
 }
 
 @media (max-width: 960px) {
@@ -115,51 +34,18 @@
     grid-template-columns: 1fr;
     gap: 36px;
   }
+
   .visual {
-    max-width: 780px;
-    width: 100%;
-    margin-inline: auto;
-  }
-  .shapeEcho {
-    transform: translate(10px, 10px) scale(0.99);
-  }
-  .videoStage {
-    min-height: 0;
-    aspect-ratio: 16/10.8;
-  }
-  .videoScrim {
-    background:
-      radial-gradient(circle at 85% 20%, rgba(185, 165, 238, 0.2), transparent 48%),
-      linear-gradient(180deg, rgba(248, 246, 254, 0.18) 0%, transparent 28%, rgba(243, 239, 252, 0.14) 100%);
+    padding-block: 12px;
   }
 }
 
 @media (max-width: 600px) {
   .grid {
-    gap: 28px;
+    gap: 24px;
   }
-  .shapeEcho {
-    transform: translate(7px, 7px) scale(0.99);
-  }
-  .videoStage {
-    aspect-ratio: 16/11.5;
-    min-height: 260px;
-  }
-  .videoParallax {
-    inset: 0;
-  }
-  .posterImg,
-  .video {
-    object-position: 66% center;
-  }
-}
 
-@media (prefers-reduced-motion: reduce) {
-  .video {
-    transition: none !important;
-  }
-  .videoStage,
-  .videoParallax {
-    transform: none !important;
+  .visual {
+    padding-block: 18px;
   }
 }

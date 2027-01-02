@@ -27,17 +27,19 @@ export function AboutUsMotion({ children, ...props }: ComponentPropsWithoutRef<'
         scrollTrigger: { trigger: one('videoReveal'), start: ENTER, once: true },
       })
 
-      // Very subtle scroll parallax on the media inside the shape
-      gsap.fromTo(
-        one('videoParallax'),
-        { yPercent: -3, scale: 1.05 },
-        {
-          yPercent: 3,
-          scale: 1.08,
-          ease: 'none',
-          scrollTrigger: { trigger: root.current, start: 'top bottom', end: 'bottom top', scrub: 0.3 },
-        },
-      )
+      // Subtle scroll parallax on desktop only (SVG clip-path + scrub is heavy on mobile)
+      if (conditions!.desktop) {
+        gsap.fromTo(
+          one('videoParallax'),
+          { yPercent: -3, scale: 1.05 },
+          {
+            yPercent: 3,
+            scale: 1.08,
+            ease: 'none',
+            scrollTrigger: { trigger: root.current, start: 'top bottom', end: 'bottom top', scrub: 0.3 },
+          },
+        )
+      }
     })
   })
 

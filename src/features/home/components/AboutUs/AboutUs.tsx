@@ -43,10 +43,12 @@ export function AboutUs() {
             <div className={styles.videoStage}>
               <div className={styles.videoParallax} data-motion="videoParallax">
                 <img
-                  src="/home/about-office.jpg"
+                  src="/home/about-office-1280.webp"
+                  srcSet="/home/about-office-640.webp 640w, /home/about-office-1280.webp 1280w"
+                  sizes="(max-width: 768px) 92vw, 55vw"
                   alt="Rishvi team collaborating around a laptop in the office"
-                  width={2000}
-                  height={1125}
+                  width={1280}
+                  height={720}
                   loading="lazy"
                   decoding="async"
                   className={styles.posterImg}

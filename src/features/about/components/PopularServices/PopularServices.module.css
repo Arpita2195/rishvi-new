@@ -150,7 +150,7 @@
 
 /* Rows of two, three and two, each over the feet of the one before */
 @media (max-width: 760px) {
-  .panel { gap: 16px; padding: 24px 16px 20px; border-radius: 26px; }
+  .panel { gap: 16px; padding: 24px 16px 24px; border-radius: 26px; overflow: hidden; }
   .copy { gap: 14px; }
   .stack { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0; padding: 8px 0 0; }
   .slot { grid-column: span 2; translate: none; }

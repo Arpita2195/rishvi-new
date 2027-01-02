@@ -17,7 +17,9 @@ export function MeetTeam() {
         <figure className={styles.frame} data-motion="reveal" data-delay="0.08">
           <div className={styles.media}>
             <img
-              src="/home/rishvi-team.jpg"
+              src="/home/rishvi-team-1280.webp"
+              srcSet="/home/rishvi-team-640.webp 640w, /home/rishvi-team-1280.webp 1280w, /home/rishvi-team.webp 1600w"
+              sizes="(max-width: 768px) 94vw, 1120px"
               alt="The Rishvi team standing together in the office"
               width={1600}
               height={900}

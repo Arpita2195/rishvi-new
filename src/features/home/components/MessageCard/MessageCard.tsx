@@ -14,25 +14,49 @@ const SCREENS = 1.5
 /** The message of the live homepage as a small card. It never takes the focus or covers the page. */
 export function MessageCard() {
   const [open, setOpen] = useState(false)
+  const [obstructed, setObstructed] = useState(false)
   const card = useRef<HTMLElement>(null)
 
   useEffect(() => {
     if (!mayShow()) return
-    const started = performance.now()
     const show = () => {
-      if (performance.now() - started < WAIT || window.scrollY < window.innerHeight * SCREENS) return
+      if (window.scrollY < window.innerHeight * SCREENS) return
       stop()
       rememberShown()
       setOpen(true)
     }
-    const timer = window.setTimeout(show, WAIT)
+    let listening = false
+    const timer = window.setTimeout(() => {
+      if (window.scrollY >= window.innerHeight * SCREENS) {
+        show()
+        return
+      }
+      listening = true
+      window.addEventListener('scroll', show, { passive: true })
+    }, WAIT)
     const stop = () => {
       window.clearTimeout(timer)
-      window.removeEventListener('scroll', show)
+      if (listening) window.removeEventListener('scroll', show)
     }
-    window.addEventListener('scroll', show, { passive: true })
     return stop
   }, [])
+
+  // Hide the floating card while the contact form or footer is visible on screen
+  useEffect(() => {
+    if (!open || typeof IntersectionObserver === 'undefined') return
+    const targets = Array.from(document.querySelectorAll('main form, footer'))
+    if (!targets.length) return
+    const visible = new Set<Element>()
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) visible.add(entry.target)
+        else visible.delete(entry.target)
+      }
+      setObstructed(visible.size > 0)
+    })
+    targets.forEach(el => observer.observe(el))
+    return () => observer.disconnect()
+  }, [open])
 
   const close = useCallback(() => {
     rememberClosed()
@@ -53,7 +77,7 @@ export function MessageCard() {
     return () => document.removeEventListener('keydown', onKey)
   }, [open, close])
 
-  if (!open) return null
+  if (!open || obstructed) return null
   return (
     <aside ref={card} className={styles.card} aria-labelledby="message-card-heading">
       <button type="button" className={styles.close} aria-label="Close this message" onClick={close}>

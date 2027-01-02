@@ -18,13 +18,25 @@ export function CardStack({ services, hint }: { services: readonly PopularServic
   const root = useRef<HTMLDivElement>(null)
   const [open, setOpen] = useState<{ index: number; card: HTMLElement } | null>(null)
 
-  // The pile opens into a fan when it comes into view
+  // The pile opens into a fan on desktop; on phones keep cards cleanly in place inside their box
   useGSAP(
     () => {
       const mm = gsap.matchMedia()
-      mm.add(media.motion, () => {
+      mm.add({ motion: media.motion, desktop: '(min-width: 761px)' }, ({ conditions }) => {
+        if (!conditions!.motion) return
         const { all, one } = motionTargets(root)
         const stack = one('stack')
+        if (!conditions!.desktop) {
+          gsap.from(all('service'), {
+            opacity: 0,
+            duration: 0.4,
+            stagger: 0.04,
+            ease: 'power2.out',
+            clearProps: 'opacity',
+            scrollTrigger: { trigger: stack, start: 'top 92%', once: true },
+          })
+          return
+        }
         const middle = stack.getBoundingClientRect()
         gsap.from(all('service'), {
           x: (_, card: HTMLElement) => {

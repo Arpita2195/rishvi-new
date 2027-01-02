@@ -3,8 +3,12 @@ import type { NextConfig } from 'next'
 import { redirects } from './src/shared/config/redirects'
 
 const nextConfig: NextConfig = {
+  // Hide the X-Powered-By: Next.js response header
+  poweredByHeader: false,
   // Keep the WordPress-style URLs, for example /about-us/
   trailingSlash: true,
+  // Handled in src/proxy.ts so slashless legacy WordPress URLs redirect in 1 hop instead of 2
+  skipTrailingSlashRedirect: true,
   redirects: () => redirects,
   // The Vercel addresses are copies: only rishvi.co.uk belongs in search engines
   headers: () => [

@@ -109,8 +109,8 @@
   font-weight: 700;
 }
 .certified img {
-  width: 48px;
-  height: 48px;
+  width: 64px;
+  height: 64px;
   /* The white shield stands out from the pale ground */
   filter: drop-shadow(0 1px 3px rgba(76, 48, 168, 0.35));
 }
@@ -130,7 +130,7 @@
   .actions { gap: 10px; }
   .section .actions a { padding-inline: 16px; }
   .section .certified { gap: 6px; font-size: 0.78rem; }
-  .certified img { width: 38px; height: 38px; }
+  .certified img { width: 48px; height: 48px; }
 }
 
 /* The text rises in as soon as the page paints. CSS only, so it never waits for JavaScript. */

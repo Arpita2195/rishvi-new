@@ -124,7 +124,7 @@ main:not(:has([id='cta-heading'])) ~ .footer {
 
 .badgeShield {
   display: block;
-  width: 96px;
+  width: 118px;
   height: auto;
   object-fit: contain;
 }
